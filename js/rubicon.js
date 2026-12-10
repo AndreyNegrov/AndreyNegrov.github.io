@@ -12,16 +12,16 @@ const RUBICON = (() => {
     },
     miller: {
       name: "Dr. David Miller", role: "дежурный врач · клиника Rubicon", gender: "m",
-      img: "art/rubicon/p-miller-calm.jpg?v=2",
+      img: "art/rubicon/p-miller-calm.jpg?v=3",
       faces: {
-        calm: "art/rubicon/p-miller-calm.jpg?v=2",
-        happy: "art/rubicon/p-miller-happy.jpg?v=2",
-        wow: "art/rubicon/p-miller-happy.jpg?v=2",
-        sus: "art/rubicon/p-miller-sus.jpg?v=2",
-        hm: "art/rubicon/p-miller-sus.jpg?v=2",
-        angry: "art/rubicon/p-miller-worried.jpg?v=2",
-        sad: "art/rubicon/p-miller-worried.jpg?v=2",
-        worried: "art/rubicon/p-miller-worried.jpg?v=2"
+        calm: "art/rubicon/p-miller-calm.jpg?v=3",
+        happy: "art/rubicon/p-miller-happy.jpg?v=3",
+        wow: "art/rubicon/p-miller-happy.jpg?v=3",
+        sus: "art/rubicon/p-miller-sus.jpg?v=3",
+        hm: "art/rubicon/p-miller-sus.jpg?v=3",
+        angry: "art/rubicon/p-miller-worried.jpg?v=3",
+        sad: "art/rubicon/p-miller-worried.jpg?v=3",
+        worried: "art/rubicon/p-miller-worried.jpg?v=3"
       },
       face: { bg: "#1c3c47" },
       voice: {
@@ -45,7 +45,7 @@ const RUBICON = (() => {
     },
     you: {
       name: "Вы", role: "Alex Frost · Lead Security", face: "self",
-      img: "art/rubicon/p-alex-clinic.jpg",
+      img: "art/rubicon/p-alex-clinic.jpg?v=3",
       voice: { g: "m" }
     }
   };
@@ -470,7 +470,7 @@ const RUBICON = (() => {
               </div>
               <div class="rb-incoming">
                 <div class="rb-inc-who">
-                  <img src="art/rubicon/p-miller-calm.jpg?v=2" alt="">
+                  <img src="art/rubicon/p-miller-calm.jpg?v=3" alt="">
                   <div>
                     <b>Dr. David Miller</b>
                     <span>Входящий видеоосмотр перед выпиской…</span>
