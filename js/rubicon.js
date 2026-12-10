@@ -47,6 +47,10 @@ const RUBICON = (() => {
       name: "Вы", role: "Alex Frost · Lead Security", face: "self",
       img: "art/rubicon/p-alex-clinic.jpg?v=3",
       voice: { g: "m" }
+    },
+    alex_ru: {
+      name: "Alex (во сне)", role: "запись палаты 204", lang: "ru",
+      voice: { g: "m", pitch: 0.94, rate: 0.92 }
     }
   };
 
@@ -763,9 +767,7 @@ const RUBICON = (() => {
               Clues.add("nightWhisper");
               Juice.xp(10, b, "голос из прошлого");
             }
-            if (Game.canVoiceRu()) {
-              Voice.say("Модем внизу... не буди лихо... продержаться до пятницы...", { who: "remezov", rate: 0.92, volume: 0.75 });
-            }
+            Voice.say("Модем внизу... не буди лихо... продержаться до пятницы...", { who: "alex_ru", rate: 0.95, volume: 0.85 });
             draw();
           } else if (act === "openLock") {
             lockOpen = true;

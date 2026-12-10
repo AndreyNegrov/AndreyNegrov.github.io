@@ -224,10 +224,13 @@ const Voice = (() => {
   function loadLocalManifest() {
     if (localManifest) return Promise.resolve(localManifest);
     if (localLoading) return localLoading;
-    localLoading = fetch("audio/office/manifest.json")
-      .then((r) => (r.ok ? r.json() : {}))
-      .catch(() => ({}))
-      .then((m) => { localManifest = m || {}; return localManifest; });
+    localLoading = Promise.all([
+      fetch("audio/office/manifest.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      fetch("audio/rubicon/manifest.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+    ]).then(([officeM, rubiconM]) => {
+      localManifest = { ...(officeM || {}), ...(rubiconM || {}) };
+      return localManifest;
+    });
     return localLoading;
   }
   // Загружаем карту озвучки заранее, чтобы первая реплика звучала без задержки.
@@ -235,9 +238,14 @@ const Voice = (() => {
   const normKey = (t) => String(t || "").replace(/\s+/g, " ").trim().toLowerCase();
   function localUrl(who, text) {
     if (!localManifest) return null;
-    const isOffice = typeof Pack !== "undefined" && Pack.cur === "office";
-    const cast = ["priya", "grace", "tom", "max", "dev", "sova"];
-    if (!isOffice && !cast.includes(who)) return null;
+    const curPack = typeof Pack !== "undefined" ? Pack.cur : "office";
+    const officeCast = ["priya", "grace", "tom", "max", "dev", "sova"];
+    const rubiconCast = ["miller", "vance", "alex_ru"];
+    if (curPack === "rubicon") {
+      if (who && who !== "guest" && !rubiconCast.includes(who)) return null;
+    } else if (curPack !== "office" && !officeCast.includes(who)) {
+      return null;
+    }
     const nk = normKey(text);
     const exact = localManifest[(who || "guest") + "|" + nk];
     if (exact) return exact;
