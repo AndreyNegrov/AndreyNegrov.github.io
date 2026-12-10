@@ -123,10 +123,75 @@ If the player spoke mostly Russian: "facts" must be empty and the reply must ask
     return parse(out);
   }
 
+  // Автоперевод слова без API-ключа: сначала подключённая LLM (с учётом контекста предложения),
+  // а если ключ не задан или модель недоступна — нейросетевой переводчик Google GTX / MyMemory.
+  async function translateAny(word, sentence) {
+    const cleanWord = String(word || "").trim();
+    if (!cleanWord) return { ru: "" };
+    if (enabled()) {
+      try {
+        const r = await translate(cleanWord, sentence);
+        if (r && r.ru) return r;
+      } catch { /* переходим на бесплатный нейроперевод */ }
+    }
+    const normLow = cleanWord.toLowerCase();
+    // 1) Google Neural Machine Translation (GTX) + словарные значения по частям речи
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 5500);
+      const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ru&dt=t&dt=bd&q=" + encodeURIComponent(cleanWord);
+      const res = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(t);
+      if (res.ok) {
+        const data = await res.json();
+        const picks = [];
+        const addPick = (s) => {
+          const v = String(s || "").trim();
+          if (!v || v.toLowerCase() === normLow) return;
+          if (!/[а-яё]/i.test(v)) return;
+          if (!picks.some((x) => x.toLowerCase() === v.toLowerCase())) picks.push(v);
+        };
+        if (Array.isArray(data && data[0])) {
+          const main = data[0].map((seg) => (seg && seg[0]) || "").join("").trim();
+          addPick(main);
+        }
+        if (Array.isArray(data && data[1])) {
+          for (const posBlock of data[1]) {
+            const terms = posBlock && posBlock[1];
+            if (Array.isArray(terms)) {
+              for (const term of terms) {
+                addPick(term);
+                if (picks.length >= 2) break;
+              }
+            }
+            if (picks.length >= 2) break;
+          }
+        }
+        if (picks.length) return { ru: picks.slice(0, 2).join(", ") };
+      }
+    } catch { /* пробуем резервный переводчик */ }
+
+    // 2) Резервный нейропереводчик MyMemory
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 5500);
+      const url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(cleanWord) + "&langpair=en|ru";
+      const res = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(t);
+      if (res.ok) {
+        const data = await res.json();
+        const txt = String((data && data.responseData && data.responseData.translatedText) || "").trim();
+        if (txt && txt.toLowerCase() !== normLow && /[а-яё]/i.test(txt)) return { ru: txt };
+      }
+    } catch { /* сеть недоступна */ }
+
+    return { ru: "" };
+  }
+
   async function ping() {
     const out = await call("Answer with one JSON object only.", 'Say hello. JSON: {"ok": true, "hello": "..."}', 60);
     return parse(out);
   }
 
-  return { PROVIDERS, enabled, judge, translate, ping, resetFailures: () => { failures = 0; } };
+  return { PROVIDERS, enabled, judge, translate, translateAny, ping, resetFailures: () => { failures = 0; } };
 })();

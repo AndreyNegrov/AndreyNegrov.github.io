@@ -183,26 +183,139 @@ const Notes = {
   visibleText(n) { return n.hidden ? "" : n.text; }
 };
 
-// ───────── слова ─────────
-const GLOSS_PHRASES = Object.keys(GLOSSARY).filter((k) => k.includes(" ")).sort((a, b) => b.length - a.length);
+// ───────── слова и базовый словарь ─────────
+const CORE_GLOSS = {
+  i: "я", me: "мне, меня", my: "мой, моя, моё", mine: "мой", myself: "сам, себя",
+  you: "ты, вы; тебя, вас", your: "твой, ваш", yours: "твой, ваш", yourself: "сам, себя",
+  he: "он", him: "ему, его", his: "его", she: "она", her: "ей, её", it: "это, оно", its: "его, её",
+  we: "мы", us: "нам, нас", our: "наш", they: "они", them: "им, их", their: "их",
+  this: "это, этот, эта", that: "то, тот, что", these: "эти", those: "те",
+  am: "есть (я)", is: "есть, является", are: "есть, являетесь", was: "был, была", were: "были",
+  be: "быть", been: "был", being: "будучи",
+  have: "иметь, есть", has: "имеет, есть", had: "имел, было",
+  do: "делать (вспом. глагол)", does: "делает", did: "делал, сделал", done: "сделано, готово", doing: "делая; дела",
+  can: "мочь, уметь", could: "мог бы, можете", will: "буду, будет", would: "бы, хотел бы",
+  should: "следует, стоит", must: "должен", may: "можно, может быть", might: "возможно, мог бы",
+  "i'm": "я (I am)", im: "я (I am)", "i'll": "я буду (I will)", "i've": "я уже (I have)", "i'd": "я бы (I would)",
+  "you're": "ты, вы (you are)", "you'll": "ты будешь, вы будете", "you've": "ты, вы (you have)",
+  "he's": "он (he is)", "she's": "она (she is)", "it's": "это (it is)", "we're": "мы (we are)", "they're": "они (they are)",
+  "that's": "это, вот (that is)", "what's": "что, какой (what is)", "where's": "где (where is)", "who's": "кто (who is)",
+  "there's": "там есть, есть", "here's": "вот (here is)", "let's": "давай, давайте",
+  "don't": "не (do not)", "doesn't": "не (does not)", "didn't": "не (did not)",
+  "can't": "не могу, нельзя", "couldn't": "не смог, не мог", "won't": "не буду, не будет", "wouldn't": "не стал бы",
+  "isn't": "не является (is not)", "aren't": "не (are not)", "wasn't": "не был", "weren't": "не были",
+  "haven't": "ещё не (have not)", "hasn't": "ещё не (has not)", "shouldn't": "не стоит",
+  a: "один, какой-то (артикль)", an: "один, какой-то (артикль)", the: "этот, тот самый (артикль)",
+  and: "и, а", or: "или", but: "но, а", so: "так что, поэтому, так", because: "потому что", if: "если, ли",
+  when: "когда", while: "пока, в то время как", than: "чем", as: "как, в качестве",
+  what: "что, какой", where: "где, куда", who: "кто", why: "почему, зачем", how: "как, насколько", which: "который, какой",
+  in: "в, внутри", on: "на, по", at: "в, у, на", to: "к, в, чтобы", for: "для, на, за", from: "из, от, с",
+  with: "с, вместе с", without: "без", of: "из, от (родительный падеж)", by: "у, к, с помощью",
+  about: "о, про, около", into: "в, внутрь", out: "наружу, из", up: "вверх", down: "вниз",
+  over: "над, через, больше", under: "под", through: "через, сквозь", before: "до, перед", after: "после, через",
+  between: "между", around: "вокруг, около", near: "рядом с, около", off: "прочь, выкл.", back: "назад, обратно",
+  not: "не", no: "нет, никакой", yes: "да", yeah: "да, ага", yep: "ага, да", nope: "неа, нет",
+  ok: "окей, хорошо", okay: "хорошо, ладно, в порядке", sure: "конечно, уверен",
+  please: "пожалуйста", thanks: "спасибо", thank: "благодарить", "thank you": "спасибо вам",
+  sorry: "извините, жаль", excuse: "извините", "excuse me": "извините, простите", pardon: "простите, повторите?",
+  hello: "здравствуйте, привет", hi: "привет", hey: "эй, привет", bye: "пока",
+  good: "хороший, добрый", great: "отлично, отличный", fine: "хорошо, в порядке", well: "хорошо; ну",
+  nice: "приятный, славный", bad: "плохой, плохо", wrong: "неправильно, не так", right: "верно, правый, прямо",
+  new: "новый", old: "старый; лет (о возрасте)", big: "большой", small: "маленький, небольшой", little: "немного, маленький",
+  short: "короткий", long: "длинный, долго", fast: "быстрый, быстро", slow: "медленный, медленнее",
+  easy: "легко, лёгкий", hard: "трудно, сложный", clear: "ясно, чёткий; чистый", loud: "громко, громкий",
+  more: "больше, ещё", less: "меньше", very: "очень", too: "тоже; слишком",
+  just: "просто, только что", only: "только, лишь", still: "всё ещё", already: "уже",
+  now: "сейчас, теперь", then: "тогда, потом", here: "здесь, сюда", there: "там, туда",
+  today: "сегодня", tonight: "сегодня вечером/ночью", tomorrow: "завтра", yesterday: "вчера",
+  again: "снова, ещё раз", maybe: "может быть, возможно", probably: "вероятно, наверное", really: "правда, действительно",
+  all: "все, всё", any: "любой, какой-нибудь", some: "несколько, немного", every: "каждый",
+  nothing: "ничего", something: "что-то, кое-что", anything: "что-нибудь, всё что угодно", everything: "всё",
+  someone: "кто-то", anyone: "кто-нибудь", everyone: "все, каждый", nobody: "никто",
+  one: "один", two: "два", three: "три", four: "четыре", five: "пять", six: "шесть",
+  seven: "семь", eight: "восемь", nine: "девять", ten: "десять", twenty: "двадцать", thirty: "тридцать",
+  first: "первый, сначала", second: "второй; секунда", last: "прошлый, последний", next: "следующий",
+  time: "время, раз", day: "день", days: "дни, дней", night: "ночь, вечер", week: "неделя",
+  year: "год", years: "лет, годы", hour: "час", hours: "часов, часа", minute: "минута", minutes: "минут",
+  thing: "вещь, штука, дело", things: "вещи, дела", way: "путь, способ", place: "место",
+  people: "люди", person: "человек", man: "мужчина, человек", friend: "друг", team: "команда, группа",
+  side: "сторона, обочина", top: "верх", front: "передний",
+  say: "сказать", says: "говорит", said: "сказал", tell: "рассказать, сказать", told: "сказал",
+  speak: "говорить (на языке)", spoke: "говорил", talk: "разговаривать", ask: "спросить, попросить", answer: "ответить; ответ",
+  know: "знать", knew: "знал", think: "думать", thought: "думал; мысль",
+  mean: "значить, иметь в виду", means: "значит, означает", understand: "понимать",
+  remember: "помнить", forget: "забыть", forgot: "забыл",
+  need: "нужно, нуждаться", want: "хотеть", like: "нравиться; как",
+  get: "получить, добраться", got: "получил", give: "дать", gave: "дал",
+  take: "взять, занимать", took: "взял", make: "делать, создавать", made: "сделал",
+  go: "идти, ехать", goes: "идёт, отправляется", went: "пошёл, поехал",
+  come: "приходить, прийти", came: "пришёл", leave: "уходить, покидать, оставить", left: "ушёл; левый",
+  wait: "ждать, подожди", hold: "держать, подождать", look: "смотреть, выглядеть", looks: "выглядит",
+  see: "видеть, посмотрим", saw: "видел", hear: "слышать", heard: "слышал", listen: "слушать",
+  find: "найти", found: "нашёл", put: "положить, поставить", keep: "держать, хранить",
+  open: "открыть, открытый", close: "закрыть; близко", start: "начать", stop: "остановить(ся)", stops: "останавливает",
+  help: "помочь; помощь", try: "попробовать, пытаться", use: "использовать",
+  call: "звонить; звонок", calling: "звоню, звонит", send: "отправить", sending: "отправка, отправляет",
+  read: "читать", write: "писать", show: "показать", grab: "взять, захватить"
+};
+if (typeof GLOSSARY !== "undefined") {
+  Object.entries(CORE_GLOSS).forEach(([k, v]) => { if (!(k in GLOSSARY)) GLOSSARY[k] = v; });
+}
+
+const IRREGULAR_BASE = {
+  spoke: "speak", spoken: "speak", woke: "wake", woken: "wake", broken: "break", broke: "break",
+  went: "go", gone: "go", came: "come", took: "take", taken: "take", gave: "give", given: "give",
+  made: "make", said: "say", told: "tell", knew: "know", known: "know", thought: "think",
+  found: "find", left: "leave", heard: "hear", felt: "feel", kept: "keep", got: "get",
+  saw: "see", seen: "see", met: "meet", sent: "send", lost: "lose", forgot: "forget", forgotten: "forget",
+  hit: "hit", hurt: "hurt", hurts: "hurt", cities: "city", movies: "movie", minutes: "minute"
+};
+
+let _gpKey = "", _gpList = [];
+function glossPhrases() {
+  if (typeof GLOSSARY === "undefined") return [];
+  const p = (typeof Pack !== "undefined" ? Pack.cur : "") + ":" + Object.keys(GLOSSARY).length;
+  if (p !== _gpKey) {
+    _gpKey = p;
+    _gpList = Object.keys(GLOSSARY).filter((k) => k.includes(" ")).sort((a, b) => b.length - a.length);
+  }
+  return _gpList;
+}
+
 const Words = {
   key(word) {
-    const w = word.toLowerCase().replace(/[’]/g, "'");
-    if (GLOSSARY[w]) return w;
-    for (const cut of [/'s$/, /s$/, /es$/, /ed$/, /ing$/, /ly$/]) {
+    const w = String(word || "").toLowerCase().replace(/[’]/g, "'").replace(/^'+|'+$/g, "");
+    if (!w) return "";
+    if (GLOSSARY[w] || (state.words[w] && state.words[w].ru)) return w;
+    if (IRREGULAR_BASE[w] && GLOSSARY[IRREGULAR_BASE[w]]) return IRREGULAR_BASE[w];
+    if (w.endsWith("'s") && GLOSSARY[w.slice(0, -2)]) return w.slice(0, -2);
+    if (w.endsWith("ies") && w.length > 4 && GLOSSARY[w.slice(0, -3) + "y"]) return w.slice(0, -3) + "y";
+    if (w.endsWith("ied") && w.length > 4 && GLOSSARY[w.slice(0, -3) + "y"]) return w.slice(0, -3) + "y";
+    for (const suf of ["ing", "ed"]) {
+      if (w.endsWith(suf) && w.length > suf.length + 2) {
+        const stem = w.slice(0, -suf.length);
+        if (GLOSSARY[stem]) return stem;
+        if (GLOSSARY[stem + "e"]) return stem + "e";
+        if (stem.length > 2 && stem.at(-1) === stem.at(-2) && GLOSSARY[stem.slice(0, -1)]) return stem.slice(0, -1);
+      }
+    }
+    for (const cut of [/es$/, /s$/, /er$/, /est$/, /ly$/]) {
       const base = w.replace(cut, "");
       if (base !== w && GLOSSARY[base]) return base;
     }
     return w;
   },
   async tap(raw, sentence, el) {
-    const key = this.key(raw);
-    let ru = GLOSSARY[key];
-    UI.showGloss(el, key, ru || (AI.enabled() ? "…" : "нет в словаре"));
-    if (!Voice.busy()) Voice.say(key, { who: "guest", rate: 0.85, fx: "clean" });
-    if (!ru && AI.enabled()) {
-      try { ru = (await AI.translate(key, sentence)).ru; } catch { ru = ""; }
-      UI.showGloss(el, key, ru || "не удалось перевести");
+    const cleanRaw = String(raw || "").replace(/[’]/g, "'");
+    const key = this.key(cleanRaw);
+    if (!key) return;
+    let ru = GLOSSARY[key] || (state.words[key] && state.words[key].ru) || "";
+    UI.showGloss(el, cleanRaw.toLowerCase(), ru || "перевожу…");
+    if (!Voice.busy()) Voice.say(cleanRaw, { who: "guest", rate: 0.85, fx: "clean" });
+    if (!ru && typeof AI !== "undefined" && AI.translateAny) {
+      try { ru = (await AI.translateAny(cleanRaw, sentence)).ru || ""; } catch { ru = ""; }
+      if (ru) GLOSSARY[key] = ru;
+      UI.showGloss(el, cleanRaw.toLowerCase(), ru || "перевод недоступен офлайн");
     }
     const w = state.words[key] || (state.words[key] = { ru: "", taps: 0, miss: 0, day: Game.day() });
     w.taps += 1;
@@ -229,7 +342,7 @@ function enHTML(text, { gaps = false } = {}) {
   const src = String(text);
   const lower = src.toLowerCase();
   const marks = [];
-  for (const k of GLOSS_PHRASES) {
+  for (const k of glossPhrases()) {
     let i = 0;
     while ((i = lower.indexOf(k, i)) !== -1) {
       const end = i + k.length;

@@ -35,13 +35,43 @@ body.s3 .o-hero h2 { font-size: 30px; }
   box-shadow: none; cursor: not-allowed; filter: saturate(0.6);
 }
 .t-tab.locked:hover { transform: none; border-color: rgba(255, 255, 255, 0.16); }
-.t-path li.upcoming em { color: rgba(210, 204, 255, 0.55); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
-.t-path li i:has(.rb-ico-img) { overflow: hidden; padding: 0; }
-.t-path li:not(.cur):not(.done) i:has(.rb-ico-img) { filter: saturate(0.5) brightness(0.68); opacity: 0.86; border-color: rgba(255, 255, 255, 0.2); }
-.t-path li.cur i:has(.rb-ico-img), .t-path li.done i:has(.rb-ico-img) { border-color: #7fe0ff; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35), 0 0 18px rgba(56, 208, 255, 0.45); }
-.rb-ico-img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
-.o-ch-ico:has(.rb-ico-img) { overflow: hidden; padding: 0; border: 4px solid #fff; }
-.o-db-head > i:has(.rb-ico-img) { width: 58px; height: 58px; border-radius: 18px; overflow: hidden; display: block; flex: none; border: 2px solid rgba(255, 255, 255, 0.3); }
+.t-path li.upcoming em { color: rgba(196, 188, 242, 0.48); font-size: 11px; font-weight: 700; letter-spacing: 0.03em; }
+body[data-pack="rubicon"] .t-path::before {
+  top: 28px;
+  border-top: 2px dashed rgba(255, 255, 255, 0.14);
+}
+body[data-pack="rubicon"] .t-path li i {
+  width: 56px; height: 56px; border-radius: 16px; padding: 0; overflow: hidden;
+  background: rgba(36, 27, 94, 0.92); border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none; filter: none; opacity: 1;
+}
+body[data-pack="rubicon"] .t-path li:not(.cur):not(.done) i .rb-ico-img {
+  filter: saturate(0.62); opacity: 0.54;
+}
+body[data-pack="rubicon"] .t-path li.cur i,
+body[data-pack="rubicon"] .t-path li.done i {
+  background: linear-gradient(180deg, #322780, #251c64);
+  border: 1.5px solid rgba(138, 226, 255, 0.56);
+  box-shadow: 0 4px 12px rgba(8, 5, 28, 0.34);
+  animation: none;
+}
+body[data-pack="rubicon"] .t-path li:not(.cur):not(.done) b {
+  color: rgba(182, 174, 226, 0.76); font-weight: 600;
+}
+body[data-pack="rubicon"] .t-path li.cur b {
+  color: #fff; font-weight: 700;
+}
+.rb-ico-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+body.s3 .o-ch-ico:has(.rb-ico-img) {
+  overflow: hidden; padding: 10px;
+  background: linear-gradient(180deg, #2f247a, #1e1654);
+  border: 2px solid rgba(138, 226, 255, 0.45);
+}
+.o-db-head > i:has(.rb-ico-img) {
+  width: 58px; height: 58px; border-radius: 16px; overflow: hidden; display: block; flex: none;
+  background: linear-gradient(180deg, #2f247a, #21185c);
+  border: 1.5px solid rgba(138, 226, 255, 0.4);
+}
 
 /* Внутренние мысли героя в ленте диалога */
 body.s3 .o-log .msg.npc.thought {
@@ -57,7 +87,35 @@ body.s3 .o-log .msg.npc.thought .msg-who {
 .o-thought-box { border-left: 4px solid #38d0ff; }
 .o-thought-box b { color: #7fe0ff; }
 
-/* Живая карточка пациента рядом с видеозвонком врача */
+/* Живая карточка пациента и аккуратная тонкая рамка говорящего в видеозвонке */
+body[data-pack="rubicon"] .o-tile {
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+body[data-pack="rubicon"] .o-tile.self {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+body[data-pack="rubicon"] .o-tile.speaking {
+  border-color: rgba(110, 231, 183, 0.62);
+  box-shadow: 0 0 12px rgba(61, 224, 168, 0.14);
+}
+body[data-pack="rubicon"] .o-tile.self.speaking {
+  border-color: rgba(127, 224, 255, 0.68);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 0 12px rgba(56, 208, 255, 0.16);
+}
+body[data-pack="rubicon"] .o-vc:has(.o-cc:not([hidden])) .o-tile:not(.self) .o-tag {
+  opacity: 0;
+}
+body[data-pack="rubicon"] .o-call-ava {
+  border-width: 2px;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+body[data-pack="rubicon"] .o-call-ava.speaking {
+  border-color: rgba(110, 231, 183, 0.65);
+  box-shadow: 0 0 0 4px rgba(61, 224, 168, 0.15);
+}
+
 .o-stage { position: relative; }
 .rb-chart {
   margin-top: 12px; width: min(560px, 100%); margin-inline: auto;
