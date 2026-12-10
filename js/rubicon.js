@@ -12,16 +12,16 @@ const RUBICON = (() => {
     },
     miller: {
       name: "Dr. David Miller", role: "дежурный врач · клиника Rubicon", gender: "m",
-      img: "art/rubicon/p-miller-calm.jpg?v=3",
+      img: "art/rubicon/p-miller-calm.jpg?v=4",
       faces: {
-        calm: "art/rubicon/p-miller-calm.jpg?v=3",
-        happy: "art/rubicon/p-miller-happy.jpg?v=3",
-        wow: "art/rubicon/p-miller-happy.jpg?v=3",
-        sus: "art/rubicon/p-miller-sus.jpg?v=3",
-        hm: "art/rubicon/p-miller-sus.jpg?v=3",
-        angry: "art/rubicon/p-miller-worried.jpg?v=3",
-        sad: "art/rubicon/p-miller-worried.jpg?v=3",
-        worried: "art/rubicon/p-miller-worried.jpg?v=3"
+        calm: "art/rubicon/p-miller-calm.jpg?v=4",
+        happy: "art/rubicon/p-miller-happy.jpg?v=4",
+        wow: "art/rubicon/p-miller-happy.jpg?v=4",
+        sus: "art/rubicon/p-miller-sus.jpg?v=4",
+        hm: "art/rubicon/p-miller-sus.jpg?v=4",
+        angry: "art/rubicon/p-miller-worried.jpg?v=4",
+        sad: "art/rubicon/p-miller-worried.jpg?v=4",
+        worried: "art/rubicon/p-miller-worried.jpg?v=4"
       },
       face: { bg: "#1c3c47" },
       voice: {
@@ -470,7 +470,7 @@ const RUBICON = (() => {
               </div>
               <div class="rb-incoming">
                 <div class="rb-inc-who">
-                  <img src="art/rubicon/p-miller-calm.jpg?v=3" alt="">
+                  <img src="art/rubicon/p-miller-calm.jpg?v=4" alt="">
                   <div>
                     <b>Dr. David Miller</b>
                     <span>Входящий видеоосмотр перед выпиской…</span>
