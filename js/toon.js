@@ -46,21 +46,24 @@ const Toon = {
     const path = Object.entries(pk.MISSIONS).map(([n, m], i) => {
       const st = sv && sv.missions && sv.missions[n];
       const cur = where ? where.mission === Number(n) : Number(n) === 1;
-      return `<li class="${st ? "done" : ""} ${cur ? "cur" : ""}" style="--c:${COLORS[i % COLORS.length]}"><i>${m.emo || "🎯"}</i><b>${esc(m.title)}</b><em>${st ? "★".repeat(st.stars) + "☆".repeat(3 - st.stars) : ""}</em></li>`;
+      const sub = st ? "★".repeat(st.stars) + "☆".repeat(3 - st.stars) : (m.upcoming ? "скоро" : "");
+      return `<li class="${st ? "done" : ""} ${cur ? "cur" : ""} ${m.upcoming && !cur && !st ? "upcoming" : ""}" style="--c:${m.color || COLORS[i % COLORS.length]}"><i>${m.emo || "🎯"}</i><b>${esc(m.title)}</b><em>${sub}</em></li>`;
     }).join("");
     return `
       <section class="title hub o-title">
         <header class="t-top">
           <div class="t-agent"><i>${rank.ico}</i><div><span>Агент «Иней»</span><b>${esc(rank.name)}</b>
             <div class="xp-bar"><u style="width:${rank.pct}%"></u></div></div><em>${P.xp} XP</em></div>
+          <div class="t-logo-wrap">
+            <h1 class="t-logo"><span class="t-logo-pre">ПОЗЫВНОЙ</span><span class="t-logo-main">ИНЕЙ</span></h1>
+            <p class="t-tag">шпионский английский</p>
+          </div>
           <div class="t-chips">
             <div class="t-chip ${trained ? "hot" : ""}" title="Дней подряд с тренировкой">🔥 ${P.streak || 0}</div>
             <button class="t-chip" data-act="coll" title="Коллекция стикеров">🏅 ${nBadges}/${allBadges}</button>
             ${stars ? `<div class="t-chip" title="Звёзды за миссии">⭐ ${stars}/${Math.max(1, Object.keys(pk.MISSIONS).length) * 3}</div>` : ""}
           </div>
         </header>
-        <h1 class="t-logo"><span class="t-logo-pre">ПОЗЫВНОЙ</span><span class="t-logo-main">ИНЕЙ</span></h1>
-        <p class="t-tag">шпионский английский</p>
         <div class="t-main">
           <article class="o-hero">
             <div class="t-tabs">${tabs}</div>
@@ -323,7 +326,8 @@ Object.entries(JUICE_TOON).forEach(([k, fn]) => {
   Gadgets.html = function (ids) {
     if (!TOON()) return night.call(this, ids);
     return ids.map((id) => {
-      const [ico, name, how] = TOON_GADGETS[id] || ["", GADGETS[id].name, GADGETS[id].how], n = this.left(id);
+      const custom = typeof Pack !== "undefined" && Pack.meta().gadgets && Pack.meta().gadgets[id];
+      const [ico, name, how] = custom || TOON_GADGETS[id] || ["", GADGETS[id].name, GADGETS[id].how], n = this.left(id);
       return `<button class="gadget" data-gadget="${id}" ${n ? "" : "disabled"} title="${esc(how)}"><i>${ico}</i><b>${esc(name)}</b><em>${n}</em></button>`;
     }).join("");
   };

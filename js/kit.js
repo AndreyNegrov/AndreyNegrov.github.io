@@ -353,7 +353,9 @@ const Kit = {
             <div class="o-stars">${stars.map((s) => `<div class="o-star ${s.ok ? "on" : ""}"><i>${T ? "★" : ICON.starFill}</i><b>${esc(s.label)}</b>${s.note ? `<span>${esc(s.note)}</span>` : ""}</div>`).join("")}</div>
             <div class="o-xpline"><i>${T ? rank.ico : rank.mark}</i><div><b>${esc(rank.name)}</b><span class="o-xp-next">${Kit.nextText(rank)}</span><div class="xp-bar"><u style="width:${rank.pct}%"></u></div></div><em class="o-xp-n">+${xp0}</em></div>
             <div class="o-db-stickers"></div>
-            <div class="o-sova"><div class="o-sova-ava">${T ? Toon.owl(won >= 2 ? "happy" : "") : avatar("sova", "sm")}</div><p>${esc(val(sc.sova, state))}</p></div>
+            ${sc.thought
+              ? `<div class="o-sova o-thought-box"><div class="o-sova-ava">${avatar("you", "sm")}</div><p><b>💭 Мысли:</b> ${esc(val(sc.thought, state))}</p></div>`
+              : `<div class="o-sova"><div class="o-sova-ava">${T ? Toon.owl(won >= 2 ? "happy" : "") : avatar("sova", "sm")}</div><p>${esc(val(sc.sova, state))}</p></div>`}
             <div class="o-db-cols">
               <section><h4>Фразы, которые сработали</h4>
                 ${used.length ? used.map((p) => `<div class="o-ph-row"><button class="icon-btn sm" data-say="${esc(p.en)}">${ICON.play}</button><div><b class="english">${esc(p.en)}</b><span>${esc(p.ru)}</span></div></div>`).join("")
@@ -368,8 +370,8 @@ const Kit = {
             </div>
             ${clues.length ? `<section class="o-db-clues"><h4>Улики</h4><ul>${clues.map((c) => `<li>${esc(c.ru)}</li>`).join("")}</ul></section>` : ""}
             <div class="row">
-              <button class="btn primary" data-act="next">${next ? `Миссия ${m + 1}: ${esc(next.title)} →` : "Дальше"}</button>
-              <button class="btn ghost" data-act="again">Переиграть миссию</button>
+              <button class="btn primary" data-act="next">${sc.nextLabel ? esc(val(sc.nextLabel, state)) : (next ? `Миссия ${m + 1}: ${esc(next.title)} →` : "Дальше")}</button>
+              <button class="btn ghost" data-act="again">Переиграть сцену</button>
             </div>
           </article>
         </section>`;

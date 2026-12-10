@@ -33,15 +33,36 @@ const Pack = {
     lay(GLOSSARY, pack.glossary);
   },
   use(id) {
-    if (!PACKS[id]) id = "relay";
+    if (!PACKS[id]) id = "rubicon";
     this.cur = id;
     this.put(PACKS[id]);
     this.overlay(PACKS[id]);
     document.body.dataset.pack = id;
   },
-  meta(id = this.cur) { return (PACKS[id] || PACKS.relay).meta; },
+  meta(id = this.cur) { return (PACKS[id] || PACKS.rubicon).meta; },
   bySeason(n) { return Object.values(PACKS).find((p) => p.meta.season === n) || null; },
-  list: () => ["office", "halo", "moon", "relay"]
+  list: () => ["rubicon", "office", "halo", "moon"]
+};
+
+PACKS.rubicon = {
+  ...RUBICON,
+  meta: {
+    id: "rubicon", season: 7, key: "iney-rubicon", tab: "Слепая зона", pill: "новое", tabSub: "главный сюжет",
+    isNew: true, featured: true, theme: "toon",
+    kicker: "Шпионский триллер · 6 глав", title: "Слепая зона", unit: "Глава", cta: "Очнуться в палате",
+    lead: "Ты приходишь в себя в клинике ИИ-корпорации Rubicon без памяти. По документам ты американец Алекс Фрост из Огайо — но думаешь по-русски, а через полчаса шеф безопасности ждёт тебя на полиграф.",
+    bg: "art/rubicon/bg-title.jpg", look: "cine",
+    dossierNote: "Люди корпорации Rubicon: что они знают о прошлой ночи и твоей биографии.",
+    whisperSay: "🧠 Всплыло в памяти: ",
+    gadgets: {
+      whisper: ["🧠", "Инстинкт", "Всплывёт готовая фраза по-английски"],
+      freeze: ["🧊", "Выдержка", "Снизить засветку на 25"]
+    },
+    legendKicker: "Легенда · личное дело Rubicon",
+    legendLead: "Alex Frost — ведущий специалист по уязвимостям Rubicon, уроженец Огайо.",
+    legend3: "Прикрытие",
+    legendMore: [["Корпорация", "I work in security at Rubicon."], ["По документам", "I was born in Columbus, Ohio."]]
+  }
 };
 
 PACKS.halo = {
@@ -103,4 +124,4 @@ PACKS.office = {
   }
 };
 
-Pack.use("office");
+Pack.use("rubicon");

@@ -57,6 +57,7 @@ const Conv = {
     ctx.forbid = (val(sc.forbid, state) || []).map(resolveFact);
     ui.onGadget = (id) => this.gadget(ctx, id);
     ui.gadgets(["whisper", "freeze"]);
+    if (sc.stageExtra) ui.extra(val(sc.stageExtra, state));
     if (sc.streets) {
       state.flags.streets = sc.streets;
       UI.goal("До вызова: " + sc.streets + " улицы");
@@ -133,6 +134,9 @@ const Conv = {
   async beat(ctx, raw) {
     const { sc, ui } = ctx;
     const b = this.resolveBeat(raw);
+    if (raw.stageExtra !== undefined) ui.extra(val(raw.stageExtra, state));
+    if (raw.mood) ui.mood(raw.moodWho || sc.npc, raw.mood, raw.moodMs == null ? 3200 : raw.moodMs);
+    if (raw.effect) raw.effect(state, ui);
     if (b.notify) { ui.notify(val(b.notify, state)); Sound.sfx("note"); await sleep(1600); }
     if (b.flash) await this.flash(ctx, b.flash);
     for (const l of b.lines || []) {
@@ -373,7 +377,8 @@ const Conv = {
       if (!cur || !cur.model) return UI.toast("Сейчас подсказывать нечего.", "info");
       if (!Gadgets.use("whisper")) return;
       ui.hint(cur.hint, { ...cur.opts, model: cur.model });
-      ui.sys((TOON() ? "🎧 Сова шепчет: " : "Сова подсказывает: ") + cur.model, "ok");
+      const wLabel = (typeof Pack !== "undefined" && Pack.meta().whisperSay) || (TOON() ? "🎧 Сова шепчет: " : "Сова подсказывает: ");
+      ui.sys(wLabel + cur.model, "ok");
       Sound.sfx("pop");
       Voice.say(cur.model, { who: "guest", rate: 0.85, volume: 0.6 });
     }
@@ -575,12 +580,14 @@ const ConvUI = {
       npcLine(who, text, { hidden, aside, chatOnly } = {}) {
         const p = PEOPLE[who];
         const ru = p.lang === "ru";
+        const thought = !!p.thought;
         const el = document.createElement("div");
-        el.className = "msg npc" + (hidden ? " hidden-text" : "") + (aside || ru ? " aside" : "");
+        el.className = "msg npc" + (hidden ? " hidden-text" : "") + (aside || ru ? " aside" : "") + (thought ? " thought" : "");
         const tools = [];
         if (!hidden && !ru) tools.push(`<button data-replay="${esc(text)}" data-who="${who}">Повторить медленно</button>`);
         if (hidden && hints > 0) tools.push(`<button data-reveal>Текст · ${hints}</button>`);
-        el.innerHTML = `<div class="msg-who">${esc(p.name)}${ru ? " · чат" : aside ? " · в сторону" : ""}</div>
+        const whoTag = thought ? `💭 ${esc(p.name)}` : `${esc(p.name)}${ru ? " · чат" : aside ? " · в сторону" : ""}`;
+        el.innerHTML = `<div class="msg-who">${whoTag}</div>
           <div class="msg-txt">${ru ? esc(text) : enHTML(text)}</div><div class="msg-veil">• • •</div>
           ${tools.length ? `<div class="msg-tools">${tools.join("")}</div>` : ""}`;
         log.appendChild(el);
