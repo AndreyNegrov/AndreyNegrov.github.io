@@ -96,7 +96,7 @@ const Conv = {
     if (p.lang === "ru") {
       ui.npcLine(who, text, { chatOnly: true });
       Sound.sfx("note");
-      await sleep(clamp(900 + text.length * 42, 1400, 4200));
+      await sleep(p.thought ? clamp(500 + text.length * 14, 700, 1500) : clamp(900 + text.length * 42, 1400, 4200));
       return;
     }
     ui.rest(who);

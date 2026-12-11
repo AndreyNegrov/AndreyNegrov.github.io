@@ -56,7 +56,8 @@ const Sound = (() => {
     const nodes = [], timers = [];
     const add = (src) => { nodes.push(src); src.start(); return src; };
     let street = null;
-    add(noise("brown")).connect(filter("lowpass", 160)).connect(gain(name === "night" ? 0.3 : 0.22)).connect(out);
+    const baseVol = name === "night" ? 0.3 : name === "rain" ? 0.09 : 0.22;
+    add(noise("brown")).connect(filter("lowpass", 150)).connect(gain(baseVol)).connect(out);
     if (name === "night") {
       street = gain(0.05);
       chain(add(noise("pink")), filter("lowpass", 900), filter("highpass", 120), street, out);
@@ -72,11 +73,41 @@ const Sound = (() => {
       add(lfo);
       timers.push(setInterval(() => { if (Math.random() < 0.55) clink(0.035); }, 2400));
     }
-    out.gain.setTargetAtTime(1, ctx.currentTime, 0.6);
+    if (name === "rain") {
+      // Тихий глухой шум дождя за толстым стеклопакетом палаты (без высоких шипящих частот и щелчков)
+      const wash = gain(0.032);
+      chain(
+        add(noise("pink")),
+        filter("highpass", 130, 0.5),
+        filter("lowpass", 740, 0.5),
+        filter("lowpass", 880, 0.5),
+        wash,
+        out
+      );
+      const gust = ctx.createOscillator();
+      gust.frequency.value = 0.08;
+      const gustDepth = gain(0.008);
+      gust.connect(gustDepth);
+      gustDepth.connect(wash.gain);
+      add(gust);
+
+      chain(add(noise("brown")), filter("bandpass", 360, 0.45), filter("lowpass", 660, 0.5), gain(0.024), out);
+    }
+    out.gain.setTargetAtTime(1, ctx.currentTime, 0.7);
     return { name, out, nodes, timers, street };
   }
   function setAmbience(name) {
+    if (name === "none") name = null;
     if (!ensure()) return;
+    if (ctx.state === "suspended") {
+      const unlock = () => {
+        document.removeEventListener("pointerdown", unlock);
+        document.removeEventListener("keydown", unlock);
+        if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+      };
+      document.addEventListener("pointerdown", unlock);
+      document.addEventListener("keydown", unlock);
+    }
     if (current && current.name === name) return;
     if (current) {
       const c = current;
@@ -197,15 +228,78 @@ const Sound = (() => {
     drawer: () => burst(0.26, { freq: 320, q: 0.7, vol: 0.4, type: "lowpass", noiseType: "brown" }),
     freeze: () => [2093, 1568, 1319, 988, 784].forEach((f, i) => tone(f, 0.2, { vol: 0.05, at: i * 0.05 })),
     steps: () => { for (let k = 0; k < 4; k++) burst(0.07, { freq: 140, q: 1, vol: 0.5, at: k * 0.32, type: "lowpass", noiseType: "brown" }); },
-    awkward: () => { tone(330, 0.5, { vol: 0.04, type: "sine" }); tone(311, 0.7, { vol: 0.04, type: "sine", at: 0.25 }); }
+    awkward: () => { tone(330, 0.5, { vol: 0.04, type: "sine" }); tone(311, 0.7, { vol: 0.04, type: "sine", at: 0.25 }); },
+    callpick: () => {
+      tone(587.33, 0.14, { vol: 0.09, type: "sine" });
+      tone(880, 0.24, { vol: 0.1, type: "triangle", at: 0.07, lp: 2400 });
+    }
   };
   function sfx(name) {
     if (!ensure() || !SFX[name]) return;
     try { SFX[name](); } catch (e) { console.warn(e); }
   }
 
+  // Мелодичный рингтон входящего видеозвонка (тёплый стеклянный перезвон с повтором и мгновенной остановкой при ответе)
+  function videoRing() {
+    if (!ensure()) return () => {};
+    let stopped = false;
+    const ringBus = gain(1);
+    const lp = filter("lowpass", 2600, 0.7);
+    chain(lp, ringBus, sfxBus);
+
+    const bell = (freq, dur, at, vol) => {
+      const t = ctx.currentTime + at;
+      const voices = [
+        { f: freq, type: "sine", v: vol, d: dur },
+        { f: freq, type: "triangle", v: vol * 0.34, d: dur * 0.85 },
+        { f: freq * 2, type: "sine", v: vol * 0.16, d: dur * 0.52 }
+      ];
+      voices.forEach(({ f, type, v, d }) => {
+        const o = ctx.createOscillator();
+        const g = gain(0);
+        o.type = type;
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(v, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        o.connect(g);
+        g.connect(lp);
+        o.start(t);
+        o.stop(t + d + 0.05);
+      });
+    };
+
+    const playMotif = () => {
+      if (stopped) return;
+      if (typeof Game !== "undefined" && Game.paused) return;
+      if (ctx.state === "suspended") ctx.resume();
+      bell(293.66, 0.85, 0.00, 0.055); // D4 тёплая подложка
+      bell(587.33, 0.48, 0.00, 0.105); // D5
+      bell(739.99, 0.48, 0.13, 0.105); // F#5
+      bell(880.00, 0.54, 0.26, 0.115); // A5
+      bell(1108.73, 0.82, 0.40, 0.065); // C#6
+      bell(1318.51, 0.88, 0.40, 0.095); // E6 (аккорд Dmaj9)
+      bell(880.00, 0.42, 0.94, 0.055); // мягкое эхо A5
+      bell(1174.66, 0.72, 1.08, 0.070); // D6
+    };
+
+    playMotif();
+    const iv = setInterval(playMotif, 3200);
+
+    return () => {
+      if (stopped) return;
+      stopped = true;
+      clearInterval(iv);
+      try {
+        ringBus.gain.cancelScheduledValues(ctx.currentTime);
+        ringBus.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.03);
+        setTimeout(() => { try { ringBus.disconnect(); } catch { /* ok */ } }, 180);
+      } catch { /* ok */ }
+    };
+  }
+
   return {
-    ensure, applyVolumes, setAmbience, setWindow, staticOn, staticLevel, staticOff, babble, sfx, filter, gain, chain,
+    ensure, applyVolumes, setAmbience, setWindow, staticOn, staticLevel, staticOff, babble, sfx, videoRing, filter, gain, chain,
     note(freq, dur = 0.12, o = {}) { if (ensure()) tone(freq, dur, { vol: 0.09, type: "triangle", ...o }); },
     get ctx() { return ctx; }, get voiceBus() { return voiceBus; }, get musicBus() { return musicBus; }
   };
@@ -562,6 +656,12 @@ const Voice = (() => {
     sayAsync: (text, opts) => say(text, opts).done,
     stop,
     busy: () => !!current,
+    preload(who, text) {
+      loadLocalManifest().then(() => {
+        const u = localUrl(who, text);
+        if (u && Sound.ensure() && Sound.ctx) localBuffer(u).catch(() => {});
+      });
+    },
     hasLocal: (who, text) => !!localUrl(who, text),
     hasRussian: () => voices.some((v) => (v.lang || "").toLowerCase().startsWith("ru"))
   };

@@ -88,7 +88,7 @@ const Game = {
     this.playing = false;
     const sb = $("#skip-bar");
     if (sb) sb.hidden = true;
-    // Какой сезон показать: выбранный вкладкой, иначе последний сыгранный, иначе главный сюжет «Слепая зона».
+    // Какой сезон показать: выбранный вкладкой, иначе последний сыгранный, иначе главный сюжет «Рубикон».
     let last = null;
     try { last = localStorage.getItem("iney-last-pack-v2"); } catch { /* без хранилища показываем первый сезон */ }
     const canOpen = (id) => !!(PACKS[id] && !PACKS[id].meta.soon);

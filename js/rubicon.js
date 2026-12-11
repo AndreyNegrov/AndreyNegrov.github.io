@@ -1,4 +1,4 @@
-// Сезон «Слепая зона» (корпорация Rubicon, Огайо).
+// Сезон «Рубикон» (корпорация Rubicon, Огайо).
 // Новый главный сюжет на общем мультяшном движке (theme: "toon"). Старые сезоны не затрагиваются.
 // Сцена 1 (Глава 1.1): Пробуждение в клинике Rubicon → Видеоосмотр доктора Миллер («говорил во сне по-русски»)
 // → Интерактивный взлом прикроватного планшета за 60 секунд до отправки отчёта Артуру Вэнсу → Вызов на полиграф.
@@ -255,7 +255,64 @@ const RUBICON = (() => {
     solid: "надёжный, крепкий",
     wall: "стена, ограждение",
     pdf: "документ PDF",
-    wav: "аудиофайл WAV"
+    wav: "аудиофайл WAV",
+    admitted: "поступил (в клинику)",
+    am: "утра, ночи (до полудня)",
+    blood: "кровь; группа крови",
+    "blood test": "анализ крови",
+    test: "анализ, тест, проверка",
+    bpm: "ударов в минуту (пульс)",
+    level: "уровень (допуска)",
+    birthplace: "место рождения",
+    emergency: "экстренный, чрезвычайный",
+    contact: "контакт, близкий человек",
+    "emergency contact": "экстренный контакт (родственник)",
+    none: "нет, отсутствует",
+    "on file": "в анкете, в базе данных",
+    site: "место, участок",
+    "crash site": "место аварии",
+    highway: "шоссе, трасса",
+    "highway 9": "Шоссе 9 (загородная трасса)",
+    hwy: "шоссе (сокр. от Highway)",
+    diagnosis: "диагноз",
+    temple: "висок",
+    cut: "порез, рассечение",
+    alcohol: "алкоголь",
+    unknown: "неизвестный, неопознанный",
+    trace: "след (вещества в крови)",
+    found: "найден, обнаружен",
+    alone: "один, в одиночестве",
+    note: "заметка, пометка врача",
+    pocket: "карман",
+    items: "вещи, предметы",
+    "pocket items": "личные вещи из карманов",
+    badge: "пропуск, бейдж сотрудника",
+    wet: "мокрый, размокший",
+    receipt: "чек, квитанция",
+    copy: "копия",
+    log: "журнал, запись",
+    review: "проверка, осмотр",
+    male: "мужской пол, мужчина",
+    yrs: "лет (сокр. от years)",
+    record: "медицинская карта, запись",
+    "patient record": "медкарта пациента",
+    listen: "прослушать",
+    incident: "происшествие, авария",
+    toxicology: "токсикология (анализ крови)",
+    unlisted: "не указан в базе",
+    flagged: "отмечено системой",
+    personal: "личный",
+    effects: "личные вещи",
+    "personal effects": "личные вещи пациента",
+    "physician note": "заключение лечащего врача",
+    "discharge copy": "копия выписки",
+    alert: "тревога, пометка безопасности",
+    profile: "анкета, профиль пациента",
+    files: "файлы, вложения",
+    hide: "скрыть, свернуть",
+    show: "показать, развернуть",
+    attending: "лечащий, дежурный",
+    "attending physician": "лечащий врач"
   };
 
   // Простые объяснения на английском (если игрок спросит «What does concussion mean?»)
@@ -267,7 +324,10 @@ const RUBICON = (() => {
     stamp: "A stamp is an official doctor's mark on paper so you can leave the clinic.",
     discharge: "Discharge means leaving the hospital when the doctor says you are okay.",
     polygraph: "A polygraph is a lie-detector machine. It checks your pulse and voice when you answer questions.",
-    wristband: "A wristband is the plastic hospital tag on your arm with your name and room number."
+    wristband: "A wristband is the plastic hospital tag on your arm with your name and room number.",
+    diagnosis: "A diagnosis is what the doctor says is wrong with you after a medical check.",
+    trace: "A trace is a tiny amount of some chemical or medicine left in your blood.",
+    clearance: "Clearance is your secret security level that lets you enter closed rooms at Rubicon."
   };
 
   // Легенда по документам (для вкладки «Легенда» в блокноте)
@@ -310,7 +370,7 @@ const RUBICON = (() => {
   // Рисованные 2D-иконки глав на прозрачном фоне (единый масштаб с воздухом внутри плашки)
   const icoImg = (n) => `<img class="rb-ico-img" src="art/rubicon/ico-${n}.png?v=2" alt="">`;
 
-  // Шесть глав сезона «Слепая зона» на дорожке главного меню
+  // Шесть глав сезона «Рубикон» на дорожке главного меню
   const MISSIONS = {
     1: {
       ico: "rec", emo: icoImg(1), color: "#19b8b0", title: "Чужой голос",
@@ -347,34 +407,265 @@ const RUBICON = (() => {
     }
   ];
 
-  // Визуальная карточка пациента рядом с видеозвонком врача
-  function chartHTML(alertOn = false, focus = "") {
-    return `<div class="rb-chart">
-      <div class="rb-chart-top">
-        <b>Rubicon MedBay · Patient Chart #204</b>
-        <span>${enHTML("Discharge check")}</span>
-      </div>
-      <div class="rb-chart-grid">
-        <div class="rb-chart-item ${focus === "id" ? "hi" : ""}">
-          <small>Patient Name</small>
-          <b>${enHTML("Alex Frost")}</b>
-        </div>
-        <div class="rb-chart-item ${focus === "id" ? "hi" : ""}">
-          <small>Employer & Role</small>
-          <b>${enHTML("Rubicon · Lead Security")}</b>
-        </div>
-        <div class="rb-chart-item ${focus === "ohio" ? "hi" : ""}">
-          <small>Birthplace</small>
-          <b>${enHTML("Columbus, Ohio, USA")}</b>
-        </div>
-        <div class="rb-chart-item">
-          <small>Admission</small>
-          <b>${enHTML("Mild concussion · Road barrier")}</b>
-        </div>
-      </div>
-      ${alertOn ? `<div class="rb-chart-alert">⚠️ <span>${enHTML("Night audio file attached: Patient spoke Russian in sleep (03:14)")}</span></div>` : ""}
-    </div>`;
+  // Интерактивная больничная карта пациента (живой планшет-папка с вкладками, уликами и мыслями героя)
+  const ChartState = {
+    tab: "id",
+    seen: new Set(["id"]),
+    rewarded: new Set(),
+    alertOn: false,
+    focus: "",
+    note: "default",
+    folded: false,
+    mode: "stage",
+    onUpdate: null
+  };
+
+  const CHART_NOTES = {
+    default: "💭 Нажимай на вкладки медкарты, строчки с фактами и любые английские слова — так быстро соберёшь свою легенду.",
+    name: "💭 Алекс Фрост, 32 года, ведущий специалист по защите ИИ в Rubicon… Звучит солидно, вот только это лицо на фото мне незнакомо.",
+    ohio: "💭 Колумбус, штат Огайо? Если я коренной американец, почему каждая мысль в моей голове звучит на чистом русском?",
+    nocontact: "💭 В графе «Экстренный контакт» — пусто. Ни семьи, ни близких. Будто человека аккуратно собрали на бумаге пару лет назад.",
+    crash: "💭 Машина ушла в отбойник на Шоссе 9 под ливнем в 01:40 ночи. Что я вообще делал за городом глубокой ночью?",
+    trace: "💭 Алкоголь 0.0%, но в крови «неизвестный след вещества»? Неужели память отшибло не от удара головой, а от химии?!",
+    triage: "💭 Врач записал, что в машине я был один и что-то бормотал по дороге в клинику. Надеюсь, не по-русски…",
+    items: "💭 В кармане куртки нашли пропуск Rubicon 4-го уровня и размокший чек с Шоссе 9. Значит, ночью я ездил туда не случайно.",
+    vance: "💭 Копия выписки со всеми вложениями автоматически уйдёт шефу безопасности Артуру Вэнсу. Ошибаться сегодня нельзя.",
+    nightlog: "💭 В палате всю ночь писал дежурный микрофон наблюдения. Надо понять, что именно попало в этот утренний отчёт."
+  };
+
+  function resetChartState() {
+    ChartState.tab = "id";
+    ChartState.seen = new Set(["id"]);
+    ChartState.rewarded = new Set();
+    ChartState.alertOn = false;
+    ChartState.focus = "";
+    ChartState.note = "default";
+    ChartState.folded = false;
   }
+
+  function chartTabRowsHTML(tab, focus, alertOn) {
+    const pick = (k) => (ChartState.note === k ? "picked" : "");
+    if (tab === "med") {
+      return `
+        <div class="rb-chart-table">
+          <div class="rb-chart-row ${pick("crash")}" data-ch-note="crash">
+            <div class="rb-row-main">
+              <small>${enHTML("Incident")} · 01:40 AM</small>
+              <b>${enHTML("Highway 9 · Road barrier (Rain)")}</b>
+            </div>
+          </div>
+          <div class="rb-chart-row" data-ch-note="crash">
+            <div class="rb-row-main">
+              <small>${enHTML("Diagnosis")}</small>
+              <b>${enHTML("Mild concussion · Temple cut")}</b>
+            </div>
+          </div>
+          <div class="rb-chart-row ${pick("trace")}" data-ch-note="trace">
+            <div class="rb-row-main">
+              <small>${enHTML("Toxicology")}</small>
+              <b>${enHTML("Alcohol")} 0.0% · <em class="rb-lab-flag">${enHTML("Unknown trace")}</em></b>
+            </div>
+            <span class="rb-tag-amber">${enHTML("Flagged")}</span>
+          </div>
+        </div>
+        <div class="rb-doc-note ${pick("triage")}" data-ch-note="triage">
+          <div class="rb-doc-head">
+            <strong class="rb-doc-author">${enHTML("Physician Note")} · Dr. D. Miller</strong>
+            <time class="rb-doc-time">02:15 AM</time>
+          </div>
+          <p class="rb-doc-quote">“${enHTML("Found alone in car. Mild concussion — check memory before discharge.")}”</p>
+        </div>`;
+    }
+    if (tab === "items") {
+      return `
+        <div class="rb-chart-table">
+          <div class="rb-chart-row ${pick("items")}" data-ch-note="items">
+            <div class="rb-row-main">
+              <small>${enHTML("Personal Effects")}</small>
+              <b>${enHTML("Rubicon")} L4 ${enHTML("Badge")} · ${enHTML("Wet receipt")} (${enHTML("Hwy")} 9)</b>
+            </div>
+          </div>
+          <div class="rb-chart-row ${pick("vance")}" data-ch-note="vance">
+            <div class="rb-row-main">
+              <small>${enHTML("Discharge Copy")}</small>
+              <b>${enHTML("Arthur Vance · Security Director")}</b>
+            </div>
+          </div>
+          <div class="rb-chart-row ${alertOn ? "danger" : ""} ${pick("nightlog")}" data-ch-note="nightlog">
+            <div class="rb-row-main">
+              <small>${enHTML("Night Monitor")} · Room 204</small>
+              <b>${alertOn
+                ? enHTML("Audio file: Spoke Russian in sleep (03:14)")
+                : enHTML("Audio log (03:14 AM) — attached for review")}</b>
+            </div>
+            ${alertOn ? `<span class="rb-tag-red">${enHTML("Alert")}</span>` : ""}
+          </div>
+        </div>`;
+    }
+    return `
+      <div class="rb-chart-table">
+        <div class="rb-chart-row ${focus === "id" ? "hi" : ""} ${pick("name")}" data-ch-note="name">
+          <div class="rb-row-main">
+            <small>${enHTML("Patient Name")}</small>
+            <b>${enHTML("Alex Frost")}</b>
+          </div>
+        </div>
+        <div class="rb-chart-row ${focus === "id" ? "hi" : ""}" data-ch-note="name">
+          <div class="rb-row-main">
+            <small>${enHTML("Employer & Role")}</small>
+            <b>${enHTML("Rubicon · Lead Security")}</b>
+          </div>
+        </div>
+        <div class="rb-chart-row ${focus === "ohio" ? "hi" : ""} ${pick("ohio")}" data-ch-note="ohio">
+          <div class="rb-row-main">
+            <small>${enHTML("Birthplace")}</small>
+            <b>${enHTML("Columbus, Ohio, USA")}</b>
+          </div>
+        </div>
+        <div class="rb-chart-row ${pick("nocontact")}" data-ch-note="nocontact">
+          <div class="rb-row-main">
+            <small>${enHTML("Emergency Contact")}</small>
+            <b>${enHTML("None on file")}</b>
+          </div>
+          <span class="rb-tag-amber">${enHTML("Unlisted")}</span>
+        </div>
+      </div>`;
+  }
+
+  function chartHTML(alertOn = false, focus = "", opts = {}) {
+    const mode = opts.mode || "stage";
+    const prevFocus = ChartState.focus;
+    ChartState.alertOn = alertOn;
+    ChartState.focus = focus;
+    ChartState.mode = mode;
+    if ((focus === "id" || focus === "ohio") && focus !== prevFocus) {
+      ChartState.tab = "id";
+      ChartState.folded = false;
+      ChartState.note = focus === "ohio" ? "ohio" : "name";
+    }
+    const thoughtText = CHART_NOTES[ChartState.note] || CHART_NOTES.default;
+
+    return `<aside class="rb-chart ${mode === "wake" ? "in-wake" : "in-stage"} ${opts.noAnim ? "no-anim" : ""} ${ChartState.folded ? "folded" : ""}" data-mode="${mode}" aria-label="Больничная карта пациента">
+      <div class="rb-chart-headbar">
+        <div class="rb-headbar-brand">
+          <span class="rb-med-cross">✚</span>
+          <b>RUBICON MEDBAY</b>
+        </div>
+        <span class="rb-headbar-id">CHART #204</span>
+        <button type="button" class="rb-chart-fold" data-ch-fold title="Show or hide chart">
+          ${ChartState.folded ? "Show" : "Hide"}
+        </button>
+      </div>
+
+      <div class="rb-chart-paper">
+        <div class="rb-paper-head">
+          <div class="rb-patient-photo">
+            <img src="art/rubicon/p-alex-clinic.jpg?v=3" alt="Alex Frost">
+          </div>
+          <div class="rb-patient-meta">
+            <div class="rb-meta-top">
+              <b>${enHTML("Alex Frost")}</b>
+              <button type="button" class="rb-say-legend" data-ch-say="My name is Alex Frost. I work in security at Rubicon. I was born in Columbus, Ohio." title="Прослушать произношение">▶ Listen</button>
+            </div>
+            <div class="rb-meta-sub">${enHTML("Room 204")} · ${enHTML("Age")} 32 · ${enHTML("Blood")} O+ · 74 ${enHTML("BPM")}</div>
+          </div>
+        </div>
+
+        <nav class="rb-chart-tabs" role="tablist">
+          <button type="button" class="rb-ch-tab ${ChartState.tab === "id" ? "on" : ""}" data-ch-tab="id">
+            <span>Profile</span>
+            ${focus === "id" || focus === "ohio" ? `<i class="rb-tab-dot"></i>` : ""}
+          </button>
+          <button type="button" class="rb-ch-tab ${ChartState.tab === "med" ? "on" : ""}" data-ch-tab="med">
+            <span>Medical</span>
+            ${!ChartState.seen.has("med") ? `<i class="rb-tab-dot"></i>` : ""}
+          </button>
+          <button type="button" class="rb-ch-tab ${ChartState.tab === "items" ? "on" : ""}" data-ch-tab="items">
+            <span>Files</span>
+            ${alertOn ? `<i class="rb-tab-dot warn"></i>` : !ChartState.seen.has("items") ? `<i class="rb-tab-dot"></i>` : ""}
+          </button>
+        </nav>
+
+        <div class="rb-chart-body">
+          ${chartTabRowsHTML(ChartState.tab, focus, alertOn)}
+        </div>
+
+        ${alertOn ? `<div class="rb-chart-alert"><span>${enHTML("Night audio file attached: Patient spoke Russian in sleep (03:14)")}</span></div>` : ""}
+      </div>
+
+      <div class="rb-chart-thought">${esc(thoughtText)}</div>
+    </aside>`;
+  }
+
+  // Единый обработчик кликов по больничной карте (работает и при пробуждении, и во время видеозвонка)
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".w")) return;
+    const chart = e.target.closest(".rb-chart");
+    if (!chart) return;
+
+    const sayBtn = e.target.closest("[data-ch-say]");
+    if (sayBtn) {
+      e.stopPropagation();
+      if (!Voice.busy() || chart.dataset.mode === "wake") {
+        Voice.say(sayBtn.dataset.chSay, { who: "miller", rate: 0.9 });
+      } else {
+        UI.toast("Дождись конца реплики врача, чтобы прослушать легенду.", "info", 2200);
+      }
+      return;
+    }
+
+    const foldBtn = e.target.closest("[data-ch-fold]");
+    if (foldBtn) {
+      e.stopPropagation();
+      ChartState.folded = !ChartState.folded;
+      Sound.sfx("click");
+      chart.outerHTML = chartHTML(ChartState.alertOn, ChartState.focus, { mode: chart.dataset.mode, noAnim: true });
+      return;
+    }
+
+    const tabBtn = e.target.closest("[data-ch-tab]");
+    if (tabBtn) {
+      e.stopPropagation();
+      const t = tabBtn.dataset.chTab;
+      if (!t) return;
+      ChartState.tab = t;
+      ChartState.folded = false;
+      ChartState.seen.add(t);
+      if (t === "med") ChartState.note = "trace";
+      else if (t === "items") ChartState.note = ChartState.alertOn ? "nightlog" : "items";
+      else ChartState.note = ChartState.focus === "ohio" ? "ohio" : ChartState.focus === "id" ? "name" : "default";
+
+      if (!ChartState.rewarded.has(t) && (t === "med" || t === "items")) {
+        ChartState.rewarded.add(t);
+        const anchorRect = tabBtn.getBoundingClientRect();
+        const pt = { x: anchorRect.left + anchorRect.width / 2, y: anchorRect.top };
+        if (t === "med") {
+          Juice.xp(5, pt, "изучил диагноз");
+          Notes.add({ kind: "item", src: "item", time: "08:12", text: "Медкарта #204: авария на Highway 9 в 01:40, алкоголь 0.0%, в крови неизвестный след вещества." });
+        } else {
+          Juice.xp(5, pt, "проверил улики");
+          Notes.add({ kind: "item", src: "item", time: "08:12", text: "Опись вещей палаты #204: пропуск Rubicon Level 4, мокрый чек с Highway 9. Копия карты уходит Артуру Вэнсу." });
+        }
+        Store.save();
+      }
+      Sound.sfx("pop");
+      chart.outerHTML = chartHTML(ChartState.alertOn, ChartState.focus, { mode: chart.dataset.mode, noAnim: true });
+      if (typeof ChartState.onUpdate === "function") ChartState.onUpdate();
+      return;
+    }
+
+    const noteRow = e.target.closest("[data-ch-note]");
+    if (noteRow) {
+      e.stopPropagation();
+      const key = noteRow.dataset.chNote;
+      if (key && CHART_NOTES[key]) {
+        ChartState.note = key;
+        Sound.sfx("click");
+        chart.outerHTML = chartHTML(ChartState.alertOn, ChartState.focus, { mode: chart.dataset.mode, noAnim: true });
+        if (typeof ChartState.onUpdate === "function") ChartState.onUpdate();
+      }
+    }
+  });
 
   // ───────── СЦЕНЫ ГЛАВЫ 1 (СЦЕНА 1) ─────────
   const S = {
@@ -387,8 +678,10 @@ const RUBICON = (() => {
       place: "Палата 204",
       bg: "art/rubicon/bg-clinic.jpg",
       look: "day",
-      goal: "Ответить на вызов дежурного врача",
+      ambience: "rain",
+      goal: "Изучить все 3 раздела своей больничной карты",
       boot(s) {
+        resetChartState();
         s.legend = { city: "ohio", job: "sec", hobby: "movies" };
         ["hear", "iam", "workat", "movies", "delete", "repeat"].forEach((id) => Phrases.unlock(id));
       }
@@ -405,6 +698,7 @@ const RUBICON = (() => {
       place: "Клиника Rubicon",
       bg: "art/rubicon/bg-clinic.jpg",
       look: "day",
+      ambience: "none",
       goal: "Пройти осмотр врача и не выдать себя",
       forbid: FORBID_COVER,
       stageExtra: () => chartHTML(false, ""),
@@ -413,9 +707,9 @@ const RUBICON = (() => {
       failText: "Засветка 100. Врач вызвал службу безопасности Rubicon прямо в палату — легенда рухнула.",
       beats: [
         {
-          lines: [
-            { who: "mind", text: "Камера на прикроватном экране мигает зелёным. Главное — говорить спокойно и по-английски, будто всё в порядке." }
-          ],
+          effect: (_, ui) => {
+            ui.npcLine("mind", "Камера на прикроватном экране мигает зелёным. Главное — говорить спокойно и по-английски, будто всё в порядке.", { chatOnly: true });
+          },
           say: "Good morning, Alex! Can you hear me okay?",
           hint: "Подтверди по-английски, что слышишь врача (например: Yes, I can hear you).",
           model: "Yes, I can hear you.",
@@ -530,6 +824,7 @@ const RUBICON = (() => {
       place: "Планшет палаты 204",
       bg: "art/rubicon/bg-clinic.jpg",
       look: "day",
+      ambience: "none",
       goal: "Удалить запись ночного сна с планшета до возвращения врача"
     },
 
@@ -561,50 +856,153 @@ const RUBICON = (() => {
 
   // ───────── ИНТЕРАКТИВНЫЕ СЦЕНЫ ГЛАВЫ 1 ─────────
   RubiconPlay = {
-    // 1. Кинематографичное пробуждение в палате перед видеозвонком врача
+    // 1. Кинематографичное пробуждение: сначала знакомство со своей больничной картой, затем звонок врача
     wake(sc, tok) {
       return new Promise((resolve) => {
+        let callStarted = false;
+        let ringTimer = null;
+        let stopRing = null;
+
+        const questStatusHTML = () => {
+          if (callStarted) {
+            return `
+              <div class="rb-call-arrive">
+                <p class="rb-thought-p rb-call-thought">
+                  💭 Звонит дежурный врач. Спокойно держим легенду из карты: <b>Alex Frost, Rubicon, Ohio</b>.
+                </p>
+                <div class="rb-incoming ringing">
+                  <div class="rb-inc-who">
+                    <div class="rb-inc-ava">
+                      <i class="rb-ring-wave w1"></i>
+                      <i class="rb-ring-wave w2"></i>
+                      <img src="art/rubicon/p-miller-calm.jpg?v=4" alt="Dr. David Miller">
+                      <span class="rb-ring-dot"></span>
+                    </div>
+                    <div class="rb-inc-meta">
+                      <div class="rb-inc-kicker">
+                        <span class="rb-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                        <span>INCOMING VIDEO CALL · MEDBAY</span>
+                      </div>
+                      <b>Dr. David Miller</b>
+                      <span class="rb-inc-sub">Attending Physician · Room 204</span>
+                    </div>
+                  </div>
+                  <button type="button" class="btn rb-answer-btn" data-act="go">
+                    <span class="rb-ans-ico" aria-hidden="true">${ICON.phone}</span>
+                    <span>Ответить</span>
+                  </button>
+                </div>
+              </div>`;
+          }
+
+          const hasId = ChartState.seen.has("id");
+          const hasMed = ChartState.seen.has("med");
+          const hasItems = ChartState.seen.has("items");
+          const count = (hasId ? 1 : 0) + (hasMed ? 1 : 0) + (hasItems ? 1 : 0);
+
+          return `
+            <div class="rb-chart-quest">
+              <div class="rb-quest-head">
+                <b>📋 Осмотри свою больничную карту</b>
+                <span>Изучено: ${count} / 3</span>
+              </div>
+              <div class="rb-quest-chips">
+                <button type="button" class="rb-q-chip ${hasId ? "done" : ""} ${ChartState.tab === "id" ? "cur" : ""}" data-wake-tab="id">
+                  <i>${hasId ? "✓" : "1"}</i> Profile
+                </button>
+                <button type="button" class="rb-q-chip ${hasMed ? "done" : ""} ${ChartState.tab === "med" ? "cur" : ""}" data-wake-tab="med">
+                  <i>${hasMed ? "✓" : "2"}</i> Medical
+                </button>
+                <button type="button" class="rb-q-chip ${hasItems ? "done" : ""} ${ChartState.tab === "items" ? "cur" : ""}" data-wake-tab="items">
+                  <i>${hasItems ? "✓" : "3"}</i> Files
+                </button>
+              </div>
+              <div class="rb-quest-foot">
+                <span>Проверь все три вкладки до прихода врача.</span>
+                <button type="button" class="rb-quest-skip" data-act="callNow">Уже готов →</button>
+              </div>
+            </div>`;
+        };
+
+        const startIncomingCall = () => {
+          if (callStarted || tok.dead) return;
+          callStarted = true;
+          if (ringTimer) { clearTimeout(ringTimer); ringTimer = null; }
+          Sound.setAmbience(null);
+          stopRing = Sound.videoRing ? Sound.videoRing() : null;
+          UI.goal("Ответить на видеовызов доктора Миллера");
+          const slot = $(".rb-wake-status-slot");
+          if (slot) {
+            slot.innerHTML = questStatusHTML();
+            slot.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        };
+
+        if (Voice.preload) Voice.preload("miller", "Good morning, Alex! Can you hear me okay?");
+        const cleanup = () => {
+          ChartState.onUpdate = null;
+          if (ringTimer) { clearTimeout(ringTimer); ringTimer = null; }
+          if (stopRing) { stopRing(); stopRing = null; }
+        };
+        Game.onLeave(cleanup);
+
         $("#scene").innerHTML = `
           <section class="rb-wake-wrap">
-            <article class="rb-wake-card">
-              <div class="rb-ecg">
-                <div class="rb-ecg-left"><i class="rb-dot"></i><span>RUBICON MEDBAY · MONITOR 204</span></div>
-                <svg class="rb-ecg-wave" viewBox="0 0 220 28" aria-hidden="true">
-                  <path d="M0 15 H48 L56 6 L64 24 L73 3 L82 25 L90 15 H145 L153 8 L160 22 L168 15 H220"/>
-                </svg>
-                <div class="rb-ecg-bpm">74<small>BPM</small></div>
-              </div>
-              <p class="kicker">Вторник · 08:12 утра · Штат Огайо</p>
-              <h2 style="margin:4px 0 8px;font-size:clamp(26px,3.6vw,36px);font-weight:900">Палата №204</h2>
-              <div class="rb-thoughts">
-                <p class="rb-thought-p">💭 За окном хлещет дождь. Левый висок стянут пластырем, во рту привкус лекарств. Пытаюсь вспомнить вчерашний день — кто я, где живу, чьё лицо сейчас увижу в зеркале… Пусто. Будто пленку обрезали.</p>
-                <p class="rb-thought-p">💭 Одно я чувствую точно: <b>я думаю по-русски</b>. Это мой родной язык. Но пластиковый браслет на моём запястье написан по-английски.</p>
-              </div>
-              <div class="rb-wrist-preview">
-                <div>
-                  <span>Hospital Wristband · Браслет на руке</span>
-                  <b class="english">${enHTML("ALEX FROST · ROOM 204 · RUBICON SECURITY")}</b>
+            <div class="rb-wake-grid">
+              <article class="rb-wake-card">
+                <div class="rb-ecg">
+                  <div class="rb-ecg-left"><i class="rb-dot"></i><span>RUBICON MEDBAY · MONITOR 204</span></div>
+                  <svg class="rb-ecg-wave" viewBox="0 0 220 28" aria-hidden="true">
+                    <path d="M0 15 H48 L56 6 L64 24 L73 3 L82 25 L90 15 H145 L153 8 L160 22 L168 15 H220"/>
+                  </svg>
+                  <div class="rb-ecg-bpm">74<small>BPM</small></div>
                 </div>
-                <span style="color:#1e3a7a;font-weight:900">BORN: OHIO, USA</span>
-              </div>
-              <div class="rb-incoming">
-                <div class="rb-inc-who">
-                  <img src="art/rubicon/p-miller-calm.jpg?v=4" alt="">
-                  <div>
-                    <b>Dr. David Miller</b>
-                    <span>Входящий видеоосмотр перед выпиской…</span>
-                  </div>
+                <p class="kicker">Вторник · 08:12 утра · Штат Огайо</p>
+                <h2 style="margin:4px 0 8px;font-size:clamp(26px,3.4vw,34px);font-weight:900">Палата №204</h2>
+                <div class="rb-thoughts">
+                  <p class="rb-thought-p">💭 Не помню ни вчерашнего дня, ни собственного имени — в голове пусто. Ясно одно: <b>я думаю по-русски</b>, а моя больничная карта рядом заполнена по-английски.</p>
                 </div>
-                <button class="btn mint" data-act="go">📞 Ответить врачу</button>
+                <div class="rb-wake-status-slot">
+                  ${questStatusHTML()}
+                </div>
+              </article>
+
+              <div class="rb-wake-chart-col">
+                ${chartHTML(false, "", { mode: "wake" })}
               </div>
-            </article>
+            </div>
           </section>`;
-        Sound.sfx("note");
+
+        ChartState.onUpdate = () => {
+          if (tok.dead || callStarted) return;
+          const slot = $(".rb-wake-status-slot");
+          if (slot) slot.innerHTML = questStatusHTML();
+          if (ChartState.seen.has("id") && ChartState.seen.has("med") && ChartState.seen.has("items") && !ringTimer) {
+            ringTimer = setTimeout(startIncomingCall, 620);
+          }
+        };
+
         $(".rb-wake-card").addEventListener("click", (e) => {
-          if (e.target.closest(".w")) return;
+          if (e.target.closest(".w") || tok.dead) return;
+
+          const tabChip = e.target.closest("[data-wake-tab]");
+          if (tabChip) {
+            const targetBtn = $(`.rb-chart [data-ch-tab="${tabChip.dataset.wakeTab}"]`);
+            if (targetBtn) targetBtn.click();
+            return;
+          }
+
+          if (e.target.closest('[data-act="callNow"]')) {
+            ["id", "med", "items"].forEach((k) => ChartState.seen.add(k));
+            const chartEl = $(".rb-chart");
+            if (chartEl) chartEl.outerHTML = chartHTML(false, "", { mode: "wake", noAnim: true });
+            startIncomingCall();
+            return;
+          }
+
           if (!e.target.closest('[data-act="go"]')) return;
-          if (tok.dead) return;
-          Sound.sfx("click");
+          cleanup();
+          Sound.sfx("callpick");
           Notes.add({ kind: "item", src: "item", time: sc.time, text: "Браслет на руке: Alex Frost · Room 204 · Rubicon Security · Born: Ohio, USA." });
           Store.save();
           resolve();
