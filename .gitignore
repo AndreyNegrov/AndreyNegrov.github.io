@@ -1,0 +1,5 @@
+.env
+*.env
+.venv*
+__pycache__/
+audio/**/.gemini_tts_cache.json

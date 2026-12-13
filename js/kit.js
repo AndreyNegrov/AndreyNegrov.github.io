@@ -388,6 +388,12 @@ const Kit = {
         Kit.xpLine(xp0);
         Sound.sfx(won === 3 ? "win" : "ok");
         if (T && won === 3) Juice.rain(120);
+        if (sc.thought) {
+          const th = val(sc.thought, state);
+          if (th && Voice.hasLocal && Voice.hasLocal("mind", th)) {
+            later(260, () => Voice.say(th, { who: "mind" }));
+          }
+        }
       });
       $(".o-debrief").onclick = (e) => {
         const sayBtn = e.target.closest("[data-say]");

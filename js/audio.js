@@ -320,7 +320,7 @@ const Voice = (() => {
     if (localLoading) return localLoading;
     localLoading = Promise.all([
       fetch("audio/office/manifest.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-      fetch("audio/rubicon/manifest.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+      fetch("audio/rubicon/manifest.json?v=22").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
     ]).then(([officeM, rubiconM]) => {
       localManifest = { ...(officeM || {}), ...(rubiconM || {}) };
       return localManifest;
@@ -330,11 +330,12 @@ const Voice = (() => {
   // Загружаем карту озвучки заранее, чтобы первая реплика звучала без задержки.
   loadLocalManifest();
   const normKey = (t) => String(t || "").replace(/\s+/g, " ").trim().toLowerCase();
+  const withBust = (u) => (u && u.startsWith("audio/rubicon/") ? u + "?v=22" : u);
   function localUrl(who, text) {
     if (!localManifest) return null;
     const curPack = typeof Pack !== "undefined" ? Pack.cur : "office";
     const officeCast = ["priya", "grace", "tom", "max", "dev", "sova"];
-    const rubiconCast = ["miller", "vance", "alex_ru"];
+    const rubiconCast = ["miller", "vance", "alex_ru", "mind", "kevin", "guard"];
     if (curPack === "rubicon") {
       if (who && who !== "guest" && !rubiconCast.includes(who)) return null;
     } else if (curPack !== "office" && !officeCast.includes(who)) {
@@ -342,9 +343,9 @@ const Voice = (() => {
     }
     const nk = normKey(text);
     const exact = localManifest[(who || "guest") + "|" + nk];
-    if (exact) return exact;
+    if (exact) return withBust(exact);
     // Чужой голос по «*|...» берём только для guest (разговорник/подсказки), чтобы мужчина не заговорил женским голосом.
-    return !who || who === "guest" ? localManifest["*|" + nk] || null : null;
+    return !who || who === "guest" ? withBust(localManifest["*|" + nk] || null) : null;
   }
   async function localBuffer(url) {
     if (cache.has(url)) return cache.get(url);
@@ -633,7 +634,7 @@ const Voice = (() => {
         settled = true;
         raw.stop();
         resolve(false);
-      }, 12000);
+      }, 26000);
       raw.done.then((ok) => {
         if (settled) return;
         settled = true;

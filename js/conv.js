@@ -80,8 +80,12 @@ const Conv = {
     if (sc.effect) sc.effect(state);
     ui.reply.disable();
     ui.hint("");
+    if (sc.holdEnd) {
+      await raceDead(tok, ui.waitNext(val(sc.holdEnd, state)));
+      if (tok.dead) return null;
+    }
     Store.save();
-    await sleep(700);
+    await sleep(sc.holdEnd ? 120 : 700);
     return null;
   },
 
@@ -94,9 +98,16 @@ const Conv = {
     const { ui, lv } = ctx;
     const p = PEOPLE[who];
     if (p.lang === "ru") {
-      ui.npcLine(who, text, { chatOnly: true });
-      Sound.sfx("note");
-      await sleep(p.thought ? clamp(500 + text.length * 14, 700, 1500) : clamp(900 + text.length * 42, 1400, 4200));
+      const voiced = !!(Voice.hasLocal && Voice.hasLocal(who, text));
+      ui.npcLine(who, text, { chatOnly: true, voiced });
+      if (voiced) {
+        if (p.thought) ui.speaking("you", true);
+        await raceDead(ctx.tok, Voice.sayAsync(text, { who, fx: "clean" }));
+        if (p.thought) ui.speaking("you", false);
+      } else {
+        Sound.sfx("note");
+        await sleep(p.thought ? clamp(500 + text.length * 14, 700, 1500) : clamp(900 + text.length * 42, 1400, 4200));
+      }
       return;
     }
     ui.rest(who);
@@ -117,6 +128,7 @@ const Conv = {
     const b = { ...raw };
     b.say = val(raw.say, state);
     b.hint = val(raw.hint, state);
+    b.tiles = val(raw.tiles, state);
     b.facts = (raw.anyReply ? [ANY_EN] : (val(raw.facts, state) || [])).map(resolveFact);
     b.bonus = (val(raw.bonus, state) || []).map(resolveFact);
     b.forbid = (val(raw.forbid, state) || []).map(resolveFact);
@@ -158,8 +170,8 @@ const Conv = {
     let tries = 0;
     st.beats += 1;
     st.need += facts.length;
-    ui.hint(b.hint, { legend: b.legendHint, read: b.read });
-    ctx.cur = { hint: b.hint, opts: { legend: b.legendHint, read: b.read }, model: val(b.model, state) };
+    ui.hint(b.hint, { legend: b.legendHint, read: b.read, tiles: b.tiles });
+    ctx.cur = { hint: b.hint, opts: { legend: b.legendHint, read: b.read, tiles: b.tiles }, model: val(b.model, state) };
     while (!tok.dead) {
       const text = await raceDead(tok, ui.reply.wait());
       if (tok.dead || text == null) return null;
@@ -250,7 +262,7 @@ const Conv = {
       if (!lines.length && r.ai && r.reply) lines.push(r.reply);
       else lines.push((b.ask && b.ask[missing[0].id]) || "Sorry, what do you mean?");
       for (const l of lines) await this.say(ctx, who, l);
-      if (tries >= 2 && b.model && lv.subs !== "none" && !b.read) ui.hint(b.hint, { legend: b.legendHint, model: val(b.model, state) });
+      if (tries >= 2 && b.model && lv.subs !== "none" && !b.read) ui.hint(b.hint, { legend: b.legendHint, tiles: b.tiles, model: val(b.model, state) });
     }
     st.got += got.size;
     ctx.cur = null;
@@ -509,13 +521,51 @@ const ConvUI = {
     const scroll = () => { log.scrollTop = log.scrollHeight; };
     root.addEventListener("click", (e) => {
       const rep = e.target.closest("[data-replay]");
-      if (rep) { Voice.say(rep.dataset.replay, { who: rep.dataset.who, rate: 0.8 }); return; }
+      if (rep) {
+        const rp = PEOPLE[rep.dataset.who];
+        Voice.say(rep.dataset.replay, { who: rep.dataset.who, rate: rp && rp.lang === "ru" ? 1 : 0.8 });
+        return;
+      }
+      const trBtn = e.target.closest("[data-tr-toggle]");
+      if (trBtn) {
+        const msgEl = trBtn.closest(".msg");
+        const trBox = msgEl && $(".msg-ru-tr", msgEl);
+        if (trBox) {
+          trBox.hidden = !trBox.hidden;
+          trBtn.classList.toggle("on", !trBox.hidden);
+          trBtn.textContent = trBox.hidden ? "🇷🇺 Перевод" : "🇷🇺 Скрыть";
+          scroll();
+        }
+        return;
+      }
       const rev = e.target.closest("[data-reveal]");
       if (rev && hints > 0) {
         hints -= 1;
         rev.closest(".msg").classList.remove("hidden-text");
         rev.remove();
         $$("[data-reveal]", root).forEach((x) => { x.textContent = `Текст · ${hints}`; if (!hints) x.remove(); });
+        return;
+      }
+      const tbOpen = e.target.closest("[data-tb-open]");
+      if (tbOpen) {
+        const wrap = tbOpen.closest(".o-tb-wrap");
+        const mountEl = wrap && $(".rb-tb-mount", wrap);
+        if (mountEl) {
+          const willShow = mountEl.hidden;
+          mountEl.hidden = !willShow;
+          tbOpen.classList.toggle("on", willShow);
+          tbOpen.textContent = willShow ? "🧩 Скрыть карточки" : "🧩 Собрать ответ из карточек";
+          if (willShow && !mountEl.dataset.mounted && api._curTiles && typeof window.TileBuilder !== "undefined") {
+            mountEl.dataset.mounted = "1";
+            window.TileBuilder.mount(mountEl, {
+              tiles: api._curTiles,
+              compact: true,
+              onSubmit(sentence) {
+                if (reply && reply.isWaiting()) reply.send(sentence, "tiles");
+              }
+            });
+          }
+        }
         return;
       }
       const say = e.target.closest("[data-say]");
@@ -577,18 +627,21 @@ const ConvUI = {
         const cc = $(".o-cc", root);
         if (cc && !on) cc.hidden = true;
       },
-      npcLine(who, text, { hidden, aside, chatOnly } = {}) {
+      npcLine(who, text, { hidden, aside, chatOnly, voiced } = {}) {
         const p = PEOPLE[who];
         const ru = p.lang === "ru";
         const thought = !!p.thought;
+        const tr = !ru && typeof window.ruLineOf === "function" ? window.ruLineOf(text) : "";
         const el = document.createElement("div");
         el.className = "msg npc" + (hidden ? " hidden-text" : "") + (aside || ru ? " aside" : "") + (thought ? " thought" : "");
         const tools = [];
-        if (!hidden && !ru) tools.push(`<button data-replay="${esc(text)}" data-who="${who}">Повторить медленно</button>`);
-        if (hidden && hints > 0) tools.push(`<button data-reveal>Текст · ${hints}</button>`);
+        if (!hidden && (!ru || voiced)) tools.push(`<button type="button" data-replay="${esc(text)}" data-who="${who}">${ru ? "🔊 Прослушать" : "Повторить медленно"}</button>`);
+        if (!ru && tr) tools.push(`<button type="button" class="msg-tr-btn" data-tr-toggle>🇷🇺 Перевод</button>`);
+        if (hidden && hints > 0) tools.push(`<button type="button" data-reveal>Текст · ${hints}</button>`);
         const whoTag = thought ? `💭 ${esc(p.name)}` : `${esc(p.name)}${ru ? " · чат" : aside ? " · в сторону" : ""}`;
         el.innerHTML = `<div class="msg-who">${whoTag}</div>
           <div class="msg-txt">${ru ? esc(text) : enHTML(text)}</div><div class="msg-veil">• • •</div>
+          ${tr ? `<div class="msg-ru-tr" hidden>${esc(tr)}</div>` : ""}
           ${tools.length ? `<div class="msg-tools">${tools.join("")}</div>` : ""}`;
         log.appendChild(el);
         scroll();
@@ -653,6 +706,7 @@ const ConvUI = {
       hint(text, o = {}) {
         const h = $(".o-hint", root);
         const parts = [];
+        api._curTiles = o.tiles && o.tiles.length ? o.tiles : null;
         if (text && lv.subs !== "none") parts.push(`<p><b>Подсказка</b> ${esc(val(text, state))}</p>`);
         if (o.topics) {
           parts.push(`<div class="o-checks">${o.topics.filter((t) => t.required || t.offer || o.asked.has(t.id)).map((t) => `<span class="${o.asked.has(t.id) ? "ok" : t.required ? "" : "opt"}">${esc(t.label)}${!t.required && !o.asked.has(t.id) ? " · по желанию" : ""}</span>`).join("")}</div>`);
@@ -665,6 +719,9 @@ const ConvUI = {
         }
         if (o.read) parts.push(`<p class="o-read"><small>Прочитай вслух</small><span class="english">${enHTML(o.read)}</span></p>`);
         if (o.model && !o.read) parts.push(`<p class="o-example"><small>Пример</small> <span class="english">${esc(o.model)}</span></p>`);
+        if (api._curTiles && lv.subs !== "none" && typeof window.TileBuilder !== "undefined") {
+          parts.push(`<div class="o-tb-wrap"><button type="button" class="rb-tb-toggle" data-tb-open>🧩 Собрать ответ из карточек</button><div class="rb-tb-mount" hidden></div></div>`);
+        }
         if (lv.subs !== "live" && text) parts.push(`<small class="muted">Не расслышали? Скажите: «Sorry, could you repeat that?»</small>`);
         h.innerHTML = parts.join("");
         h.hidden = !parts.length;
@@ -714,7 +771,35 @@ const ConvUI = {
           }, ms);
         });
       },
-      extra(html) { const x = $(".o-stage-extra", root); x.innerHTML = html; return x; }
+      extra(html) { const x = $(".o-stage-extra", root); x.innerHTML = html; return x; },
+      waitNext(cfg = {}) {
+        return new Promise((resolve) => {
+          if (destroyed) return resolve();
+          reply.destroy();
+          $(".o-gadgets", root).innerHTML = "";
+          $(".o-hint", root).hidden = true;
+          if (typeof cfg.onShow === "function") cfg.onShow(root, api);
+          const slot = $(".o-reply", root);
+          slot.innerHTML = `<div class="o-hold-end">
+            ${cfg.kicker ? `<span class="o-hold-kicker">${esc(cfg.kicker)}</span>` : ""}
+            ${cfg.text ? `<p class="o-hold-txt">${esc(cfg.text)}</p>` : ""}
+            <button type="button" class="btn primary o-hold-btn">${esc(cfg.label || "Продолжить →")}</button>
+          </div>`;
+          scroll();
+          const done = () => {
+            window.removeEventListener("keydown", onKey);
+            Voice.stop();
+            Sound.sfx("click");
+            resolve();
+          };
+          const onKey = (e) => {
+            if (destroyed) { window.removeEventListener("keydown", onKey); return; }
+            if (e.key === "Enter") { e.preventDefault(); done(); }
+          };
+          $(".o-hold-btn", slot).addEventListener("click", done, { once: true });
+          window.addEventListener("keydown", onKey);
+        });
+      }
     };
     // Мультяшный сезон: лица меняют выражение, над ними всплывают эмодзи.
     if (toon) Object.assign(api, Toon.convFaces(root, moodT, () => destroyed));

@@ -91,7 +91,8 @@ const Game = {
     // Какой сезон показать: выбранный вкладкой, иначе последний сыгранный, иначе главный сюжет «Рубикон».
     let last = null;
     try { last = localStorage.getItem("iney-last-pack-v2"); } catch { /* без хранилища показываем первый сезон */ }
-    const canOpen = (id) => !!(PACKS[id] && !PACKS[id].meta.soon);
+    const listed = Pack.list();
+    const canOpen = (id) => !!(listed.includes(id) && PACKS[id] && !PACKS[id].meta.soon);
     const pid = canOpen(pick) ? pick : canOpen(last) ? last : "rubicon";
     const pk = PACKS[pid], M = pk.meta;
     // У мультяшного сезона и титул свой, мультяшный (Toon.title в js/toon.js).
@@ -637,6 +638,9 @@ const ENGINES = {
   soon: (sc) => HaloPlay.soon(sc),
   rubWake: (sc, tok) => RubiconPlay.wake(sc, tok),
   rubTablet: (sc, tok) => RubiconPlay.tablet(sc, tok),
+  rubLift: (sc, tok) => RubiconPlay.lift(sc, tok),
+  rubPocket: (sc, tok) => RubiconPlay.pocket(sc, tok),
+  rubPolygraph: (sc, tok) => RubiconPlay.polygraph(sc, tok),
   rubNext: (sc) => RubiconPlay.next(sc)
 };
 

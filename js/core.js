@@ -765,6 +765,7 @@ function ReplyBox(host, opts = {}) {
       return new Promise((r) => { resolver = r; });
     },
     isWaiting: () => !!(enabled && resolver),
+    send(t, via = "tiles") { submit(t, via); },
     skip() { submit("__SKIP__", "skip"); },
     disable() { setEnabled(false); },
     cancel() {
