@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Демо на ПК: Телевизор Xiaomi + Пульт Папы</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #080c17;
+      color: #fff;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .top-bar {
+      background: #131c33;
+      border-bottom: 1px solid #283862;
+      padding: 8px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: #b8c9ee;
+    }
+    .top-bar b { color: #ffca28; }
+    .workspace {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 16px 22px;
+      overflow: hidden;
+    }
+    .tv-frame-wrap {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .device-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: #8ea5d6;
+      letter-spacing: 0.04em;
+    }
+    .tv-bezel {
+      width: 100%;
+      max-height: calc(100vh - 96px);
+      aspect-ratio: 16 / 9;
+      border: 6px solid #222c46;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+      background: #000;
+    }
+    .phone-wrap {
+      width: 350px;
+      height: calc(100vh - 76px);
+      max-height: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .phone-bezel {
+      width: 100%;
+      flex: 1;
+      border: 8px solid #283556;
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.65);
+      background: #0f1628;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div>🖥️ <b>Режим проверки на компьютере:</b> слева — как выглядит экран телевизора (0 кнопок!), справа — твой телефон</div>
+    <div id="lan-urls">На реальном Xiaomi TV открой: <b>http://192.168.1.34:8765</b> · На телефоне: <b>http://192.168.1.34:8765/dad</b></div>
+  </div>
+
+  <div class="workspace">
+    <div class="tv-frame-wrap">
+      <div class="device-label">📺 ЭКРАН ТЕЛЕВИЗОРА XIAOMI (ДЛЯ РЕБЁНКА — БЕЗ КНОПОК И ЛИШНЕГО ТЕКСТА)</div>
+      <div class="tv-bezel">
+        <iframe id="tv-iframe" src="/?v=24" allow="autoplay"></iframe>
+      </div>
+    </div>
+
+    <div class="phone-wrap">
+      <div class="device-label">📱 ПУЛЬТ ПАПЫ (УПРАВЛЯЙ ОТСЮДА!)</div>
+      <div class="phone-bezel">
+        <iframe id="dad-iframe" src="/dad?v=24"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener("message", (ev) => {
+      if (ev.data && ev.data.type === "relay_dad_cmd") {
+        const tv = document.getElementById("tv-iframe");
+        if (tv && tv.contentWindow) {
+          tv.contentWindow.postMessage({
+            type: "dad_cmd",
+            action: ev.data.action,
+            payload: ev.data.payload,
+          }, "*");
+        }
+      }
+    });
+
+    fetch("/api/info").then(r => r.json()).then(d => {
+      document.getElementById("lan-urls").innerHTML =
+        `Для реальной игры → Xiaomi TV: <b>${d.tv_url}</b> · Телефон папы: <b>${d.dad_url}</b>`;
+    }).catch(() => {});
+  </script>
+</body>
+</html>

@@ -1,35 +1,6 @@
-// Ход игры: титул, вступление, сцены по порядку, пауза, настройки, концовки.
+// Ход игры: титул, сцены по порядку, пауза, настройки.
 
 Object.entries(SCENES).forEach(([id, sc]) => { sc.id = id; });
-
-const ENDINGS = {
-  best: {
-    title: "Март вернулся",
-    text: (s) => [
-      "В 01:15 группа прошла ворота с кодом 7731. Двое охранников не успели взять рацию.",
-      "На втором этаже, в задней комнате, сидел Лев. Похудевший, небритый, живой. Первое, что он спросил: «Кто был в 4B?»",
-      "Ремезов ответил: «Иней».",
-      s.flags.helenWarned ? "Хелен в ту ночь успела позвонить. Это не помогло." : "Хелен в ту ночь звонила кому-то двенадцать раз. Никто не взял трубку.",
-      s.flags.trustMark ? "Утром Марк постучал в дверь с двумя стаканами кофе от Риты. Ничего не спросил." : null
-    ]
-  },
-  partial: {
-    title: "Пустая комната",
-    text: () => [
-      "Группа вошла в 01:15. Ящики «стекла» взяли прямо у фургона. Стекла внутри не было.",
-      "Задняя комната на втором этаже была пуста. На полу лежал свитер Льва, ещё тёплый. Его увели минут за десять до группы.",
-      "Ремезов долго молчал в рацию. Потом сказал: «Найдём. Теперь мы знаем, кто такая Хелен»."
-    ]
-  },
-  fail: {
-    title: "Фургон уехал",
-    text: () => [
-      "Группа ждала у ворот и не знала, куда идти. В 01:30 ворота открылись сами, и синий фургон ушёл в сторону порта.",
-      "Ремезов сказал одно слово: «Отбой».",
-      "Эту ночь можно переиграть."
-    ]
-  }
-};
 
 const Game = {
   tok: null,
@@ -37,9 +8,8 @@ const Game = {
   paused: false,
   playing: false,
 
-  day() { const sc = SCENES[this.flow()[state.step]]; return sc ? sc.day : 1; },
-  flow() { return state.season === 3 ? FLOW3 : state.season === 2 ? FLOW2 : FLOW; },
-  introList() { return state.season === 2 ? INTRO2 : INTRO; },
+  day() { const sc = SCENES[this.flow()[state.step]]; return sc ? (sc.mission || sc.day || 1) : 1; },
+  flow() { return FLOW3; },
   clockText() { return $("#hud-time").textContent || ""; },
   inPlay() { return this.playing; },
   onLeave(fn) { this.cleanups.push(fn); },
@@ -88,14 +58,13 @@ const Game = {
     this.playing = false;
     const sb = $("#skip-bar");
     if (sb) sb.hidden = true;
-    // Какой сезон показать: выбранный вкладкой, иначе последний сыгранный, иначе главный сюжет «Рубикон».
     let last = null;
     try { last = localStorage.getItem("iney-last-pack-v2"); } catch { /* без хранилища показываем первый сезон */ }
     const listed = Pack.list();
-    const canOpen = (id) => !!(listed.includes(id) && PACKS[id] && !PACKS[id].meta.soon);
-    const pid = canOpen(pick) ? pick : canOpen(last) ? last : "rubicon";
+    const canPick = (id) => !!(PACKS[id] && !PACKS[id].meta.soon);
+    const canAuto = (id) => !!(listed.includes(id) && canPick(id));
+    const pid = canPick(pick) ? pick : canAuto(last) ? last : "rubicon";
     const pk = PACKS[pid], M = pk.meta;
-    // У мультяшного сезона и титул свой, мультяшный (Toon.title в js/toon.js).
     const toon = M.theme === "toon";
     Theme.set(toon ? "toon" : "night");
     UI.hideHud();
@@ -104,31 +73,25 @@ const Game = {
     Sound.setAmbience(null);
     Pack.use(pid);
     UI.setBg(M.bg, toon ? "day" : M.look);
-    const saves = { 1: Store.peek("iney-v2"), 2: Store.peek("iney-s2d") };
-    Object.values(PACKS).forEach((p) => { const sv = Store.peek(p.meta.key); saves[p.meta.season] = p.migrate ? p.migrate(sv) : sv; });
+    const saves = {};
+    Object.values(PACKS).forEach((p) => {
+      if (p.meta.soon) return;
+      const sv = Store.peek(p.meta.key);
+      saves[p.meta.season] = p.migrate ? p.migrate(sv) : sv;
+    });
     const has = (n) => !!(saves[n] && saves[n].started && saves[n].step > 0);
     const sv = saves[M.season], hasCur = has(M.season);
-    const where = hasCur ? SCENES[pk.FLOW[Math.min(sv.step, pk.FLOW.length - 1)]] : null;
+    const where = hasCur && pk.FLOW ? SCENES[pk.FLOW[Math.min(sv.step, pk.FLOW.length - 1)]] : null;
     const stars = hasCur ? Object.values(sv.missions || {}).reduce((a, x) => a + (x.stars || 0), 0) : 0;
     const P = Profile.get(), rank = Profile.rank();
     const trained = Profile.trainedToday();
-    const card = (season, kicker, name, lead, on) => `
-      <article class="season">
-        <p class="kicker">${kicker}</p>
-        <h2>${name}</h2>
-        <p>${lead}</p>
-        <div class="row">
-          ${on ? `<button class="btn primary small" data-act="continue" data-season="${season}">Продолжить</button>` : ""}
-          <button class="btn ${on ? "ghost" : "primary"} small" data-act="new" data-season="${season}">${on ? "Заново" : "Начать"}</button>
-        </div>
-      </article>`;
-    const path = Object.entries(pk.MISSIONS).map(([n, m]) => {
+    const path = Object.entries(pk.MISSIONS || {}).map(([n, m]) => {
       const st = sv && sv.missions && sv.missions[n];
       const cur = where ? where.mission === Number(n) : Number(n) === 1;
       const st3 = st ? [1, 2, 3].map((i) => `<i class="${i <= st.stars ? "on" : ""}">${ICON.starFill}</i>`).join("") : "";
       return `<li class="${st ? "done" : ""} ${cur ? "cur" : ""}"><i class="t-ico">${ICON[st && !cur ? "check" : m.ico] || ICON.pin}</i><div><small>${M.unit} ${n}${cur ? " · ты здесь" : ""}</small><b>${esc(m.title)}</b></div><em>${st3}</em></li>`;
     }).join("");
-    const tabs = Pack.list().map((id) => {
+    const tabs = listed.map((id) => {
       const m = PACKS[id].meta, played = has(m.season);
       if (m.soon) return `<button class="t-tab locked" type="button" disabled title="Сезон в разработке — скоро появится"><b>${esc(m.tab)}</b><span>🔒 скоро</span></button>`;
       const sub = played ? "▶ начат" : (m.tabSub || "доступен");
@@ -160,9 +123,7 @@ const Game = {
           <button data-act="coll">${ICON.shield}<b>Личное дело</b><span>${Object.keys(P.badges).length}/${Object.keys(BADGES).length}</span></button>
           <button data-act="settings">${ICON.gear}<b>Настройки</b></button>
         </nav>
-        ${archive}
       </section>`;
-    // На узком экране вкладки прокручиваются: выбранная должна быть видна целиком.
     const tt = $(".t-tabs"), on = tt && $(".t-tab.on", tt);
     if (on) { const d = on.getBoundingClientRect().right - tt.getBoundingClientRect().right; if (d > 0) tt.scrollLeft += d + 6; }
     this.titleMusic();
@@ -172,7 +133,6 @@ const Game = {
       Sound.ensure();
       Sound.sfx("click");
       if (a.dataset.act === "pack") {
-        // Выбранная вкладка запоминается: после тренировки или перезагрузки титул откроется на ней же.
         try { localStorage.setItem("iney-last-pack-v2", a.dataset.pack); } catch { /* не страшно */ }
         return this.title(a.dataset.pack);
       }
@@ -180,98 +140,32 @@ const Game = {
       if (a.dataset.act === "train") return Arcade.hub();
       if (a.dataset.act === "coll") return Arcade.collection();
       const season = Number(a.dataset.season);
-      const modern = season >= 3;
       const sp = Pack.bySeason(season);
-      if (sp) { try { localStorage.setItem("iney-last-pack-v2", sp.meta.id); } catch { /* не страшно */ } }
+      if (sp && listed.includes(sp.meta.id)) {
+        try { localStorage.setItem("iney-last-pack-v2", sp.meta.id); } catch { /* не страшно */ }
+      }
       if (a.dataset.act === "new") {
-        if (has(season) && !confirm(!modern ? "Начать этот сезон заново? Его прогресс сотрётся." : toon && season === M.season
-          ? "Начать сезон заново? Прогресс миссий сотрётся, ранг и стикеры останутся." : "Начать сезон заново? Прогресс миссий сотрётся, уровень и отметки останутся.")) return;
+        if (has(season) && !confirm(toon && season === M.season
+          ? "Начать сезон заново? Прогресс миссий сотрётся, ранг и стикеры останутся."
+          : "Начать сезон заново? Прогресс миссий сотрётся, уровень и отметки останутся.")) return;
         Store.use(season);
         Store.reset();
-        if (modern) { state.season = 3; state.started = true; state.step = 0; Store.save(); return this.run(); }
-        this.intro(0);
+        state.season = 3; state.started = true; state.step = 0; Store.save();
+        return this.run();
       } else if (a.dataset.act === "continue") {
         Store.use(season);
-        document.body.classList.toggle("s3", modern);
+        document.body.classList.add("s3");
         this.run();
       }
     });
   },
 
-  // Музыка меню включается после первого касания: раньше браузер звук не даёт.
   titleMusic() {
     const go = () => { if (!this.playing && $(".o-title, .a-hub, .a-coll")) Music.play("calm"); };
     if (Sound.ctx && Sound.ctx.state === "running") return go();
     const once = () => { document.removeEventListener("pointerdown", once); Sound.ensure(); setTimeout(go, 60); };
     document.addEventListener("pointerdown", once);
     this.onLeave(() => document.removeEventListener("pointerdown", once));
-  },
-
-  intro(i) {
-    this.leave();
-    this.playing = false;
-    Theme.set("night");
-    UI.hideHud();
-    document.body.classList.remove("s3");
-    const intro = this.introList();
-    if (i >= intro.length) return this.chooseLevel();
-    const s = intro[i];
-    UI.setBg(s.img || "art/cabinet.jpg", "dusk");
-    Sound.setAmbience("room");
-    const text = s.text || (s.steps || []).join(" ");
-    $("#scene").innerHTML = `
-      <section class="card-scene">
-        <article class="story-card">
-          ${s.who ? `<div class="person">${avatar(s.who, "lg")}<div><b>Подполковник Ремезов</b><span>${esc(PEOPLE[s.who].role)}</span></div></div>` : ""}
-          <p class="kicker">Вступление · ${i + 1} из ${intro.length}</p>
-          <h1>${esc(s.title)}</h1>
-          ${s.text ? `<p class="lead">${esc(s.text)}</p>` : ""}
-          ${s.steps ? `<div class="steps">${s.steps.map((t, k) => `<div class="step"><span class="num">${k + 1}</span><p>${esc(t)}</p></div>`).join("")}</div>` : ""}
-          <div class="row">
-            ${s.who && this.canVoiceRu() ? '<button class="btn ghost" data-act="voice">Голос</button>' : ""}
-            <button class="btn primary" data-act="next">Дальше</button>
-          </div>
-        </article>
-      </section>`;
-    $(".story-card").addEventListener("click", (e) => {
-      const a = e.target.closest("[data-act]");
-      if (!a) return;
-      if (a.dataset.act === "voice") Voice.say(text, { who: "remezov" });
-      else this.intro(i + 1);
-    });
-  },
-  canVoiceRu() {
-    const s = Settings.get();
-    return Voice.hasRussian() || (s.cloudVoices && s.provider === "openai" && s.apiKey);
-  },
-
-  chooseLevel() {
-    const cur = Settings.get().difficulty;
-    $("#scene").innerHTML = `
-      <section class="card-scene">
-        <article class="story-card wide">
-          <p class="kicker">Перед первым днём</p>
-          <h1>Как будем слушать</h1>
-          <div class="levels">${Object.entries(LEVELS).map(([k, l]) => `<button class="level ${cur === k ? "on" : ""}" data-level="${k}"><b>${l.name}</b><span>${esc(l.desc)}</span></button>`).join("")}</div>
-          <div class="ai-box ${AI.enabled() ? "on" : ""}">
-            <div><b>Живые ответы персонажей</b>
-            <p class="muted">${AI.enabled()
-              ? "Модель подключена. Персонажи понимают смысл, переспрашивают про пропущенное и подсказывают, как сказать естественнее."
-              : "Без модели персонажи узнают ключевые слова. С моделью понимают смысл, отвечают своими словами и подсказывают по-русски, как сказать лучше."}</p></div>
-            <button class="btn ghost small" data-act="settings">${AI.enabled() ? "Настройки модели" : "Подключить модель"}</button>
-          </div>
-          <div class="row"><button class="btn primary" data-act="go">В город</button></div>
-          <p class="muted small">Сложность можно поменять в паузе в любой момент.</p>
-        </article>
-      </section>`;
-    $(".story-card").addEventListener("click", (e) => {
-      const lv = e.target.closest("[data-level]");
-      if (lv) { Settings.set({ difficulty: lv.dataset.level }); return this.chooseLevel(); }
-      const a = e.target.closest("[data-act]");
-      if (!a) return;
-      if (a.dataset.act === "settings") this.settings(() => this.chooseLevel());
-      if (a.dataset.act === "go") { state.started = true; state.step = 0; Store.save(); this.run(); }
-    });
   },
 
   async run() {
@@ -287,18 +181,16 @@ const Game = {
       Mission.begin(sc.mission);
     }
     state.checkpoint = Store.snapshot();
-    if (sc.type === "listen") state.marks = { ...(state.marks || {}), [id]: state.checkpoint };
     Store.save();
     const tok = (this.tok = { dead: false });
     this.playing = true;
     this.paused = false;
     const sb = $("#skip-bar");
     if (sb) sb.hidden = false;
-    Theme.set(state.season === 3 ? Pack.meta().theme || "night" : "night");
+    Theme.set(Pack.meta().theme || "night");
     UI.setBg(sc.bg, sc.look || "day");
     UI.hud(sc);
-    Sound.setAmbience(sc.ambience || (state.season === 3 ? (sc.look === "night" ? "night" : "room") : "room"));
-    if (susPeople().includes(sc.npc)) { state.met[sc.npc] = true; UI.renderSus(); }
+    Sound.setAmbience(sc.ambience || (sc.look === "night" ? "night" : "room"));
     let result;
     try {
       if (sc.chapter) { $("#scene").innerHTML = ""; await Kit.chapter(sc.chapter); if (tok.dead) return; }
@@ -324,153 +216,9 @@ const Game = {
 
   retryScene() {
     UI.closeModal();
-    const id = this.flow()[state.step];
-    const night = REPLAY_NIGHT[id];
-    if (night && state.marks && state.marks[night]) Store.restore(state.marks[night]);
-    else if (night) {
-      state.notes = state.notes.filter((n) => n.scene !== night);
-      delete state.boards[id];
-      (SCENES[night] && SCENES[night].resetOnReplay || []).forEach((f) => { state.flags[f] = false; });
-      state.step = this.flow().indexOf(night);
-      Store.save();
-    } else if (state.checkpoint) Store.restore(state.checkpoint);
+    if (state.checkpoint) Store.restore(state.checkpoint);
     UI.bumpNotes();
     this.run();
-  },
-
-  brief(sc) {
-    return new Promise((resolve) => {
-      const paras = (val(sc.text, state) || []).filter(Boolean);
-      $("#scene").innerHTML = `
-        <section class="card-scene">
-          <article class="story-card">
-            <div class="person">${avatar("remezov", "lg")}<div><b>Подполковник Ремезов</b><span>${esc(sc.place)}</span></div></div>
-            <p class="kicker">${esc(sc.kicker)}</p>
-            <h1>${esc(sc.title)}</h1>
-            ${paras.map((p) => `<p class="lead">${esc(p)}</p>`).join("")}
-            ${(val(sc.goals, state) || []).length ? `<ul class="goals">${val(sc.goals, state).map((g) => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
-            <div class="row">
-              ${Game.canVoiceRu() ? '<button class="btn ghost" data-act="voice">Голос Ремезова</button>' : ""}
-              <button class="btn primary" data-act="go">Приступить</button>
-            </div>
-          </article>
-        </section>`;
-      $(".story-card").addEventListener("click", (e) => {
-        const a = e.target.closest("[data-act]");
-        if (!a) return;
-        if (a.dataset.act === "voice") Voice.say(paras.join(" "), { who: "remezov" });
-        else { Voice.stop(); resolve(); }
-      });
-    });
-  },
-
-  ad(sc) {
-    return new Promise((resolve) => {
-      const lines = sc.lines || [];
-      $("#scene").innerHTML = `
-        <section class="ad-hold">
-          <article class="listing">
-            <p class="listing-title">To let</p>
-            ${lines.map((t) => `<p class="english">${enHTML(t)}</p>`).join("")}
-            <p class="listing-sign">Helen</p>
-          </article>
-          <div class="ad-bar">
-            <p>${esc(sc.lead)} Слово можно нажать.</p>
-            <button class="btn ghost" data-act="voice">Прочитать вслух</button>
-            <button class="btn primary" data-act="go">Хелен пришла</button>
-          </div>
-        </section>`;
-      $(".ad-hold").addEventListener("click", (e) => {
-        const a = e.target.closest("[data-act]");
-        if (!a) return;
-        if (a.dataset.act === "voice") Voice.say(lines.join(" "), { who: "helen", rate: 0.92 });
-        else {
-          Voice.stop();
-          lines.forEach((t) => Notes.add({ kind: "item", src: "item", time: sc.time, text: t }));
-          Store.save();
-          resolve();
-        }
-      });
-    });
-  },
-
-  item(sc) {
-    return new Promise((resolve) => {
-      $("#scene").innerHTML = `
-        <section class="card-scene">
-          <article class="story-card">
-            <p class="kicker">${esc(sc.kicker)}</p>
-            <h1>${esc(sc.title)}</h1>
-            ${(sc.text || []).map((p) => `<p class="lead">${esc(p)}</p>`).join("")}
-            <ul class="items">${sc.items.map((i) => `<li><b>${esc(i.name)}</b><span>${esc(i.ru)}</span></li>`).join("")}</ul>
-            <div class="row"><button class="btn primary" data-act="go">Забрать в блокнот</button></div>
-          </article>
-        </section>`;
-      $(".story-card").addEventListener("click", (e) => {
-        if (!e.target.closest('[data-act="go"]')) return;
-        sc.items.forEach((i) => Notes.add({ kind: "item", src: "item", time: sc.time, text: `${i.name}. ${i.ru}` }));
-        if (sc.effect) sc.effect(state);
-        Store.save();
-        Sound.sfx("ok");
-        resolve();
-      });
-    });
-  },
-
-  ending(sc) {
-    return new Promise(() => {
-      const night = sc.night;
-      const fromReport = sc.fromReport && state.reports[sc.fromReport];
-      const got = new Set(fromReport ? fromReport.got : (state.live[night] || []));
-      const all = sc.facts || (night && SCENES[night] && SCENES[night].live ? SCENES[night].live.facts : []);
-      const required = all.filter((f) => !f.optional);
-      const gotReq = required.filter((f) => got.has(f.id)).length;
-      const kind = sc.judge(got, state);
-      const book = sc.book === 2 ? ENDINGS2 : ENDINGS;
-      const e = book[kind];
-      const reps = (sc.reports || []).map((id) => state.reports[id]).filter(Boolean);
-      const repGot = reps.reduce((a, r) => a + r.got.length, 0);
-      const repTotal = reps.reduce((a, r) => a + r.total, 0);
-      const missing = required.filter((f) => !got.has(f.id)).map((f) => f.label);
-      const susStat = sc.susStat || [["helen", "подозрение Хелен"]];
-      Sound.setAmbience("room");
-      $("#scene").innerHTML = `
-        <section class="card-scene">
-          <article class="story-card wide ending ${kind}">
-            <p class="kicker">${esc(sc.kicker || "Эпилог")}</p>
-            <h1>${esc(e.title)}</h1>
-            ${e.text(state).filter(Boolean).map((p) => `<p class="lead">${esc(p)}</p>`).join("")}
-            ${missing.length && kind !== "best" ? `<p class="muted">Группе не хватило: ${esc(missing.join(", "))}.</p>` : ""}
-            <div class="stats">
-              <div><b>${gotReq}/${required.length}</b><span>живой доклад</span></div>
-              <div><b>${Math.min(repGot, repTotal)}/${repTotal || 0}</b><span>утренние доклады</span></div>
-              <div><b>${Object.keys(state.words).length}</b><span>слов в досье</span></div>
-              ${susStat.map(([id, label]) => `<div><b>${state.sus[id] || 0}</b><span>${esc(label)}</span></div>`).join("")}
-            </div>
-            <div class="row">
-              ${kind !== "best" ? `<button class="btn primary" data-act="night">${sc.replay ? "Пройти это место ещё раз" : "Переиграть последнюю ночь"}</button>` : ""}
-              <button class="btn ${kind === "best" ? "primary" : "ghost"}" data-act="again">Сезон заново</button>
-              <button class="btn ghost" data-act="title">Главное меню</button>
-            </div>
-            ${kind !== "fail" ? `<p class="muted small">${esc(sc.done || "")}</p>` : ""}
-          </article>
-        </section>`;
-      $(".story-card").addEventListener("click", (ev) => {
-        const a = ev.target.closest("[data-act]");
-        if (!a) return;
-        if (a.dataset.act === "night") {
-          const back = (sc.replay && sc.replay(state)) || night;
-          if (back === "s2d1-switch") state.flags.toldRoom = false;
-          if (back === "s2d3-desk") state.flags.gaveKey = false;
-          const mark = state.marks && state.marks[back];
-          if (mark) Store.restore(mark);
-          state.step = this.flow().indexOf(back);
-          Store.save();
-          this.run();
-        } else if (a.dataset.act === "again") { Store.reset(); this.intro(0); }
-        else this.title();
-      });
-    });
   },
 
   fail(text) {
@@ -502,7 +250,7 @@ const Game = {
       <div class="menu-list">
         <button class="btn primary" data-m="resume">Продолжить</button>
         <button class="btn ghost" data-m="settings">Настройки и сложность</button>
-        <button class="btn ghost" data-m="retry">${REPLAY_NIGHT[this.flow()[state.step]] ? "Переиграть ночь" : "Переиграть сцену"}</button>
+        <button class="btn ghost" data-m="retry">Переиграть сцену</button>
         <button class="btn ghost" data-m="title">Главное меню</button>
       </div>
       <p class="muted small">Пробел — говорить. N — блокнот. Esc — пауза. Любое английское слово можно нажать.</p>`, "menu");
@@ -598,18 +346,6 @@ const Game = {
 };
 
 const ENGINES = {
-  brief: (sc) => Game.brief(sc),
-  ad: (sc) => Game.ad(sc),
-  item: (sc) => Game.item(sc),
-  talk: (sc, tok) => Talk.run(sc, tok),
-  listen: (sc, tok) => Listen.run(sc, tok),
-  shift: (sc, tok) => Shift.run(sc, tok),
-  board: (sc, tok) => Board.run(sc, tok),
-  hub: (sc, tok) => Desk.hub(sc, tok),
-  switch: (sc, tok) => Desk.switch(sc, tok),
-  witness: (sc, tok) => Desk.witness(sc, tok),
-  phone: (sc, tok) => Phone.run(sc, tok),
-  ending: (sc) => Game.ending(sc),
   chat: (sc, tok) => Chat.run(sc, tok),
   legend: (sc) => Kit.legend(sc),
   conv: (sc, tok) => Conv.run(sc, tok),
@@ -625,34 +361,13 @@ const ENGINES = {
   elevator: (sc, tok) => LiftCab.run(sc, tok),
   deskSearch: (sc, tok) => DeskSearch.run(sc, tok),
   caseboard: (sc, tok) => Caseboard.run(sc, tok),
-  order: (sc) => OrderCard.run(sc),
-  bagcheck: (sc, tok) => BagCheck.run(sc, tok),
   ride: (sc, tok) => Ride.run(sc, tok),
-  drop: (sc, tok) => Drop.run(sc, tok),
-  rate: (sc) => Rate.run(sc),
-  doc: (sc, tok) => Doc.run(sc, tok),
-  hear: (sc, tok) => Hear.run(sc, tok),
-  city: (sc, tok) => City.run(sc, tok),
-  sort: (sc, tok) => HaloPlay.sort(sc, tok),
-  ask: (sc, tok) => HaloPlay.ask(sc, tok),
-  soon: (sc) => HaloPlay.soon(sc),
   rubWake: (sc, tok) => RubiconPlay.wake(sc, tok),
   rubTablet: (sc, tok) => RubiconPlay.tablet(sc, tok),
   rubLift: (sc, tok) => RubiconPlay.lift(sc, tok),
   rubPocket: (sc, tok) => RubiconPlay.pocket(sc, tok),
   rubPolygraph: (sc, tok) => RubiconPlay.polygraph(sc, tok),
   rubNext: (sc) => RubiconPlay.next(sc)
-};
-
-const REPLAY_NIGHT = {
-  "d1-board": "d1-night",
-  "d1-report": "d1-night",
-  "d2-board": "d2-night",
-  "d2-report": "d2-night",
-  "s2d1-board": "s2d1-nina",
-  "s2d1-report": "s2d1-nina",
-  "s2d2-board": "s2d2-hub",
-  "s2d2-report": "s2d2-hub"
 };
 
 Game.boot();
@@ -669,7 +384,7 @@ if (skipBar) {
   });
 }
 
-// Enter нажимает главную кнопку экрана, когда она одна: «Дальше», «Принять заказ», «Начать».
+// Enter нажимает главную кнопку экрана, когда она одна: «Дальше», «Начать».
 window.addEventListener("keydown", (e) => {
   if (e.key !== "Enter" || e.repeat || !document.body.classList.contains("s3")) return;
   const a = document.activeElement;

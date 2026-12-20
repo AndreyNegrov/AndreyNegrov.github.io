@@ -1,0 +1,1431 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ПОЗЫВНОЙ: ИНЕЙ (v4) — TACTICAL UNDERCOVER SPLIT-CONSOLE (Port 4720)
+   Эстетика: Dispatch × Orwell × Sean Phillips Noir (0 эмодзи, живые гаджеты)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg-ink: #06090f;
+  --panel-dark: #0c121b;
+  --panel-mid: #111a27;
+  --panel-card: #162131;
+  --border-ink: #030508;
+  --line-subtle: rgba(235, 240, 248, 0.13);
+  --line-strong: rgba(235, 240, 248, 0.26);
+
+  --paper: #f4f0e6;
+  --text-soft: #c5cedb;
+  --muted: #7f8ea3;
+
+  --amber: #f3a83b;
+  --amber-dim: rgba(243, 168, 59, 0.16);
+  --cyan: #38bdf8;
+  --cyan-dim: rgba(56, 189, 248, 0.15);
+  --jade: #34d399;
+  --jade-dim: rgba(52, 211, 153, 0.16);
+  --red: #ef4444;
+  --red-dim: rgba(239, 68, 68, 0.18);
+  --uv: #a855f7;
+
+  --hard-shadow: 5px 5px 0 rgba(3, 5, 8, 0.92);
+  --font-ui: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-ink);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button, input {
+  font-family: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+/* ───────── КЛИКАБЕЛЬНЫЙ АНГЛИЙСКИЙ ТЕКСТ ───────── */
+.ew {
+  cursor: pointer;
+  border-bottom: 1px dashed rgba(244, 240, 230, 0.34);
+  transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  border-radius: 2px;
+}
+.ew:hover {
+  color: var(--amber);
+  border-bottom-color: var(--amber);
+  background: rgba(243, 168, 59, 0.12);
+}
+
+#word-pop {
+  position: fixed;
+  z-index: 900;
+  min-width: 180px;
+  max-width: 270px;
+  padding: 10px 13px;
+  background: var(--paper);
+  color: #0b1017;
+  border: 2px solid var(--border-ink);
+  box-shadow: 5px 5px 0 var(--amber);
+}
+#word-pop[hidden] { display: none !important; }
+#word-pop .wp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 900;
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+#word-pop .wp-say {
+  padding: 2px 7px;
+  background: #0b1017;
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+#word-pop .wp-ru {
+  font-size: 12.5px;
+  color: #273242;
+  font-weight: 600;
+}
+
+/* ───────── ТАКТИЛЬНЫЕ КНОПКИ ───────── */
+.t-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 15px;
+  background: var(--panel-card);
+  color: var(--paper);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: 3px 3px 0 var(--border-ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.t-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  border-color: var(--amber);
+  color: #fff;
+}
+.t-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+}
+.t-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.t-btn.amber {
+  background: var(--amber);
+  color: #100b02;
+  border-color: var(--border-ink);
+}
+.t-btn.amber:hover:not(:disabled) {
+  background: #ffc058;
+  color: #090601;
+}
+.t-btn.cyan {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: var(--cyan);
+  color: #dff5ff;
+}
+.t-btn.jade {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: var(--jade);
+  color: #d9fff0;
+}
+.t-btn.red {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: var(--red);
+  color: #ffe0e0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   1. ГЛАВНОЕ МЕНЮ — ИНТЕРАКТИВНЫЙ СТОЛ ВЕЩДОКОВ С ШОССЕ 9
+   ═══════════════════════════════════════════════════════════════════════════ */
+.menu-screen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(340px, 460px) 1fr;
+  gap: 32px;
+  padding: clamp(22px, 4vw, 48px);
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  overflow-y: auto;
+}
+.menu-screen::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(900px 560px at 72% 48%, rgba(12, 18, 27, 0.42) 0%, rgba(6, 9, 15, 0.88) 75%),
+    linear-gradient(90deg, rgba(6, 9, 15, 0.94) 0%, rgba(6, 9, 15, 0.72) 48%, rgba(6, 9, 15, 0.58) 100%);
+  pointer-events: none;
+}
+
+.menu-left, .menu-right {
+  position: relative;
+  z-index: 2;
+}
+
+.menu-left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.issue-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  padding: 5px 12px;
+  background: var(--amber);
+  color: #100b02;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--border-ink);
+}
+
+.menu-title {
+  margin: 0;
+  font-size: clamp(46px, 6vw, 76px);
+  font-weight: 950;
+  line-height: 0.94;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--paper);
+  text-shadow: 5px 5px 0 var(--border-ink);
+}
+.menu-sub {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text-soft);
+  max-width: 430px;
+}
+
+.menu-poly-box {
+  padding: 12px 14px;
+  background: rgba(12, 18, 27, 0.90);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: var(--hard-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.mp-head b { color: var(--jade); }
+#menu-ekg-canvas {
+  width: 100%;
+  height: 44px;
+  display: block;
+  background: #060a10;
+  border: 1px solid rgba(52, 211, 153, 0.22);
+}
+
+.menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+.menu-play-btn {
+  padding: 15px 22px;
+  font-size: 15px;
+  justify-content: space-between;
+}
+.menu-sec-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Правая зона меню: интерактивное 3D-удостоверение Огайо + полицейский радиоперехват */
+.menu-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.id-card-scene {
+  width: min(460px, 100%);
+  height: 266px;
+  perspective: 1200px;
+  cursor: pointer;
+}
+.id-card-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.id-card-3d.flipped {
+  transform: rotateY(180deg);
+}
+
+.id-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  border: 2px solid var(--border-ink);
+  box-shadow: 10px 12px 0 rgba(3, 5, 8, 0.88);
+  overflow: hidden;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.id-front {
+  background:
+    linear-gradient(135deg, #e9e4d6 0%, #d5dfd9 52%, #c5d4df 100%);
+  color: #101822;
+}
+.idf-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid #18344e;
+  padding-bottom: 6px;
+}
+.idf-state {
+  font-weight: 950;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  color: #132c44;
+}
+.idf-type {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #8b2626;
+  letter-spacing: 0.1em;
+}
+.idf-body {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 16px;
+  align-items: center;
+  margin: 8px 0;
+}
+.idf-photo {
+  width: 112px;
+  height: 126px;
+  border: 2px solid #101822;
+  overflow: hidden;
+  background: #233040;
+}
+.idf-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.idf-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 12px;
+  font-size: 12px;
+}
+.idf-fields .full { grid-column: 1 / -1; }
+.idf-fields small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #4a5b6d;
+  text-transform: uppercase;
+}
+.idf-fields b {
+  font-size: 14px;
+  font-weight: 900;
+  color: #0b131d;
+}
+.idf-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #2f4358;
+  border-top: 1px solid rgba(16, 24, 34, 0.2);
+  padding-top: 6px;
+}
+
+/* Оборот карточки под УФ-лампой */
+.id-back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(360px 200px at 55% 45%, rgba(168, 85, 247, 0.26), transparent 75%),
+    linear-gradient(145deg, #110b24 0%, #091322 100%);
+  border-color: var(--uv);
+  color: #eedbff;
+}
+.idb-uv-tag {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #d8b4fe;
+  letter-spacing: 0.12em;
+  border-bottom: 1px solid rgba(168, 85, 247, 0.4);
+  padding-bottom: 6px;
+}
+.idb-secret {
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 0;
+}
+.idb-secret h3 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: #38bdf8;
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+}
+.idb-secret p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #e9d5ff;
+}
+.idb-foot {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--amber);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Радиоперехват патруля Шоссе 9 на столе меню */
+.scanner-card {
+  width: min(460px, 100%);
+  padding: 14px 16px;
+  background: rgba(12, 18, 27, 0.93);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: var(--hard-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.sc-freq {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--amber);
+  letter-spacing: 0.08em;
+}
+.sc-transcript {
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--text-soft);
+  padding: 8px 10px;
+  background: rgba(6, 9, 15, 0.72);
+  border-left: 3px solid var(--amber);
+}
+.sc-ru {
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   2. ИГРОВАЯ СПЛИТ-КОНСОЛЬ (БЕЗ «КОМНАТЫ СО ЗНАЧКАМИ»!)
+   ═══════════════════════════════════════════════════════════════════════════ */
+#top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  z-index: 40;
+  background: #080d14;
+  border-bottom: 2px solid var(--border-ink);
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+#top-bar[hidden] { display: none !important; }
+
+.tb-left, .tb-center, .tb-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ekg-widget {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px;
+  background: #05080d;
+  border: 1px solid var(--line-strong);
+}
+#hud-ekg-canvas {
+  width: 116px;
+  height: 30px;
+  display: block;
+}
+.ekg-num {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--jade);
+  min-width: 68px;
+}
+.ekg-num.elevated { color: var(--amber); }
+.ekg-num.spike {
+  color: var(--red);
+  animation: pulse-blink 0.55s ease-in-out infinite alternate;
+}
+@keyframes pulse-blink {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+.cover-meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.cm-bar {
+  width: 96px;
+  height: 10px;
+  background: #05080d;
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+}
+.cm-fill {
+  height: 100%;
+  background: var(--cyan);
+  transition: width 0.28s ease, background 0.28s ease;
+}
+.cm-fill.low { background: var(--red); }
+.cm-fill.mid { background: var(--amber); }
+
+.tb-clue-pill {
+  padding: 4px 10px;
+  background: var(--amber-dim);
+  border: 1px solid rgba(243, 168, 59, 0.45);
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Основная сетка: слева живая сцена + пульт блефа, справа — твой столик с 3 гаджетами */
+.console-grid {
+  position: fixed;
+  top: 54px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 54fr 46fr;
+  background: var(--bg-ink);
+}
+
+/* ───────── ЛЕВАЯ КОЛОНКА: ОКНО КАДРА И ДИАЛОГ / КОНСТРУКТОР БЛЕФА ───────── */
+.scene-pane {
+  display: flex;
+  flex-direction: column;
+  border-right: 2px solid var(--border-ink);
+  height: calc(100vh - 54px);
+  overflow: hidden;
+  background: #090e16;
+}
+
+.camera-frame {
+  position: relative;
+  flex: 1 1 46%;
+  min-height: 215px;
+  background-size: cover;
+  background-position: center top;
+  border-bottom: 2px solid var(--border-ink);
+  overflow: hidden;
+  transition: background-image 0.35s ease;
+}
+.camera-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 9, 15, 0.45) 0%, transparent 28%, transparent 66%, rgba(6, 9, 15, 0.86) 100%);
+  pointer-events: none;
+}
+
+.cam-badge {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  background: rgba(8, 13, 20, 0.90);
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--paper);
+}
+.cam-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--jade);
+}
+.cam-dot.red { background: var(--red); }
+
+.cam-action-overlay {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 4;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Полоса таймера во время 45-секундной ручной зачистки планшета */
+.heist-banner {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 4;
+  padding: 10px 14px;
+  background: rgba(8, 13, 20, 0.93);
+  border: 1.5px solid var(--amber);
+  box-shadow: var(--hard-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hb-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 900;
+}
+.hb-track {
+  height: 7px;
+  background: #04070b;
+  border: 1px solid var(--line-subtle);
+  overflow: hidden;
+}
+.hb-fill {
+  height: 100%;
+  background: var(--amber);
+  transition: width 0.25s linear;
+}
+.hb-fill.urgent { background: var(--red); }
+
+/* Нижняя консоль диалога и конструктора блефа */
+.dialogue-console {
+  flex: 1 1 54%;
+  padding: 14px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  background: var(--panel-dark);
+}
+
+.speech-card {
+  padding: 11px 14px;
+  background: var(--panel-mid);
+  border: 1.5px solid var(--line-strong);
+  border-left: 4px solid var(--cyan);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.speech-card.mind {
+  border-left-color: var(--amber);
+  background: rgba(243, 168, 59, 0.07);
+}
+.speech-card.trap {
+  border-left-color: var(--red);
+  background: rgba(239, 68, 68, 0.10);
+}
+.sp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.speech-card.mind .sp-head { color: var(--amber); }
+.speech-card.trap .sp-head { color: var(--red); }
+
+.sp-en {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--paper);
+}
+.sp-ru {
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: var(--muted);
+}
+
+/* Мини-механика выравнивания дыхания при скачке пульса 124 BPM */
+.breath-widget {
+  padding: 10px 13px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1.5px solid var(--red);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bw-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffd6d6;
+}
+.bw-track {
+  position: relative;
+  height: 18px;
+  background: #06090f;
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+}
+.bw-zone {
+  position: absolute;
+  left: 34%;
+  width: 32%;
+  top: 0;
+  bottom: 0;
+  background: rgba(52, 211, 153, 0.32);
+  border-left: 2px solid var(--jade);
+  border-right: 2px solid var(--jade);
+}
+.bw-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--paper);
+  box-shadow: 0 0 8px #fff;
+}
+
+/* КОНСТРУКТОР БЛЕФА (Слоты с ловушками) */
+.bluff-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.bc-kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--amber);
+  letter-spacing: 0.08em;
+}
+.bc-hint {
+  font-size: 12px;
+  color: var(--text-soft);
+  line-height: 1.38;
+}
+.bc-trap-alert {
+  padding: 8px 11px;
+  background: var(--red-dim);
+  border: 1px solid var(--red);
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffd7d7;
+}
+
+.bc-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.bc-slot-lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.bc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.bc-chip {
+  flex: 1 1 170px;
+  text-align: left;
+  padding: 7px 10px;
+  background: var(--panel-card);
+  border: 1.5px solid var(--line-strong);
+  transition: border-color 0.12s ease, background 0.12s ease, transform 0.08s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bc-chip:hover {
+  border-color: var(--cyan);
+  transform: translateY(-1px);
+}
+.bc-chip.picked {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: var(--cyan);
+  box-shadow: 2px 2px 0 var(--cyan);
+}
+.bc-chip.tripped {
+  background: rgba(239, 68, 68, 0.20);
+  border-color: var(--red);
+}
+.bc-chip b {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--paper);
+}
+.bc-chip small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.bc-preview-bar {
+  padding: 9px 12px;
+  background: #060a10;
+  border: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bc-assembled {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--amber);
+  min-height: 19px;
+}
+.bc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.ptt-btn.listening {
+  background: var(--red) !important;
+  color: #fff !important;
+  border-color: #fff !important;
+}
+
+.free-input-row {
+  display: flex;
+  gap: 8px;
+}
+.free-input-row input {
+  flex: 1;
+  padding: 9px 12px;
+  background: #05080d;
+  border: 1.5px solid var(--line-strong);
+  font-size: 13.5px;
+  outline: none;
+}
+.free-input-row input:focus { border-color: var(--cyan); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   3. ПРАВАЯ КОЛОНКА: ТВОЙ СТОЛИК У КРОВАТИ (MedOS + СМАРТФОН + ВЕЩИ)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.kit-pane {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 54px);
+  background: #0a1018;
+  overflow: hidden;
+}
+
+.kit-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #060a10;
+  border-bottom: 2px solid var(--border-ink);
+}
+.kit-tab {
+  position: relative;
+  padding: 12px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-right: 1px solid var(--line-subtle);
+  border-bottom: 3px solid transparent;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.kit-tab:hover {
+  color: var(--paper);
+  background: rgba(255, 255, 255, 0.03);
+}
+.kit-tab.active {
+  color: var(--amber);
+  background: var(--panel-dark);
+  border-bottom-color: var(--amber);
+}
+.kit-tab.ringing {
+  color: #fff;
+  background: rgba(52, 211, 153, 0.22);
+  animation: pulse-blink 0.45s infinite alternate;
+}
+.kit-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  margin-left: 5px;
+  vertical-align: middle;
+}
+.kit-dot.red { background: var(--red); }
+.kit-dot.green { background: var(--jade); }
+
+.kit-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px;
+}
+
+/* ───────── УСТРОЙСТВО 1: ПРИКРОВАТНЫЙ ТЕРМИНАЛ AURA MedOS ───────── */
+.medos-shell {
+  background: #0d1622;
+  border: 2px solid var(--line-strong);
+  box-shadow: var(--hard-shadow);
+  display: flex;
+  flex-direction: column;
+}
+.medos-top {
+  padding: 9px 13px;
+  background: #070d15;
+  border-bottom: 1px solid var(--line-strong);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.medos-session {
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(127, 142, 163, 0.16);
+  color: var(--text-soft);
+}
+.medos-session.admin {
+  background: var(--jade-dim);
+  border: 1px solid var(--jade);
+  color: var(--jade);
+}
+
+.medos-stealth-warn {
+  padding: 8px 12px;
+  background: rgba(243, 168, 59, 0.20);
+  border-bottom: 1.5px solid var(--amber);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #ffe2b0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.medos-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #0a111b;
+  border-bottom: 1px solid var(--line-strong);
+}
+.medos-subtab {
+  padding: 9px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.medos-subtab.active {
+  color: var(--cyan);
+  border-bottom-color: var(--cyan);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.medos-content {
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.med-id-header {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+.med-id-photo {
+  width: 74px;
+  height: 74px;
+  border: 1.5px solid var(--cyan);
+  overflow: hidden;
+}
+.med-id-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.med-row {
+  padding: 9px 11px;
+  background: rgba(6, 10, 16, 0.68);
+  border: 1px solid var(--line-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.med-row:hover {
+  border-color: var(--cyan);
+  background: rgba(56, 189, 248, 0.08);
+}
+.med-row small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.med-row b {
+  font-size: 13.5px;
+  color: var(--paper);
+}
+.pin-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 7px;
+  background: var(--cyan-dim);
+  color: var(--cyan);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pin-tag.done {
+  background: var(--jade-dim);
+  color: var(--jade);
+}
+
+/* Ночная звуковая дорожка 03:14 */
+.wave-box {
+  padding: 10px;
+  background: #050910;
+  border: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wave-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 54px;
+  padding: 4px 2px;
+}
+.w-bar {
+  flex: 1;
+  background: rgba(56, 189, 248, 0.34);
+  min-height: 5px;
+  transition: background 0.15s ease;
+}
+.w-bar.spike {
+  background: var(--red);
+}
+.wave-markers {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ───────── УСТРОЙСТВО 2: СМАРТФОН АЛЕКСА ───────── */
+.phone-bezel {
+  position: relative;
+  max-width: 380px;
+  margin: 0 auto;
+  background: #070b11;
+  border: 3px solid #1e293b;
+  border-radius: 22px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 465px;
+}
+/* Трещина в правом верхнем углу экрана после удара об отбойник */
+.phone-crack {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 110px;
+  height: 110px;
+  pointer-events: none;
+  opacity: 0.34;
+  z-index: 10;
+}
+.phone-statusbar {
+  padding: 8px 16px;
+  background: #04070b;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-soft);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.phone-lockscreen {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  background: radial-gradient(280px 220px at 50% 20%, rgba(56, 189, 248, 0.16), #070b11 78%);
+}
+.pl-clock {
+  text-align: center;
+}
+.pl-clock b {
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+.pl-clock small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.pl-notifs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pl-notif {
+  padding: 7px 10px;
+  background: rgba(22, 33, 49, 0.86);
+  border-left: 3px solid var(--amber);
+  font-size: 11.5px;
+}
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 4px 0;
+}
+.pin-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--cyan);
+}
+.pin-dot.filled { background: var(--cyan); }
+.pin-dot.err { border-color: var(--red); background: var(--red); }
+
+.pin-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 230px;
+  margin: 0 auto;
+  width: 100%;
+}
+.pin-key {
+  height: 42px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 800;
+}
+.pin-key:hover {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: var(--cyan);
+}
+
+.phone-apps-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #0b121c;
+  border-bottom: 1px solid var(--line-subtle);
+}
+.ph-tab {
+  padding: 9px 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.ph-tab.active {
+  color: var(--amber);
+  border-bottom-color: var(--amber);
+}
+
+.phone-screen-body {
+  flex: 1;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  overflow-y: auto;
+}
+.chat-item {
+  padding: 9px 11px;
+  background: var(--panel-mid);
+  border: 1px solid var(--line-subtle);
+  cursor: pointer;
+}
+.chat-item:hover { border-color: var(--amber); }
+.chat-bubble {
+  padding: 9px 11px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.44;
+  background: #142030;
+  border: 1px solid var(--line-subtle);
+}
+.chat-bubble.me {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.35);
+  margin-left: 18px;
+}
+
+.photo-card {
+  background: var(--panel-mid);
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+}
+.photo-card img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  display: block;
+}
+.photo-meta {
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* ───────── УСТРОЙСТВО 3: ВЕЩИ ИЗ КУРТКИ И ДОСКА ЛЕГЕНДЫ ───────── */
+.tray-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.evidence-card {
+  padding: 11px 13px;
+  background: var(--panel-mid);
+  border: 1.5px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.evidence-card.disposed {
+  opacity: 0.58;
+  border-style: dashed;
+}
+.ev-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.ev-top b { font-size: 13.5px; }
+.ev-desc {
+  font-size: 12px;
+  color: var(--text-soft);
+  line-height: 1.42;
+}
+
+.cover-board-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.cb-slot {
+  padding: 9px 10px;
+  background: #080d14;
+  border: 1px solid var(--line-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.cb-slot.known {
+  border-color: rgba(52, 211, 153, 0.48);
+  background: rgba(52, 211, 153, 0.06);
+}
+.cb-slot small {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.cb-slot b {
+  font-size: 12.5px;
+  color: var(--paper);
+}
+
+/* ───────── МОДАЛЬНЫЕ ОКНА И ФИНАЛЬНОЕ ДОСЬЕ ───────── */
+#modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  background: rgba(4, 7, 12, 0.84);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+#modal-backdrop[hidden] { display: none !important; }
+
+.modal-box {
+  width: min(580px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--panel-dark);
+  border: 2px solid var(--line-strong);
+  box-shadow: 8px 8px 0 var(--border-ink);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.debrief-screen {
+  position: fixed;
+  top: 54px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+  padding: 28px 20px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(800px 460px at 50% 25%, #131f30 0%, #06090f 80%);
+}
+.debrief-card {
+  width: min(760px, 100%);
+  background: var(--panel-dark);
+  border: 2px solid var(--line-strong);
+  box-shadow: 8px 8px 0 var(--border-ink);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.db-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+.db-stat {
+  padding: 11px 13px;
+  background: var(--panel-mid);
+  border: 1px solid var(--line-subtle);
+}
+.db-stat small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.db-stat b {
+  font-size: 17px;
+  color: var(--amber);
+}
+
+@media (max-width: 980px) {
+  .menu-screen {
+    grid-template-columns: 1fr;
+  }
+  .console-grid {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .scene-pane, .kit-pane {
+    height: auto;
+    min-height: 440px;
+  }
+}

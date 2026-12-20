@@ -287,9 +287,149 @@ const Echo = {
   }
 };
 
+// ───────── навигатор: слушай и выбирай поворот (тренировка) ─────────
+const Ride = {
+  svg(kind) {
+    const road = (d) => `<path d="${d}" class="rd-road"/><path d="${d}" class="rd-dash"/>`;
+    const block = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" class="rd-block"/>`;
+    let s = `<rect width="600" height="600" class="rd-ground"/>`;
+    if (kind === "cross") {
+      s += block(20, 20, 220, 220) + block(360, 20, 220, 220) + block(20, 360, 220, 220) + block(360, 360, 220, 220);
+      s += road("M300 600 V0") + road("M0 300 H600");
+    } else if (kind === "l2" || kind === "r2") {
+      const L = kind === "l2";
+      const x0 = L ? 0 : 300, x1 = L ? 300 : 600, bx = L ? 20 : 360, ox = L ? 360 : 20;
+      s += block(bx, 20, 220, 120) + block(bx, 240, 220, 100) + block(bx, 440, 220, 140) + block(ox, 20, 220, 560);
+      s += road("M300 600 V0") + road(`M${x0} 390 H${x1}`) + road(`M${x0} 190 H${x1}`);
+    } else if (kind === "round") {
+      s += block(20, 20, 190, 190) + block(390, 20, 190, 190) + block(20, 390, 190, 190) + block(390, 390, 190, 190);
+      s += road("M300 600 V400") + road("M0 300 H200") + road("M300 200 V0") + road("M400 300 H600");
+      s += `<circle cx="300" cy="300" r="100" class="rd-ring"/><circle cx="300" cy="300" r="44" class="rd-island"/>`;
+    } else {
+      s += road("M300 600 V0");
+      s += `<rect x="60" y="150" width="170" height="300" rx="12" class="rd-house"/><rect x="370" y="150" width="170" height="300" rx="12" class="rd-house"/>`;
+      s += `<rect x="212" y="270" width="18" height="60" class="rd-door"/><rect x="370" y="270" width="18" height="60" class="rd-door"/>`;
+    }
+    s += `<circle cx="300" cy="540" r="26" class="rd-me-pulse"/><circle cx="300" cy="540" r="17" class="rd-me"/><path d="M300 529 l-8 18 l8 -4.5 l8 4.5 z" class="rd-me-arrow"/>`;
+    return `<svg class="rd-svg" viewBox="0 0 600 600" aria-hidden="true">${s}</svg>`;
+  },
+  opts(kind) {
+    if (kind === "cross") return [["left", "←", 18, 50], ["straight", "↑", 50, 16], ["right", "→", 82, 50]];
+    if (kind === "l2") return [["first", "1-й ←", 20, 65], ["second", "2-й ←", 20, 31.5], ["straight", "↑", 50, 10]];
+    if (kind === "r2") return [["first", "1-й →", 80, 65], ["second", "2-й →", 80, 31.5], ["straight", "↑", 50, 10]];
+    if (kind === "round") return [["e1", "1", 14, 50], ["e2", "2", 50, 12], ["e3", "3", 86, 50]];
+    return [["left", "← здесь", 24, 50], ["right", "здесь →", 76, 50]];
+  },
+  KEYS: {
+    cross: { ArrowLeft: "left", ArrowUp: "straight", ArrowRight: "right" },
+    l2: { 1: "first", 2: "second", ArrowUp: "straight" }, r2: { 1: "first", 2: "second", ArrowUp: "straight" },
+    round: { 1: "e1", 2: "e2", 3: "e3" }, dest: { ArrowLeft: "left", ArrowRight: "right" }
+  },
+  async run(sc, tok) {
+    const lv = level();
+    const who = sc.who || "kit";
+    const steps = sc.steps;
+    $("#scene").innerHTML = `
+      <section class="a-game rd">
+        <div class="rd-map"><div class="rd-frame"><div class="rd-view"></div><div class="rd-btns"></div><div class="rd-flag" hidden></div></div></div>
+        <aside class="a-card rd-side">
+          <header class="a-top"><span class="a-kicker">${esc(sc.nav || "Навигатор")} · <b class="rd-n">1</b> из ${steps.length}</span><span class="a-kicker dim">${esc((PEOPLE[who] || PEOPLE.guest).name)}</span></header>
+          <div class="rd-say"><p class="english"></p><button class="btn ghost small" data-act="again">${ICON.play} Ещё раз</button></div>
+          <div class="a-timer"><i></i></div>
+          <div class="rd-dots">${steps.map(() => "<i></i>").join("")}</div>
+          <p class="muted small rd-tip">Нажми на стрелку на схеме. Клавиши: стрелки или 1–3.</p>
+        </aside>
+      </section>`;
+    const root = $(".rd"), btns = $(".rd-btns", root), say = $(".rd-say p", root);
+    if (sc.training || !state.flags.rideIntro) {
+      await Arcade.intro({ kicker: sc.nav || "Навигатор", title: sc.title || "Маршрут", intro: sc.intro || "Голос говорит, куда повернуть. Слушай и выбирай стрелку, пока едешь к перекрёстку." },
+        { ico: "route", keys: ["left — налево · right — направо", "straight on — прямо · second left — второй налево", "roundabout — круг · exit — съезд"], btn: sc.go || "Поехали" });
+      if (tok.dead) return null;
+      if (!sc.training) { state.flags.rideIntro = true; Store.save(); }
+    } else await sleep(500);
+    let miss = 0;
+    for (let i = 0; i < steps.length; i++) {
+      const ok = await this.step(sc, tok, root, steps[i], i, who, lv);
+      if (tok.dead) return null;
+      if (!ok) miss += 1;
+      $$(".rd-dots i", root)[i].className = ok ? "ok" : "bad";
+    }
+    if (!miss && steps.length >= 4) Juice.badge("nav");
+    btns.innerHTML = "";
+    say.innerHTML = enHTML("You have arrived.");
+    Sound.sfx("ding");
+    await raceDead(tok, Promise.race([Voice.sayAsync("You have arrived.", { who }), sleep(2500)]));
+    await sleep(500);
+    if (tok.dead) return null;
+    if (sc.training) {
+      const good = steps.length - miss;
+      const act = await Arcade.result(sc, { score: good, max: steps.length, xp: good * 6, line: miss ? `Перестроений маршрута: ${miss}` : "Ни одного перестроения",
+        notes: steps.map((x) => `<b class="english">${esc(x.say)}</b>`) });
+      return act === "again" ? { again: true } : null;
+    }
+    return null;
+  },
+  step(sc, tok, root, st, idx, who, lv) {
+    return new Promise((resolve) => {
+      const view = $(".rd-view", root), btns = $(".rd-btns", root), say = $(".rd-say p", root), flag = $(".rd-flag", root);
+      $(".rd-n", root).textContent = String(idx + 1);
+      view.innerHTML = this.svg(st.kind);
+      view.classList.remove("in"); void view.offsetWidth; view.classList.add("in");
+      flag.hidden = true;
+      const list = this.opts(st.kind);
+      const names = st.names || {};
+      btns.innerHTML = list.map(([id, label, x, y]) => `<button class="rd-opt" data-id="${id}" style="left:${x}%;top:${y}%"><b>${esc(label)}</b>${names[id] ? `<span>${esc(names[id])}</span>` : ""}</button>`).join("");
+      const showText = (on) => { say.innerHTML = on ? enHTML(st.say) : '<span class="veil">• • •</span>'; };
+      showText(lv.subs === "live");
+      let done = false, timer = null;
+      const keys = this.KEYS[st.kind] || {};
+      const cleanup = () => { window.removeEventListener("keydown", onKey); if (timer) timer.stop(); root.onclick = null; };
+      const pick = async (id) => {
+        if (done || tok.dead) return;
+        done = true;
+        cleanup();
+        Voice.stop();
+        showText(true);
+        const ok = id === st.right;
+        $$(".rd-opt", btns).forEach((b) => { b.disabled = true; b.classList.add(b.dataset.id === st.right ? "right" : b.dataset.id === id ? "wrong" : "dim"); });
+        if (ok) {
+          Juice.hit($(`.rd-opt[data-id="${id}"]`, btns), { first: true, base: 4 });
+          await sleep(650);
+        } else {
+          Juice.miss();
+          Sound.sfx("wrong");
+          flag.hidden = false;
+          flag.textContent = id == null ? "Проехал(а) поворот. Rerouting…" : "Не туда. Rerouting…";
+          await raceDead(tok, Promise.race([Voice.sayAsync("Rerouting.", { who }), sleep(1600)]));
+          await sleep(900);
+        }
+        resolve(ok);
+      };
+      const onKey = (e) => {
+        if (Game.paused || !$("#modal").hidden) return;
+        if (keys[e.key]) { e.preventDefault(); pick(keys[e.key]); }
+      };
+      window.addEventListener("keydown", onKey);
+      root.onclick = (e) => {
+        if (e.target.closest('[data-act="again"]')) return Voice.say(st.say, { who, rate: 0.8 });
+        const b = e.target.closest(".rd-opt");
+        if (b) pick(b.dataset.id);
+      };
+      Game.onLeave(() => { done = true; cleanup(); });
+      Voice.sayAsync(st.say, { who }).then(() => {
+        if (done || tok.dead) return;
+        timer = Arcade.timer($(".a-timer i", root), (sc.secs || 9) * (lv.subs === "live" ? 1.3 : lv.subs === "none" ? 0.85 : 1), () => pick(null));
+      });
+    });
+  }
+};
+
 // ───────── материал для тренировок ─────────
 const TRAIN = {
-  who: ["rita", "cole", "dana", "vale", "kit"],
+  speakers() {
+    const list = Object.keys(PEOPLE).filter((k) => !["you", "guest", "kit", "sova"].includes(k) && PEOPLE[k] && PEOPLE[k].lang !== "ru" && !PEOPLE[k].thought);
+    return list.length ? list : ["guest"];
+  },
   decode: [
     ["Здравствуйте, доставка для Сэма.", "Hi, I have a delivery for Sam.", ["am", "to"]],
     ["Какая у вас квартира?", "Which flat is it, please?", ["are", "what"]],
@@ -388,10 +528,10 @@ const TRAIN = {
 Object.assign(Arcade, {
   GAMES: {
     ride: { ico: "route", name: "Навигатор", skill: "повороты на слух", engine: () => Ride, make: () => ({ title: "Навигатор", intro: "Шесть указаний подряд. Слушай и выбирай поворот.", steps: TRAIN.ride(), secs: 8 }) },
-    crack: { ico: "wave", name: "Цифры на слух", skill: "время, коды, номера квартир", engine: () => Crack, make: () => ({ title: "Цифры на слух", label: "Запись", intro: "Шесть записей: время, коды, номера, имена по буквам. Набирай то, что слышишь.", who: shuffle(TRAIN.who)[0], items: TRAIN.crack() }) },
-    lift: { ico: "chat", name: "Быстрый ответ", skill: "короткий разговор у двери", engine: () => Lift, make: () => { const who = shuffle(["rita", "cole", "dana", "vale"])[0]; return { title: "Быстрый ответ", intro: "Восемь коротких реплик. Отвечай естественно и быстро.", who, secs: 6, items: shuffle(TRAIN.lift).slice(0, 8).map(([say, right, wrong]) => ({ say, right, wrong })) }; } },
-    decode: { ico: "cipher", name: "Собери фразу", skill: "порядок слов", engine: () => Decode, make: () => ({ title: "Собери фразу", intro: "Пять фраз курьера. Собери каждую из слов, пока не вышло время.", secs: 35, items: shuffle(TRAIN.decode).slice(0, 5).map(([ru, en, extra]) => ({ ru, en, extra })) }) },
-    echo: { ico: "ear", name: "Эхо", skill: "слух и произношение", engine: () => Echo, make: () => ({ title: "Эхо", intro: "Пять фраз без текста. Повтори каждую вслух или напиши.", items: shuffle(TRAIN.echo).slice(0, 5).map(([en, ru]) => ({ en, ru, who: shuffle(TRAIN.who)[0] })) }) }
+    crack: { ico: "wave", name: "Цифры на слух", skill: "время, коды, номера квартир", engine: () => Crack, make: () => ({ title: "Цифры на слух", label: "Запись", intro: "Шесть записей: время, коды, номера, имена по буквам. Набирай то, что слышишь.", who: shuffle(TRAIN.speakers())[0], items: TRAIN.crack() }) },
+    lift: { ico: "chat", name: "Быстрый ответ", skill: "короткий разговор у двери", engine: () => Lift, make: () => { const who = shuffle(TRAIN.speakers())[0]; return { title: "Быстрый ответ", intro: "Восемь коротких реплик. Отвечай естественно и быстро.", who, secs: 6, items: shuffle(TRAIN.lift).slice(0, 8).map(([say, right, wrong]) => ({ say, right, wrong })) }; } },
+    decode: { ico: "cipher", name: "Собери фразу", skill: "порядок слов", engine: () => Decode, make: () => ({ title: "Собери фразу", intro: "Пять фраз. Собери каждую из слов, пока не вышло время.", secs: 35, items: shuffle(TRAIN.decode).slice(0, 5).map(([ru, en, extra]) => ({ ru, en, extra })) }) },
+    echo: { ico: "ear", name: "Эхо", skill: "слух и произношение", engine: () => Echo, make: () => ({ title: "Эхо", intro: "Пять фраз без текста. Повтори каждую вслух или напиши.", items: shuffle(TRAIN.echo).slice(0, 5).map(([en, ru]) => ({ en, ru, who: shuffle(TRAIN.speakers())[0] })) }) }
   },
 
   shell(cls, html) {
@@ -401,7 +541,7 @@ Object.assign(Arcade, {
     Theme.set("night");   // тренировки и личное дело — в обычном виде, даже если титул был мультяшный
     document.body.classList.add("s3");
     document.body.dataset.m = "";
-    UI.setBg("art/lobby.jpg", "dim");
+    UI.setBg("art/rubicon/bg-title.jpg", "dim");
     $("#scene").innerHTML = `<section class="a-page ${cls}">${html}</section>`;
     Game.titleMusic();
   },

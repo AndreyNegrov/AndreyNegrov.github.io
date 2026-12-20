@@ -16,7 +16,7 @@ try {
   $alive = $false
   try {
     $probe = Invoke-WebRequest -Uri ($url + "index.html") -UseBasicParsing -TimeoutSec 3
-    $alive = $probe.Content -match "js/relay.js"
+    $alive = $probe.Content -match "js/rubicon.js"
   } catch { }
   if ($alive) {
     Write-Host "  Игра уже запущена: $url"

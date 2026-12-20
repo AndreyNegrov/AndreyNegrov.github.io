@@ -40,53 +40,18 @@ svg .fill { fill: currentColor; stroke: none; }
   transform: translate(-50%, -50%);
 }
 .bg-box img { width: 100%; height: 100%; display: block; transition: filter 1.5s ease; }
+.bg-box.bg-missing {
+  background:
+    radial-gradient(900px 480px at 28% 42%, rgba(90, 120, 190, 0.45), transparent 70%),
+    linear-gradient(180deg, #1a2748 0%, #12182c 55%, #0e1424 100%);
+}
+.o-bust .o-photo, .o-face-slot .o-photo, .o-tile .o-photo, .o-call-ava .o-photo {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block;
+}
 .look-dusk img, img.look-dusk { filter: brightness(0.72) saturate(0.85); }
 .look-night img, img.look-night { filter: brightness(0.36) saturate(0.7) contrast(1.15) hue-rotate(-12deg); }
-.look-night img.flat-dark { filter: none; }
 .look-scope img, img.look-scope { filter: brightness(0.95) contrast(1.12) saturate(0.85); }
 .fx { position: absolute; inset: 0; pointer-events: none; }
-
-.fx-door { position: absolute; left: 15.6%; top: 25%; width: 11%; height: 55%; }
-.fx-door i {
-  position: absolute; left: 50%; top: 45%; width: 60%; aspect-ratio: 1; border-radius: 50%;
-  border: 2px solid rgba(159, 214, 255, 0.55); transform: translate(-50%, -50%) scale(0.3); opacity: 0;
-}
-.fx-door.talk i { animation: ripple 1.8s ease-out infinite; }
-.fx-door.talk i:nth-child(2) { animation-delay: 0.6s; }
-.fx-door.talk i:nth-child(3) { animation-delay: 1.2s; }
-.fx-window { position: absolute; left: 57.9%; top: 11.5%; width: 35.2%; height: 60.8%; overflow: hidden; transition: box-shadow 0.4s; }
-.fx-window.open { box-shadow: none; }
-.flat-open {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; opacity: 0; transition: opacity 0.55s ease; pointer-events: none;
-}
-.flat-open.on { opacity: 1; }
-.fx-open-label {
-  position: absolute; right: 10px; top: 10px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
-  background: rgba(255, 181, 71, 0.85); color: #241400; padding: 3px 8px; border-radius: 6px; opacity: 0; transition: opacity 0.3s;
-}
-.fx-window.open .fx-open-label { opacity: 1; }
-.fx-sweep {
-  position: absolute; top: 0; bottom: 0; width: 45%; left: -50%;
-  background: linear-gradient(90deg, transparent, rgba(255, 244, 214, 0.35), transparent);
-  opacity: 0;
-}
-.fx-window.sweep .fx-sweep { animation: sweep 3s ease-in-out; }
-.fx-gate { position: absolute; left: 84%; top: 48.6%; width: 5%; height: 10%; border-radius: 4px; transition: all 0.8s; }
-.fx-gate.on { background: rgba(255, 220, 150, 0.16); box-shadow: 0 0 50px 22px rgba(255, 214, 140, 0.3); }
-.fx-lamps i {
-  display: none; position: absolute; width: 1.7%; height: 1.5%; transform: translate(-50%, -50%); border-radius: 30%;
-  background: radial-gradient(rgba(255, 228, 175, 0.85), rgba(255, 200, 120, 0.25) 55%, transparent 72%);
-  mix-blend-mode: screen;
-}
-.look-night .fx-lamps i { display: block; }
-.bg-box.unlit .fx-lamps i { display: none; }
-.flat-dark {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  opacity: 0; pointer-events: none; transition: opacity 1.6s ease;
-  clip-path: inset(11.5% 6.9% 27.7% 57.9%);
-}
-.bg-box.unlit .flat-dark { opacity: 1; }
 
 #vignette {
   position: fixed; inset: 0; pointer-events: none; z-index: 1;

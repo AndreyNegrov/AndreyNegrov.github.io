@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#04070d" />
+  <title>ИНЕЙ — Protocol Aurora</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2304070d'/%3E%3Cpath d='M32 12v40M15 22l34 20M49 22L15 42' stroke='%2338bdf8' stroke-width='3.5'/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="art/cine-menu.jpg" />
+  <link rel="preload" as="image" href="art/cine-room-pov.jpg" />
+  <link rel="stylesheet" href="css/prod.css?v=3" />
+  <style>
+    #v3-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      background: #04070d;
+      transition: opacity 0.5s ease;
+    }
+    #v3-loader.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .v3-ldr-box {
+      width: min(320px, 84vw);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .v3-ldr-title {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      color: #7c8ba1;
+      display: flex;
+      justify-content: space-between;
+    }
+    .v3-ldr-line {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .v3-ldr-fill {
+      height: 100%;
+      width: 10%;
+      background: #38bdf8;
+      transition: width 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+  <div id="v3-loader">
+    <div class="v3-ldr-box">
+      <div class="v3-ldr-title"><span>PROTOCOL AURORA</span><span id="ldr-pct">0%</span></div>
+      <div class="v3-ldr-line"><div class="v3-ldr-fill" id="ldr-fill"></div></div>
+    </div>
+  </div>
+
+  <div id="viewport">
+    <div class="bg-stage active" id="bg-a"></div>
+    <div class="bg-stage" id="bg-b"></div>
+    <div id="sun-overlay"></div>
+  </div>
+
+  <canvas id="ambient-canvas"></canvas>
+  <div id="pulse-vignette"></div>
+
+  <header id="top-hud" hidden></header>
+  <main id="stage"></main>
+
+  <div id="word-pop" hidden></div>
+  <div id="modal-backdrop" hidden></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <script src="js/data.js?v=3"></script>
+  <script src="js/sound.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+  <script>
+    (() => {
+      const assets = [
+        "art/cine-menu.jpg",
+        "art/cine-room-pov.jpg",
+        "art/cine-closeup-wrist.jpg",
+        "art/cine-closeup-jacket.jpg",
+        "art/cine-heist-pad.jpg",
+        "art/cine-claire-calm.jpg",
+        "art/cine-claire-warm.jpg",
+        "art/cine-claire-probe.jpg",
+        "art/cine-claire-alert.jpg",
+        "art/cine-vance.jpg"
+      ];
+      const ldr = document.getElementById("v3-loader");
+      const fill = document.getElementById("ldr-fill");
+      const pct = document.getElementById("ldr-pct");
+      let done = 0, closed = false;
+      const close = () => {
+        if (closed) return;
+        closed = true;
+        if (fill) fill.style.width = "100%";
+        if (pct) pct.textContent = "100%";
+        setTimeout(() => {
+          ldr.classList.add("hide");
+          setTimeout(() => ldr.remove(), 520);
+        }, 120);
+      };
+      assets.forEach((src) => {
+        const im = new Image();
+        im.onload = im.onerror = () => {
+          done += 1;
+          const p = Math.round((done / assets.length) * 100);
+          if (fill) fill.style.width = p + "%";
+          if (pct) pct.textContent = p + "%";
+          if (done >= assets.length) close();
+        };
+        im.src = src;
+      });
+      setTimeout(close, 3000);
+    })();
+  </script>
+</body>
+</html>

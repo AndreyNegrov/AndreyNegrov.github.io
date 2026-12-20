@@ -1,0 +1,70 @@
+﻿# Локальный HTTP-сервер версии «Позывной: Иней v3» (Graphic-Novel Spy Caper) на порту 4719.
+# Версии на портах 4717 (оригинал) и 4718 (фотореалистичная v2) остаются полностью нетронутыми.
+param([int]$Port = 4719, [switch]$NoOpen)
+
+$ErrorActionPreference = "Stop"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path.TrimEnd("\")
+$url = "http://localhost:$Port/"
+
+$listener = New-Object System.Net.HttpListener
+$listener.Prefixes.Add($url)
+try {
+  $listener.Start()
+} catch {
+  $alive = $false
+  try {
+    $probe = Invoke-WebRequest -Uri ($url + "index.html") -UseBasicParsing -TimeoutSec 3
+    $alive = $probe.Content -match "ISSUE #01"
+  } catch { }
+  if ($alive) {
+    Write-Host "  ИНЕЙ v3 уже запущен: $url"
+    if (-not $NoOpen) { Start-Process $url }
+    exit 0
+  }
+  Write-Host "  Не получилось занять порт $Port."
+  exit 1
+}
+
+Write-Host ""
+Write-Host "  ИНЕЙ v3 (Graphic-Novel Spy Caper) запущен: $url"
+Write-Host "  (Рядом продолжают работать 4717 и 4718)"
+Write-Host ""
+if (-not $NoOpen) { Start-Process $url }
+
+$mime = @{
+  ".html" = "text/html; charset=utf-8"; ".js" = "text/javascript; charset=utf-8"; ".css" = "text/css; charset=utf-8"
+  ".json" = "application/json; charset=utf-8"; ".svg" = "image/svg+xml"; ".jpg" = "image/jpeg"; ".jpeg" = "image/jpeg"
+  ".png" = "image/png"; ".webp" = "image/webp"; ".ico" = "image/x-icon"; ".mp3" = "audio/mpeg"; ".ogg" = "audio/ogg"; ".wav" = "audio/wav"; ".woff2" = "font/woff2"
+}
+
+try {
+  while ($listener.IsListening) {
+    $task = $listener.GetContextAsync()
+    while (-not $task.Wait(250)) { }
+    $ctx = $task.Result
+    $res = $ctx.Response
+    try {
+      $rel = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath).TrimStart("/")
+      if ($rel -eq "") { $rel = "index.html" }
+      $full = [IO.Path]::GetFullPath((Join-Path $root $rel))
+      $inside = $full.StartsWith($root + "\", [StringComparison]::OrdinalIgnoreCase)
+      $hidden = ($rel -split "[\\/]") | Where-Object { $_.StartsWith(".") }
+      if (-not $inside -or $hidden -or -not (Test-Path -LiteralPath $full -PathType Leaf)) {
+        $res.StatusCode = 404
+      } else {
+        $bytes = [IO.File]::ReadAllBytes($full)
+        $ext = [IO.Path]::GetExtension($full).ToLower()
+        if ($mime.ContainsKey($ext)) { $res.ContentType = $mime[$ext] } else { $res.ContentType = "application/octet-stream" }
+        $res.Headers["Cache-Control"] = "no-cache"
+        $res.ContentLength64 = $bytes.Length
+        if ($ctx.Request.HttpMethod -ne "HEAD") { $res.OutputStream.Write($bytes, 0, $bytes.Length) }
+      }
+    } catch {
+      try { $res.StatusCode = 500 } catch { }
+    } finally {
+      try { $res.Close() } catch { }
+    }
+  }
+} finally {
+  $listener.Stop()
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Большое Путешествие Мишки — ТВ</title>
+  <link rel="stylesheet" href="styles.css?v=24" />
+</head>
+<body>
+  <div id="tv-viewport">
+    <!-- Dynamic Magical World / Railway Background -->
+    <div class="meadow-bg" id="meadow-bg"></div>
+
+    <!-- Ambient Nature + Disco Laser Spotlights Canvas -->
+    <canvas id="ambient-canvas" width="1920" height="1080"></canvas>
+
+    <!-- Disco Mirror Ball -->
+    <div class="disco-ball-wrap hidden" id="disco-ball-wrap">
+      <div class="disco-cord"></div>
+      <div class="disco-ball"></div>
+    </div>
+
+    <!-- Living Animated Mishka Character Sprite on the Left Stage -->
+    <div class="mishka-stage" id="mishka-stage">
+      <div class="mishka-shadow" id="mishka-shadow"></div>
+      <div class="listen-ripples hidden" id="listen-ripples">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="mishka-body" id="mishka-body">
+        <img src="img/bear_viral/bear_wave.png?v=24" class="mishka-img" id="mishka-img" alt="" />
+      </div>
+    </div>
+
+    <!-- Victory Disco Orbiting Prizes -->
+    <div class="dance-orbit hidden" id="dance-orbit"></div>
+
+    <!-- Cross-Screen Flying Treats, Soup Ingredients & Toys Layer -->
+    <div class="flying-stage" id="flying-stage"></div>
+
+    <!-- Foreground Confetti, Flames, Snowflakes, Stink Clouds & Bubbles Canvas -->
+    <canvas id="fx-canvas" width="1920" height="1080"></canvas>
+
+    <!-- Right-Side Interactive Stage (Zero buttons, zero adult text!) -->
+    <main class="game-stage" id="game-stage">
+      <div class="arena" id="arena">
+
+        <!-- VIEW 0: Symmetrical 6-Card Main Menu on TV (М, С, Ш, Ж, 🎲 Микс, 🍕 Кухня!) -->
+        <div class="view active" id="view-main-menu">
+          <div class="worlds-menu-grid" id="main-menu-grid"></div>
+        </div>
+
+        <!-- VIEW 1: 4 Magic Chests or Detective Cards -->
+        <div class="view" id="view-hub">
+          <div class="chests-grid" id="chests-grid"></div>
+        </div>
+
+        <!-- VIEW 1B: "Лопни Мыльные Пузыри!" Interactive Bubble Arena -->
+        <div class="view" id="view-bubbles">
+          <div class="bubbles-arena" id="bubbles-arena"></div>
+        </div>
+
+        <!-- VIEW 1C: "🚂 ПАРОВОЗИК СЛОВ!" (2-Syllable First Words Builder & Secret Reader!) -->
+        <div class="view" id="view-train">
+          <div class="train-layout" id="train-layout">
+            <!-- Top Progress Stars + Passenger / Mystery Gift Cargo Card -->
+            <div class="train-header-bar">
+              <div class="station-stars" id="station-stars"></div>
+              <div class="train-cargo-card" id="train-cargo-card">
+                <div class="cargo-sunrays hidden" id="cargo-sunrays"></div>
+                <img src="img/word_mama.png" class="cargo-img" id="cargo-img" alt="" />
+                <div class="cargo-qmark hidden" id="cargo-qmark">?</div>
+              </div>
+            </div>
+
+            <!-- Active Railway Track: Steam Locomotive + 2 Magnetic Syllable Wagons -->
+            <div class="railway-stage" id="railway-stage">
+              <div class="train-consist" id="train-consist">
+                <div class="loco-wrap" id="loco-wrap">
+                  <div class="steam-puff p1"></div>
+                  <div class="steam-puff p2"></div>
+                  <img src="img/train_loco.png" class="loco-img" id="loco-img" alt="" />
+                </div>
+
+                <div class="coupler-hook" id="coupler-0"></div>
+
+                <div class="track-wagon empty" id="track-slot-0"></div>
+
+                <div class="coupler-hook mid-coupler" id="wagon-gap"></div>
+
+                <div class="track-wagon empty" id="track-slot-1"></div>
+              </div>
+
+              <div class="rail-track-bed" id="rail-track-bed">
+                <div class="rail-steel"></div>
+                <div class="rail-sleepers"></div>
+              </div>
+            </div>
+
+            <!-- Bottom Zone: 3 Choice Wagons in Depot (Build Mode) OR Voice Equalizer (Read Mode) -->
+            <div class="train-depot" id="train-depot"></div>
+
+            <div class="listen-wave-pill your-turn hidden" id="train-listen-pill">
+              <div class="wave-bars">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 2: Deliberate 3-Beat Syllable Fusion + Trembling Chest -->
+        <div class="view" id="view-round">
+          <div class="fusion-zone" id="fusion-zone">
+            <div class="run-track" id="run-track">
+              <div class="letter-tile blue" id="tile-cons">
+                <span id="tile-cons-txt">М</span>
+                <div class="sound-rings hidden" id="cons-rings">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="magic-bridge" id="magic-bridge">
+                <span class="bridge-stone"></span>
+                <span class="bridge-stone"></span>
+                <span class="bridge-stone"></span>
+                <span class="bridge-stone"></span>
+                <span class="bridge-stone"></span>
+              </div>
+              <div class="letter-tile red" id="tile-vow">
+                <span id="tile-vow-txt">А</span>
+              </div>
+            </div>
+
+            <div class="merged-row hidden" id="merged-row">
+              <div class="syllable-card" id="syllable-card">
+                <div class="syl-letters">
+                  <span class="syl-c" id="merged-c">М</span><span class="syl-v" id="merged-v">А</span>
+                </div>
+                <svg class="syl-arc" viewBox="0 0 320 62">
+                  <path id="arc-bg" d="M 28 14 Q 160 54 292 14" fill="none" stroke="rgba(255,145,0,0.22)" stroke-width="14" stroke-linecap="round" />
+                  <path id="arc-path" d="M 28 14 Q 160 54 292 14" fill="none" stroke="#FF9100" stroke-width="14" stroke-linecap="round" />
+                  <circle id="arc-halo" cx="28" cy="14" r="20" fill="rgba(255, 214, 40, 0.45)" />
+                  <circle id="arc-ball" cx="28" cy="14" r="13.5" fill="#FF3E5E" stroke="#FFF9C4" stroke-width="4.5" />
+                </svg>
+              </div>
+
+              <div class="active-chest-wrap" id="active-chest-wrap">
+                <div class="chest-aura hidden" id="chest-aura"></div>
+                <img src="img/item_chest.png" class="active-chest" id="active-chest" alt="" />
+              </div>
+            </div>
+          </div>
+
+          <div class="listen-wave-pill" id="listen-wave-pill">
+            <div class="wave-bars" id="wave-bars">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 3: Dramatic Chest Unlocking & Emerging Prize -->
+        <div class="view" id="view-prize">
+          <div class="prize-showcase">
+            <div class="syllable-card" id="prize-syl-card">
+              <div class="syl-letters">
+                <span class="syl-c" id="prize-c">М</span><span class="syl-v" id="prize-v">А</span>
+              </div>
+              <svg class="syl-arc" viewBox="0 0 320 62">
+                <path d="M 28 14 Q 160 54 292 14" fill="none" stroke="#FF9100" stroke-width="14" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div class="unlock-theater">
+              <div class="sunburst-rays" id="prize-rays"></div>
+              <img src="img/item_chest_open.png" class="open-chest-base" id="open-chest-base" alt="" />
+              <img src="img/item_malina.png" class="prize-sticker" id="prize-img" alt="" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- White-Gold Flash Overlay -->
+    <div class="magic-flash" id="magic-flash"></div>
+
+    <!-- One-time silent audio-unlock splash -->
+    <div class="start-overlay" id="start-overlay">
+      <div class="splash-chest-box">
+        <img src="img/item_chest.png" class="splash-chest" alt="" />
+        <div class="splash-play-ring">▶</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js?v=24"></script>
+</body>
+</html>

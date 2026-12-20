@@ -1,4 +1,17 @@
-// Ядро: утилиты, сохранение, настройки, сложность, блокнот, словарь, общие части интерфейса.
+// Ядро: утилиты, базовые таблицы сезонов, сохранение, настройки, сложность, блокнот, словарь, общие части интерфейса.
+
+const PEOPLE = {
+  guest: { name: "Guest", role: "собеседник", initial: "G", voice: { g: "f", pitch: 1, rate: 1, cloud: "shimmer" } },
+  sova: { name: "Сова", role: "куратор", lang: "ru", gender: "f", initial: "С",
+    voice: { g: "f", pitch: 1, rate: 1.05, prefer: ["Svetlana", "Dariya", "Irina", "ru-RU"], cloud: "sage", style: "Dry, tired female handler. Speaks Russian." } },
+  kit: { name: "Навигатор", role: "голос маршрута", gender: "f", initial: "N", orb: true,
+    voice: { g: "f", pitch: 1.08, rate: 1.02, prefer: ["Libby", "Maisie", "Sonia", "en-GB", "Aria"], cloud: "shimmer" } },
+  you: { name: "Вы", role: "Alex Frost", initial: "A", voice: { g: "m" } }
+};
+const GLOSSARY = {};
+const SCENES = {};
+const LEGEND = {}, LEGEND_GROUPS = [], PHRASES = [], EXPLAIN = {}, CLUES = {},
+  SUSPECTS = [], DOSSIER_FIELDS = [], MISSIONS = {}, CAST = {}, ORDERS = {}, PLANS = {}, FINALE = {}, FLOW3 = [];
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -71,13 +84,11 @@ const Settings = {
 const level = () => LEVELS[Settings.get().difficulty] || LEVELS.calm;
 
 const Store = {
-  key: "iney-v2",
-  // Сезоны на общем движке (js/packs.js) знают свой номер на титуле и ключ сохранения.
+  key: "iney-rubicon",
   pack(season) { return typeof Pack !== "undefined" ? Pack.bySeason(season) : null; },
-  keyFor(season) { const p = this.pack(season); return p ? p.meta.key : season === 2 ? "iney-s2d" : "iney-v2"; },
-  modern(key = this.key) { return typeof PACKS !== "undefined" && Object.values(PACKS).some((p) => p.meta.key === key); },
+  keyFor(season) { const p = this.pack(season); return p ? p.meta.key : "iney-rubicon"; },
   fresh() {
-    return { season: this.modern() ? 3 : this.key === "iney-s2d" ? 2 : 1, step: 0, started: false, flags: {}, sus: {}, met: {}, notes: [], words: {}, intel: {}, reports: {},
+    return { season: 3, step: 0, started: false, flags: {}, sus: {}, met: {}, notes: [], words: {}, intel: {}, reports: {},
       boards: {}, gadgets: {}, live: {}, liveTrap: {}, checkpoint: null, marks: {},
       legend: null, heat: 0, dossier: {}, clues: {}, phrases: {}, mstats: {}, missions: {}, shift: {}, ord: null };
   },
@@ -87,11 +98,10 @@ const Store = {
   },
   use(season) {
     this.key = this.keyFor(season);
-    // Сезоны с номером 3 и выше идут на одном движке: таблицы сезона подменяет Pack, внутри игры все они — «сезон 3».
     const p = this.pack(season);
-    if (typeof Pack !== "undefined") Pack.use(p ? p.meta.id : "relay");
+    if (typeof Pack !== "undefined") Pack.use(p ? p.meta.id : "rubicon");
     state = this.load();
-    state.season = season >= 3 ? 3 : season === 2 ? 2 : 1;
+    state.season = 3;
     if (p && p.migrate) p.migrate(state);
   },
   load() {
@@ -143,28 +153,8 @@ const Theme = {
 };
 function TOON() { return Theme.cur === "toon"; }
 
-// ───────── подозрение ─────────
-function susPeople() {
-  return state && state.season >= 2 ? [] : ["helen", "rita"];
-}
 function dayName(n) {
-  if (state && state.season === 3) return (typeof MISSIONS !== "undefined" && MISSIONS[n] && MISSIONS[n].title) || "";
-  const names = state && state.season === 2
-    ? { 1: "Пятница", 2: "Суббота", 3: "Воскресенье" }
-    : DAYS;
-  return names[n] || "";
-}
-function addSus(who, amount, reason) {
-  if (!who || !amount || !susPeople().includes(who)) return;
-  const k = amount > 0 ? level().sus : 1;
-  state.sus[who] = clamp(Math.round((state.sus[who] || 0) + amount * k), 0, 100);
-  state.met[who] = true;
-  Store.save();
-  UI.renderSus(who);
-  if (amount > 0) {
-    const male = PEOPLE[who] && PEOPLE[who].gender === "m";
-    UI.toast(`<b>${esc(PEOPLE[who].name)}</b> ${male ? "насторожился" : "насторожилась"}${reason ? ": " + esc(reason) : ""}`, "bad");
-  }
+  return (typeof MISSIONS !== "undefined" && MISSIONS[n] && MISSIONS[n].title) || "";
 }
 
 // ───────── блокнот ─────────
@@ -375,16 +365,6 @@ function avatar(who, cls = "") {
 }
 
 // ───────── интерфейс ─────────
-const FLAT_FX = `
-  <div class="fx-door"><i></i><i></i><i></i></div>
-  <div class="fx-window"><div class="fx-sweep"></div><div class="fx-open-label">окно открыто</div></div>
-  <div class="fx-gate"></div>
-  <div class="fx-lamps">
-    <i style="left:63.6%;top:44.4%"></i><i style="left:67.5%;top:44.6%"></i><i style="left:71.3%;top:44.6%"></i>
-    <i style="left:75.6%;top:44.6%"></i><i style="left:79.6%;top:44.4%"></i><i style="left:62.8%;top:51.8%"></i>
-    <i style="left:66.2%;top:52%"></i><i style="left:72.4%;top:52.4%"></i><i style="left:83.6%;top:51%"></i>
-  </div>`;
-
 const UI = {
   bgActive: "a",
   init() {
@@ -440,25 +420,18 @@ const UI = {
     });
   },
 
-  // src — картинка, "set:<сцена>" (декорация из Sets) или "svg:<сцена>" (мультяшный фон из Scenery).
   setBg(src, look = "day") {
-    const set = /^set:/.test(src) && typeof Sets !== "undefined";
-    const toon = /^svg:/.test(src) && typeof Scenery !== "undefined";
-    const drawn = set || toon;
-    const kind = set ? "bg-set" : toon ? "bg-svg" : /flat/.test(src) ? "bg-flat" : /hall/.test(src) ? "bg-hall" : /cafe/.test(src) ? "bg-cafe" : /dock/.test(src) ? "bg-dock" : "";
-    document.body.classList.toggle("bg-drawn", drawn);
+    document.body.classList.remove("bg-drawn");
     const cur = $(`#bg-${this.bgActive}`);
     const box = $(".bg-box", cur);
     if (box && box.dataset.src === src) {
-      box.className = "bg-box look-" + look + (kind ? " " + kind : "");
-      if (!drawn && !$("img", box)) box.classList.add("bg-missing");
+      box.className = "bg-box look-" + look;
+      if (!$("img", box)) box.classList.add("bg-missing");
       return;
     }
     const nextId = this.bgActive === "a" ? "b" : "a";
     const next = $(`#bg-${nextId}`);
-    next.innerHTML = drawn
-      ? `<div class="bg-box look-${look} ${kind}" data-src="${src}">${set ? Sets.html(src.slice(4)) : Scenery.html(src.slice(4))}<div class="fx"></div></div>`
-      : `<div class="bg-box look-${look}${kind ? " " + kind : ""}" data-src="${src}"><img src="${src}" alt=""><div class="fx">${src.endsWith("flat.jpg") ? FLAT_FX : ""}</div></div>`;
+    next.innerHTML = `<div class="bg-box look-${look}" data-src="${src}"><img src="${src}" alt=""><div class="fx"></div></div>`;
     const missing = $("img", next);
     if (missing) missing.addEventListener("error", () => {
       const box = missing.closest(".bg-box");
@@ -468,63 +441,14 @@ const UI = {
     requestAnimationFrame(() => { next.classList.add("on"); cur.classList.remove("on"); });
     this.bgActive = nextId;
   },
-  fx() { return $(`#bg-${this.bgActive} .fx`); },
-  fxOn(name, on = true, ms = 0) {
-    const box = this.fx();
-    if (!box) return;
-    const el = { door: ".fx-door", gate: ".fx-gate", sweep: ".fx-window", open: ".fx-window" }[name];
-    const node = el && $(el, box);
-    if (!node) return;
-    const cls = { door: "talk", gate: "on", sweep: "sweep", open: "open" }[name];
-    node.classList.toggle(cls, on);
-    if (name === "open") this.flatOpen(on);
-    if (ms) setTimeout(() => node.classList.remove(cls), ms);
-  },
-  warehouseDark(on) {
-    const box = $(`#bg-${this.bgActive} .bg-box`);
-    if (!box) return;
-    const base = $("img", box);
-    if (!base || !String(base.getAttribute("src")).endsWith("flat.jpg")) return;
-    let layer = $(".flat-dark", box);
-    if (!layer) {
-      layer = document.createElement("img");
-      layer.className = "flat-dark";
-      layer.alt = "";
-      layer.src = "art/flat-dark.jpg";
-      base.after(layer);
-    }
-    box.classList.toggle("unlit", !!on);
-  },
-  flatOpen(on) {
-    const box = $(`#bg-${this.bgActive} .bg-box`);
-    if (!box) return;
-    const base = $("img", box);
-    if (!base || !String(base.getAttribute("src")).endsWith("flat.jpg")) return;
-    let layer = $(".flat-open", box);
-    if (!layer) {
-      layer = document.createElement("img");
-      layer.className = "flat-open";
-      layer.alt = "";
-      layer.src = "art/flat-open.jpg";
-      base.after(layer);
-    }
-    layer.classList.toggle("on", !!on);
-  },
-  sceneFx(name) {
-    if (name === "headlights") this.fxOn("sweep", true, 3200);
-    if (name === "gatelight") { this.fxOn("gate", true); this.warehouseDark(false); }
-    if (name === "gatedark") this.fxOn("gate", false);
-  },
 
   hud(sc) {
     const hud = $("#hud");
     hud.hidden = false;
-    document.body.classList.toggle("s3", state.season === 3);
-    document.body.dataset.m = state.season === 3 && sc.mission ? sc.mission : "";
-    if (typeof Juice !== "undefined") { if (state.season === 3) Juice.hud(); else $("#hud-xp").innerHTML = ""; }
-    $("#hud-day").textContent = state.season === 3
-      ? (sc.mission ? `${(typeof Pack !== "undefined" && Pack.meta().unit) || "Миссия"} ${sc.mission} · ${dayName(sc.mission)}` : "")
-      : sc.day ? `День ${sc.day} · ${dayName(sc.day)}` : "";
+    document.body.classList.add("s3");
+    document.body.dataset.m = sc.mission ? sc.mission : "";
+    if (typeof Juice !== "undefined") Juice.hud();
+    $("#hud-day").textContent = sc.mission ? `${(typeof Pack !== "undefined" && Pack.meta().unit) || "Миссия"} ${sc.mission} · ${dayName(sc.mission)}` : "";
     $("#hud-time").textContent = sc.time || (sc.clock ? sc.clock[0] : "");
     $("#hud-place").textContent = sc.place || "";
     this.goal(val(sc.goal, state) || "");
@@ -568,20 +492,11 @@ const UI = {
 
   renderSus(pulse) {
     const box = $("#hud-sus");
-    if (state.season === 3) {
-      const v = state.heat || 0;
-      const tone = v >= 70 ? "danger" : v >= 35 ? "warn" : "calm";
-      const heat = typeof heatName === "function" ? heatName() : "Засветка";
-      box.innerHTML = `<div class="sus heat ${tone} ${pulse ? "pulse" : ""}" title="${heat}: ${v} из 100.">
-        <span class="heat-ico">${TOON() ? (v >= 70 ? "🔥" : "👁") : ICON.eye}</span><div><span>${heat}</span><div class="sus-bar"><i style="width:${v}%"></i></div></div></div>`;
-      return;
-    }
-    box.innerHTML = susPeople().filter((p) => state.met[p]).map((p) => {
-      const v = state.sus[p] || 0;
-      const tone = v >= 70 ? "danger" : v >= 35 ? "warn" : "calm";
-      return `<div class="sus ${tone} ${pulse === p ? "pulse" : ""}" title="Подозрение: ${v} из 100">
-        ${avatar(p, "sm")}<div><span>${esc(PEOPLE[p].name)}</span><div class="sus-bar"><i style="width:${v}%"></i></div></div></div>`;
-    }).join("");
+    const v = state.heat || 0;
+    const tone = v >= 70 ? "danger" : v >= 35 ? "warn" : "calm";
+    const heat = typeof heatName === "function" ? heatName() : "Засветка";
+    box.innerHTML = `<div class="sus heat ${tone} ${pulse ? "pulse" : ""}" title="${heat}: ${v} из 100.">
+      <span class="heat-ico">${TOON() ? (v >= 70 ? "🔥" : "👁") : ICON.eye}</span><div><span>${heat}</span><div class="sus-bar"><i style="width:${v}%"></i></div></div></div>`;
   },
 
   nbTab: "notes",

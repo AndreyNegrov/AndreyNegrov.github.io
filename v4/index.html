@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#06090f" />
+  <title>ПОЗЫВНОЙ: ИНЕЙ — Слепая зона (Tactical Console v4)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2306090f' stroke='%2338bdf8' stroke-width='4'/%3E%3Cpath d='M12 34h12l6-16 8 30 6-14h8' fill='none' stroke='%23f3a83b' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="art/v4-menu-bg.jpg" />
+  <link rel="preload" as="image" href="art/v4-alex-id.jpg" />
+  <link rel="stylesheet" href="css/v4.css?v=1" />
+  <style>
+    #v4-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      background: #06090f;
+      transition: opacity 0.42s ease;
+    }
+    #v4-loader.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .v4-ldr-card {
+      width: min(360px, 86vw);
+      padding: 20px 22px;
+      background: #0c121b;
+      border: 2px solid rgba(235, 240, 248, 0.25);
+      box-shadow: 6px 6px 0 #030508;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .v4-ldr-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #f3a83b;
+    }
+    .v4-ldr-track {
+      height: 6px;
+      background: #05080d;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+    .v4-ldr-fill {
+      height: 100%;
+      width: 10%;
+      background: #38bdf8;
+      transition: width 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+  <div id="v4-loader">
+    <div class="v4-ldr-card">
+      <div class="v4-ldr-top">
+        <span>BLIND SPOT // ROOM 204</span>
+        <span id="ldr-pct">0%</span>
+      </div>
+      <div class="v4-ldr-track"><div class="v4-ldr-fill" id="ldr-fill"></div></div>
+    </div>
+  </div>
+
+  <header id="top-bar" hidden></header>
+  <main id="app-root"></main>
+
+  <div id="word-pop" hidden></div>
+  <div id="modal-backdrop" hidden></div>
+
+  <script src="js/data.js?v=1"></script>
+  <script src="js/sound.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+  <script>
+    (() => {
+      const assets = [
+        "art/v4-menu-bg.jpg",
+        "art/v4-alex-id.jpg",
+        "art/v4-basement-photo.jpg",
+        "art/gn-room-pov.jpg",
+        "art/gn-heist-pad.jpg",
+        "art/gn-claire-calm.jpg",
+        "art/gn-claire-warm.jpg",
+        "art/gn-claire-probe.jpg",
+        "art/gn-claire-alert.jpg",
+        "art/gn-vance.jpg"
+      ];
+      const ldr = document.getElementById("v4-loader");
+      const fill = document.getElementById("ldr-fill");
+      const pct = document.getElementById("ldr-pct");
+      let done = 0, closed = false;
+      const close = () => {
+        if (closed) return;
+        closed = true;
+        if (fill) fill.style.width = "100%";
+        if (pct) pct.textContent = "100%";
+        setTimeout(() => {
+          ldr.classList.add("hide");
+          setTimeout(() => ldr.remove(), 460);
+        }, 100);
+      };
+      assets.forEach((src) => {
+        const im = new Image();
+        im.onload = im.onerror = () => {
+          done += 1;
+          const p = Math.round((done / assets.length) * 100);
+          if (fill) fill.style.width = p + "%";
+          if (pct) pct.textContent = p + "%";
+          if (done >= assets.length) close();
+        };
+        im.src = src;
+      });
+      setTimeout(close, 2800);
+    })();
+  </script>
+</body>
+</html>

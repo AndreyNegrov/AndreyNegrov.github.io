@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Пульт Папы</title>
+  <style>
+    :root {
+      --bg: #0b101d;
+      --surface: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7ff;
+      --muted: #8e9ec2;
+      --blue: #2f80ff;
+      --green: #22c55e;
+      --gold: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #172342 0%, var(--bg) 68%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 10px;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 34px;
+    }
+    .btn-main-menu {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.10);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-main-menu:active { transform: scale(0.96); }
+    .btn-main-menu.hidden { display: none; }
+    .menu-brand { font-size: 14px; font-weight: 800; color: #fff; }
+
+    .sound-chip {
+      border: 1px solid rgba(47, 128, 255, 0.45);
+      background: rgba(47, 128, 255, 0.18);
+      color: #93c5fd;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sound-chip.hidden { display: none; }
+    .sound-chip:active { transform: scale(0.95); }
+
+    .tv-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 10px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      flex-shrink: 0;
+    }
+    .tv-state-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #dce6ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .puppet-bar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+    .puppet-btn {
+      grid-column: span 2;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: #e2ebff;
+      border-radius: 9px;
+      padding: 5px 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+    .puppet-btn.five-btn {
+      grid-column: span 3;
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.30);
+      color: #fde68a;
+    }
+    .puppet-btn.five-mom {
+      background: rgba(244, 114, 182, 0.14);
+      border-color: rgba(244, 114, 182, 0.34);
+      color: #fbcfe8;
+    }
+    .puppet-btn:active { transform: scale(0.94); }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+    .panel {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      animation: fadeSlide 0.15s ease;
+    }
+    .panel.active { display: flex; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-hint {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 600;
+    }
+    .grid-hint.detective-banner {
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fde68a;
+      padding: 6px 8px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .mini-games-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .btn-mini-game {
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(47, 128, 255, 0.22), rgba(56, 189, 248, 0.18));
+      color: #bae6fd;
+      border-radius: 11px;
+      padding: 7px 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-mini-game.bubbles {
+      border-color: rgba(244, 114, 182, 0.5);
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.24), rgba(168, 85, 247, 0.2));
+      color: #fbcfe8;
+    }
+    .btn-mini-game.soup-active {
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.35), rgba(168, 85, 247, 0.28));
+      color: #fef08a;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.32);
+    }
+
+    /* Symmetrical 2x3 Main Menu Grid (6 Cards!) */
+    .worlds-grid-dad {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      min-height: 0;
+    }
+
+    .cards-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 7px;
+      min-height: 0;
+      max-height: 295px;
+    }
+
+    /* Train Word-Builder Controls on Dad's Phone! */
+    .train-hero-dad {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .th-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .th-img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .th-syl {
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+    .th-syl .c { color: #5ca0ff; }
+    .th-syl .v { color: #ff5c77; }
+    .th-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .btn-mini-rep {
+      border: 1px solid rgba(47, 128, 255, 0.45);
+      background: rgba(47, 128, 255, 0.18);
+      color: #93c5fd;
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-mini-rep:active { transform: scale(0.94); }
+
+    .dad-depot-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      min-height: 0;
+      max-height: 150px;
+    }
+    .depot-dad-btn {
+      position: relative;
+      border: 1px solid rgba(59, 130, 246, 0.48);
+      background: linear-gradient(165deg, rgba(59, 130, 246, 0.22), rgba(255, 255, 255, 0.04));
+      border-radius: 15px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: #fff;
+      cursor: pointer;
+    }
+    .depot-dad-btn:active { transform: scale(0.95); }
+    .depot-dad-btn.used {
+      opacity: 0.28;
+      pointer-events: none;
+    }
+    .depot-dad-btn.target-wagon {
+      border: 2px solid #fbbf24;
+      background: linear-gradient(165deg, rgba(251, 191, 36, 0.26), rgba(34, 197, 94, 0.14));
+    }
+    .depot-dad-syl {
+      font-size: 27px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .depot-dad-syl .c { color: #60a5fa; }
+    .depot-dad-syl .v { color: #fb7185; }
+
+    .train-read-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 7px;
+      min-height: 0;
+    }
+    .train-helper-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .dad-words-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .word-chip {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 6px 2px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .word-chip.done {
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.12);
+    }
+    .word-chip.active {
+      border-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.24);
+      color: #fef08a;
+    }
+
+    .card-btn {
+      position: relative;
+      background: linear-gradient(165deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 6px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      color: #fff;
+    }
+    .card-btn:active { transform: scale(0.96); }
+    .card-btn.opened {
+      background: linear-gradient(165deg, rgba(34, 197, 94, 0.18), rgba(251, 191, 36, 0.08));
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+    .card-btn.zh-new {
+      background: linear-gradient(165deg, rgba(46, 204, 113, 0.18), rgba(255, 255, 255, 0.04));
+      border-color: rgba(74, 222, 128, 0.45);
+    }
+    .card-btn.mix-card {
+      background: linear-gradient(165deg, rgba(251, 191, 36, 0.18), rgba(255, 255, 255, 0.04));
+      border-color: rgba(251, 191, 36, 0.42);
+    }
+    .card-btn.kitchen-card {
+      background: linear-gradient(165deg, rgba(255, 112, 67, 0.28), rgba(251, 191, 36, 0.14));
+      border-color: rgba(255, 112, 67, 0.65);
+      box-shadow: 0 4px 14px rgba(255, 112, 67, 0.22);
+    }
+    .card-btn.target-find {
+      background: linear-gradient(165deg, rgba(251, 191, 36, 0.28), rgba(34, 197, 94, 0.18));
+      border: 2px solid #fbbf24;
+    }
+
+    .cc-badge {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.18);
+      padding: 2px 5px;
+      border-radius: 999px;
+    }
+    .cc-badge.target { color: #111827; background: #fbbf24; }
+    .cc-badge.fun-tag { color: #fff; background: #f97316; }
+
+    .letter-row-dad { display: flex; align-items: center; gap: 6px; }
+    .letter-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(180deg, #2f80ff, #1557c0);
+      border: 2px solid rgba(255,255,255,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .letter-badge.emerald { background: linear-gradient(180deg, #22c55e, #15803d); }
+    .letter-badge.gold { background: linear-gradient(180deg, #fbbf24, #d97706); }
+    .letter-badge.coral { background: linear-gradient(180deg, #ff7043, #d84315); }
+
+    .mini-box-ico { width: 32px; height: 32px; object-fit: contain; }
+    .world-title { font-size: 12.5px; font-weight: 800; color: #fff; }
+    .cc-img { width: 40px; height: 40px; object-fit: contain; }
+    .cc-syl { font-size: 22px; font-weight: 900; line-height: 1.05; }
+    .cc-syl .c { color: #5ca0ff; }
+    .cc-syl .v { color: #ff5c77; }
+    .cc-word { font-size: 10px; font-weight: 600; color: var(--muted); }
+
+    .round-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .rh-img { width: 50px; height: 50px; object-fit: contain; }
+    .rh-syl { font-size: 36px; font-weight: 900; line-height: 1; }
+    .rh-syl .c { color: #5ca0ff; }
+    .rh-syl .v { color: #ff5c77; }
+    .rh-word { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+    .btn-primary-yes {
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(180deg, #22c55e, #16a34a);
+      color: #fff;
+      padding: 13px 10px;
+      font-size: 16.5px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.30);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      width: 100%;
+    }
+    .btn-primary-yes.pop-bubble-btn {
+      background: linear-gradient(180deg, #ec4899, #be185d);
+      padding: 17px 12px;
+    }
+    .btn-primary-yes.rescue-btn {
+      background: linear-gradient(180deg, #0ea5e9, #0284c7);
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
+      padding: 16px 12px;
+    }
+    .btn-primary-yes small { font-size: 10.5px; font-weight: 600; opacity: 0.9; }
+    .btn-primary-yes:active { transform: scale(0.97); }
+
+    .secondary-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .btn-sec {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+    .btn-sec small { font-size: 9.5px; font-weight: 500; color: rgba(255,255,255,0.72); }
+    .btn-sec:active { transform: scale(0.96); }
+    .btn-sec.sad { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.42); color: #fcd34d; }
+    .btn-sec.rep { background: rgba(47, 128, 255, 0.18); border-color: rgba(47, 128, 255, 0.42); color: #93c5fd; }
+    .btn-sec.giant { background: rgba(249, 115, 22, 0.18); border-color: rgba(249, 115, 22, 0.42); color: #fdba74; }
+    .btn-sec.whisper { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.42); color: #7dd3fc; }
+    .btn-sec.disco { background: rgba(236, 72, 153, 0.22); border-color: rgba(244, 114, 182, 0.5); color: #fbcfe8; }
+    .btn-sec.mode-active { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.65); }
+
+    .btn-back-chests {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      border-radius: 11px;
+      padding: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .party-card {
+      background: linear-gradient(165deg, rgba(251, 191, 36, 0.16), rgba(236, 72, 153, 0.10));
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .party-card img { width: 60px; height: 60px; object-fit: contain; }
+    .party-title { font-size: 16px; font-weight: 800; color: var(--gold); }
+    .party-sub { font-size: 11.5px; color: var(--muted); }
+
+    .music-sheet {
+      display: none;
+      background: #151f38;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      gap: 6px;
+      flex-direction: column;
+    }
+    .music-sheet.open { display: flex; }
+    .m-tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .m-chip {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 3px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .m-chip.active { background: var(--blue); border-color: transparent; color: #fff; }
+    .vol-row { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); }
+    .vol-row input { flex: 1; accent-color: var(--blue); }
+
+    .dock {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .dock-btn {
+      border: none;
+      background: transparent;
+      color: #c8d6f5;
+      border-radius: 10px;
+      padding: 5px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dock-btn span.ico { font-size: 15px; line-height: 1; }
+    .dock-btn:active, .dock-btn.active { background: rgba(255, 255, 255, 0.13); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="top-nav">
+    <button class="btn-main-menu hidden" id="top-btn-main" onclick="send('main_menu')">← Меню</button>
+    <div class="menu-brand" id="menu-brand">🏠 Миры Мишки</div>
+    <div style="display:flex;gap:5px;align-items:center">
+      <button class="sound-chip" id="btn-skin" onclick="send('bear_skin')" style="border-color:rgba(251,191,36,0.45);background:rgba(251,191,36,0.16);color:#fde68a">😎 Мульт</button>
+      <button class="sound-chip hidden" id="btn-pure" onclick="send('pure_sound')">🔊 Звук Ж</button>
+    </div>
+  </div>
+
+  <div class="tv-pill">
+    <div class="live-dot"></div>
+    <div class="tv-state-label" id="tv-state-label">На ТВ: Главное меню</div>
+  </div>
+
+  <div class="puppet-bar">
+    <button class="puppet-btn" onclick="send('puppet', {kind:'tickle'})">😂 Щекотка</button>
+    <button class="puppet-btn" onclick="send('puppet', {kind:'bubbles'})">🫧 Пузыри</button>
+    <button class="puppet-btn" onclick="send('puppet', {kind:'jump'})">🤸 Прыжок!</button>
+    <button class="puppet-btn five-btn" onclick="send('puppet', {kind:'five_dad'})">🖐 Пять папе</button>
+    <button class="puppet-btn five-btn five-mom" onclick="send('puppet', {kind:'five_mom'})">🖐 Пять маме</button>
+  </div>
+
+  <div class="stage">
+    <!-- PANEL 0: 6-CARD MAIN MENU (4 Letters + Super-Mix + Silly Kitchen!) -->
+    <div class="panel active" id="panel-main-menu">
+      <div class="worlds-grid-dad">
+        <button class="card-btn" id="wcard-m" onclick="send('world', {world:'m'})">
+          <span class="cc-badge" id="wbadge-m" style="display:none"></span>
+          <div class="letter-row-dad">
+            <div class="letter-badge">М</div>
+            <img class="mini-box-ico" src="img/item_chest.png" alt="" />
+          </div>
+          <div class="world-title">Звук М</div>
+          <div class="cc-word">МА · МУ · МО · МЫ</div>
+        </button>
+
+        <button class="card-btn" id="wcard-s" onclick="send('world', {world:'s'})">
+          <span class="cc-badge" id="wbadge-s" style="display:none"></span>
+          <div class="letter-row-dad">
+            <div class="letter-badge">С</div>
+            <img class="mini-box-ico" src="img/item_chest.png" alt="" />
+          </div>
+          <div class="world-title">Звук С</div>
+          <div class="cc-word">СА · СУ · СО · СЫ</div>
+        </button>
+
+        <button class="card-btn" id="wcard-sh" onclick="send('world', {world:'sh'})">
+          <span class="cc-badge" id="wbadge-sh" style="display:none"></span>
+          <div class="letter-row-dad">
+            <div class="letter-badge">Ш</div>
+            <img class="mini-box-ico" src="img/item_chest.png" alt="" />
+          </div>
+          <div class="world-title">Звук Ш</div>
+          <div class="cc-word">ША · ШУ · ШО · ШИ</div>
+        </button>
+
+        <button class="card-btn zh-new" id="wcard-zh" onclick="send('world', {world:'zh'})">
+          <span class="cc-badge" id="wbadge-zh" style="display:none"></span>
+          <div class="letter-row-dad">
+            <div class="letter-badge emerald">Ж</div>
+            <img class="mini-box-ico" src="img/item_chest.png" alt="" />
+          </div>
+          <div class="world-title">Звук Ж</div>
+          <div class="cc-word">ЖА · ЖУ · ЖО · ЖИ</div>
+        </button>
+
+        <button class="card-btn mix-card" id="wcard-mix" onclick="send('world', {world:'mix'})">
+          <span class="cc-badge" id="wbadge-mix" style="display:none"></span>
+          <div class="letter-row-dad">
+            <div class="letter-badge gold">🎲</div>
+            <img class="mini-box-ico" src="img/item_chest.png" alt="" />
+          </div>
+          <div class="world-title">Супер-Микс</div>
+          <div class="cc-word">Все 16 слогов</div>
+        </button>
+
+        <button class="card-btn kitchen-card" id="wcard-train" onclick="send('open_train')">
+          <span class="cc-badge fun-tag" id="wbadge-train">НОВОЕ ⭐</span>
+          <div class="letter-row-dad">
+            <div class="letter-badge coral">🚂</div>
+            <img class="mini-box-ico" src="img/train_loco.png" alt="" />
+          </div>
+          <div class="world-title">Паровозик Слов</div>
+          <div class="cc-word">Первые 8 слов!</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- PANEL T: "🚂 ПАРОВОЗИК СЛОВ!" (2-Syllable Word Builder & Secret Reader!) -->
+    <div class="panel" id="panel-train">
+      <div class="mini-games-row">
+        <button class="btn-mini-game" id="btn-t-build" onclick="send('train_mode', {mode:'build'})">🔧 Собери поезд</button>
+        <button class="btn-mini-game bubbles" id="btn-t-secret" onclick="send('train_mode', {mode:'secret'})">🎁 Секрет (Сам!)</button>
+      </div>
+
+      <div class="train-hero-dad">
+        <div class="th-left">
+          <img src="img/word_mama.png" class="th-img" id="th-img" alt="" />
+          <div>
+            <div class="th-syl" id="th-syl"><span class="c">М</span><span class="v">А</span> · <span class="c">М</span><span class="v">А</span></div>
+            <div class="th-sub" id="th-sub">Шаг 1: найди вагончик «МА»</div>
+          </div>
+        </div>
+        <button class="btn-mini-rep" onclick="send('repeat')">🔊 Повтор</button>
+      </div>
+
+      <!-- Shown while attaching Wagon 1 or Wagon 2 in Build Mode -->
+      <div id="train-depot-box" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:0">
+        <div class="grid-hint" id="train-depot-hint">Нажми вагончик, на который показал малыш:</div>
+        <div class="dad-depot-grid" id="dad-depot-grid"></div>
+      </div>
+
+      <!-- Shown when ready to blend & read the full 2-syllable word (or in Secret Mode!) -->
+      <div class="train-read-box" id="train-read-box" style="display:none">
+        <div class="train-helper-row">
+          <button class="btn-sec rep" onclick="send('train_speak_syl', {slot:0})">
+            <span id="btn-tsyl-0">1️⃣ МА</span>
+            <small>Озвучить 1-й</small>
+          </button>
+          <button class="btn-sec rep" onclick="send('train_speak_syl', {slot:1})">
+            <span id="btn-tsyl-1">2️⃣ МА</span>
+            <small>Озвучить 2-й</small>
+          </button>
+          <button class="btn-sec giant" onclick="send('train_couple')">
+            <span>🔗 Сцепить</span>
+            <small>По слогам</small>
+          </button>
+        </div>
+
+        <button class="btn-primary-yes" onclick="send('train_depart')">
+          <span id="train-go-lbl">🚂 Прочитал «МАМА»! Поехали! 🎉</span>
+          <small>Гудок «Ту-тууу!», открыть приз и в путь!</small>
+        </button>
+      </div>
+
+      <div class="dad-words-strip" id="dad-words-strip"></div>
+    </div>
+
+    <!-- PANEL A: 4 Chests + 2 Mini-Games -->
+    <div class="panel" id="panel-hub">
+      <div class="mini-games-row" id="mini-games-bar">
+        <button class="btn-mini-game" onclick="send('start_find')">🔍 Найди пальчиком!</button>
+        <button class="btn-mini-game bubbles" onclick="send('start_bubbles')">🫧 Лопни пузыри!</button>
+      </div>
+      <div class="grid-hint" id="hub-hint">Нажми на сундук, который выбрал малыш:</div>
+      <div class="cards-grid" id="chest-grid"></div>
+      <div class="secondary-pair" id="find-controls" style="display:none">
+        <button class="btn-sec rep" onclick="send('find_repeat')">
+          <span>🔊 Повторить</span>
+          <small>Загадку Мишки</small>
+        </button>
+        <button class="btn-sec sad" onclick="send('chests')">
+          <span>← К сундукам</span>
+          <small>Обычный режим</small>
+        </button>
+      </div>
+    </div>
+
+    <!-- PANEL A2: Bubble Pop Mini-Game Judge -->
+    <div class="panel" id="panel-bubbles">
+      <div class="grid-hint detective-banner" id="bubble-banner">
+        🫧 На ТВ золотой пузырь «ЖА» — малыш хлопает и кричит слог!
+      </div>
+      <button class="btn-primary-yes pop-bubble-btn" onclick="send('bubble_pop')">
+        <span id="bubble-pop-lbl">💥 ХЛОП! Лопнуть «ЖА»!</span>
+        <small>Малыш громко назвал слог в золотом пузыре</small>
+      </button>
+      <div class="secondary-pair">
+        <button class="btn-sec rep" onclick="send('repeat')">
+          <span>🔊 Подсказать</span>
+          <small>Озвучить задание</small>
+        </button>
+        <button class="btn-sec sad" onclick="send('chests')">
+          <span>← К сундукам</span>
+          <small>Вернуться назад</small>
+        </button>
+      </div>
+    </div>
+
+    <!-- PANEL B: Round Judge View -->
+    <div class="panel" id="panel-round">
+      <div class="round-hero">
+        <img src="img/item_zhaba.png" class="rh-img" id="rh-img" alt="" />
+        <div>
+          <div class="rh-syl" id="rh-syl"><span class="c">Ж</span><span class="v">А</span></div>
+          <div class="rh-word" id="rh-word">Внутри сундука: ЖАБА</div>
+        </div>
+      </div>
+
+      <button class="btn-primary-yes" onclick="send('correct')">
+        <span>Назвал правильно! 🎉</span>
+        <small id="yes-sub">Открыть сундук!</small>
+      </button>
+
+      <div class="secondary-pair">
+        <button class="btn-sec giant" id="btn-mode-giant" onclick="send('voice_prompt', {mode:'giant'})">
+          <span>🦁 Как Великан!</span>
+          <small>Крикнуть громко</small>
+        </button>
+        <button class="btn-sec whisper" id="btn-mode-whisper" onclick="send('voice_prompt', {mode:'whisper'})">
+          <span>🤫 Шёпотом!</span>
+          <small>Тихо на ушко</small>
+        </button>
+      </div>
+
+      <div class="secondary-pair">
+        <button class="btn-sec sad" onclick="send('wrong')">
+          <span>Ошибся 🥺</span>
+          <small>Попробуем ещё</small>
+        </button>
+        <button class="btn-sec rep" onclick="send('repeat')">
+          <span>Повторить 👂</span>
+          <small>Слияние заново</small>
+        </button>
+      </div>
+
+      <button class="btn-back-chests" onclick="send('chests')">← Назад к сундукам</button>
+    </div>
+
+    <!-- PANEL C: Prize / Super Disco Party -->
+    <div class="panel" id="panel-party">
+      <div class="party-card">
+        <img src="img/bear_viral/bear_disco.png?v=23" id="party-img" alt="" />
+        <div class="party-title" id="party-title">🔥 Супер-Дискотека Мишки!</div>
+        <div class="party-sub" id="party-sub">На телевизоре диско-шар и танцы!</div>
+      </div>
+
+      <button class="btn-sec rep" id="btn-replay-payoff" onclick="send('replay_payoff')" style="padding:10px">
+        <span id="replay-payoff-lbl">🍓 Угостить Мишку ещё раз!</span>
+      </button>
+
+      <div class="secondary-pair" id="disco-tracks-pair" style="display:none">
+        <button class="btn-sec disco" onclick="send('dance', {track:2})">
+          <span>🔥 Диско-Хит!</span>
+          <small>Электро-бит 132 BPM</small>
+        </button>
+        <button class="btn-sec giant" onclick="send('dance', {track:3})">
+          <span>🎸 Буги-Драйв!</span>
+          <small>Рок-н-ролл 138 BPM</small>
+        </button>
+      </div>
+
+      <button class="btn-primary-yes" onclick="send('chests')">
+        <span>Продолжить игру →</span>
+        <small>Вернуться назад</small>
+      </button>
+    </div>
+  </div>
+
+  <!-- Collapsible 6-Track Music & Volume Sheet -->
+  <div class="music-sheet" id="music-sheet">
+    <div class="m-tracks" id="m-tracks">
+      <button class="m-chip active" onclick="send('music', {track:0})">Полянка</button>
+      <button class="m-chip" onclick="send('music', {track:1})">Паровозик</button>
+      <button class="m-chip" onclick="send('music', {track:2})">Диско 🔥</button>
+      <button class="m-chip" onclick="send('music', {track:3})">Буги 🎸</button>
+      <button class="m-chip" onclick="send('music', {track:4})">Танцы</button>
+      <button class="m-chip" onclick="send('music', {track:5})">Выкл</button>
+    </div>
+    <div class="vol-row">
+      <span>Громкость</span>
+      <input type="range" min="0" max="100" value="85" id="vol-slider" oninput="send('music_vol', {vol: Number(this.value)})" />
+    </div>
+  </div>
+
+  <nav class="dock">
+    <button class="dock-btn" id="dock-main" onclick="send('main_menu')">
+      <span class="ico">🏠</span>
+      <span>Меню</span>
+    </button>
+    <button class="dock-btn" id="dock-train" onclick="send('open_train')">
+      <span class="ico">🚂</span>
+      <span>Слова!</span>
+    </button>
+    <button class="dock-btn" onclick="send('dance')">
+      <span class="ico">🪩</span>
+      <span>Диско!</span>
+    </button>
+    <button class="dock-btn" id="dock-music" onclick="toggleMusicSheet()">
+      <span class="ico">🎵</span>
+      <span id="dock-music-lbl">Музыка</span>
+    </button>
+  </nav>
+
+  <script>
+    const DAD_TRAIN_WORDS = [
+      { id: "mama",  word: "МАМА" },
+      { id: "papa",  word: "ПАПА" },
+      { id: "misha", word: "МИША" },
+      { id: "myshi", word: "МЫШИ" },
+      { id: "kasha", word: "КАША" },
+      { id: "luzha", word: "ЛУЖА" },
+      { id: "mukha", word: "МУХА" },
+      { id: "lisa",  word: "ЛИСА" },
+    ];
+
+    let lastStatusSeq = -1;
+
+    function toggleMusicSheet() {
+      const el = document.getElementById("music-sheet");
+      const open = el.classList.toggle("open");
+      document.getElementById("dock-music").classList.toggle("active", open);
+    }
+
+    async function send(action, payload = {}) {
+      if (navigator.vibrate) navigator.vibrate(25);
+      await fetch("/api/cmd", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action, payload }),
+      }).catch(() => {});
+    }
+
+    function splitSyl(syl) {
+      const s = String(syl || "ЖА");
+      return { c: s[0] || "", v: s.slice(1) || "" };
+    }
+
+    function render(s) {
+      if (!s) return;
+      const inMain = s.phase === "main_menu";
+      const inFind = s.phase === "find_game";
+      const inBubbles = s.phase === "bubble_game";
+      const inTrain = s.phase === "train";
+
+      document.getElementById("top-btn-main").classList.toggle("hidden", inMain);
+      document.getElementById("menu-brand").style.display = inMain ? "" : "none";
+      document.getElementById("dock-main").classList.toggle("active", inMain);
+      document.getElementById("dock-train").classList.toggle("active", inTrain);
+
+      const skinBtn = document.getElementById("btn-skin");
+      if (skinBtn) {
+        skinBtn.textContent = s.bearSkin === "plush" ? "🧸 Плюш" : "😎 Мульт";
+      }
+
+      const pureBtn = document.getElementById("btn-pure");
+      if (inMain || inTrain || s.world === "mix") {
+        pureBtn.classList.add("hidden");
+      } else {
+        pureBtn.classList.remove("hidden");
+        const mapC = { m: "М", s: "С", sh: "Ш", zh: "Ж" };
+        pureBtn.textContent = `🔊 Звук ${mapC[s.world] || "Ж"}`;
+      }
+
+      const worldNames = { m: "Сундуки М", s: "Сундуки С", sh: "Сундуки Ш", zh: "Сундуки Ж", mix: "Супер-Микс" };
+      const stateMap = {
+        main_menu: "На ТВ: Главное меню",
+        train: `На ТВ: 🚂 Паровозик Слов (${s.trainWord || "МАМА"})`,
+        hub: `На ТВ: ${worldNames[s.world] || "Мир"}`,
+        find_game: `На ТВ: Сыщик ищет слог «${s.findTargetSyl || ""}»`,
+        bubble_game: `На ТВ: Мыльные пузыри — слог «${s.bubbleTargetSyl || ""}»`,
+        round: `На ТВ: Ждём слог «${s.syllable}»`,
+        prize: `На ТВ: Открыли ${s.word}!`,
+        dance: "На ТВ: 🪩 Супер-Дискотека Мишки!",
+      };
+      document.getElementById("tv-state-label").textContent = stateMap[s.phase] || "На ТВ: Игра";
+
+      document.getElementById("panel-main-menu").classList.toggle("active", inMain);
+      document.getElementById("panel-train").classList.toggle("active", inTrain);
+      document.getElementById("panel-hub").classList.toggle("active", s.phase === "hub" || inFind);
+      document.getElementById("panel-bubbles").classList.toggle("active", inBubbles);
+      document.getElementById("panel-round").classList.toggle("active", s.phase === "round");
+      document.getElementById("panel-party").classList.toggle("active", s.phase === "prize" || s.phase === "dance");
+
+      if (typeof s.trainDoneCount === "number") {
+        const tb = document.getElementById("wbadge-train");
+        if (tb) {
+          tb.textContent = s.trainDoneCount >= 8 ? "Пройден ✓" : (s.trainDoneCount > 0 ? `${s.trainDoneCount}/8` : "НОВОЕ ⭐");
+        }
+      }
+
+      if (inTrain) {
+        const isSecret = s.trainMode === "secret";
+        document.getElementById("btn-t-build").classList.toggle("soup-active", !isSecret);
+        document.getElementById("btn-t-secret").classList.toggle("soup-active", isSecret);
+
+        const sp1 = splitSyl(s.trainS1 || "МА");
+        const sp2 = splitSyl(s.trainS2 || "МА");
+        document.getElementById("th-img").src = s.trainImg || "img/word_mama.png";
+        document.getElementById("th-syl").innerHTML =
+          `<span class="c">${sp1.c}</span><span class="v">${sp1.v}</span> · <span class="c">${sp2.c}</span><span class="v">${sp2.v}</span>`;
+
+        const step = typeof s.trainStep === "number" ? s.trainStep : 0;
+        const showDepot = !isSecret && step < 2;
+        document.getElementById("train-depot-box").style.display = showDepot ? "flex" : "none";
+        document.getElementById("train-read-box").style.display = showDepot ? "none" : "flex";
+
+        if (isSecret) {
+          document.getElementById("th-sub").textContent = `🎁 Секрет на ТВ: малыш сам читает «${s.trainWord}»!`;
+        } else if (step === 0) {
+          document.getElementById("th-sub").textContent = `Шаг 1 из 2: ищем 1-й вагон «${s.trainS1}»`;
+        } else if (step === 1) {
+          document.getElementById("th-sub").textContent = `Шаг 2 из 2: прицепляем 2-й вагон «${s.trainS2}»`;
+        } else {
+          document.getElementById("th-sub").textContent = `Оба вагона на рельсах — читаем «${s.trainWord}»!`;
+        }
+
+        if (showDepot && Array.isArray(s.trainDepot)) {
+          const needed = step === 0 ? s.trainS1 : s.trainS2;
+          const dGrid = document.getElementById("dad-depot-grid");
+          dGrid.innerHTML = "";
+          s.trainDepot.forEach((dw, idx) => {
+            const dsp = splitSyl(dw.syl);
+            const isTarget = !dw.used && dw.syl === needed;
+            const btn = document.createElement("button");
+            btn.className = "depot-dad-btn" + (dw.used ? " used" : "") + (isTarget ? " target-wagon" : "");
+            btn.onclick = () => send("train_depot_pick", { index: idx });
+            btn.innerHTML = `
+              ${isTarget ? '<span class="cc-badge target">🎯 Нужен</span>' : ""}
+              <span style="font-size:18px">🚃</span>
+              <div class="depot-dad-syl"><span class="c">${dsp.c}</span><span class="v">${dsp.v}</span></div>
+            `;
+            dGrid.appendChild(btn);
+          });
+        } else {
+          document.getElementById("btn-tsyl-0").textContent = `1️⃣ ${s.trainS1 || "МА"}`;
+          document.getElementById("btn-tsyl-1").textContent = `2️⃣ ${s.trainS2 || "МА"}`;
+          document.getElementById("train-go-lbl").textContent = `🚂 Прочитал «${s.trainWord || "МАМА"}»! Поехали! 🎉`;
+        }
+
+        const wStrip = document.getElementById("dad-words-strip");
+        wStrip.innerHTML = "";
+        const doneMap = s.trainDoneWords || {};
+        DAD_TRAIN_WORDS.forEach((w, idx) => {
+          const ch = document.createElement("button");
+          const isDone = Boolean(doneMap[w.id]);
+          ch.className = "word-chip" + (isDone ? " done" : "") + (idx === s.trainWordIdx ? " active" : "");
+          ch.textContent = isDone ? `${w.word} ✓` : w.word;
+          ch.onclick = () => send("train_word", { index: idx });
+          wStrip.appendChild(ch);
+        });
+      }
+
+      const miniBar = document.getElementById("mini-games-bar");
+      const hubHint = document.getElementById("hub-hint");
+      const findControls = document.getElementById("find-controls");
+      if (inFind) {
+        miniBar.style.display = "none";
+        findControls.style.display = "grid";
+        hubHint.className = "grid-hint detective-banner";
+        hubHint.textContent = `🎯 Загадан «${s.findTargetSyl || ""}» — нажми карточку, куда показал малыш!`;
+      } else {
+        miniBar.style.display = "grid";
+        findControls.style.display = "none";
+        hubHint.className = "grid-hint";
+        hubHint.textContent = "Нажми на сундук, который выбрал малыш:";
+      }
+
+      if (inBubbles) {
+        const bSyl = s.bubbleTargetSyl || "ЖА";
+        document.getElementById("bubble-banner").textContent = `🫧 Золотой пузырь «${bSyl}» (${s.bubbleTargetWord || ""}) — хлопни с малышом!`;
+        document.getElementById("bubble-pop-lbl").textContent = `💥 ХЛОП! Лопнуть «${bSyl}»!`;
+      }
+
+      if (s.worldCounts) {
+        ["m", "s", "sh", "zh", "mix"].forEach((wk) => {
+          const cnt = s.worldCounts[wk] || 0;
+          const b = document.getElementById(`wbadge-${wk}`);
+          const c = document.getElementById(`wcard-${wk}`);
+          if (b && c) {
+            if (cnt > 0) {
+              b.style.display = "";
+              b.textContent = cnt === 4 ? "Пройден ✓" : `${cnt}/4`;
+            } else {
+              b.style.display = "none";
+            }
+            c.classList.toggle("opened", cnt === 4);
+          }
+        });
+      }
+
+      if (Array.isArray(s.items) && s.items.length === 4) {
+        const grid = document.getElementById("chest-grid");
+        grid.innerHTML = "";
+        s.items.forEach((it, idx) => {
+          const opened = s.opened && s.opened[idx];
+          const isTarget = inFind && idx === s.findTargetIdx;
+          const sp = splitSyl(it.syl);
+          const card = document.createElement("button");
+          card.className = "card-btn" + (opened && !inFind ? " opened" : "") + (isTarget ? " target-find" : "");
+          card.onclick = () => send(inFind ? "find_pick" : "open_chest", { index: idx });
+
+          let badgeHtml = "";
+          if (inFind && isTarget) {
+            badgeHtml = '<span class="cc-badge target">🎯 Загадан</span>';
+          } else if (opened && !inFind) {
+            badgeHtml = '<span class="cc-badge">Открыт ✓</span>';
+          }
+
+          card.innerHTML = `
+            ${badgeHtml}
+            ${inFind ? "" : `<img class="cc-img" src="${opened ? (it.img || 'img/item_chest.png') : 'img/item_chest.png'}" alt="" />`}
+            <div class="cc-syl"><span class="c">${sp.c}</span><span class="v">${sp.v}</span></div>
+            <div class="cc-word">${it.word}</div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      if (s.phase === "round") {
+        const sp = splitSyl(s.syllable);
+        document.getElementById("rh-img").src = s.img || "img/item_chest.png";
+        document.getElementById("rh-syl").innerHTML = `<span class="c">${sp.c}</span><span class="v">${sp.v}</span>`;
+        document.getElementById("rh-word").textContent = `Внутри сундука: ${s.word || ""}`;
+        const isFeed = s.payoff === "feed";
+        document.getElementById("yes-sub").textContent = isFeed
+          ? `Угостить Мишку (${s.word || ""})!`
+          : `Открыть сундук (${s.word || ""})!`;
+        document.getElementById("btn-mode-giant").classList.toggle("mode-active", s.voiceMode === "giant");
+        document.getElementById("btn-mode-whisper").classList.toggle("mode-active", s.voiceMode === "whisper");
+      }
+
+      if (s.phase === "prize" || s.phase === "dance") {
+        const replayBtn = document.getElementById("btn-replay-payoff");
+        const discoPair = document.getElementById("disco-tracks-pair");
+        if (s.phase === "dance") {
+          const folder = s.bearSkin === "plush" ? "bear_plush" : "bear_viral";
+          document.getElementById("party-img").src = `img/${folder}/bear_disco.png?v=23`;
+          document.getElementById("party-title").textContent = "🪩 Супер-Дискотека Мишки!";
+          document.getElementById("party-sub").textContent = "Переключай танцевальные хиты прямо сейчас:";
+          replayBtn.style.display = "none";
+          discoPair.style.display = "grid";
+        } else {
+          document.getElementById("party-img").src = s.img || "img/item_malina.png";
+          document.getElementById("party-title").textContent = `Открыли: ${s.word}!`;
+          const isFeed = s.payoff === "feed";
+          document.getElementById("party-sub").textContent = isFeed
+            ? "Мишка с аппетитом лопает угощение!"
+            : "Приз весело скачет и летает по экрану!";
+          replayBtn.style.display = "flex";
+          discoPair.style.display = "none";
+          document.getElementById("replay-payoff-lbl").textContent = isFeed
+            ? "🍓 Угостить Мишку ещё раз!"
+            : "🚀 Повторить полёт / прыжки!";
+        }
+      }
+
+      document.querySelectorAll("#m-tracks .m-chip").forEach((c, idx) => {
+        c.classList.toggle("active", idx === s.musicTrack);
+      });
+      if (typeof s.musicName === "string") {
+        document.getElementById("dock-music-lbl").textContent = s.musicName;
+      }
+    }
+
+    async function liveSyncLoop() {
+      try {
+        const info = await (await fetch("/api/info")).json();
+        lastStatusSeq = info.status_seq || 0;
+        render(info.status);
+      } catch (e) {}
+
+      while (true) {
+        try {
+          const r = await fetch(`/api/poll?since=999999999&since_st=${lastStatusSeq}`);
+          const d = await r.json();
+          if (typeof d.status_seq === "number") lastStatusSeq = d.status_seq;
+          render(d.status);
+        } catch (e) {
+          await new Promise((res) => setTimeout(res, 1000));
+        }
+      }
+    }
+
+    liveSyncLoop();
+  </script>
+</body>
+</html>

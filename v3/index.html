@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#06090e" />
+  <title>ИНЕЙ — Выпуск №01: Палата 204</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2306090e' stroke='%23f2a93b' stroke-width='4'/%3E%3Cpath d='M32 13l18 19-18 19-18-19z' fill='%23f2a93b'/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="art/gn-menu.jpg" />
+  <link rel="preload" as="image" href="art/gn-room-pov.jpg" />
+  <link rel="stylesheet" href="css/gn.css?v=1" />
+  <style>
+    #gn-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      background: #06090e;
+      transition: opacity 0.45s ease;
+    }
+    #gn-loader.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .gn-ldr-box {
+      width: min(340px, 84vw);
+      padding: 20px 22px;
+      background: #0e1620;
+      border: 2px solid #05080c;
+      box-shadow: 6px 6px 0 #f2a93b;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .gn-ldr-title {
+      font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #f7f2e7;
+      display: flex;
+      justify-content: space-between;
+    }
+    .gn-ldr-bar {
+      height: 6px;
+      background: #06090e;
+      border: 1px solid rgba(247, 242, 231, 0.22);
+      overflow: hidden;
+    }
+    .gn-ldr-fill {
+      height: 100%;
+      width: 12%;
+      background: #f2a93b;
+      transition: width 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+  <div id="gn-loader">
+    <div class="gn-ldr-box">
+      <div class="gn-ldr-title">
+        <span>ISSUE #01 · ROOM 204</span>
+        <span id="ldr-pct">0%</span>
+      </div>
+      <div class="gn-ldr-bar"><div class="gn-ldr-fill" id="ldr-fill"></div></div>
+    </div>
+  </div>
+
+  <div id="viewport">
+    <div class="bg-stage active" id="bg-a"></div>
+    <div class="bg-stage" id="bg-b"></div>
+    <div id="halftone-overlay"></div>
+  </div>
+
+  <div id="pulse-vignette"></div>
+
+  <header id="top-hud" hidden></header>
+  <main id="stage"></main>
+
+  <div id="word-pop" hidden></div>
+  <div id="modal-backdrop" hidden></div>
+
+  <script src="js/data.js?v=1"></script>
+  <script src="js/sound.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+  <script>
+    (() => {
+      const assets = [
+        "art/gn-menu.jpg",
+        "art/gn-room-pov.jpg",
+        "art/gn-closeup-wrist.jpg",
+        "art/gn-closeup-jacket.jpg",
+        "art/gn-heist-pad.jpg",
+        "art/gn-claire-calm.jpg",
+        "art/gn-claire-warm.jpg",
+        "art/gn-claire-probe.jpg",
+        "art/gn-claire-alert.jpg",
+        "art/gn-vance.jpg"
+      ];
+      const ldr = document.getElementById("gn-loader");
+      const fill = document.getElementById("ldr-fill");
+      const pct = document.getElementById("ldr-pct");
+      let done = 0, closed = false;
+      const close = () => {
+        if (closed) return;
+        closed = true;
+        if (fill) fill.style.width = "100%";
+        if (pct) pct.textContent = "100%";
+        setTimeout(() => {
+          ldr.classList.add("hide");
+          setTimeout(() => ldr.remove(), 480);
+        }, 120);
+      };
+      assets.forEach((src) => {
+        const im = new Image();
+        im.onload = im.onerror = () => {
+          done += 1;
+          const p = Math.round((done / assets.length) * 100);
+          if (fill) fill.style.width = p + "%";
+          if (pct) pct.textContent = p + "%";
+          if (done >= assets.length) close();
+        };
+        im.src = src;
+      });
+      setTimeout(close, 3000);
+    })();
+  </script>
+</body>
+</html>

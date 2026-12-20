@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080d14" />
+  <title>Позывной: Иней — Слепая зона</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080d14' stroke='%23f0a83c' stroke-width='3'/%3E%3Cpath d='M32 14v36M16.4 23l31.2 18M47.6 23L16.4 41' stroke='%2362c6f2' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="art/rubicon/bg-title-hub.jpg?v=3" />
+  <link rel="preload" as="image" href="art/rubicon/bg-clinic.jpg" />
+  <link rel="stylesheet" href="fonts/fonts.css?v=1" />
+  <style>
+    #boot-loader {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: flex-end; justify-content: flex-start;
+      padding: clamp(28px, 6vh, 64px) clamp(28px, 5vw, 72px);
+      background: #060a10;
+      color: #eef3f8;
+      font-family: "Manrope", "Segoe UI", system-ui, sans-serif;
+      transition: opacity 0.5s ease;
+    }
+    #boot-loader.out { opacity: 0; pointer-events: none; }
+    #boot-loader .bl-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; filter: brightness(0.32) saturate(0.88);
+      transition: opacity 0.7s ease;
+    }
+    #boot-loader .bl-bg.on { opacity: 1; }
+    #boot-loader::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(90deg, rgba(5, 8, 14, 0.92) 0%, rgba(5, 8, 14, 0.55) 48%, rgba(5, 8, 14, 0.2) 100%);
+    }
+    #boot-loader .bl-card {
+      position: relative; z-index: 2; width: min(340px, 100%);
+    }
+    #boot-loader .bl-kicker {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 10.5px; font-weight: 500; letter-spacing: 0.28em; color: #7ad4ff;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    #boot-loader h1 {
+      margin: 0 0 16px;
+      font-family: "Oswald", sans-serif;
+      font-size: 32px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #f6f8fb;
+    }
+    #boot-loader .bl-bar {
+      height: 2px; overflow: hidden;
+      background: rgba(188, 214, 240, 0.14);
+    }
+    #boot-loader .bl-fill {
+      height: 100%; width: 8%;
+      background: linear-gradient(90deg, #62c6f2, #f2a93b);
+      transition: width 0.25s ease;
+    }
+    #boot-loader .bl-meta {
+      margin-top: 10px; display: flex; justify-content: space-between; align-items: center;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 11px; letter-spacing: 0.06em; color: rgba(176, 198, 222, 0.72);
+    }
+    #boot-loader .bl-skip {
+      margin-top: 10px; background: transparent; border: 0; color: rgba(255, 255, 255, 0.5);
+      font: inherit; font-size: 11.5px; cursor: pointer; text-decoration: underline; padding: 0;
+    }
+  </style>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="night.css" data-theme="night" />
+  <link rel="stylesheet" href="night-play.css" data-theme="night" />
+  <link rel="stylesheet" href="office.css" data-theme="toon" media="not all" />
+  <link rel="stylesheet" href="game.css" data-theme="toon" media="not all" />
+  <link rel="stylesheet" href="arcade.css" data-theme="toon" media="not all" />
+  <link rel="stylesheet" href="rubicon.css?v=15" />
+  <link rel="stylesheet" href="noir-prod.css?v=33" />
+</head>
+<body>
+  <div id="boot-loader" role="status" aria-live="polite">
+    <img class="bl-bg" src="art/rubicon/bg-title-hub.jpg?v=3" alt="" onload="this.classList.add('on')" />
+    <div class="bl-card">
+      <div class="bl-kicker">Сезон «Слепая зона»</div>
+      <h1>Позывной: Иней</h1>
+      <div class="bl-bar"><div class="bl-fill" id="bl-fill"></div></div>
+      <div class="bl-meta"><span id="bl-msg">Синхронизация досье…</span><b id="bl-pct">0%</b></div>
+      <button type="button" class="bl-skip" id="bl-skip" hidden>Открыть сразу</button>
+    </div>
+  </div>
+  <div id="bg"><div class="bg-layer on" id="bg-a"></div><div class="bg-layer" id="bg-b"></div></div>
+  <canvas id="noir-rain-cv"></canvas>
+  <div id="vignette"></div>
+  <div id="rbp-dive-veil" aria-hidden="true"></div>
+  <header id="hud" hidden>
+    <div class="hud-l"><div id="hud-day"></div><div id="hud-time"></div><div id="hud-place"></div></div>
+    <div id="hud-goal" hidden></div>
+    <div class="hud-r">
+      <div id="hud-xp"></div>
+      <div id="hud-sus"></div>
+      <button class="icon-btn" id="btn-notes" title="Блокнот (N)"></button>
+      <button class="icon-btn" id="btn-menu" title="Пауза (Esc)"></button>
+    </div>
+  </header>
+  <main id="scene"></main>
+  <div id="caption"></div>
+  <div id="toasts"></div>
+  <div id="skip-bar" hidden>
+    <button type="button" data-skip="prev" title="Предыдущая сцена">⏮</button>
+    <button type="button" data-skip="step" title="Пропустить шаг / реплику">›</button>
+    <button type="button" data-skip="next" title="Следующая сцена">⏭</button>
+  </div>
+  <aside id="notebook" hidden></aside>
+  <div id="gloss" hidden></div>
+  <div id="modal" hidden></div>
+
+  <script src="js/core.js?v=16"></script>
+  <script src="js/audio.js?v=29"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/talk.js?v=2"></script>
+  <script src="js/face.js"></script>
+  <script src="js/juice.js?v=11"></script>
+  <script src="js/kit.js?v=10"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/conv.js?v=13"></script>
+  <script src="js/ops.js"></script>
+  <script src="js/arcade.js"></script>
+  <script src="js/arcade2.js?v=5"></script>
+  <script src="js/office.js"></script>
+  <script src="js/rubicon.js?v=35"></script>
+  <script src="js/packs.js?v=17"></script>
+  <script src="js/toon.js?v=22"></script>
+  <script src="js/main.js?v=18"></script>
+  <script>
+    (() => {
+      // Спокойная утренняя атмосфера кампуса Rubicon после дождя: мягкий параллакс, отблеск стеклянного атриума в такт гитаре и тонкая морось
+      const cv = document.getElementById("noir-rain-cv");
+      if (cv) {
+        const cx = cv.getContext("2d");
+        let w = 0, h = 0;
+        const resize = () => { w = cv.width = innerWidth; h = cv.height = innerHeight; };
+        resize();
+        addEventListener("resize", resize);
+
+        let tx = 0, ty = 0, mx = 0, my = 0;
+        addEventListener("pointermove", (e) => {
+          if (!w || !h) return;
+          tx = (e.clientX / w - 0.5) * 2;
+          ty = (e.clientY / h - 0.5) * 2;
+        }, { passive: true });
+
+        const drops = Array.from({ length: 54 }, (_, i) => {
+          const near = i >= 36;
+          return {
+            x: Math.random(), y: Math.random(),
+            len: near ? (18 + Math.random() * 18) : (10 + Math.random() * 12),
+            spd: near ? (0.011 + Math.random() * 0.010) : (0.006 + Math.random() * 0.006),
+            a: near ? (0.055 + Math.random() * 0.06) : (0.025 + Math.random() * 0.035),
+            w: near ? 1.1 : 0.75,
+            depth: near ? 1.4 : 0.5
+          };
+        });
+
+        let smoothBass = 0, smoothMid = 0, beatPunch = 0, prevBass = 0, hoverBoost = 0;
+
+        const drawScene = (now) => {
+          const t = now * 0.001;
+          cx.clearRect(0, 0, w, h);
+
+          const onTitle = document.body.classList.contains("rbp-on-title");
+          const wantHover = onTitle && document.body.classList.contains("rbp-start-hover") ? 1 : 0;
+          hoverBoost += (wantHover - hoverBoost) * 0.08;
+
+          mx += ((onTitle ? tx : 0) - mx) * 0.05;
+          my += ((onTitle ? ty : 0) - my) * 0.05;
+
+          if (onTitle) {
+            if (typeof Sound !== "undefined" && Sound.ctx) {
+              document.body.dataset.ctxState = Sound.ctx.state;
+            }
+            const e = (typeof Sound !== "undefined" && Sound.musicEnergy) ? Sound.musicEnergy() : { bass: 0, mid: 0, high: 0, bins: null, active: false };
+            const idlePulse = 0.18 + 0.10 * Math.sin(t * 1.6);
+            const targetBass = e.active ? e.bass : idlePulse;
+            const targetMid = e.active ? e.mid : idlePulse * 0.8;
+            smoothBass += (targetBass - smoothBass) * 0.22;
+            smoothMid += (targetMid - smoothMid) * 0.18;
+
+            const transient = Math.max(0, targetBass - prevBass);
+            prevBass = targetBass * 0.92 + prevBass * 0.08;
+            beatPunch = Math.min(1, Math.max(beatPunch * 0.86, transient * 1.8 + (e.active ? smoothBass * 0.30 : 0)));
+
+            // Спокойное дыхание света в серверной ротонде Rubicon справа (без дёрганья и сдвига фона)
+            const isMobile = w <= 768;
+            const glowX = isMobile ? w * 0.80 : w * 0.83;
+            const glowY = isMobile ? h * 0.50 : h * 0.56;
+            const glowRad = Math.max(w, h) * (0.14 + smoothMid * 0.03);
+
+            cx.save();
+            cx.globalCompositeOperation = "screen";
+            const gCampus = cx.createRadialGradient(glowX, glowY, 2, glowX, glowY, glowRad);
+            const ga = 0.04 + smoothMid * 0.09;
+            gCampus.addColorStop(0, `rgba(110, 228, 252, ${Math.min(0.20, ga)})`);
+            gCampus.addColorStop(0.55, `rgba(74, 190, 232, ${Math.min(0.10, ga * 0.55)})`);
+            gCampus.addColorStop(1, "rgba(60, 160, 210, 0)");
+            cx.fillStyle = gCampus;
+            cx.beginPath();
+            cx.arc(glowX, glowY, glowRad, 0, Math.PI * 2);
+            cx.fill();
+            cx.restore();
+          }
+
+          // Лёгкая статичная морось на фоне площади Rubicon (позади карточек меню, без параллакс-рывков)
+          for (const d of drops) {
+            d.y += d.spd; d.x -= d.spd * 0.12;
+            if (d.y > 1.06) { d.y = -0.06; d.x = Math.random(); }
+            if (d.x < -0.06) d.x += 1.08;
+            const x0 = d.x * w, y0 = d.y * h;
+            cx.lineWidth = d.w;
+            cx.strokeStyle = `rgba(202, 228, 248, ${d.a})`;
+            cx.beginPath();
+            cx.moveTo(x0, y0);
+            cx.lineTo(x0 - d.len * 0.12, y0 + d.len);
+            cx.stroke();
+          }
+          requestAnimationFrame(drawScene);
+        };
+        requestAnimationFrame(drawScene);
+      }
+
+      const el = document.getElementById("boot-loader");
+      if (!el) return;
+      const fill = document.getElementById("bl-fill");
+      const pct = document.getElementById("bl-pct");
+      const msg = document.getElementById("bl-msg");
+      const skip = document.getElementById("bl-skip");
+      const LINES = [
+        "Синхронизация досье…",
+        "Загрузка кампуса Rubicon и палаты 204…",
+        "Подготовка озвучки и портретов…"
+      ];
+      const IMAGES = [
+        "art/rubicon/bg-title-hub.jpg?v=3",
+        "art/rubicon/bg-clinic.jpg",
+        "art/rubicon/bg-elevator.jpg",
+        "art/rubicon/bg-polygraph.jpg?v=9",
+        "art/rubicon/p-alex-clinic.jpg?v=9",
+        "art/rubicon/p-miller-calm.jpg?v=9",
+        "art/rubicon/p-miller-happy.jpg?v=9",
+        "art/rubicon/p-miller-sus.jpg?v=9",
+        "art/rubicon/p-miller-worried.jpg?v=9",
+        "art/rubicon/p-vance-calm.jpg?v=9",
+        "art/rubicon/p-vance-sus.jpg?v=9",
+        "art/rubicon/p-kevin-calm.jpg?v=9",
+        "art/rubicon/p-kevin-happy.jpg?v=9",
+        "art/rubicon/p-kevin-hm.jpg?v=9"
+      ];
+      const FETCHES = [
+        "audio/rubicon/manifest.json",
+        "audio/rubicon/noir-menu-drive.ogg?v=1"
+      ];
+      const total = IMAGES.length + FETCHES.length;
+      let done = 0, closed = false;
+      const update = () => {
+        const p = Math.min(100, Math.round((done / total) * 100));
+        if (fill) fill.style.width = Math.max(8, p) + "%";
+        if (pct) pct.textContent = p + "%";
+        if (msg) msg.textContent = LINES[Math.min(LINES.length - 1, Math.floor((done / total) * LINES.length))];
+      };
+      const finish = () => {
+        if (closed) return;
+        closed = true;
+        if (fill) fill.style.width = "100%";
+        if (pct) pct.textContent = "100%";
+        setTimeout(() => {
+          el.classList.add("out");
+          setTimeout(() => el.remove(), 480);
+        }, 140);
+      };
+      const step = () => { done += 1; update(); if (done >= total) finish(); };
+      IMAGES.forEach((src) => { const im = new Image(); im.onload = im.onerror = step; im.src = src; });
+      FETCHES.forEach((url) => { fetch(url).catch(() => null).finally(step); });
+      if (skip) skip.addEventListener("click", finish);
+      setTimeout(() => { if (!closed && skip) skip.hidden = false; }, 2500);
+      setTimeout(finish, 6000);
+    })();
+  </script>
+</body>
+</html>

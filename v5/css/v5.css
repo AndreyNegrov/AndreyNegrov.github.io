@@ -1,0 +1,781 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ПОЗЫВНОЙ: ИНЕЙ (v5) — 100% FULL-SCREEN GRAPHIC-NOVEL CINEMA (Port 4721)
+   ЗАКОН ДИЗАЙНА: 0% чёрных текстовых таблиц. Весь экран — живой кадр.
+   Кино-субтитры без коробок + парящие реплики вокруг кольца пульса/голоса +
+   физические предметы (бумажник и телефон), которые достаёшь рукой и убираешь.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --ink: #05080e;
+  --cream: #f4f1ea;
+  --soft: rgba(235, 240, 248, 0.76);
+  --whisper: rgba(196, 208, 224, 0.56);
+
+  --amber: #f2a93b;
+  --cyan: #5cc8f2;
+  --jade: #4ade9d;
+  --crimson: #f05252;
+
+  --font-ui: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button, input {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button { cursor: pointer; }
+
+/* ───────── 1. 100% ПОЛНОЭКРАННЫЙ ЖИВОЙ ХОЛСТ СЦЕНЫ ───────── */
+#cinema-viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.bg-frame {
+  position: absolute;
+  inset: -2.5%;
+  width: 105%;
+  height: 105%;
+  background-size: cover;
+  background-position: center 22%;
+  opacity: 0;
+  transition: opacity 0.65s ease, filter 0.8s ease;
+  animation: cam-breathe 18s ease-in-out infinite alternate;
+}
+.bg-frame.active { opacity: 1; }
+.bg-frame.waking { filter: blur(18px) brightness(0.45); }
+.bg-frame.dimmed { filter: blur(5px) brightness(0.56); }
+
+@keyframes cam-breathe {
+  0%   { transform: scale(1.0) translate3d(0, 0, 0); }
+  100% { transform: scale(1.032) translate3d(-0.8%, -0.4%, 0); }
+}
+
+#rain-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Мягкий кинематографичный градиент только в самом низу под субтитры — без чёрных коробок! */
+#cinema-gradient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    radial-gradient(120% 90% at 50% 42%, transparent 52%, rgba(4, 7, 13, 0.52) 100%),
+    linear-gradient(180deg, rgba(4, 7, 13, 0.34) 0%, transparent 14%, transparent 62%, rgba(4, 7, 13, 0.76) 81%, rgba(4, 7, 13, 0.94) 100%);
+}
+
+#pulse-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  box-shadow: inset 0 0 130px rgba(240, 82, 82, 0.55);
+  transition: opacity 0.4s ease;
+}
+#pulse-flash.spike {
+  opacity: 1;
+  animation: pulse-vig 0.85s ease-in-out infinite alternate;
+}
+@keyframes pulse-vig {
+  from { opacity: 0.35; }
+  to   { opacity: 0.92; }
+}
+
+/* ───────── 2. НЕВЕСОМЫЙ КИНО-ВОДЯНОЙ ЗНАК СВЕРХУ (БЕЗ ПАНЕЛИ!) ───────── */
+#whisper-hud {
+  position: fixed;
+  top: 18px;
+  left: 26px;
+  right: 26px;
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+#whisper-hud[hidden] { display: none !important; }
+
+.wh-left, .wh-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  pointer-events: auto;
+}
+
+.wh-pulse {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--jade);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+.wh-pulse.elevated { color: var(--amber); }
+.wh-pulse.spike { color: var(--crimson); }
+.wh-heart-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+  animation: heart-beat 0.9s ease-in-out infinite;
+}
+@keyframes heart-beat {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  35%      { transform: scale(1.45); opacity: 1; }
+}
+
+.wh-cover-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--soft);
+  text-shadow: 0 2px 8px #000;
+}
+.cov-pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px rgba(92, 200, 242, 0.6);
+  transition: opacity 0.25s ease, background 0.25s ease;
+}
+.cov-pip.lost {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+}
+
+.wh-link {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.60);
+  text-shadow: 0 2px 10px #000;
+  transition: color 0.15s ease;
+}
+.wh-link:hover { color: var(--amber); }
+
+/* ───────── 3. ГЛАВНОЕ МЕНЮ — ПОЛНОЭКРАННОЕ КИНО ПОД ДОЖДЁМ ───────── */
+#stage-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.cine-menu {
+  position: absolute;
+  left: clamp(32px, 6vw, 96px);
+  bottom: clamp(44px, 8vh, 88px);
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  pointer-events: auto;
+}
+.cm-kicker {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--amber);
+  text-shadow: 0 2px 12px #000;
+}
+.cm-title {
+  margin: 0;
+  font-size: clamp(52px, 7vw, 86px);
+  font-weight: 950;
+  line-height: 0.92;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.92);
+}
+.cm-tagline {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: rgba(235, 240, 248, 0.84);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+}
+.cm-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.cm-play {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--amber);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95);
+  transition: transform 0.16s ease, color 0.16s ease, letter-spacing 0.16s ease;
+}
+.cm-play:hover {
+  color: #ffd07b;
+  transform: translateX(4px);
+}
+.cm-sec {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.68);
+  text-shadow: 0 2px 12px #000;
+  transition: color 0.15s ease;
+}
+.cm-sec:hover { color: var(--cream); }
+
+/* ───────── 4. КИНО-СУБТИТРЫ И ПАРЯЩИЕ РЕПЛИКИ (БЕЗ ЧЁРНЫХ КОРОБОК!) ───────── */
+.cinema-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  pointer-events: none;
+}
+
+.movie-sub {
+  max-width: min(820px, 88vw);
+  text-align: center;
+  pointer-events: auto;
+  animation: sub-fade 0.28s ease;
+}
+@keyframes sub-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ms-line-en {
+  font-size: clamp(17px, 1.55vw, 21.5px);
+  font-weight: 700;
+  line-height: 1.44;
+  color: var(--cream);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.95), 0 4px 20px rgba(0,0,0,0.95);
+}
+.ms-line-en.thought {
+  font-style: italic;
+  font-weight: 600;
+  color: #dce9f8;
+}
+.ms-speaker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-right: 10px;
+}
+.ms-speaker.trap { color: var(--crimson); }
+.ms-speaker.mind { color: var(--cyan); font-style: normal; }
+
+.ms-line-ru {
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(214, 224, 238, 0.72);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
+}
+
+/* Кликабельные английские слова — без мусорных рамок, мягкое свечение при наведении */
+.ew {
+  cursor: pointer;
+  transition: color 0.12s ease, text-shadow 0.12s ease;
+}
+.ew:hover {
+  color: var(--amber);
+  text-shadow: 0 0 14px rgba(242, 169, 59, 0.65), 0 2px 8px #000;
+}
+
+/* ПАРЯЩИЕ РЕПЛИКИ + ЦЕНТРАЛЬНАЯ СФЕРА ГОЛОСА/ПУЛЬСА (Oxenfree / Detroit style) */
+.rays-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  max-width: min(980px, 94vw);
+}
+
+.rays-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 3vw, 42px);
+  flex-wrap: wrap;
+}
+
+.speech-ray {
+  position: relative;
+  text-align: center;
+  padding: 6px 12px;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  max-width: 340px;
+}
+.speech-ray:hover {
+  transform: translateY(-2px);
+}
+.ray-en {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 15.5px;
+  font-weight: 750;
+  color: rgba(244, 241, 234, 0.88);
+  text-shadow: 0 2px 12px rgba(0,0,0,0.98), 0 0 24px rgba(0,0,0,0.9);
+  transition: color 0.14s ease;
+}
+.speech-ray:hover .ray-en {
+  color: var(--amber);
+}
+.ray-key {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--amber);
+  opacity: 0.85;
+}
+.ray-ru {
+  display: block;
+  font-size: 12px;
+  color: rgba(196, 208, 224, 0.52);
+  text-shadow: 0 2px 8px #000;
+  margin-top: 2px;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.speech-ray:hover .ray-ru,
+.rays-cluster.show-all-ru .ray-ru {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Центральная живая сфера микрофона и таймера ответа */
+.voice-orb-wrap {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.orb-svg {
+  position: absolute;
+  inset: 0;
+  width: 62px;
+  height: 62px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.orb-ring-bg {
+  fill: rgba(8, 13, 22, 0.55);
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 2.2;
+}
+.orb-ring-fg {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.25s linear, stroke 0.25s ease;
+}
+.voice-orb-btn {
+  position: relative;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--cream);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.voice-orb-btn:hover {
+  color: var(--amber);
+  transform: scale(1.06);
+}
+.voice-orb-btn.listening {
+  background: rgba(240, 82, 82, 0.35);
+  color: #fff;
+  box-shadow: 0 0 24px rgba(240, 82, 82, 0.75);
+  animation: heart-beat 0.7s infinite;
+}
+
+/* Тонкие интерактивные блики на объектах в прологе (без дешёвых шильдиков!) */
+.world-glint {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+.wg-ring {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--amber);
+  background: rgba(242, 169, 59, 0.25);
+  box-shadow: 0 0 14px rgba(242, 169, 59, 0.75);
+  animation: wg-pulse 2.2s ease-in-out infinite;
+}
+.world-glint.seen .wg-ring {
+  border-color: var(--jade);
+  background: rgba(74, 222, 157, 0.25);
+  box-shadow: 0 0 10px rgba(74, 222, 157, 0.5);
+  animation: none;
+}
+@keyframes wg-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.32); }
+}
+.wg-label {
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--cream);
+  text-shadow: 0 2px 10px #000, 0 0 18px #000;
+  opacity: 0.85;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+.world-glint:hover .wg-label {
+  opacity: 1;
+  color: var(--amber);
+}
+
+/* ───────── 5. ФИЗИЧЕСКИЕ ВЕЩИ В КАРМАНЕ (ВЫГЛЯДЫВАЮТ СНИЗУ СПРАВА НА 42PX!) ───────── */
+#pocket-rim {
+  position: fixed;
+  right: 26px;
+  bottom: 0;
+  z-index: 45;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+#pocket-rim[hidden] { display: none !important; }
+
+.pocket-peek {
+  pointer-events: auto;
+  position: relative;
+  padding: 10px 16px 12px;
+  border-radius: 12px 12px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.75);
+  transform: translateY(4px);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pocket-peek:hover {
+  transform: translateY(-5px);
+}
+.pocket-peek.wallet {
+  background: linear-gradient(160deg, #473325 0%, #2b1d14 100%);
+  border: 1.5px solid rgba(235, 198, 155, 0.36);
+  border-bottom: 0;
+  color: #f3dfc8;
+}
+.pocket-peek.phone {
+  background: linear-gradient(180deg, #1b2636 0%, #0d131d 100%);
+  border: 1.5px solid rgba(148, 195, 246, 0.42);
+  border-bottom: 0;
+  color: #e2efff;
+}
+.pocket-peek.ringing {
+  background: linear-gradient(180deg, #166544 0%, #0d3b28 100%);
+  border-color: var(--jade);
+  animation: phone-buzz 0.35s ease-in-out infinite alternate;
+}
+@keyframes phone-buzz {
+  from { transform: translateY(-2px) rotate(-1deg); }
+  to   { transform: translateY(-7px) rotate(1deg); }
+}
+.peek-badge {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  margin-left: 6px;
+}
+
+/* ПОДНЯТЫЙ В РУКЕ ПРЕДМЕТ (БУМАЖНИК ОГАЙО ИЛИ СМАРТФОН) — ПЛАВАЕТ В ПРАВОМ УГЛУ ПОВЕРХ АРТА! */
+#hand-prop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 24px 32px 36px;
+  background: radial-gradient(540px 540px at 82% 70%, rgba(5, 8, 14, 0.45), transparent 80%);
+  animation: prop-rise 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#hand-prop-overlay[hidden] { display: none !important; }
+
+@keyframes prop-rise {
+  from { opacity: 0; transform: translateY(38px) rotate(1.5deg); }
+  to   { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+/* Физический кожаный бумажник с правами Огайо, пропуском #0419 и мятым чеком */
+.leather-wallet {
+  width: min(390px, 92vw);
+  padding: 18px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.06), transparent 60%),
+    linear-gradient(145deg, #3b291d 0%, #221710 100%);
+  border: 2px solid rgba(215, 175, 132, 0.32);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.88), inset 0 0 0 2px rgba(0,0,0,0.35);
+  transform: rotate(-1.2deg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.physical-license {
+  border-radius: 10px;
+  padding: 13px 15px;
+  background: linear-gradient(135deg, #ece7d8 0%, #d4e0dc 55%, #c4d3e0 100%);
+  color: #101923;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+.physical-license:hover { transform: scale(1.015); }
+
+.pl-head {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid #183550;
+  padding-bottom: 4px;
+  margin-bottom: 9px;
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: 0.1em;
+  color: #132e48;
+}
+.pl-grid {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+.pl-photo {
+  width: 78px;
+  height: 88px;
+  border: 1.5px solid #13202e;
+  overflow: hidden;
+}
+.pl-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.paper-slip {
+  padding: 11px 13px;
+  border-radius: 4px;
+  background: #e6dfd1;
+  color: #1c2229;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+  transform: rotate(0.9deg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.paper-slipBtn {
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: #991b1b;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+/* Физический смартфон в руке */
+.hand-phone {
+  position: relative;
+  width: min(336px, 92vw);
+  height: min(530px, 80vh);
+  border-radius: 30px;
+  background: #0a1018;
+  border: 4px solid #283548;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: rotate(0.8deg);
+}
+.hp-notch {
+  height: 26px;
+  padding: 0 18px;
+  background: #05080e;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--soft);
+}
+.hp-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hp-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  max-width: 220px;
+  margin: auto;
+  width: 100%;
+}
+.hp-key {
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  font-size: 17px;
+  font-weight: 700;
+  transition: background 0.12s ease;
+}
+.hp-key:hover { background: rgba(92, 200, 242, 0.28); }
+
+.imsg-bubble {
+  padding: 9px 12px;
+  border-radius: 14px 14px 14px 3px;
+  background: #1b283a;
+  font-size: 13px;
+  line-height: 1.42;
+  color: var(--cream);
+}
+.imsg-bubble.me {
+  border-radius: 14px 14px 3px 14px;
+  background: #1a4f78;
+  align-self: flex-end;
+  margin-left: 22px;
+}
+
+/* ───────── 6. ПРОЗРАЧНОЕ СТЕКЛО ПЛАНШЕТА В МОМЕНТ 40-СЕКУНДНОГО ПЕРЕХВАТА ───────── */
+.glass-tablet-hud {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -54%);
+  width: min(500px, 90vw);
+  padding: 20px 24px;
+  border-radius: 18px;
+  background: rgba(8, 14, 24, 0.72);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(92, 200, 242, 0.36);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Всплывающий перевод одного слова */
+#word-pill {
+  position: fixed;
+  z-index: 900;
+  padding: 7px 13px;
+  border-radius: 99px;
+  background: rgba(10, 16, 26, 0.94);
+  border: 1px solid var(--amber);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.8);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#word-pill[hidden] { display: none !important; }
+
+/* Лёгкая полупрозрачная модалка */
+#cine-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 850;
+  background: rgba(4, 7, 13, 0.78);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+#cine-modal[hidden] { display: none !important; }
+.cm-sheet {
+  width: min(540px, 100%);
+  max-height: 84vh;
+  overflow-y: auto;
+  padding: 24px 28px;
+  border-radius: 16px;
+  background: rgba(11, 17, 27, 0.92);
+  border: 1px solid rgba(255,255,255,0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

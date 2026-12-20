@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05080e" />
+  <title>ПОЗЫВНОЙ: ИНЕЙ — Слепая зона</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%2305080e' stroke='%23f2a93b' stroke-width='3.5'/%3E%3Cpath d='M16 33h10l5-13 6 24 5-11h6' fill='none' stroke='%235cc8f2' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="art/v4-menu-bg.jpg" />
+  <link rel="preload" as="image" href="art/v5-room-rain.jpg" />
+  <link rel="stylesheet" href="css/v5.css?v=1" />
+  <style>
+    #v5-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      background: #05080e;
+      transition: opacity 0.55s ease;
+    }
+    #v5-loader.hide { opacity: 0; pointer-events: none; }
+    .ldr-minimal {
+      width: min(260px, 76vw);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      color: rgba(244, 241, 234, 0.65);
+    }
+    .ldr-line {
+      height: 1.5px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .ldr-fill {
+      height: 100%;
+      width: 12%;
+      background: #f2a93b;
+      transition: width 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+  <div id="v5-loader">
+    <div class="ldr-minimal">
+      <div style="display:flex;justify-content:space-between"><span>BLIND SPOT</span><span id="ldr-pct">0%</span></div>
+      <div class="ldr-line"><div class="ldr-fill" id="ldr-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- 100% Полноэкранный живой кадр графического романа -->
+  <div id="cinema-viewport">
+    <div class="bg-frame active" id="bg-a"></div>
+    <div class="bg-frame" id="bg-b"></div>
+  </div>
+  <canvas id="rain-canvas"></canvas>
+  <div id="cinema-gradient"></div>
+  <div id="pulse-flash"></div>
+
+  <!-- Тонкий водяной знак пульса и прикрытия без чёрных полос -->
+  <header id="whisper-hud" hidden></header>
+
+  <!-- Полноэкранный слой кино-субтитров и парящих реплик -->
+  <main id="stage-layer"></main>
+
+  <!-- Кромка физического бумажника и смартфона снизу справа -->
+  <div id="pocket-rim" hidden></div>
+
+  <!-- Поднятый в руке предмет (бумажник или телефон) -->
+  <div id="hand-prop-overlay" hidden></div>
+
+  <div id="word-pill" hidden></div>
+  <div id="cine-modal" hidden></div>
+
+  <script src="js/data.js?v=1"></script>
+  <script src="js/sound.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+  <script>
+    (() => {
+      const assets = [
+        "art/v4-menu-bg.jpg",
+        "art/v5-room-rain.jpg",
+        "art/v5-heist-rain.jpg",
+        "art/v5-claire-calm.jpg",
+        "art/v5-claire-warm.jpg",
+        "art/v5-claire-probe.jpg",
+        "art/v5-claire-alert.jpg",
+        "art/v4-alex-id.jpg",
+        "art/v4-basement-photo.jpg",
+        "art/gn-vance.jpg"
+      ];
+      const ldr = document.getElementById("v5-loader");
+      const fill = document.getElementById("ldr-fill");
+      const pct = document.getElementById("ldr-pct");
+      let done = 0, closed = false;
+      const close = () => {
+        if (closed) return;
+        closed = true;
+        if (fill) fill.style.width = "100%";
+        if (pct) pct.textContent = "100%";
+        setTimeout(() => {
+          ldr.classList.add("hide");
+          setTimeout(() => ldr.remove(), 550);
+        }, 120);
+      };
+      assets.forEach((src) => {
+        const im = new Image();
+        im.onload = im.onerror = () => {
+          done += 1;
+          const p = Math.round((done / assets.length) * 100);
+          if (fill) fill.style.width = p + "%";
+          if (pct) pct.textContent = p + "%";
+          if (done >= assets.length) close();
+        };
+        im.src = src;
+      });
+      setTimeout(close, 2800);
+    })();
+  </script>
+</body>
+</html>

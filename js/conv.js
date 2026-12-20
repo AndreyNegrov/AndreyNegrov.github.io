@@ -40,6 +40,32 @@ const Repair = {
   }
 };
 
+const ANY_EN = { id: "any", label: "ответить по-английски", ai: "answers in English (any answer is fine)", test: (t) => enWords(t) >= 1 && !isRussian(t) && !Repair.detect(t) };
+const ASKS = (t) => isQuestion(t) && !Repair.detect(t);
+const YES = ["yes", "yeah", "yep", "sure", "of course", "ok", "okay", "right", "correct", "absolutely", "definitely", "no problem", "fine", "great", "perfect", "alright", "all right", "i do", "i can", "i accept"];
+const NO = ["no", "nope", "never", "dont", "do not", "not", "cant", "cannot", "i wont"];
+
+function spelled(text, word) {
+  const t = norm(text);
+  const NAMES = { aitch: "h", haitch: "h", oh: "o", el: "l", ell: "l", eye: "i", ess: "s", es: "s", em: "m", ar: "r", are: "r", dee: "d", tee: "t", tea: "t", bee: "b", see: "c", sea: "c", gee: "g", jay: "j", kay: "k", pee: "p", queue: "q", you: "u", vee: "v", ex: "x", why: "y", zed: "z", zee: "z", eff: "f", ef: "f", en: "n", ay: "a" };
+  const out = [];
+  const toks = t.split(" ");
+  for (let i = 0; i < toks.length; i++) {
+    const w = toks[i];
+    if (w === "double" && toks[i + 1]) { const n = toks[i + 1].length === 1 ? toks[i + 1] : NAMES[toks[i + 1]]; if (n) { out.push(n, n); i++; continue; } }
+    if (w.length === 1) out.push(w);
+    else if (NAMES[w]) out.push(NAMES[w]);
+  }
+  return out.join("").includes(word.toLowerCase());
+}
+
+function sameWords(text, sample) {
+  const want = norm(sample).split(" "), pool = norm(text).split(" ");
+  let hit = 0;
+  want.forEach((w) => { const k = pool.indexOf(w); if (k >= 0) { pool.splice(k, 1); hit += 1; } });
+  return want.length ? hit / want.length : 0;
+}
+
 const Conv = {
   async run(sc, tok, { host = $("#scene") } = {}) {
     const lv = level();
@@ -266,7 +292,6 @@ const Conv = {
     }
     st.got += got.size;
     ctx.cur = null;
-    if (tries > 1 && typeof Ord !== "undefined") Ord.miss(0.5);
     if (tries > 1 && b.model && !st.models.some((m) => m.en === val(b.model, state))) st.models.push({ hint: b.hint, en: val(b.model, state) });
     if (b.done) b.done(state, got);
     Store.save();
