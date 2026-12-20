@@ -3,3 +3,4 @@
 .venv*
 __pycache__/
 audio/**/.gemini_tts_cache.json
+**/.gemini_tts_cache.json

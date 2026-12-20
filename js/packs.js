@@ -40,11 +40,11 @@ const Pack = {
 PACKS.rubicon = {
   ...RUBICON,
   meta: {
-    id: "rubicon", season: 7, key: "iney-rubicon", tab: "Рубикон", pill: "новое", tabSub: "главный сюжет",
+    id: "rubicon", season: 7, key: "iney-v1pro-rubicon", tab: "Слепая зона", pill: "", tabSub: "главный сюжет",
     isNew: true, featured: true, theme: "toon",
     kicker: "Шпионский триллер · 6 глав", title: "Рубикон", unit: "Глава", cta: "Очнуться в палате",
     lead: "Ты приходишь в себя в клинике ИИ-корпорации Rubicon без памяти. По документам ты американец Алекс Фрост из Огайо — но думаешь по-русски, а через полчаса шеф безопасности ждёт тебя на полиграф.",
-    bg: "art/rubicon/bg-title.jpg", look: "cine",
+    bg: "art/rubicon/bg-title-hub.jpg?v=3", look: "cine",
     dossierNote: "Люди корпорации Rubicon: что они знают о прошлой ночи и твоей биографии.",
     whisperSay: "🧠 Всплыло в памяти: ",
     gadgets: {

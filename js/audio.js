@@ -1,7 +1,7 @@
 // Звук: фон локаций, шумы и эффекты на Web Audio, голоса персонажей.
 
 const Sound = (() => {
-  let ctx = null, master, amb, sfxBus, voiceBus, musicBus;
+  let ctx = null, master, amb, sfxBus, voiceBus, musicBus, musicAnalyser = null, freqData = null;
   const buffers = {};
   let current = null;
   let staticNode = null;
@@ -15,17 +15,46 @@ const Sound = (() => {
     amb = ctx.createGain(); amb.connect(master);
     sfxBus = ctx.createGain(); sfxBus.connect(master);
     voiceBus = ctx.createGain(); voiceBus.connect(master);
-    musicBus = ctx.createGain(); musicBus.connect(master);
+    musicBus = ctx.createGain();
+    musicAnalyser = ctx.createAnalyser();
+    musicAnalyser.fftSize = 256;
+    musicAnalyser.smoothingTimeConstant = 0.78;
+    freqData = new Uint8Array(musicAnalyser.frequencyBinCount);
+    musicBus.connect(musicAnalyser);
+    musicAnalyser.connect(master);
     applyVolumes();
     return ctx;
+  }
+  function musicEnergy() {
+    if (!ctx || !musicAnalyser || ctx.state !== "running") return { bass: 0, mid: 0, high: 0, active: false };
+    musicAnalyser.getByteFrequencyData(freqData);
+    let b = 0, m = 0, h = 0;
+    for (let i = 1; i <= 5; i++) b += freqData[i];
+    for (let i = 6; i <= 26; i++) m += freqData[i];
+    for (let i = 27; i <= 64; i++) h += freqData[i];
+    const bass = Math.min(1, b / (5 * 215));
+    const mid = Math.min(1, m / (21 * 185));
+    const high = Math.min(1, h / (38 * 150));
+    return { bass, mid, high, bins: freqData, active: (bass + mid) > 0.02 };
   }
   function applyVolumes() {
     if (!ctx) return;
     const s = Settings.get();
-    amb.gain.value = s.ambVol;
-    sfxBus.gain.value = Math.max(0.35, s.ambVol);
-    voiceBus.gain.value = s.voiceVol;
-    musicBus.gain.value = (s.musicVol ?? 0.5) * 0.6;
+    const t = ctx.currentTime;
+    const ambGain = s.ambVol ?? 0.7;
+    const sfxGain = ambGain <= 0.01 ? 0 : Math.max(0.25, ambGain);
+    const voiceGain = s.voiceVol ?? 1;
+    const musicGain = (s.musicVol ?? 0.5) * 0.6;
+    master.gain.cancelScheduledValues(t);
+    amb.gain.cancelScheduledValues(t);
+    sfxBus.gain.cancelScheduledValues(t);
+    voiceBus.gain.cancelScheduledValues(t);
+    musicBus.gain.cancelScheduledValues(t);
+    master.gain.setValueAtTime(1, t);
+    amb.gain.setValueAtTime(ambGain, t);
+    sfxBus.gain.setValueAtTime(sfxGain, t);
+    voiceBus.gain.setValueAtTime(voiceGain, t);
+    musicBus.gain.setValueAtTime(musicGain, t);
   }
   function noise(type) {
     if (!buffers[type]) {
@@ -50,16 +79,95 @@ const Sound = (() => {
   function gain(v) { const g = ctx.createGain(); g.gain.value = v; return g; }
   function chain(...nodes) { for (let i = 0; i < nodes.length - 1; i++) nodes[i].connect(nodes[i + 1]); return nodes[nodes.length - 1]; }
 
+  const RAIN_URL = "audio/rubicon/rain-ambience.mp3?v=1";
+  let rainRawPromise = null;
+  let rainBufPromise = null;
+
+  function fetchRainRaw() {
+    if (!rainRawPromise) {
+      rainRawPromise = fetch(RAIN_URL)
+        .then((r) => { if (!r.ok) throw new Error("rain " + r.status); return r.arrayBuffer(); })
+        .catch((err) => { rainRawPromise = null; throw err; });
+    }
+    return rainRawPromise;
+  }
+  if (typeof location !== "undefined" && location.protocol !== "file:") {
+    fetchRainRaw().catch(() => {});
+  }
+
+  function buildSeamlessRainBuffer(raw) {
+    const sr = raw.sampleRate;
+    const chCount = raw.numberOfChannels;
+    const trimStart = Math.min(0.6, raw.duration * 0.05);
+    const trimEnd = Math.max(trimStart + 1.5, raw.duration - Math.min(2.2, raw.duration * 0.1));
+    const startIdx = Math.floor(trimStart * sr);
+    const endIdx = Math.min(raw.length, Math.floor(trimEnd * sr));
+    const total = endIdx - startIdx;
+    if (total < sr) return raw;
+
+    const xfadeLen = Math.min(Math.floor(2.0 * sr), Math.floor(total / 4));
+    const bodyLen = total - xfadeLen;
+    const loopBuf = ctx.createBuffer(chCount, bodyLen, sr);
+
+    let sqSum = 0, sqCount = 0, peak = 0;
+    const step = Math.max(1, Math.floor(bodyLen / 65536));
+    for (let c = 0; c < chCount; c++) {
+      const src = raw.getChannelData(c);
+      for (let i = startIdx; i < endIdx; i += step) {
+        const v = src[i];
+        sqSum += v * v;
+        sqCount += 1;
+        const av = Math.abs(v);
+        if (av > peak) peak = av;
+      }
+    }
+    const rms = Math.sqrt(sqSum / Math.max(1, sqCount));
+    let norm = rms > 0.001 ? Math.min(0.65, 0.068 / rms) : 0.22;
+    if (peak > 0.01) norm = Math.min(norm, 0.88 / peak);
+
+    for (let c = 0; c < chCount; c++) {
+      const src = raw.getChannelData(c);
+      const dst = loopBuf.getChannelData(c);
+      for (let i = 0; i < xfadeLen; i++) {
+        const p = i / xfadeLen;
+        const a = Math.sin(p * Math.PI * 0.5);
+        const b = Math.cos(p * Math.PI * 0.5);
+        dst[i] = (src[startIdx + i] * a + src[endIdx - xfadeLen + i] * b) * norm;
+      }
+      for (let i = xfadeLen; i < bodyLen; i++) {
+        dst[i] = src[startIdx + i] * norm;
+      }
+    }
+    return loopBuf;
+  }
+
+  function loadRainBuffer() {
+    if (rainBufPromise) return rainBufPromise;
+    rainBufPromise = fetchRainRaw()
+      .then((ab) => ctx.decodeAudioData(ab.slice(0)))
+      .then((raw) => {
+        rainRawPromise = null;
+        return buildSeamlessRainBuffer(raw);
+      })
+      .catch((err) => { rainBufPromise = null; throw err; });
+    return rainBufPromise;
+  }
+
   function bed(name) {
     const out = gain(0);
     out.connect(amb);
     const nodes = [], timers = [];
     const add = (src) => { nodes.push(src); src.start(); return src; };
     let street = null;
-    const baseVol = name === "night" ? 0.3 : name === "rain" ? 0.09 : 0.22;
-    add(noise("brown")).connect(filter("lowpass", 150)).connect(gain(baseVol)).connect(out);
+    const handle = { name, out, nodes, timers, street, dead: false };
+    const isRain = name === "rain" || name === "rain-soft";
+    if (!isRain) {
+      const baseVol = name === "night" ? 0.3 : 0.22;
+      add(noise("brown")).connect(filter("lowpass", 150)).connect(gain(baseVol)).connect(out);
+    }
     if (name === "night") {
       street = gain(0.05);
+      handle.street = street;
       chain(add(noise("pink")), filter("lowpass", 900), filter("highpass", 120), street, out);
     }
     if (name === "cafe") {
@@ -73,28 +181,37 @@ const Sound = (() => {
       add(lfo);
       timers.push(setInterval(() => { if (Math.random() < 0.55) clink(0.035); }, 2400));
     }
-    if (name === "rain") {
-      // Тихий глухой шум дождя за толстым стеклопакетом палаты (без высоких шипящих частот и щелчков)
-      const wash = gain(0.032);
-      chain(
-        add(noise("pink")),
-        filter("highpass", 130, 0.5),
-        filter("lowpass", 740, 0.5),
-        filter("lowpass", 880, 0.5),
-        wash,
-        out
-      );
-      const gust = ctx.createOscillator();
-      gust.frequency.value = 0.08;
-      const gustDepth = gain(0.008);
-      gust.connect(gustDepth);
-      gustDepth.connect(wash.gain);
-      add(gust);
-
-      chain(add(noise("brown")), filter("bandpass", 360, 0.45), filter("lowpass", 660, 0.5), gain(0.024), out);
+    if (isRain) {
+      const soft = name === "rain-soft";
+      loadRainBuffer().then((buf) => {
+        if (handle.dead || current !== handle || !ctx) return;
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        if (soft) {
+          // Мягкий дождь за толстым стеклом лифта: слышны капли, но верх и уровень не спорят с английской речью
+          chain(src, filter("highpass", 120, 0.5), filter("lowpass", 4000, 0.6), gain(0.42), out);
+        } else {
+          src.connect(out);
+        }
+        nodes.push(src);
+        src.start();
+        out.gain.setTargetAtTime(1, ctx.currentTime, 0.55);
+      }).catch(() => {
+        if (handle.dead || current !== handle || !ctx) return;
+        // Резервный запуск через HTMLAudioElement (например, при открытии напрямую через file://)
+        try {
+          const el = new Audio(RAIN_URL);
+          el.loop = true;
+          el.volume = Math.max(0, Math.min(1, (Settings.get().ambVol ?? 0.7) * (soft ? 0.11 : 0.26)));
+          nodes.push({ stop() { try { el.pause(); el.removeAttribute("src"); } catch { /* ok */ } } });
+          el.play().catch(() => {});
+        } catch { /* ignore */ }
+      });
+      return handle;
     }
     out.gain.setTargetAtTime(1, ctx.currentTime, 0.7);
-    return { name, out, nodes, timers, street };
+    return handle;
   }
   function setAmbience(name) {
     if (name === "none") name = null;
@@ -111,8 +228,11 @@ const Sound = (() => {
     if (current && current.name === name) return;
     if (current) {
       const c = current;
+      c.dead = true;
       c.timers.forEach(clearInterval);
-      c.out.gain.setTargetAtTime(0, ctx.currentTime, 0.4);
+      const t = ctx.currentTime;
+      if (c.out.gain.cancelAndHoldAtTime) c.out.gain.cancelAndHoldAtTime(t);
+      c.out.gain.setTargetAtTime(0, t, 0.35);
       setTimeout(() => c.nodes.forEach((n) => { try { n.stop(); } catch { /* already stopped */ } }), 1800);
     }
     current = name ? bed(name) : null;
@@ -209,6 +329,19 @@ const Sound = (() => {
     ok: () => { tone(660, 0.15, { vol: 0.08 }); tone(990, 0.25, { vol: 0.08, at: 0.1 }); },
     bad: () => { tone(220, 0.25, { vol: 0.12, type: "triangle" }); tone(180, 0.3, { vol: 0.1, type: "triangle", at: 0.12 }); },
     note: () => tone(1046, 0.12, { vol: 0.05 }),
+    msgpush: () => {
+      // Двойная отчётливая вибрация смартфона + кристальный двойной сигнал уведомления Rubicon
+      for (let k = 0; k < 2; k++) {
+        const t = k * 0.22;
+        tone(145, 0.14, { vol: 0.28, at: t, type: "sawtooth", lp: 340, attack: 0.008 });
+        tone(72.5, 0.14, { vol: 0.22, at: t, type: "triangle", lp: 220, attack: 0.008 });
+      }
+      tone(880, 0.24, { vol: 0.26, at: 0.12, type: "sine", attack: 0.004 });
+      tone(1760, 0.16, { vol: 0.09, at: 0.12, type: "sine", attack: 0.004 });
+      tone(1174.66, 0.44, { vol: 0.28, at: 0.26, type: "sine", attack: 0.004 });
+      tone(2349.32, 0.26, { vol: 0.09, at: 0.26, type: "sine", attack: 0.004 });
+      tone(587.33, 0.36, { vol: 0.12, at: 0.26, type: "triangle", lp: 1800, attack: 0.006 });
+    },
     click: () => burst(0.03, { freq: 3000, vol: 0.15 }),
     // игровые звуки сезона «Онбординг»
     pop: () => tone(740, 0.09, { vol: 0.1, type: "triangle" }),
@@ -232,6 +365,22 @@ const Sound = (() => {
     callpick: () => {
       tone(587.33, 0.14, { vol: 0.09, type: "sine" });
       tone(880, 0.24, { vol: 0.1, type: "triangle", at: 0.07, lp: 2400 });
+    },
+    "menu-hover": () => {
+      // Отчётливый тактический отклик в тональности шпионской темы (D Phrygian: D5 / A5)
+      tone(587.33, 0.098, { vol: 0.085, type: "sine", attack: 0.004 });
+      tone(880.00, 0.08, { vol: 0.048, type: "triangle", at: 0.006, lp: 2500 });
+    },
+    "menu-select": () => {
+      tone(587.33, 0.12, { vol: 0.105, type: "sine", attack: 0.003 });
+      tone(880.00, 0.16, { vol: 0.075, type: "triangle", at: 0.016, lp: 2600 });
+    },
+    "menu-launch": () => {
+      // Мощный кинематографичный удар старта операции (D2 sub-drop + D4-A4-D5 аккорд)
+      tone(73.42, 0.58, { vol: 0.22, type: "sine", attack: 0.006 });
+      tone(293.66, 0.36, { vol: 0.065, type: "triangle", at: 0.008, lp: 1900 });
+      tone(440.00, 0.42, { vol: 0.055, type: "sine", at: 0.022 });
+      tone(587.33, 0.48, { vol: 0.048, type: "sine", at: 0.040 });
     }
   };
   function sfx(name) {
@@ -299,7 +448,7 @@ const Sound = (() => {
   }
 
   return {
-    ensure, applyVolumes, setAmbience, setWindow, staticOn, staticLevel, staticOff, babble, sfx, videoRing, filter, gain, chain,
+    ensure, applyVolumes, setAmbience, setWindow, staticOn, staticLevel, staticOff, babble, sfx, videoRing, filter, gain, chain, musicEnergy,
     note(freq, dur = 0.12, o = {}) { if (ensure()) tone(freq, dur, { vol: 0.09, type: "triangle", ...o }); },
     get ctx() { return ctx; }, get voiceBus() { return voiceBus; }, get musicBus() { return musicBus; }
   };
@@ -320,7 +469,7 @@ const Voice = (() => {
     if (localLoading) return localLoading;
     localLoading = Promise.all([
       fetch("audio/office/manifest.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-      fetch("audio/rubicon/manifest.json?v=22").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+      fetch("audio/rubicon/manifest.json?v=35").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
     ]).then(([officeM, rubiconM]) => {
       localManifest = { ...(officeM || {}), ...(rubiconM || {}) };
       return localManifest;
@@ -330,7 +479,7 @@ const Voice = (() => {
   // Загружаем карту озвучки заранее, чтобы первая реплика звучала без задержки.
   loadLocalManifest();
   const normKey = (t) => String(t || "").replace(/\s+/g, " ").trim().toLowerCase();
-  const withBust = (u) => (u && u.startsWith("audio/rubicon/") ? u + "?v=22" : u);
+  const withBust = (u) => (u && u.startsWith("audio/rubicon/") ? u + "?v=32" : u);
   function localUrl(who, text) {
     if (!localManifest) return null;
     const curPack = typeof Pack !== "undefined" ? Pack.cur : "office";
@@ -612,7 +761,7 @@ const Voice = (() => {
     const lang = opts.lang || (person && person.lang) || "en";
     const s = Settings.get();
     const fx = opts.fx || "clean";
-    const playRate = (opts.rate || 1) * (lang === "ru" ? 1 : level().rate) * s.speed;
+    const playRate = (opts.rate || 1) * (lang === "ru" ? 1 : level().rate);
     const o = {
       lang, fx, g: pv.g, pitch: pv.pitch, cloud: pv.cloud, style: pv.style, prefer: pv.prefer,
       seed: hash(opts.who || pv.cloud || "guest"),
@@ -667,3 +816,5 @@ const Voice = (() => {
     hasRussian: () => voices.some((v) => (v.lang || "").toLowerCase().startsWith("ru"))
   };
 })();
+window.Sound = Sound;
+window.Voice = Voice;

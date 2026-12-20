@@ -68,7 +68,7 @@ function sameWords(text, sample) {
 
 const Conv = {
   async run(sc, tok, { host = $("#scene") } = {}) {
-    const lv = level();
+    const lv = new Proxy({}, { get: (_, k) => level()[k] });
     const ui = ConvUI.mount(host, sc, lv);
     Game.onLeave(() => ui.destroy());
     try {
@@ -202,6 +202,7 @@ const Conv = {
       const text = await raceDead(tok, ui.reply.wait());
       if (tok.dead || text == null) return null;
       if (text === "__SKIP__") {
+        ui.hint("");
         if (b.done) b.done(state, new Set(facts.map((f) => f.id)));
         return null;
       }
@@ -210,17 +211,19 @@ const Conv = {
       ctx.history.push({ who: "Player", text });
       Phrases.detect(text).forEach((id) => ui.phrase(id));
       if (isRussian(text)) {
-        Heat.add(6, "по-русски");
+        ui.closeTiles();
+        Heat.add(14, "по-русски");
         await this.say(ctx, who, "Sorry? In English, please.");
-        if (Heat.over() && sc.heatFail !== false) return this.burn(ctx, who);
+        if (Heat.over() && sc.heatFail !== false) { ui.hint(""); return this.burn(ctx, who); }
         continue;
       }
       if (typeof b.trap === "function") {
         const why = b.trap(text, state);
-        if (why) return { fail: why };
+        if (why) { ui.hint(""); return { fail: why }; }
       }
       const rep = Repair.detect(text);
       if (rep && !facts.some((f) => !got.has(f.id) && matchFact(text, f))) { await this.repair(ctx, who, rep, b); continue; }
+      ui.closeTiles();
       ui.thinking(true);
       const r = await raceDead(tok, Talk.judge(this.personaFor(sc, who), { facts, bonus: b.bonus, forbid: [...b.forbid, ...ctx.forbid], say: ctx.last }, who, "en", text, got, ctx.history.slice(-8)));
       ui.thinking(false);
@@ -249,18 +252,20 @@ const Conv = {
         ui.mood(who, "sus", 3200);
         if (f.reply) lines.push(val(f.reply, state));
       }
-      if (r.suspicion > 0) Heat.add(Math.min(r.suspicion, 12), "странный ответ");
+      if (r.suspicion > 0) Heat.add(Math.min(r.suspicion, 18), "странный ответ");
       if (typeof b.watch === "function") {
         const w = b.watch(text, r, state);
         if (w && w.fail) {
+          ui.hint("");
           for (const l of lines) await this.say(ctx, who, l);
           return { fail: w.fail };
         }
       }
       Store.save();
-      if (Heat.over() && sc.heatFail !== false) { for (const l of lines) await this.say(ctx, who, l); return this.burn(ctx, who); }
+      if (Heat.over() && sc.heatFail !== false) { ui.hint(""); for (const l of lines) await this.say(ctx, who, l); return this.burn(ctx, who); }
       const missing = facts.filter((f) => !got.has(f.id));
       if (!missing.length) {
+        ui.hint("");
         const clean = tries === 1 && !r.leakHits.length;
         if (tries === 1) st.first += 1;
         Juice.hit(ui.anchor(), { first: clean, voice: ReplyBox.via === "voice" });
@@ -274,6 +279,7 @@ const Conv = {
       if (fresh.length) { Sound.sfx("pop"); if (TOON()) Juice.float("ещё чуть-чуть", ui.anchor(), "ok"); }
       else if (!r.leakHits.length) { Juice.miss(); ui.mood(who, "hm", 2400); }
       if (tries >= (b.maxTries || 3) || r.gaveUp) {
+        ui.hint("");
         Juice.miss();
         ui.sys("Не прозвучало: " + missing.map((f) => f.label).join("; "), "bad");
         if (b.model) {
@@ -327,6 +333,7 @@ const Conv = {
       const text = await raceDead(tok, ui.reply.wait());
       if (tok.dead || text == null) return null;
       if (text === "__SKIP__") {
+        ui.hint("");
         required.forEach((t) => { if (t.dossier) Dossier.set(...t.dossier); if (t.clue) Clues.add(t.clue); });
         return null;
       }
@@ -335,14 +342,16 @@ const Conv = {
       ctx.history.push({ who: "Player", text });
       Phrases.detect(text).forEach((id) => ui.phrase(id));
       if (isRussian(text)) {
-        Heat.add(6, "по-русски");
+        ui.closeTiles();
+        Heat.add(14, "по-русски");
         await this.say(ctx, who, "Sorry? In English, please.");
-        if (Heat.over() && sc.heatFail !== false) return this.burn(ctx, who);
+        if (Heat.over() && sc.heatFail !== false) { ui.hint(""); return this.burn(ctx, who); }
         continue;
       }
       const left = b.topics.filter((t) => !asked.has(t.id));
       const rep = Repair.detect(text);
       if (rep && !left.some((t) => matchFact(text, t))) { await this.repair(ctx, who, rep, b); continue; }
+      ui.closeTiles();
       turns += 1;
       ui.thinking(true);
       const facts = left.map((t) => ({ id: t.id, label: t.label, ai: t.ai || t.label, any: t.any, test: t.test }));
@@ -358,7 +367,7 @@ const Conv = {
         ui.mood(who, "sus", 3200);
         if (f.reply) lines.push(val(f.reply, state));
       }
-      if (r.suspicion > 0) Heat.add(Math.min(r.suspicion, 12), "странный вопрос");
+      if (r.suspicion > 0) Heat.add(Math.min(r.suspicion, 18), "странный вопрос");
       if (Heat.over() && sc.heatFail !== false) { for (const l of lines) await this.say(ctx, who, l); return this.burn(ctx, who); }
       const hits = b.topics.filter((t) => r.facts.includes(t.id) && !asked.has(t.id));
       if (hits.length) {
@@ -397,6 +406,7 @@ const Conv = {
     }
     st.got += required.filter((t) => asked.has(t.id)).length;
     ctx.cur = null;
+    ui.hint("");
     if (b.close) await this.say(ctx, who, val(b.close, state));
     Store.save();
     return null;
@@ -586,7 +596,10 @@ const ConvUI = {
               tiles: api._curTiles,
               compact: true,
               onSubmit(sentence) {
-                if (reply && reply.isWaiting()) reply.send(sentence, "tiles");
+                if (reply && reply.isWaiting()) {
+                  api.closeTiles();
+                  reply.send(sentence, "tiles");
+                }
               }
             });
           }
@@ -728,7 +741,24 @@ const ConvUI = {
         scroll();
       },
       thinking(on) { $(".o-think", root).hidden = !on; if (on) scroll(); },
+      closeTiles() {
+        const wrap = $(".o-tb-wrap", root);
+        if (!wrap) return;
+        const mountEl = $(".rb-tb-mount", wrap);
+        const tbOpen = $("[data-tb-open]", wrap);
+        if (mountEl) {
+          mountEl.hidden = true;
+          mountEl.innerHTML = "";
+          mountEl.onclick = null;
+          delete mountEl.dataset.mounted;
+        }
+        if (tbOpen) {
+          tbOpen.classList.remove("on");
+          tbOpen.textContent = "🧩 Собрать ответ из карточек";
+        }
+      },
       hint(text, o = {}) {
+        api.closeTiles();
         const h = $(".o-hint", root);
         const parts = [];
         api._curTiles = o.tiles && o.tiles.length ? o.tiles : null;

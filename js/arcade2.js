@@ -541,7 +541,7 @@ Object.assign(Arcade, {
     Theme.set("night");   // тренировки и личное дело — в обычном виде, даже если титул был мультяшный
     document.body.classList.add("s3");
     document.body.dataset.m = "";
-    UI.setBg("art/rubicon/bg-title.jpg", "dim");
+    UI.setBg("art/rubicon/bg-title-hub.jpg?v=3", "dim");
     $("#scene").innerHTML = `<section class="a-page ${cls}">${html}</section>`;
     Game.titleMusic();
   },

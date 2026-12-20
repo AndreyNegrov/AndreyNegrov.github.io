@@ -497,7 +497,7 @@ const Eaves = {
       const text = await raceDead(tok, E.reply.wait());
       if (tok.dead || text == null || E.torn) return;
       Phrases.detect(text);
-      if (isRussian(text)) { Heat.add(6, "русский в офисе"); continue; }
+      if (isRussian(text)) { Heat.add(14, "русский в офисе"); continue; }
       const r = await raceDead(tok, Talk.judge({ npc: n.who, persona: CAST[n.who], situation: "A colleague notices Alex standing too close during a private phone call and asks what they want." },
         { facts, bonus: [], forbid, say: n.say }, n.who, "en", text, new Set(), []));
       if (tok.dead || !r) return;

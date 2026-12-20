@@ -1247,7 +1247,7 @@ body.s3 .rb-chart-paper .w:hover {
   border-radius: 15px;
   padding: 8px 12px;
 }
-.rb-cab-brand span {
+.rb-cab-brand > span {
   font-size: 10.5px;
   font-weight: 900;
   letter-spacing: 0.11em;
@@ -1575,15 +1575,29 @@ body.s3 .rb-chart-paper .w:hover {
   padding: 12px 15px;
 }
 .rb-guard-badge {
-  width: 52px;
-  height: 52px;
-  border-radius: 15px;
+  width: 78px;
+  height: 78px;
+  border-radius: 16px;
   background: linear-gradient(145deg, #253b6e, #162347);
-  border: 1.5px solid rgba(127, 224, 255, 0.45);
+  border: 2px solid rgba(127, 224, 255, 0.45);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
   display: grid;
   place-items: center;
   font-size: 26px;
   flex: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.rb-guard-badge.is-sus {
+  border-color: rgba(255, 110, 128, 0.85);
+  box-shadow: 0 0 0 3px rgba(255, 84, 112, 0.22), 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.rb-guard-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
 }
 .rb-guard-speech { flex: 1; min-width: 0; display: grid; gap: 4px; }
 .rb-guard-speech p { margin: 0; font-size: 16px; font-weight: 700; color: #f3f8ff; line-height: 1.38; }
@@ -1661,7 +1675,7 @@ body.s3 .rb-chart-paper .w:hover {
 .rb-trash-zone.done { border-style: solid; border-color: rgba(61, 224, 168, 0.45); }
 .rb-zone-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .rb-zone-head h4 { margin: 0; font-size: 13px; font-weight: 900; color: #e2eeff; }
-.rb-zone-head span {
+.rb-zone-head > span {
   font-size: 11px;
   font-weight: 900;
   padding: 2px 8px;
@@ -1868,7 +1882,7 @@ body.s3 .rb-chart-paper .w:hover {
   border-radius: 12px;
   padding: 8px 10px;
 }
-.rb-poly-cheat span {
+.rb-poly-cheat > div > span {
   display: block;
   font-size: 10px;
   font-weight: 800;

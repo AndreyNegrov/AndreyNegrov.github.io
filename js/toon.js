@@ -36,55 +36,312 @@ const Toon = {
     return src ? `<img class="o-photo o-owl-img" src="${src}" alt="">` : Face.svg("owl", "", { mood });
   },
 
-  // ───── титул, когда выбрана вкладка мультяшного сезона: как в прежней версии, плюс вкладки сезонов ─────
+  // ───── фирменный векторный логотип «ПОЗЫВНОЙ: ИНЕЙ» (острый геометрический срез + ледяная грань) ─────
+  logoSVG() {
+    return `
+      <svg class="rbp-logo-svg" viewBox="0 0 426 148" role="img" aria-label="Позывной: Иней">
+        <defs>
+          <linearGradient id="iney-grad-top" x1="0" y1="38" x2="0" y2="104" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="68%" stop-color="#edf6fd" />
+            <stop offset="100%" stop-color="#cbe3f7" />
+          </linearGradient>
+          <linearGradient id="iney-grad-bot" x1="0" y1="74" x2="0" y2="140" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#d4ebfc" />
+            <stop offset="48%" stop-color="#96c2e4" />
+            <stop offset="100%" stop-color="#5b8db5" />
+          </linearGradient>
+          <linearGradient id="iney-shard-grad" x1="336" y1="14" x2="387" y2="36" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#bceeff" />
+            <stop offset="55%" stop-color="#69caf9" />
+            <stop offset="100%" stop-color="#3c9bd0" />
+          </linearGradient>
+          <linearGradient id="iney-rule-grad" x1="148" y1="15" x2="302" y2="15" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7ad4ff" stop-opacity="0.62" />
+            <stop offset="100%" stop-color="#7ad4ff" stop-opacity="0.06" />
+          </linearGradient>
+          <linearGradient id="iney-slice-glint" x1="-6" y1="97" x2="418" y2="76" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7ad4ff" stop-opacity="0" />
+            <stop offset="12%" stop-color="#8fdbff" stop-opacity="0.82" />
+            <stop offset="52%" stop-color="#ffffff" stop-opacity="0.96" />
+            <stop offset="88%" stop-color="#7ad4ff" stop-opacity="0.78" />
+            <stop offset="100%" stop-color="#f2a93b" stop-opacity="0" />
+          </linearGradient>
+          <clipPath id="iney-clip-top">
+            <polygon points="-12,0 426,0 426,75.1 -12,96.9" />
+          </clipPath>
+          <clipPath id="iney-clip-bot">
+            <polygon points="-12,98.7 426,76.9 426,148 -12,148" />
+          </clipPath>
+          <filter id="iney-shadow" x="-8%" y="-10%" width="118%" height="130%">
+            <feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#02050a" flood-opacity="0.78" />
+          </filter>
+          <g id="iney-glyphs">
+            <!-- И (с тактическим срезом верхнего левого угла) -->
+            <path d="M0 49 L7 42 L19 42 L19 106 L65 42 L85 42 L85 138 L66 138 L66 74 L20 138 L0 138 Z" />
+            <!-- Н -->
+            <path d="M109 42 L128 42 L128 81 L173 81 L173 42 L192 42 L192 138 L173 138 L173 98 L128 98 L128 138 L109 138 Z" />
+            <!-- Е (с косыми лезвийными окончаниями штрихов) -->
+            <path d="M216 42 L295 42 L288 59 L235 59 L235 81 L282 81 L275 98 L235 98 L235 121 L288 121 L295 138 L216 138 Z" />
+            <!-- Й (равномерный оптический кернинг 24px и ответный срез правого нижнего угла) -->
+            <path d="M319 42 L338 42 L338 106 L384 42 L404 42 L404 131 L397 138 L385 138 L385 74 L339 138 L319 138 Z" />
+          </g>
+        </defs>
+
+        <!-- Верхний тактический прицел-снежинка и надзаголовок ПОЗЫВНОЙ (завершается чисто до шеврона Й) -->
+        <g class="rbp-logo-over">
+          <polygon points="11,4.5 18,8.5 18,21.5 11,25.5 4,21.5 4,8.5" fill="none" stroke="rgba(122,212,255,0.48)" stroke-width="1.1" />
+          <path d="M11 8.2 V21.8 M5.1 11.6 L16.9 18.4 M16.9 11.6 L5.1 18.4" stroke="#7ad4ff" stroke-width="1.3" stroke-linecap="round" />
+          <circle cx="11" cy="15" r="1.9" fill="#d6f2ff" />
+          <text x="28" y="20" font-family="'Oswald', sans-serif" font-size="13.5" font-weight="600" letter-spacing="6.8" fill="#9adcf9">ПОЗЫВНОЙ</text>
+          <rect x="148" y="13.6" width="4.5" height="2.8" fill="#7ad4ff" />
+          <line x1="155" y1="15" x2="302" y2="15" stroke="url(#iney-rule-grad)" stroke-width="1" />
+        </g>
+
+        <!-- Слово ИНЕЙ с ледяным диагональным сдвигом и кинетической анимацией раскола -->
+        <g filter="url(#iney-shadow)">
+          <g clip-path="url(#iney-clip-top)">
+            <g class="rbp-logo-top-half">
+              <use href="#iney-glyphs" transform="translate(3.6, 0)" fill="url(#iney-grad-top)" />
+            </g>
+          </g>
+          <g clip-path="url(#iney-clip-bot)">
+            <g class="rbp-logo-bot-half">
+              <use href="#iney-glyphs" fill="url(#iney-grad-bot)" />
+            </g>
+          </g>
+          <!-- Кристаллический шеврон над Й -->
+          <path d="M336 15.5 L361.5 24 L387 15.5 L381.5 28 L361.5 35 L341.5 28 Z" fill="url(#iney-shard-grad)" />
+          <path d="M336 15.5 L361.5 24 L387 15.5 L361.5 20.5 Z" fill="#ecfbff" opacity="0.78" />
+        </g>
+
+        <!-- Линия ледяного раскола и тёплая рассветная засечка -->
+        <line class="rbp-logo-glint" x1="-2" y1="97.4" x2="416" y2="76.0" stroke="url(#iney-slice-glint)" stroke-width="1.6" />
+        <rect x="-2" y="96.2" width="6" height="2.4" fill="#f2a93b" transform="rotate(-2.9 -2 97)" />
+      </svg>`;
+  },
+
+  // ───── Фразы для живого «перехвата эфира» на главном экране (все со студийной озвучкой и полным словарём) ─────
+  WIRE_LINES: [
+    { who: "miller", en: "Good morning, Alex! Can you hear me okay?" },
+    { who: "miller", en: "Sorry? In English, please." },
+    { who: "miller", en: "Delete my audio file, room 204." },
+    { who: "guest", en: "I work in security at Rubicon." },
+    { who: "miller", en: "Good, memory looks solid." }
+  ],
+  modeLabel(diff) {
+    if (diff === "mission") return "Задание · 3 подсказки";
+    if (diff === "deaf") return "Глухо · только слух";
+    return "Спокойно · субтитры";
+  },
+
+  // ───── Игровой хаб: крупный логотип по центру, крупные карточки 6 глав со звёздами ★★★ и кнопка зала тренировок ─────
   // d: { pk, M, sv, hasCur, where, stars, trained, tabs, archive } — всё посчитано в Game.title.
   title(d) {
-    const { pk, M, sv, hasCur, where, stars, trained, tabs, archive } = d;
+    const { pk, M, sv, hasCur, where, stars, trained } = d;
     const P = Profile.get(), rank = this.rank();
     const nBadges = Object.keys(P.badges).length, allBadges = Object.keys(BADGES).length;
-    const COLORS = ["#ff7a59", "#ffd23f", "#3de0a8", "#b08cff", "#38d0ff", "#ff6f9f"];
-    const path = Object.entries(pk.MISSIONS).map(([n, m], i) => {
+    const curMissionNum = (where && where.mission) ? Number(where.mission) : 1;
+    const missionsEntries = Object.entries(pk.MISSIONS);
+    const totalMissions = missionsEntries.length;
+    const maxStars = Math.max(1, totalMissions) * 3;
+    const curMissionObj = pk.MISSIONS[curMissionNum] || pk.MISSIONS[1] || { title: "Чужой голос" };
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const sCur = Settings.get();
+    const musicMuted = Boolean(sCur.menuMusicMuted) || (sCur.musicVol ?? 0.5) <= 0.01;
+    const launchAct = hasCur ? "continue" : "new";
+    const modeText = this.modeLabel(sCur.difficulty);
+    const wire = this.WIRE_LINES[0];
+
+    const nextXp = rank.next ? rank.next.at : Math.max(P.xp, 5000);
+    const xpBarPct = Math.max(8, Math.min(100, Math.round(rank.pct || 0)));
+
+    const missionNodes = missionsEntries.map(([n, m]) => {
+      const num = Number(n);
       const st = sv && sv.missions && sv.missions[n];
-      const cur = where ? where.mission === Number(n) : Number(n) === 1;
-      const sub = st ? "★".repeat(st.stars) + "☆".repeat(3 - st.stars) : (m.upcoming ? "скоро" : "");
-      return `<li class="${st ? "done" : ""} ${cur ? "cur" : ""} ${m.upcoming && !cur && !st ? "upcoming" : ""}" style="--c:${m.color || COLORS[i % COLORS.length]}"><i>${m.emo || "🎯"}</i><b>${esc(m.title)}</b><em>${sub}</em></li>`;
-    }).join("");
-    return `
-      <section class="title hub o-title">
-        <header class="t-top">
-          <div class="t-agent"><i>${rank.ico}</i><div><span>Агент «Иней»</span><b>${esc(rank.name)}</b>
-            <div class="xp-bar"><u style="width:${rank.pct}%"></u></div></div><em>${P.xp} XP</em></div>
-          <div class="t-logo-wrap">
-            <h1 class="t-logo"><span class="t-logo-pre">ПОЗЫВНОЙ</span><span class="t-logo-main">ИНЕЙ</span></h1>
-            <p class="t-tag">шпионский английский</p>
-          </div>
-          <div class="t-chips">
-            <div class="t-chip ${trained ? "hot" : ""}" title="Дней подряд с тренировкой">🔥 ${P.streak || 0}</div>
-            <button class="t-chip" data-act="coll" title="Коллекция стикеров">🏅 ${nBadges}/${allBadges}</button>
-            ${stars ? `<div class="t-chip" title="Звёзды за миссии">⭐ ${stars}/${Math.max(1, Object.keys(pk.MISSIONS).length) * 3}</div>` : ""}
-          </div>
-        </header>
-        <div class="t-main">
-          <article class="o-hero">
-            <div class="t-tabs">${tabs}</div>
-            <p class="kicker">${esc(M.kicker)}</p>
-            <h2>${esc(M.title)}</h2>
-            <p class="lead">${esc(M.lead)}</p>
-            <ul class="t-path">${path}</ul>
-            <div class="row">
-              ${hasCur ? `<button class="btn primary" data-act="continue" data-season="${M.season}">▶ Продолжить${where && where.mission ? ": миссия " + where.mission : ""}</button>` : ""}
-              <button class="btn ${hasCur ? "ghost" : "primary"}" data-act="new" data-season="${M.season}">${hasCur ? "Начать заново" : "▶ " + esc(M.cta)}</button>
+      const cur = curMissionNum === num;
+      const unlocked = Boolean(st || cur);
+      const earnedStars = st ? Number(st.stars || 0) : 0;
+      const badgeHTML = cur
+        ? `<em class="gh-mbadge live">ИГРАТЬ</em>`
+        : (st ? `<em class="gh-mbadge done">✓</em>` : `<em class="gh-mbadge lock" aria-label="Закрыто">🔒</em>`);
+      const actAttrs = unlocked
+        ? `data-act="${launchAct}" data-season="${M.season}"`
+        : `data-act="locked-mission" data-mtitle="${esc(m.title)}"`;
+      const starsHTML = [1, 2, 3].map((k) => `<i class="${k <= earnedStars ? "on" : ""}">★</i>`).join("");
+
+      return `
+        <li class="gh-road-step">
+          <button type="button" class="gh-mnode rbp-vitem ${st ? "is-done" : ""} ${cur ? "is-cur is-primary" : ""} ${!unlocked ? "is-locked" : ""}" ${actAttrs}>
+            <div class="gh-mico">
+              <img src="art/rubicon/ico-${n}.png?v=3" alt="${esc(m.title)}">
             </div>
-            <p class="muted small">Говоришь голосом (кнопка «Говорить» или пробел) или пишешь. Персонажи ищут смысл, а не точные слова. Лучше в Edge или Chrome, в наушниках.</p>
-            ${Mic.isFile() ? `<p class="muted small t-warn">🎤 Игра открыта как файл: браузер будет спрашивать про микрофон каждый раз. Запусти <b>play.cmd</b> в папке игры — спросит один раз и запомнит.</p>` : ""}
-          </article>
-          <aside class="t-side">
-            <button class="t-card train" data-act="train"><i>🎯</i><b>Тренировка${trained ? "" : "<u>×2 XP</u>"}</b><span>Пять мини-игр по две минуты: навигатор, цифры на слух, быстрый ответ, фразы, эхо.</span></button>
-            <button class="t-card coll" data-act="coll"><i>🏅</i><b>Коллекция</b><span>Стикеры за красивую работу: ${nBadges} из ${allBadges}.</span></button>
-            <button class="t-card set" data-act="settings"><i>⚙️</i><b>Настройки</b><span>Сложность, голоса, музыка, языковая модель.</span></button>
-          </aside>
+            <div class="gh-mbody">
+              <div class="gh-mtop">
+                <span class="gh-mnum">Глава ${pad2(n)}</span>
+                ${badgeHTML}
+              </div>
+              <b class="gh-mtitle">${esc(m.title)}</b>
+              <div class="gh-mstars" aria-label="Звёзд: ${earnedStars} из 3">${starsHTML}</div>
+            </div>
+          </button>
+        </li>`;
+    }).join("");
+
+    const primaryLabel = hasCur ? "Продолжить игру" : "Начать игру";
+    const primaryMeta = `Глава ${pad2(curMissionNum)} · ${esc(curMissionObj.title)}`;
+    const soundTip = musicMuted ? "Включить музыку меню" : "Выключить музыку меню";
+
+    return `
+      <section class="title hub o-title rbp-noir-title rbp-game-hub">
+        <div class="gh-shell">
+          <!-- ШАПКА: ПРОФИЛЬ СЛЕВА, КРУПНЫЙ ЦЕНТРАЛЬНЫЙ ЛОГОТИП, ЗВУК И НАСТРОЙКИ СПРАВА -->
+          <header class="gh-topbar">
+            <button type="button" class="gh-player-pill rbp-vitem" data-act="coll" title="Открыть профиль и награды">
+              <div class="gh-ava-wrap">
+                <img src="art/rubicon/p-alex-clinic.jpg?v=11" alt="Профиль игрока">
+                <span class="gh-lvl-tag">УР.${rank.i + 1}</span>
+              </div>
+              <div class="gh-xp-info">
+                <div class="gh-xp-row">
+                  <b>${esc(rank.name)}</b>
+                  <span>${P.xp} / ${nextXp} XP</span>
+                </div>
+                <div class="gh-xp-bar"><i style="width:${xpBarPct}%"></i></div>
+              </div>
+            </button>
+
+            <div class="gh-logo-box">
+              ${this.logoSVG()}
+              <div class="gh-logo-sub" aria-label="Игра для изучения английского языка">
+                <span class="gh-logo-en">EN</span>
+                <i aria-hidden="true"></i>
+                <span>Шпионский английский · A2–B1</span>
+              </div>
+            </div>
+
+            <div class="gh-hud-right">
+              <div class="gh-stat-chip is-streak" title="Серия дней с тренировкой">
+                <i>🔥</i><b>${P.streak || 0}</b>
+              </div>
+              <div class="gh-stat-chip is-stars" title="Собрано звёзд за главы">
+                <i>★</i><b>${stars}/${maxStars}</b>
+              </div>
+              <button type="button" class="gh-icon-btn gh-sound-btn rbp-vitem ${musicMuted ? "is-off" : ""}" data-act="music-toggle" aria-label="${soundTip}" title="${soundTip}">
+                <svg class="ico-vol-on" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M11 5L6 9H3v6h3l5 4V5z" />
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                  <path d="M18.8 5.8a9 9 0 0 1 0 12.4" />
+                </svg>
+                <svg class="ico-vol-off" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M11 5L6 9H3v6h3l5 4V5z" />
+                  <path d="M16 9l6 6M22 9l-6 6" />
+                </svg>
+              </button>
+              <button type="button" class="gh-icon-btn is-gear rbp-vitem" data-act="settings" aria-label="Настройки игры" title="Настройки игры">
+                <span class="gh-gear-ico">${ICON.gear}</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- ЦЕНТРАЛЬНАЯ КАРТОЧКА СЮЖЕТА (ОБА КОРПУСА RUBICON ПО КРАЯМ ОСТАЮТСЯ ОТКРЫТЫМИ) -->
+          <div class="gh-center-wrap">
+            <article class="gh-campaign-card">
+              <div class="gh-seasons" role="tablist" aria-label="Сезоны игры">
+                <button type="button" class="gh-season-tab is-on">
+                  <span class="gh-st-dot"></span>
+                  <b>Сезон 1 · Слепая зона</b>
+                </button>
+                <button type="button" class="gh-season-tab is-locked" data-act="locked-season" data-stitle="Город слушается">
+                  <span>🔒 Сезон 2 · Город слушается</span>
+                </button>
+                <button type="button" class="gh-season-tab is-locked" data-act="locked-season" data-stitle="Дождь на Луне">
+                  <span>🔒 Сезон 3 · Дождь на Луне</span>
+                </button>
+              </div>
+
+              <div class="gh-camp-hero">
+                <div class="gh-camp-copy">
+                  <h2>Рубикон: Слепая зона</h2>
+                  <p>Очнись в клинике без памяти, удержи легенду <strong class="gh-en-hl">живым английским</strong> и переиграй службу безопасности.</p>
+                  <div class="gh-en-pills" aria-label="Формат изучения английского">
+                    <span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="7" rx="1.5"/><rect x="17" y="13" width="4" height="7" rx="1.5"/></svg>
+                      Живая озвучка
+                    </span>
+                    <span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+                      Голос или карточки
+                    </span>
+                    <span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M9 4v2M6 6c0 4 2.5 7 6 9M12 6c-1 3.5-3.5 6.5-7 8.5M14 19l3-8 3 8M15 16.5h4"/></svg>
+                      Перевод по клику
+                    </span>
+                  </div>
+                </div>
+                <button type="button" class="gh-en-mode rbp-vitem" data-act="settings" title="Настроить сложность английского и субтитры">
+                  <span class="gh-en-mode-top"><b>EN</b><i>·</i><span>A2–B1</span></span>
+                  <small id="gh-mode-lbl">${esc(modeText)}</small>
+                </button>
+              </div>
+
+              <!-- КРУПНЫЕ КАРТОЧКИ 6 ГЛАВ СО ЗНАЧКАМИ СЦЕН И ЗВЁЗДАМИ ★★★ -->
+              <div class="gh-road-box">
+                <div class="gh-road-head">
+                  <b>Главы сезона</b>
+                  <span>★ ${stars} из ${maxStars} звёзд</span>
+                </div>
+                <ol class="gh-road">
+                  ${missionNodes}
+                </ol>
+              </div>
+
+              <!-- ЗАПУСК СЮЖЕТА + КНОПКА ТРЕНИРОВКИ И КОЛЛЕКЦИИ -->
+              <div class="gh-camp-foot">
+                <button type="button" class="gh-play-cta rbp-vitem is-primary" data-act="${launchAct}" data-season="${M.season}">
+                  <span class="gh-play-tri" aria-hidden="true">▶</span>
+                  <span class="gh-play-txt">
+                    <b>${esc(primaryLabel)}</b>
+                    <small>${primaryMeta}</small>
+                  </span>
+                </button>
+
+                ${hasCur ? `
+                  <button type="button" class="gh-sec-btn gh-reset-btn rbp-vitem" data-act="new" data-season="${M.season}" title="Начать сезон с первой главы">
+                    <span>↺ Заново</span>
+                  </button>
+                ` : ""}
+
+                <button type="button" class="gh-sec-btn gh-train-btn rbp-vitem" data-act="train" title="Открыть тренажёр английского">
+                  <span class="gh-sec-ico">${ICON.target}</span>
+                  <b>Тренажёр EN</b>
+                  ${trained ? "" : `<em class="gh-x2-pill">×2 XP</em>`}
+                </button>
+
+                <button type="button" class="gh-sec-btn gh-coll-btn rbp-vitem" data-act="coll" title="Коллекция стикеров и наград">
+                  <span class="gh-sec-emo" aria-hidden="true">🏆</span>
+                  <b>Коллекция</b>
+                  <small>${nBadges}/${allBadges}</small>
+                </button>
+              </div>
+            </article>
+
+            <!-- ЖИВОЙ ПЕРЕХВАТ НА АНГЛИЙСКОМ: ОЗВУЧКА + ПЕРЕВОД ЛЮБОГО СЛОВА ПО КЛИКУ -->
+            <div class="gh-en-wire" data-idx="0">
+              <button type="button" class="gh-wire-play rbp-vitem" data-act="wire-play" title="Послушать фразу из игры" aria-label="Послушать фразу на английском">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M11 5L6 9H3v6h3l5 4V5z" />
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                  <path d="M18.8 5.8a9 9 0 0 1 0 12.4" />
+                </svg>
+              </button>
+              <span class="gh-wire-tag"><i aria-hidden="true"></i>ЭФИР EN</span>
+              <div class="gh-wire-line english" id="gh-wire-line">${enHTML(wire.en)}</div>
+              <span class="gh-wire-hint">нажми на слово</span>
+              <button type="button" class="gh-wire-next rbp-vitem" data-act="wire-next" title="Другая фраза из игры" aria-label="Следующая фраза">↻</button>
+            </div>
+          </div>
         </div>
-        ${archive}
       </section>`;
   },
 
@@ -160,17 +417,7 @@ const Toon = {
         }
       },
       rest(who) { if (!dead() && !moodT[who] && restMood()) drawFace(who, restMood()); },
-      react(who, emoji) {
-        const host = $(`.o-tile[data-who="${who}"]`, root) || $(".o-facecard", root) || $(".o-callcard", root);
-        if (!host || !emoji) return;
-        const e = document.createElement("span");
-        e.className = "o-emote";
-        e.textContent = emoji;
-        e.style.left = 30 + Math.random() * 40 + "%";
-        e.style.top = "26%";
-        host.appendChild(e);
-        setTimeout(() => e.remove(), 1500);
-      }
+      react() { /* без мультяшных эмодзи поверх лиц */ }
     };
   }
 };
@@ -178,7 +425,7 @@ const Toon = {
 // ───────── отклик: очки летят от места действия, конфетти, баннеры комбо ─────────
 // Обычный (ночной) отклик остаётся в js/juice.js; здесь — мультяшные версии тех же методов.
 const JUICE_TOON = {
-  COLORS: ["#ff4f8b", "#ffd23f", "#3de0a8", "#38d0ff", "#9b6bff", "#ff7a59", "#ffffff"],
+  COLORS: ["#f0a83c", "#5cc8f2", "#d8e6f5"],
 
   float(text, el, kind = "") {
     this.init();

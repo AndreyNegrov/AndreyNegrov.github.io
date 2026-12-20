@@ -26,7 +26,7 @@ Object.assign(ICON, {
   wave: '<svg viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',
   arrow: '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>',
+  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
   cipher: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="5" height="5" rx="1"/><rect x="10" y="6" width="5" height="5" rx="1"/><rect x="17" y="6" width="4" height="5" rx="1"/><rect x="3" y="14" width="8" height="5" rx="1"/><rect x="13" y="14" width="8" height="5" rx="1"/></svg>'
 });
 
@@ -80,7 +80,7 @@ const BADGES = {
 };
 
 const Profile = {
-  key: "iney-profile",
+  key: "iney-v1pro-profile",
   data: null,
   fresh() { return { xp: 0, badges: {}, best: {}, streak: 0, lastDay: "", stats: {} }; },
   get() {
@@ -91,6 +91,11 @@ const Profile = {
     return this.data;
   },
   save() { try { localStorage.setItem(this.key, JSON.stringify(this.get())); } catch { /* приватный режим */ } },
+  reset() {
+    this.data = this.fresh();
+    try { localStorage.removeItem(this.key); } catch { /* приватный режим */ }
+    this.save();
+  },
   rank(xp = this.get().xp) {
     let i = 0;
     RANKS.forEach((r, k) => { if (xp >= r.at) i = k; });
@@ -334,13 +339,51 @@ const Juice = {
 // Два стиля: ночной (медленный, без ударных) и мультяшный для сезона «Онбординг» (шпионский грув с хэтом и бочкой).
 const Music = (() => {
   let timer = null, step = 0, nextT = 0, mode = null, out = null, style = "night";
-  let trackBuf = null, trackSrc = null, trackGen = 0;
-  async function loadMenuTrack() {
-    if (trackBuf) return trackBuf;
-    const res = await fetch("audio/office/menu-theme.ogg");
-    if (!res.ok) throw new Error("menu-theme " + res.status);
-    trackBuf = await Sound.ctx.decodeAudioData(await res.arrayBuffer());
-    return trackBuf;
+  const NOIR_TRACKS = {
+    calm: "audio/rubicon/noir-menu-drive.ogg?v=1",
+    room: "audio/rubicon/noir-room.ogg",
+    tense: "audio/rubicon/noir-heist.ogg"
+  };
+  const NOIR_FALLBACKS = {
+    calm: "audio/rubicon/noir-menu-drive.mp3?v=1"
+  };
+  const noirBufs = {};
+  const noirInflight = {};
+  async function decodeTrackUrl(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("noir-track " + res.status);
+    const buf = await Sound.ctx.decodeAudioData(await res.arrayBuffer());
+    const fi = Math.min(Math.floor(buf.sampleRate * 0.012), buf.length >> 2);
+    const fo = Math.min(Math.floor(buf.sampleRate * 0.035), buf.length >> 2);
+    for (let c = 0; c < buf.numberOfChannels; c++) {
+      const ch = buf.getChannelData(c);
+      for (let i = 0; i < fi; i++) ch[i] *= i / fi;
+      for (let i = 0; i < fo; i++) ch[ch.length - 1 - i] *= i / fo;
+    }
+    return buf;
+  }
+  async function loadNoirTrack(kind) {
+    const url = NOIR_TRACKS[kind] || NOIR_TRACKS.calm;
+    if (noirBufs[url]) return noirBufs[url];
+    if (noirInflight[url]) return noirInflight[url];
+    noirInflight[url] = (async () => {
+      try {
+        const buf = await decodeTrackUrl(url);
+        noirBufs[url] = buf;
+        return buf;
+      } catch (err) {
+        const fb = NOIR_FALLBACKS[kind];
+        if (fb) {
+          const buf = await decodeTrackUrl(fb);
+          noirBufs[url] = buf;
+          return buf;
+        }
+        throw err;
+      } finally {
+        delete noirInflight[url];
+      }
+    })();
+    return noirInflight[url];
   }
   const N = {
     A1: 55, B1: 61.7, C2: 65.4, D2: 73.4, Eb2: 77.8, E2: 82.4, F2: 87.3, G2: 98, Gs2: 103.8,
@@ -483,34 +526,52 @@ const Music = (() => {
       step += 1;
     }
   }
+  let trackSrc = null, trackGen = 0, trackLoading = false, focusEq = null, baseVol = 0.78;
   return {
     play(m = "calm") {
       if (!Sound.ensure()) return;
       const want = typeof TOON === "function" && TOON() ? "toon" : "night";
-      if (mode === m && style === want && (timer || trackSrc)) return;
+      if (mode === m && style === want && (timer || trackSrc || trackLoading)) return;
       this.stop();
       mode = m;
       style = want;
       out = Sound.ctx.createGain();
-      out.gain.value = 0;
-      out.gain.linearRampToValueAtTime(1, Sound.ctx.currentTime + STYLES[style].fadeIn);
+      const targetVol = m === "room" ? 0.36 : m === "tense" ? 0.68 : 0.62;
+      baseVol = targetVol;
+      const t0 = Sound.ctx.currentTime;
+      out.gain.setValueAtTime(0.0001, t0);
+      out.gain.linearRampToValueAtTime(targetVol, t0 + 0.75);
+      focusEq = Sound.ctx.createBiquadFilter();
+      focusEq.type = "highshelf";
+      focusEq.frequency.value = 2100;
+      focusEq.gain.value = 0;
+      focusEq.connect(out);
       out.connect(Sound.musicBus);
-      if (want === "toon" && m === "calm") {
+      if (typeof Pack !== "undefined" && Pack.cur === "rubicon") {
         const g = ++trackGen;
+        const targetNode = focusEq;
         const targetOut = out;
-        loadMenuTrack().then((buf) => {
-          if (g !== trackGen || mode !== m || style !== want || out !== targetOut) return;
+        trackLoading = true;
+        loadNoirTrack(m).then((buf) => {
+          if (g !== trackGen || mode !== m || out !== targetOut) return;
+          trackLoading = false;
+          if (Sound.ctx && Sound.ctx.state === "suspended") Sound.ctx.resume().catch(() => {});
           const src = Sound.ctx.createBufferSource();
           src.buffer = buf;
           src.loop = true;
-          src.connect(targetOut);
+          src.connect(targetNode);
           src.start();
           trackSrc = src;
-        }).catch(() => {
-          if (g !== trackGen || mode !== m || style !== want || out !== targetOut) return;
-          step = 0;
-          nextT = Sound.ctx.currentTime + 0.08;
-          timer = setInterval(schedule, 90);
+          if (typeof document !== "undefined" && document.body) {
+            document.body.dataset.musicTrack = m;
+            delete document.body.dataset.musicErr;
+          }
+        }).catch((err) => {
+          if (g === trackGen) trackLoading = false;
+          console.warn("[Music.play] loadNoirTrack failed:", err);
+          if (typeof document !== "undefined" && document.body) {
+            document.body.dataset.musicErr = String((err && err.message) || err);
+          }
         });
         return;
       }
@@ -518,12 +579,32 @@ const Music = (() => {
       nextT = Sound.ctx.currentTime + 0.08;
       timer = setInterval(schedule, 90);
     },
+    focus(on) {
+      if (!Sound.ctx || !out || !focusEq || mode !== "calm") return;
+      const t = Sound.ctx.currentTime;
+      try {
+        focusEq.gain.setTargetAtTime(on ? 3.2 : 0, t, 0.18);
+        out.gain.cancelScheduledValues(t);
+        out.gain.setTargetAtTime(on ? Math.min(0.94, baseVol * 1.10) : baseVol, t, 0.22);
+      } catch { /* контекст закрыт */ }
+    },
+    duck(on) {
+      if (!Sound.ctx || !out) return;
+      const t = Sound.ctx.currentTime;
+      try {
+        out.gain.cancelScheduledValues(t);
+        out.gain.setTargetAtTime(on ? baseVol * 0.34 : baseVol, t, on ? 0.06 : 0.24);
+      } catch { /* контекст закрыт */ }
+    },
     stop() {
       trackGen += 1;
+      trackLoading = false;
       if (timer) clearInterval(timer);
       timer = null;
       if (trackSrc) { const s = trackSrc; trackSrc = null; setTimeout(() => { try { s.stop(); } catch { /* уже остановлен */ } }, 350); }
+      if (typeof document !== "undefined" && document.body) delete document.body.dataset.musicTrack;
       mode = null;
+      focusEq = null;
       if (out && Sound.ctx) {
         const o = out, k = STYLES[style].fadeOut;
         try { o.gain.cancelScheduledValues(Sound.ctx.currentTime); o.gain.setTargetAtTime(0, Sound.ctx.currentTime, k); } catch { /* контекст закрыт */ }
@@ -533,3 +614,4 @@ const Music = (() => {
     }
   };
 })();
+window.Music = Music;

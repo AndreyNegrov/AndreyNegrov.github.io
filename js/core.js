@@ -55,38 +55,46 @@ function matchFact(text, f) {
 const isRussian = (t) => (String(t).match(/[а-яё]/gi) || []).length > String(t).replace(/\s/g, "").length * 0.4;
 
 const LEVELS = {
-  calm: { name: "Спокойно", desc: "Субтитры на экране, речь медленнее, повтор без ограничений. Подозрение растёт медленнее.",
-    subs: "live", hints: Infinity, recorder: false, rate: 0.85, sus: 0.6, tune: 0.7, patience: 75 },
+  calm: { name: "Спокойно", desc: "Субтитры на экране, речь медленнее, повтор без ограничений. Засветка растёт чуть мягче.",
+    subs: "live", hints: Infinity, recorder: false, rate: 0.85, sus: 0.85, tune: 0.7, patience: 75 },
   mission: { name: "Задание", desc: "Субтитров нет, три подсказки на сцену. Расшифровка появляется в блокноте после сцены.",
     subs: "after", hints: 3, recorder: 3, rate: 0.95, sus: 1, tune: 0.4, patience: 50 },
-  deaf: { name: "Глухо", desc: "Ни субтитров, ни расшифровки. Только уши, диктофон и ваши записи.",
-    subs: "none", hints: 0, recorder: 2, rate: 1, sus: 1.2, tune: 0.3, patience: 42 }
+  deaf: { name: "Глухо", desc: "Ни субтитров, ни расшифровки. Только уши, диктофон, ваши записи и строгая засветка.",
+    subs: "none", hints: 0, recorder: 2, rate: 1, sus: 1.25, tune: 0.3, patience: 42 }
 };
 
 const Settings = {
-  key: "iney-settings",
+  key: "iney-v1pro-settings",
   data: null,
   defaults: { difficulty: "calm", provider: "none", apiKey: "", model: "", baseUrl: "", cloudVoices: false,
-    voiceVol: 1, ambVol: 0.7, musicVol: 0.5, speed: 1 },
+    menuMusicMuted: false, voiceVol: 1, ambVol: 0.7, musicVol: 0.5 },
   get() {
     if (!this.data) {
-      try { this.data = { ...this.defaults, ...JSON.parse(localStorage.getItem(this.key) || "{}") }; }
+      try {
+        const raw = JSON.parse(localStorage.getItem(this.key) || "{}");
+        if (raw.menuMusicMuted === undefined && raw.muted) raw.menuMusicMuted = true;
+        delete raw.muted;
+        this.data = { ...this.defaults, ...raw };
+      }
       catch { this.data = { ...this.defaults }; }
     }
     return this.data;
   },
   set(patch) {
     Object.assign(this.get(), patch);
-    localStorage.setItem(this.key, JSON.stringify(this.data));
-    if (window.Sound) Sound.applyVolumes();
+    this.save();
+  },
+  save() {
+    try { localStorage.setItem(this.key, JSON.stringify(this.get())); } catch { /* приватный режим */ }
+    if (typeof Sound !== "undefined" && Sound.applyVolumes) Sound.applyVolumes();
   }
 };
 const level = () => LEVELS[Settings.get().difficulty] || LEVELS.calm;
 
 const Store = {
-  key: "iney-rubicon",
+  key: "iney-v1pro-rubicon",
   pack(season) { return typeof Pack !== "undefined" ? Pack.bySeason(season) : null; },
-  keyFor(season) { const p = this.pack(season); return p ? p.meta.key : "iney-rubicon"; },
+  keyFor(season) { const p = this.pack(season); return p ? p.meta.key : "iney-v1pro-rubicon"; },
   fresh() {
     return { season: 3, step: 0, started: false, flags: {}, sus: {}, met: {}, notes: [], words: {}, intel: {}, reports: {},
       boards: {}, gadgets: {}, live: {}, liveTrap: {}, checkpoint: null, marks: {},
@@ -115,7 +123,19 @@ const Store = {
     state = Object.assign(this.fresh(), JSON.parse(json), { checkpoint, marks });
     this.save();
   },
-  reset() { state = this.fresh(); this.save(); }
+  reset() { state = this.fresh(); this.save(); },
+  resetAll() {
+    if (typeof PACKS !== "undefined") {
+      Object.values(PACKS).forEach((p) => {
+        if (p && p.meta && p.meta.key) {
+          try { localStorage.removeItem(p.meta.key); } catch { /* приватный режим */ }
+        }
+      });
+    }
+    try { localStorage.removeItem("iney-last-pack-v2"); } catch { /* приватный режим */ }
+    state = this.fresh();
+    this.save();
+  }
 };
 let state = Store.load();
 
@@ -344,7 +364,7 @@ function enHTML(text, { gaps = false } = {}) {
   }
   marks.sort((a, b) => a[0] - b[0]);
   const words = (seg) => seg.split(/([A-Za-z0-9][A-Za-z0-9'’-]*)/g)
-    .map((p, i) => (i % 2 ? `<span class="w" data-w="${esc(p)}">${esc(p)}</span>` : esc(p))).join("");
+    .map((p, i) => (i % 2 && /[A-Za-z]/.test(p) ? `<span class="w" data-w="${esc(p)}">${esc(p)}</span>` : esc(p))).join("");
   let out = "", pos = 0;
   for (const [s, e, k] of marks) {
     out += words(src.slice(pos, s));

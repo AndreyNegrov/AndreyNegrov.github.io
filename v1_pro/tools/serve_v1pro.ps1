@@ -1,9 +1,8 @@
-﻿# Локальный HTTP-сервер переработанной полной первой версии «Позывной: Иней (v1_pro)» на порту 4722.
-# Оригинал на 4717 остаётся полностью нетронутым.
+﻿# Локальный HTTP-сервер «Позывной: Иней» (раздаёт корень проекта на порту 4722, старая версия доступна на /old).
 param([int]$Port = 4722, [switch]$NoOpen)
 
 $ErrorActionPreference = "Stop"
-$root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path.TrimEnd("\")
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path.TrimEnd("\")
 $url = "http://localhost:$Port/"
 
 $listener = New-Object System.Net.HttpListener
@@ -44,20 +43,34 @@ try {
     $ctx = $task.Result
     $res = $ctx.Response
     try {
-      $rel = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath).TrimStart("/")
+      $rawPath = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath)
+      $rel = $rawPath.TrimStart("/")
       if ($rel -eq "") { $rel = "index.html" }
       $full = [IO.Path]::GetFullPath((Join-Path $root $rel))
-      $inside = $full.StartsWith($root + "\", [StringComparison]::OrdinalIgnoreCase)
+      $inside = $full.StartsWith($root + "\", [StringComparison]::OrdinalIgnoreCase) -or $full.Equals($root, [StringComparison]::OrdinalIgnoreCase)
       $hidden = ($rel -split "[\\/]") | Where-Object { $_.StartsWith(".") }
-      if (-not $inside -or $hidden -or -not (Test-Path -LiteralPath $full -PathType Leaf)) {
-        $res.StatusCode = 404
-      } else {
-        $bytes = [IO.File]::ReadAllBytes($full)
-        $ext = [IO.Path]::GetExtension($full).ToLower()
-        if ($mime.ContainsKey($ext)) { $res.ContentType = $mime[$ext] } else { $res.ContentType = "application/octet-stream" }
-        $res.Headers["Cache-Control"] = "no-cache"
-        $res.ContentLength64 = $bytes.Length
-        if ($ctx.Request.HttpMethod -ne "HEAD") { $res.OutputStream.Write($bytes, 0, $bytes.Length) }
+      $handled = $false
+      if ($inside -and -not $hidden -and (Test-Path -LiteralPath $full -PathType Container)) {
+        if (-not $rawPath.EndsWith("/")) {
+          $res.StatusCode = 301
+          $res.RedirectLocation = $rawPath + "/" + $ctx.Request.Url.Query
+          $res.ContentLength64 = 0
+          $handled = $true
+        } else {
+          $full = [IO.Path]::GetFullPath((Join-Path $full "index.html"))
+        }
+      }
+      if (-not $handled) {
+        if (-not $inside -or $hidden -or -not (Test-Path -LiteralPath $full -PathType Leaf)) {
+          $res.StatusCode = 404
+        } else {
+          $bytes = [IO.File]::ReadAllBytes($full)
+          $ext = [IO.Path]::GetExtension($full).ToLower()
+          if ($mime.ContainsKey($ext)) { $res.ContentType = $mime[$ext] } else { $res.ContentType = "application/octet-stream" }
+          $res.Headers["Cache-Control"] = "no-cache"
+          $res.ContentLength64 = $bytes.Length
+          if ($ctx.Request.HttpMethod -ne "HEAD") { $res.OutputStream.Write($bytes, 0, $bytes.Length) }
+        }
       }
     } catch {
       try { $res.StatusCode = 500 } catch { }
