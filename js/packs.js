@@ -34,7 +34,7 @@ const Pack = {
   },
   meta(id = this.cur) { return (PACKS[id] || PACKS.rubicon).meta; },
   bySeason(n) { return Object.values(PACKS).find((p) => p.meta.season === n) || null; },
-  list: () => ["rubicon", "halo", "moon"]
+  list: () => ["rubicon", "moon", "halo"]
 };
 
 PACKS.rubicon = {

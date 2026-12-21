@@ -252,11 +252,11 @@ const Toon = {
                   <span class="gh-st-dot"></span>
                   <b>Сезон 1 · Слепая зона</b>
                 </button>
-                <button type="button" class="gh-season-tab is-locked" data-act="locked-season" data-stitle="Город слушается">
-                  <span>🔒 Сезон 2 · Город слушается</span>
-                </button>
                 <button type="button" class="gh-season-tab is-locked" data-act="locked-season" data-stitle="Дождь на Луне">
-                  <span>🔒 Сезон 3 · Дождь на Луне</span>
+                  <span>🔒 Сезон 2 · Дождь на Луне</span>
+                </button>
+                <button type="button" class="gh-season-tab is-locked" data-act="locked-season" data-stitle="Город слушается">
+                  <span>🔒 Сезон 3 · Город слушается</span>
                 </button>
               </div>
 
@@ -264,20 +264,6 @@ const Toon = {
                 <div class="gh-camp-copy">
                   <h2>Рубикон: Слепая зона</h2>
                   <p>Очнись в клинике без памяти, удержи легенду <strong class="gh-en-hl">живым английским</strong> и переиграй службу безопасности.</p>
-                  <div class="gh-en-pills" aria-label="Формат изучения английского">
-                    <span>
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="7" rx="1.5"/><rect x="17" y="13" width="4" height="7" rx="1.5"/></svg>
-                      Живая озвучка
-                    </span>
-                    <span>
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-                      Голос или карточки
-                    </span>
-                    <span>
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M9 4v2M6 6c0 4 2.5 7 6 9M12 6c-1 3.5-3.5 6.5-7 8.5M14 19l3-8 3 8M15 16.5h4"/></svg>
-                      Перевод по клику
-                    </span>
-                  </div>
                 </div>
                 <button type="button" class="gh-en-mode rbp-vitem" data-act="settings" title="Настроить сложность английского и субтитры">
                   <span class="gh-en-mode-top"><b>EN</b><i>·</i><span>A2–B1</span></span>
@@ -336,7 +322,13 @@ const Toon = {
                 </svg>
               </button>
               <span class="gh-wire-tag"><i aria-hidden="true"></i>ЭФИР EN</span>
-              <div class="gh-wire-line english" id="gh-wire-line">${enHTML(wire.en)}</div>
+              <div class="gh-wire-main">
+                <div class="gh-wire-line english" id="gh-wire-line">${enHTML(wire.en)}</div>
+                <span class="gh-wire-pill">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M9 4v2M6 6c0 4 2.5 7 6 9M12 6c-1 3.5-3.5 6.5-7 8.5M14 19l3-8 3 8M15 16.5h4"/></svg>
+                  Перевод по клику
+                </span>
+              </div>
               <span class="gh-wire-hint">нажми на слово</span>
               <button type="button" class="gh-wire-next rbp-vitem" data-act="wire-next" title="Другая фраза из игры" aria-label="Следующая фраза">↻</button>
             </div>
