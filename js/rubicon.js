@@ -403,7 +403,7 @@ const RUBICON = (() => {
     "years old": "лет (возраст)",
     ai: "ИИ (искусственный интеллект)",
     "ai security": "отдел безопасности ИИ (ваш отдел на 7-м этаже)",
-    "lead ai security": "тимлид безопасности ИИ (ваш отдел на 7-м этаже)",
+    "lead ai security": "руководитель безопасности ИИ (ваш отдел на 7-м этаже)",
     "ai core": "Главное ИИ-ядро (основной проект в закрытом зале)",
     "main core": "Главное ядро (основной ИИ-сервер без интернета)",
     "test server": "тестовый сервер (копия ИИ во внутренней сети офиса)",
@@ -750,9 +750,9 @@ const RUBICON = (() => {
     "only the test server at midnight? why is vance panicking before friday?": "Только тестовый сервер в полночь? Почему Вэнс так паникует перед пятницей?",
     "a hack on the test server at midnight — and you just left his polygraph. did you fail?": "Взлом тестового сервера в полночь — и ты только что вышел с его полиграфа. Ты его провалил?",
     "it's just the test server at midnight. tell vance i'm skipping his polygraph today.": "Это всего лишь тестовый сервер в полночь. Передай Вэнсу, что сегодня я пропускаю его полиграф.",
-    "same code! both servers have the same hole, and washington signs the defense contract on friday. vance already pulled core access from three leads — including me.": "Одинаковый код! У обоих серверов одна и та же дыра, а в пятницу Вашингтон подписывает оборонный контракт. Вэнс уже снял допуск к Ядру с троих лидов — включая меня.",
+    "same code! both servers have the same hole, and washington signs the defense contract on friday. vance already pulled core access from three leads — including me.": "Одинаковый код! У обоих серверов одна и та же дыра, а в пятницу Вашингтон подписывает оборонный контракт. Вэнс уже снял допуск к Ядру с троих руководителей — включая меня.",
     "yeah, my pulse jumped — he pulled my core access, same with two others! both servers share the same code right before friday's defense contract with washington.": "Да, пульс скакнул — он снял мой допуск к Ядру, как и ещё у двоих! У обоих серверов общий код прямо перед пятничным оборонным контрактом с Вашингтоном.",
-    "whoa, keep your voice down! both servers share the same code before friday's washington deal — he already suspended three leads, don't refuse him!": "Воу, говори потише! У обоих серверов общий код перед пятничной сделкой с Вашингтоном — он уже отстранил троих лидов, не отказывайся!",
+    "whoa, keep your voice down! both servers share the same code before friday's washington deal — he already suspended three leads, don't refuse him!": "Воу, говори потише! У обоих серверов общий код перед пятничной сделкой с Вашингтоном — он уже отстранил троих руководителей, не отказывайся!",
     "whoa, slow down! the main core is offline — they hit our test server at midnight! man, that concussion really rattled you.": "Воу, притормози! Главное ядро офлайн — ударили по нашему тестовому серверу в полночь! Дружище, сотрясение тебя реально выбило из колеи.",
 
     "vance grilled me for twenty minutes about yesterday. he thinks someone left it open, but you and i worked on the test server, locked the session, and walked out together at eight pm — four hours before midnight.": "Вэнс двадцать минут допрашивал меня про вчерашний день. Он думает, кто-то оставил доступ открытым, но мы с тобой работали на тестовом сервере, закрыли сессию и вместе вышли в восемь вечера — за четыре часа до полуночи.",
@@ -764,14 +764,14 @@ const RUBICON = (() => {
     "i've got your back, boss! both badges logged out at eight — just watch out for his surprise trap question.": "Я прикрыл тебя, шеф! Оба пропуска отметились на выходе в восемь — только берегись его вопроса-ловушки.",
     "hey, keep your voice down! don't say that to vance — we locked the session and walked out together at eight pm, remember?": "Эй, говори потише! Не ляпни такого Вэнсу — мы закрыли сессию и вместе вышли в восемь вечера, помнишь?",
 
-    "watch yourself up there. vance suspended three leads when their pulse jumped, so you're the last lead left with core access. before his trap question, don't rush your answer — take a slow deep breath.": "Будь осторожен наверху. Вэнс отстранил троих лидов, когда у них скакнул пульс, так что ты — последний лид с допуском к Ядру. Перед его вопросом-ловушкой не торопись с ответом — сделай медленный глубокий вдох.",
-    "got it — i'm the last lead left. take a slow deep breath before his trap.": "Понял — я последний оставшийся лид. Медленный глубокий вдох перед его ловушкой.",
-    "so i'm the last lead left — he pulled three clearances over one pulse spike? alright, slow deep breath.": "Значит, я последний оставшийся лид — он снял три допуска из-за скачка пульса? Ладно, медленный глубокий вдох.",
-    "a slow deep breath won't stop vance if he thinks the last lead is the mole.": "Медленный глубокий вдох не остановит Вэнса, если он считает «кротом» последнего лида.",
+    "watch yourself up there. vance suspended three leads when their pulse jumped, so you're the last lead left with core access. before his trap question, don't rush your answer — take a slow deep breath.": "Будь осторожен наверху. Вэнс отстранил троих руководителей, когда у них скакнул пульс, так что ты — последний руководитель с допуском к Ядру. Перед его вопросом-ловушкой не торопись с ответом — сделай медленный глубокий вдох.",
+    "got it — i'm the last lead left. take a slow deep breath before his trap.": "Понял — я последний оставшийся руководитель. Медленный глубокий вдох перед его ловушкой.",
+    "so i'm the last lead left — he pulled three clearances over one pulse spike? alright, slow deep breath.": "Значит, я последний оставшийся руководитель — он снял три допуска из-за скачка пульса? Ладно, медленный глубокий вдох.",
+    "a slow deep breath won't stop vance if he thinks the last lead is the mole.": "Медленный глубокий вдох не остановит Вэнса, если он считает «кротом» последнего руководителя.",
     "yeah, boss. everything rides on you now before friday's washington review.": "Да, шеф. Теперь всё держится на тебе перед пятничной комиссией из Вашингтона.",
     "every single one! friday's washington review has vance on edge — so stay calm and take that slow deep breath.": "Всех троих! Из-за пятничной комиссии из Вашингтона Вэнс на взводе — так что держи себя в руках и сделай тот медленный вдох.",
-    "he doesn't — you're the last lead he still trusts before friday's washington review. just keep your pulse steady!": "Он так не считает — ты последний лид, которому он ещё доверяет перед пятничной комиссией. Просто держи пульс ровным!",
-    "no, man — don't rush your answer! take a slow deep breath. the other three are out, you're the last lead left!": "Нет, дружище — не торопись с ответом! Сделай медленный глубокий вдох. Остальные трое выбыли, ты последний оставшийся лид!",
+    "he doesn't — you're the last lead he still trusts before friday's washington review. just keep your pulse steady!": "Он так не считает — ты последний руководитель, которому он ещё доверяет перед пятничной комиссией. Просто держи пульс ровным!",
+    "no, man — don't rush your answer! take a slow deep breath. the other three are out, you're the last lead left!": "Нет, дружище — не торопись с ответом! Сделай медленный глубокий вдох. Остальные трое выбыли, ты последний оставшийся руководитель!",
 
     "floor 7 — my stop, back to our ai security lab. quick warning: officer cole at the door checks every pocket — he even read my old receipt from last night! put your badge and keys in the tray, and ditch anything from last night.": "Седьмой этаж — мне выходить, обратно в нашу лабораторию AI Security. Короткое предупреждение: офицер Коул у двери проверяет каждый карман — он даже прочитал мой старый чек за прошлую ночь! Положи пропуск и ключи в лоток и избавься от всего за прошлую ночь.",
     "he reads old receipts from last night? good catch — thanks, kevin.": "Он читает старые чеки за прошлую ночь? Ценная подсказка — спасибо, Кевин.",
@@ -884,7 +884,7 @@ const RUBICON = (() => {
     audioWiped: { ru: "Ночная аудиозапись из палаты №204 удалена через мой служебный доступ Lead AI Security (Level 4) за секунды до отправки отчёта Артуру Вэнсу. Сама запись стёрта, но в журнале клиники осталась строка: кто и когда применил допуск." },
     nightWhisper: { ru: "На записи в 03:14 мой собственный голос полушёпотом сказал: «…три четырнадцать… имена уже поплыли… ищи слепую зону… удачи тебе там, сменщик»." },
     vancePolygraph: { ru: "Директор безопасности Артур Вэнс вызвал всех ведущих инженеров к 09:00 на полиграф в главный корпус кампуса (8 этаж)." },
-    auroraAlibi: { ru: "Из разговора с Кевином в лифте: ночью в 00:00 изнутри взломали тестовый сервер (Главное ядро офлайн, но код общий перед контрактом с Вашингтоном в пятницу). Вчера мы работали на тестовом сервере, закрыли сессию и ушли вдвоём в 20:00; остальных троих лидов уже отстранили." },
+    auroraAlibi: { ru: "Из разговора с Кевином в лифте: ночью в 00:00 изнутри взломали тестовый сервер (Главное ядро офлайн, но код общий перед контрактом с Вашингтоном в пятницу). Вчера мы работали на тестовом сервере, закрыли сессию и ушли вдвоём в 20:00; остальных троих руководителей уже отстранили." },
     coffeeReceipt: { ru: "В кармане куртки — размокший чек: VOLT & BREW, зарядная станция на Шоссе 9, вторник 01:15, два флэт уайта, оплата наличными. Через 25 минут после него я разбился. Второй кофе был для кого-то." },
     blisterEmpty: { ru: "В другом кармане — пустой блистер на одну капсулу, без единой надписи. При этом анализ крови в клинике чистый." },
     receiptTrashed: { ru: "Чек с Шоссе 9 ушёл в урну у кулера, пока офицер Коул отвернулся. В журнал досмотра он не попал." },
@@ -1463,7 +1463,7 @@ const RUBICON = (() => {
     }
   });
 
-  // Первая половина главы (вступление, палата, врач, планшет, лифт) идёт в прежнем виде.
+  // Первая половина главы (палата, врач, планшет, лифт) идёт в прежнем виде.
   // Пересобранные версии этих сцен (js/rubicon-ch1a.js) игроку не понравились и по умолчанию выключены;
   // посмотреть их можно адресом с ?fresh=1.
   const CLASSIC = (window.RUB_CLASSIC = !/[?&]fresh=1\b/.test(location.search));
@@ -1471,21 +1471,10 @@ const RUBICON = (() => {
 
   // ───────── СЦЕНЫ ГЛАВЫ 1 (СЦЕНА 1) ─────────
   const S = {
-    "r1-cold": {
-      type: "rubCold",
-      mission: 1,
-      missionStart: true,
-      time: "09:04",
-      place: "Кабинет Вэнса",
-      bg: "art/rubicon/poly-vance-cold.jpg?v=1",
-      look: "day",
-      ambience: "none",
-      goal: ""
-    },
-
     "r1-wake": {
       type: "rubWake",
       mission: 1,
+      missionStart: true,
       chapter: { n: 1, title: "Чужой голос", sub: "Вторник, 08:12 · Клиника кампуса Rubicon, Огайо" },
       time: "08:12",
       place: "Палата 204",
@@ -1494,6 +1483,7 @@ const RUBICON = (() => {
       ambience: "rain",
       goal: "Ответить на входящий видеовызов врача",
       boot(s) {
+        s.fv = 2;
         resetChartState();
         s.legend = { city: "ohio", job: "sec", hobby: "movies" };
         ["iam", "workat", "alone", "movies", "delete", "repeat"].forEach((id) => Phrases.unlock(id));
@@ -1505,6 +1495,7 @@ const RUBICON = (() => {
       ui: "video",
       mission: 1,
       npc: "miller",
+      gadgets: false,
       title: "Rubicon MedBay · Room 204",
       meter: "Осмотр перед выпиской",
       time: "08:14",
@@ -1831,7 +1822,25 @@ const RUBICON = (() => {
 
   Object.entries(S).forEach(([id, sc]) => { SCENES[id] = sc; });
 
-  const FLOW = ["r1-cold", "r1-wake", "r1-doctor", "r1-tablet", "r1-lift", "r1-pocket", "r1-polygraph", "r1-exit", "r1-debrief", "r1-next"];
+  const FLOW = ["r1-wake", "r1-doctor", "r1-tablet", "r1-lift", "r1-pocket", "r1-polygraph", "r1-exit", "r1-debrief", "r1-next"];
+
+  // Старые сохранения включали сцену вступления «r1-cold» на шаге 0 — сдвигаем шаг на актуальный FLOW.
+  const FLOW_V1 = ["r1-cold", "r1-wake", "r1-doctor", "r1-tablet", "r1-lift", "r1-pocket", "r1-polygraph", "r1-exit", "r1-debrief", "r1-next"];
+  function migrate(s) {
+    if (!s || s.fv === 2) return s;
+    const map = (step) => Math.max(0, FLOW.indexOf(FLOW_V1[clamp(step || 0, 0, FLOW_V1.length - 1)]));
+    if (s.started || s.step > 0) {
+      s.step = map(s.step);
+      s.checkpoint = null;
+      const marks = {};
+      Object.entries(s.marks || {}).forEach(([k, json]) => {
+        try { const o = JSON.parse(json); o.step = map(o.step); o.fv = 2; marks[k] = JSON.stringify(o); } catch { /* битая отметка */ }
+      });
+      s.marks = marks;
+    }
+    s.fv = 2;
+    return s;
+  }
 
   // ───────── ИНТЕРАКТИВНЫЕ СЦЕНЫ ГЛАВЫ 1 ─────────
   RubiconPlay = {
@@ -2241,13 +2250,13 @@ const RUBICON = (() => {
           return list;
         })();
 
-        const LOCK_THOUGHT = "Удаление закрыто сессией врача — обычному пациенту файл не стереть… Погоди. По карте я тимлид безопасности ИИ, четвёртый уровень допуска. Может, система пропустит меня по служебному доступу? Надо проверить.";
+        const LOCK_THOUGHT = "Удаление закрыто сессией врача — обычному пациенту файл не стереть… Погоди. По карте я руководитель безопасности ИИ, четвёртый уровень допуска. Может, система пропустит меня по служебному доступу? Надо проверить.";
         const GRANTED_THOUGHT = "Сработало — допуск прошёл! Быстрее: номер палаты с браслета и команда на удаление, пока врач не вернулся.";
 
         const TAB_TILES_AUTH = [
           { en: "I am", ru: "я" },
           { en: "Alex Frost,", ru: "Алекс Фрост," },
-          { en: "Lead AI Security,", ru: "тимлид безопасности ИИ," },
+          { en: "Lead AI Security,", ru: "руководитель безопасности ИИ," },
           { en: "Level 4.", ru: "уровень 4" },
           { en: "Arthur Vance,", ru: "Артур Вэнс,", trap: true },
           { en: "Patient,", ru: "пациент,", trap: true },
@@ -2811,17 +2820,15 @@ const RUBICON = (() => {
                         </div>
                         <div class="rbp-rp-vtext english">“${enHTML(VANCE_LINE)}”</div>
                         ${showVanceTr && vanceRu ? `<p class="rbp-rp-ru">${esc(vanceRu)}</p>` : ""}
-                        <div class="rbp-rp-vtools">
-                          <button type="button" class="rbp-rp-chip" data-act="slowVanceMsg">0.8× Медленнее</button>
-                          ${vanceRu ? `<button type="button" class="rbp-rp-chip ${showVanceTr ? "on" : ""}" data-act="toggleVanceTr">${showVanceTr ? "Скрыть перевод" : "Перевод"}</button>` : ""}
-                        </div>
+                        ${vanceRu ? `<div class="rbp-rp-vtools">
+                          <button type="button" class="rbp-rp-chip ${showVanceTr ? "on" : ""}" data-act="toggleVanceTr">${showVanceTr ? "Скрыть перевод" : "Перевод"}</button>
+                        </div>` : ""}
                       </div>
 
-                      ${vanceChat.map((m, ci) => `
+                      ${vanceChat.map((m) => `
                         <div class="rbp-rp-msg ${m.from === "me" ? "is-me" : "is-vance"} ${m.kind ? "is-" + m.kind : ""}">
                           <div class="rbp-rp-mhead">
                             <span>${m.from === "me" ? "Вы" : enHTML("Arthur Vance")}</span>
-                            ${m.from !== "me" ? `<button type="button" class="rbp-rp-say" data-vance-replay="${ci}" title="Прослушать ещё раз">🔊</button>` : ""}
                           </div>
                           <div class="rbp-rp-mtext english">${enHTML(m.en)}</div>
                           ${showRu && ruLine(m.en) ? `<small class="rbp-rp-mru">${esc(ruLine(m.en))}</small>` : ""}
@@ -3116,12 +3123,6 @@ const RUBICON = (() => {
             }
             return;
           }
-          const vRep = e.target.closest("[data-vance-replay]");
-          if (vRep && phase === "vance" && !tok.dead) {
-            const msg = vanceChat[Number(vRep.dataset.vanceReplay)];
-            if (msg && msg.en) playVanceLine(msg.en, 1);
-            return;
-          }
           const vPick = e.target.closest("[data-vance-pick]");
           if (vPick && phase === "vance" && !vanceConfirmed && !tok.dead) {
             pickVanceReply(Number(vPick.dataset.vancePick));
@@ -3208,8 +3209,6 @@ const RUBICON = (() => {
             openVanceMessage();
           } else if (act === "hearVance") {
             playVanceVoice(1);
-          } else if (act === "slowVanceMsg") {
-            playVanceVoice(0.82);
           } else if (act === "toggleVanceTr") {
             showVanceTr = !showVanceTr;
             Sound.sfx("click");
@@ -3720,7 +3719,6 @@ const RUBICON = (() => {
                     <b>KEVIN</b>
                   </span>
                   <span class="rbp-k-line"></span>
-                  <button type="button" class="rbp-ghost-ctl" data-act="slowKevin" title="Медленнее">0.8×</button>
                   <button type="button" class="rbp-ghost-ctl ${showKevinTr ? "on" : ""}" data-act="toggleTrKevin">RU ${showKevinTr ? "скрыть" : "перевод"}</button>
                 </div>
                 ${slipBanner ? `
@@ -3740,7 +3738,6 @@ const RUBICON = (() => {
                     <b>KEVIN</b>
                   </span>
                   <span class="rbp-k-line"></span>
-                  <button type="button" class="rbp-ghost-ctl" data-act="slowKevin" title="Медленнее">0.8×</button>
                   ${curBubble ? `<button type="button" class="rbp-ghost-ctl ${showKevinTr ? "on" : ""}" data-act="toggleTrKevin">RU ${showKevinTr ? "скрыть" : "перевод"}</button>` : ""}
                 </div>
                 <p class="rbp-kevin-en english">${enHTML(curBubble)}</p>
@@ -4240,17 +4237,7 @@ const RUBICON = (() => {
           if (!actBtn) return;
           const act = actBtn.dataset.act;
 
-          if (act === "slowKevin") {
-            const lineToSay = phase === "react" ? curBubble : (BEATS[beatIdx] ? cleanLine(BEATS[beatIdx].template) : curBubble);
-            if (!lineToSay) return;
-            if (phase === "react") { autoPaused = true; clearAuto(); }
-            kevinSpeaking = true;
-            syncVisuals();
-            if (window.RubCue) window.RubCue("vo", { who: "kevin", text: lineToSay, scene: "r1-lift" });
-            await Voice.sayAsync(lineToSay, { who: "kevin", rate: studioRate(0.8) });
-            kevinSpeaking = false;
-            if (!tok.dead) syncVisuals();
-          } else if (act === "replayIntro") {
+          if (act === "replayIntro") {
             sayMind(INTRO_THOUGHT, { force: true });
           } else if (act === "replayOutro") {
             sayMind(OUTRO_THOUGHT, { force: true });
@@ -4289,8 +4276,8 @@ const RUBICON = (() => {
       });
     }
 
-    // 4–7. Холодное открытие, пост охраны, полиграф, выход и тизер — в js/rubicon-ch1.js
-    // (он подключается после этого файла и дописывает RubiconPlay.cold / pocket / polygraph / exit / next).
+    // 4–7. Пост охраны, полиграф, выход и тизер — в js/rubicon-ch1.js
+    // (он подключается после этого файла и дописывает RubiconPlay.pocket / polygraph / exit / next).
   };
 
   // Общие инструменты сезона для js/rubicon-ch1.js
@@ -4306,6 +4293,6 @@ const RUBICON = (() => {
 
   return {
     LEGEND, LEGEND_GROUPS, PHRASES, EXPLAIN, CLUES, SUSPECTS, DOSSIER_FIELDS,
-    MISSIONS, CAST, ORDERS: {}, PLANS: {}, FINALE, FLOW, people, glossary
+    MISSIONS, CAST, ORDERS: {}, PLANS: {}, FINALE, FLOW, people, glossary, migrate
   };
 })();

@@ -596,7 +596,7 @@
         setRead("Машина пишет твой пульс. Выше черты — она считает, что ты <b>это узнал</b>.");
         if (!(await wait(tok, 1500))) return;
 
-        // 1. Имя — тот самый вопрос из холодного открытия.
+        // 1. Имя — первый контрольный вопрос.
         setSlot(0, { cur: true });
         if (!(await vance(VN.qName, { shot: "poly-vance-cold", push: "slow", hold: 1.1 }))) return;
         st.target = 131;
@@ -1020,8 +1020,6 @@
           const a = act.dataset.act;
           if (a === "tr") { st.tr = !st.tr; renderNpc(); }
           else if (a === "optTr") { st.optTr = !st.optTr; renderMe(); }
-          else if (a === "again" && st.npcText && !st.speaking) Voice.say(st.npcText, { who: "vance" });
-          else if (a === "slow" && st.npcText && !st.speaking) Voice.say(st.npcText, { who: "vance", rate: 0.8 });
           else if (a === "mic" && vp) { vp.toggle(); setTimeout(renderMe, 60); }
           else if (a === "action") doAction();
           return;

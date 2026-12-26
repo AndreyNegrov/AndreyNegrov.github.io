@@ -1,6 +1,6 @@
 {
   "about": "Единый авто-реестр всех реплик сезона «Рубикон» (все главы). Обновляется командой: node tools/voice/sync_voice_queue.mjs. Режиссёрские пометки (note) и spoken-переопределения сохраняются между синхронизациями.",
-  "updatedAt": "2026-12-26T17:35:49.879Z",
+  "updatedAt": "2026-12-26T20:18:17.690Z",
   "scannedFiles": [
     "js/rubicon.js",
     "js/rubicon-ch1.js",
@@ -29,8 +29,8 @@
     "freshTotal": 111,
     "freshReady": 11,
     "freshPending": 100,
-    "manifestEntries": 571,
-    "orphansInManifest": 215
+    "manifestEntries": 572,
+    "orphansInManifest": 216
   },
   "lines": [
     {
@@ -39,7 +39,6 @@
       "scene": "r1-cold",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js",
         "js/rubicon-poly.js"
       ],
       "who": "mind",
@@ -59,9 +58,7 @@
       "scene": "r1-cold",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js",
-        "js/rubicon-poly.js",
-        "js/rubicon-ch1a.js"
+        "js/rubicon-poly.js"
       ],
       "who": "vance",
       "voice": "Sadaltager",
@@ -5395,7 +5392,7 @@
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
-      "key": "mind|удаление закрыто сессией врача — обычному пациенту файл не стереть… погоди. по карте я тимлид безопасности ии, четвёртый уровень допуска. может, система пропустит меня по служебному доступу? надо проверить.",
+      "key": "mind|удаление закрыто сессией врача — обычному пациенту файл не стереть… погоди. по карте я руководитель безопасности ии, четвёртый уровень допуска. может, система пропустит меня по служебному доступу? надо проверить.",
       "chapter": "ch1",
       "scene": "r1-tablet",
       "mode": "main",
@@ -5405,13 +5402,13 @@
       "who": "mind",
       "voice": "Algenib",
       "lang": "ru",
-      "text": "Удаление закрыто сессией врача — обычному пациенту файл не стереть… Погоди. По карте я тимлид безопасности ИИ, четвёртый уровень допуска. Может, система пропустит меня по служебному доступу? Надо проверить.",
+      "text": "Удаление закрыто сессией врача — обычному пациенту файл не стереть… Погоди. По карте я руководитель безопасности ИИ, четвёртый уровень допуска. Может, система пропустит меня по служебному доступу? Надо проверить.",
       "ru": "",
-      "note": "",
+      "note": "вполголоса, быстро соображает на ходу; короткая пауза на «Погоди», в конце решительно",
       "status": "ready",
-      "clip": "audio/rubicon/mind_cb2392e6676a.ogg",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "clip": "audio/rubicon/mind_518e315b27f8.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T20:17:45.214Z"
     },
     {
       "key": "vance|alex, glad you're awake. every senior engineer goes through the polygraph at nine. don't be late.",
@@ -8245,6 +8242,10 @@
     {
       "key": "kevin|easy, man! badge and keys go in the tray — don't fight cole or you're done. ditch anything weird and good luck!",
       "clip": "audio/rubicon/kevin_73fccd36db1d.ogg"
+    },
+    {
+      "key": "mind|удаление закрыто сессией врача — обычному пациенту файл не стереть… погоди. по карте я тимлид безопасности ии, четвёртый уровень допуска. может, система пропустит меня по служебному доступу? надо проверить.",
+      "clip": "audio/rubicon/mind_cb2392e6676a.ogg"
     },
     {
       "key": "vance|one-twelve. everybody's nervous in that chair. breathe. i need your resting pulse before we start.",

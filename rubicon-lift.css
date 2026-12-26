@@ -107,17 +107,51 @@
 .lx-pulse.is-hot { border-color: var(--lx-red); box-shadow: 0 0 18px rgba(255, 93, 108, 0.45); }
 .lx-pulse.is-hot .lx-pulse-row { color: var(--lx-red); }
 
-/* Стаканы Кевина. */
-.lx-cups { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; max-width: 420px; }
-.lx-cup {
-  position: relative; padding: 46px 10px 14px; border-radius: 8px 8px 18px 18px; cursor: pointer; text-align: center;
-  background: linear-gradient(180deg, #f3efe6, #d9d1c2); border: 1px solid rgba(0, 0, 0, 0.35); color: #2a2118;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5); transition: transform 0.15s, box-shadow 0.15s; display: grid; gap: 2px;
+/* Стаканы Кевина (кофейные стаканы с крышкой и крафт-манжетой). */
+.lx-cups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 6px;
+  max-width: 340px;
+  justify-items: center;
+  align-items: end;
 }
-.lx-cup i { position: absolute; left: -4px; right: -4px; top: 0; height: 30px; border-radius: 9px 9px 4px 4px; background: linear-gradient(180deg, #fff, #e6e0d4); border: 1px solid rgba(0, 0, 0, 0.3); }
-.lx-cup b, .lx-cup span { font: 700 17px "Courier New", monospace; letter-spacing: 0.08em; background: #fff; padding: 1px 6px; justify-self: center; transform: rotate(-2deg); }
-.lx-cup span { font-size: 14px; transform: rotate(1deg); }
-.lx-cup:hover { transform: translateY(-5px); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.6), 0 0 0 2px var(--lx-amber); }
+.lx-cup {
+  position: relative;
+  width: 100%;
+  max-width: 156px;
+  padding: 2px 4px 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.18s ease;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.56));
+}
+.lx-cup-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.lx-cup-steam .s1 { animation: lx-steam 2.8s ease-in-out infinite; }
+.lx-cup-steam .s2 { animation: lx-steam 2.8s ease-in-out 0.95s infinite; }
+@keyframes lx-steam {
+  0%, 100% { opacity: 0.22; transform: translateY(2px); }
+  50% { opacity: 0.72; transform: translateY(-3px); }
+}
+.lx-cup:hover,
+.lx-cup:focus-visible {
+  outline: none;
+  transform: translateY(-7px) scale(1.03);
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.62)) drop-shadow(0 0 11px rgba(248, 206, 124, 0.6));
+}
+.lx-cup:active {
+  transform: translateY(-2px) scale(0.98);
+}
 
 /* Цена ответа под вариантом и слово, сказанное вслух. */
 .lx-cost { display: block; margin-top: 3px; font-style: normal; font-size: 12px; color: #9fe6c6; }
@@ -210,10 +244,13 @@
   .lx-mini { min-height: 36px; padding: 6px 12px; font-size: 11.5px; }
   .lx-scene .rbp-ghost-ctl { min-height: 36px; padding: 5px 10px; font-size: 12px; }
   .lx-scene .rbp-ghost-mic { min-height: 38px; padding: 6px 12px; }
-  .lx-cups { max-width: none; margin-top: 6px; }
-  .lx-cup { padding: 38px 8px 12px; }
+  .lx-cups { max-width: 300px; margin: 4px auto 0; gap: 10px; }
+  .lx-cup { max-width: 132px; padding: 0; }
   .lx-pulse { margin-top: 6px; padding: 6px 9px 4px; }
   .lx-trace { height: 34px; }
+}
+@media (max-width: 900px) and (max-height: 700px) {
+  .lx-cup { max-width: 108px; }
 }
 @media (max-height: 720px) and (min-width: 901px) {
   .lx-panel { top: 58px; transform: translateX(-50%) scale(0.9); transform-origin: top center; }

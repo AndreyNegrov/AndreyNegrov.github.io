@@ -1,35 +1,347 @@
-/* Мобильная версия: правки поверх остальных стилей, только для узких экранов и пальца.
-   Файл подключается последним. Компьютерную вёрстку не трогает. */
+/* ═══════════════════════════════════════════════════════════════════════════
+   Мобильная версия и Android-приложение (Tauri 2):
+   Подключается последним. Компьютерную вёрстку (>760px) не трогает.
+   Использует --safe-top / --safe-bottom (приходят из Kotlin WindowInsets на Android 15/16
+   с автоматическим фоллбэком на env(safe-area-inset-*)) и --kb-h для клавиатуры.
+   ═══════════════════════════════════════════════════════════════════════════ */
 
-/* ───── Общее для пальца: без подсветки тапа, без зума двойным тапом, без «резинки» страницы ───── */
-@media (hover: none) and (pointer: coarse) {
-  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  body.s3 { -webkit-tap-highlight-color: transparent; }
-  body.s3 button, body.s3 [data-act], body.s3 [role="button"] { touch-action: manipulation; }
-  /* iOS увеличивает страницу, если шрифт поля меньше 16px */
-  body.s3 input[type="text"], body.s3 input:not([type]), body.s3 textarea, body.s3 select { font-size: 16px; }
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --kb-h: 0px;
 }
 
-/* ───── Видеозвонок врача с медкартой: всё помещается в экран, поле ответа всегда на виду ───── */
+/* ───── Общее для пальца и мобильного приложения ───── */
+@media (hover: none) and (pointer: coarse) {
+  html, body {
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: #080d14;
+  }
+  body.s3 { -webkit-tap-highlight-color: transparent; }
+  body.s3 button,
+  body.s3 [data-act],
+  body.s3 [data-opt],
+  body.s3 [data-pick],
+  body.s3 [role="button"] {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  /* Тактильная отзывчивость на нажатие */
+  body.s3 button:active:not(:disabled),
+  body.s3 .rc-opt:active,
+  body.s3 .rbp-split-opt:active,
+  body.s3 .gh-mnode:active:not(.is-locked),
+  body.s3 .gh-play-cta:active,
+  body.s3 .gh-sec-btn:active,
+  body.s3 .pg-key:active:not(:disabled),
+  body.s3 .rg-tile:active:not(:disabled) {
+    transform: scale(0.975);
+    transition: transform 0.08s ease;
+  }
+  /* iOS / Android WebView: не зумим поле ввода */
+  body.s3 input[type="text"],
+  body.s3 input[type="password"],
+  body.s3 input:not([type]),
+  body.s3 textarea,
+  body.s3 select {
+    font-size: 16px;
+  }
+  /* Подсказки про клавиши на телефоне не нужны */
+  .rc-yn-btn small,
+  .pg-key > small,
+  .pg-card > small,
+  .rc-file-no small { display: none; }
+}
+
+/* Плашка живой расшифровки голоса (подходит и для ПК, и для телефона) */
+.rc-voice-live {
+  position: fixed;
+  left: 50%;
+  top: calc(68px + var(--safe-top));
+  transform: translateX(-50%);
+  z-index: 55;
+  max-width: min(460px, calc(100vw - 28px));
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: rgba(11, 18, 29, 0.94);
+  border: 1px solid rgba(255, 114, 134, 0.65);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 20px rgba(255, 93, 108, 0.22);
+  color: #fff2f4;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+  animation: mob-pop 0.18s ease-out both;
+}
+@keyframes mob-pop {
+  from { opacity: 0; transform: translate(-50%, -6px) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ОСНОВНАЯ МОБИЛЬНАЯ ВЁРСТКА (<= 760px)
+   ═══════════════════════════════════════════════════════════════════════════ */
 @media (max-width: 760px) {
-  body.s3 .o-conv.o-ui-video { gap: 6px; }
+
+  /* ───── HUD: тактическая стеклянная шапка с честным safe-area ───── */
+  #hud {
+    padding: calc(8px + var(--safe-top)) 12px 8px;
+    gap: 8px;
+    background: linear-gradient(180deg, rgba(6, 11, 18, 0.92) 0%, rgba(6, 11, 18, 0.72) 72%, rgba(6, 11, 18, 0) 100%);
+    backdrop-filter: blur(8px);
+  }
+  #hud .icon-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: rgba(14, 23, 36, 0.86);
+    border: 1px solid rgba(154, 206, 245, 0.24);
+  }
+  #hud-time { font-size: 17px; letter-spacing: 0.02em; }
+  #hud-place { font-size: 12px; max-width: 38vw; overflow: hidden; text-overflow: ellipsis; }
+  #toasts {
+    top: calc(64px + var(--safe-top));
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+  .toast {
+    border-radius: 14px;
+    padding: 11px 14px;
+    font-size: 13.5px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+  }
+
+  /* ───── Словарь по тапу (#gloss): чёткая карточка перевода, не вылезает за экран ───── */
+  #gloss {
+    max-width: min(310px, calc(100vw - 24px));
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: rgba(10, 18, 30, 0.97);
+    border: 1px solid rgba(116, 214, 255, 0.55);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(116, 214, 255, 0.14);
+    backdrop-filter: blur(12px);
+  }
+  #gloss b { font-size: 15px; margin-bottom: 2px; }
+  #gloss span { font-size: 14px; line-height: 1.4; color: #eef5fc; }
+
+  /* ───── Блокнот: полноэкранная шторка с safe-area ───── */
+  #notebook {
+    width: 100vw;
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
+    background: rgba(8, 13, 21, 0.98);
+    backdrop-filter: blur(16px);
+  }
+  .nb-head { padding: 12px 14px; gap: 10px; }
+  .nb-head .tabs button { min-height: 38px; padding: 6px 13px; font-size: 13.5px; font-weight: 600; }
+  .nb-body { padding: 12px 14px calc(24px + var(--safe-bottom)); }
+  .nb-word { padding: 11px 0; gap: 12px; }
+  .nb-word .icon-btn.sm { width: 38px; height: 38px; border-radius: 11px; }
+
+  /* ───── Модальные окна и Настройки: нативный Android bottom-sheet ───── */
+  #modal {
+    align-items: end;
+    justify-items: stretch;
+    padding: calc(16px + var(--safe-top)) 0 0;
+    background: rgba(3, 7, 13, 0.74);
+    backdrop-filter: blur(8px);
+  }
+  #modal .modal-card {
+    position: relative;
+    width: 100% !important;
+    max-width: 100vw;
+    max-height: calc(100dvh - 20px - var(--safe-top));
+    border-radius: 24px 24px 0 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-right: 0;
+    border-top: 1px solid rgba(122, 212, 255, 0.28);
+    background: linear-gradient(180deg, #111a28 0%, #0a1019 100%);
+    padding: 20px 18px calc(20px + var(--safe-bottom));
+    box-sizing: border-box;
+    overflow-x: hidden;
+    box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.65);
+    animation: mob-sheet-up 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  #modal .modal-card::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: -8px auto 14px;
+    border-radius: 99px;
+    background: rgba(186, 212, 238, 0.28);
+  }
+  @keyframes mob-sheet-up {
+    from { opacity: 0; transform: translateY(36px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  #modal .modal-card h2 { font-size: 22px; margin-bottom: 14px; }
+  #modal .modal-card section {
+    padding: 13px 13px 14px;
+    margin-bottom: 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(176, 210, 240, 0.11);
+  }
+  #modal .modal-card section,
+  #modal .modal-card label { min-width: 0; max-width: 100%; }
+  #modal .modal-card label:not(.check) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    margin: 10px 0;
+    font-size: 13px;
+    color: rgba(206, 222, 240, 0.82);
+  }
+  #modal .modal-card label.check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 14px;
+    color: #e8f1fa;
+  }
+  #modal .modal-card label.check input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    accent-color: #62c6f2;
+  }
+  #modal .modal-card select,
+  #modal .modal-card input[type="text"],
+  #modal .modal-card input[type="password"] {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    background: rgba(6, 11, 18, 0.8);
+    border: 1px solid rgba(154, 206, 245, 0.24);
+    box-sizing: border-box;
+    text-overflow: ellipsis;
+  }
+  #modal .modal-card input[type="range"] { width: 100%; min-height: 32px; }
+  #modal .levels { grid-template-columns: 1fr; gap: 8px; }
+  #modal .level { padding: 12px 14px; border-radius: 14px; }
+  #modal .menu-list { gap: 10px; }
+  #modal .menu-list .btn,
+  #modal .modal-card > .row .btn {
+    min-height: 48px;
+    font-size: 15px;
+    border-radius: 14px;
+  }
+  #modal .modal-card .row { flex-wrap: wrap; gap: 10px; }
+  #modal .modal-card .mic-res { font-size: 13px; line-height: 1.35; }
+  #modal .modal-card .mic-res.ok { color: #5fe0a0; }
+  #modal .modal-card .mic-res.bad { color: #ff7a88; }
+
+  /* ───── Главный экран (хаб): фирменный мобильный дизайн ───── */
+  .rbp-game-hub .gh-shell {
+    padding:
+      calc(10px + var(--safe-top))
+      12px
+      calc(18px + var(--safe-bottom));
+    gap: 10px;
+  }
+  .rbp-game-hub .gh-topbar {
+    align-items: center;
+    gap: 8px;
+  }
+  .rbp-game-hub .gh-player-pill {
+    background: rgba(11, 19, 31, 0.84);
+    border: 1px solid rgba(132, 204, 248, 0.22);
+    backdrop-filter: blur(12px);
+  }
+  .rbp-game-hub .gh-icon-btn,
+  .rbp-game-hub .gh-stat-chip {
+    min-width: 42px;
+    height: 42px;
+    background: rgba(11, 19, 31, 0.84);
+    border: 1px solid rgba(132, 204, 248, 0.22);
+    backdrop-filter: blur(12px);
+  }
+  .rbp-game-hub .gh-campaign-card {
+    background: linear-gradient(180deg, rgba(11, 19, 31, 0.90) 0%, rgba(8, 14, 24, 0.95) 100%);
+    border: 1px solid rgba(132, 204, 248, 0.22);
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(186, 232, 255, 0.14);
+    backdrop-filter: blur(18px);
+    border-radius: 22px;
+    padding: 14px 14px 16px;
+  }
+  /* Вкладки сезонов — аккуратная горизонтальная карусель без раздувания высоты */
+  .rbp-game-hub .gh-seasons {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 7px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .rbp-game-hub .gh-seasons::-webkit-scrollbar { display: none; }
+  .rbp-game-hub .gh-season-tab {
+    flex: none;
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 11.5px;
+    border-radius: 999px;
+  }
+  .rbp-game-hub .gh-play-cta {
+    min-height: 58px;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(84, 196, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  .rbp-game-hub .gh-sec-btn {
+    min-height: 46px;
+    border-radius: 14px;
+  }
+  .rbp-game-hub .gh-mnode {
+    border-radius: 16px;
+    transition: transform 0.1s ease, border-color 0.2s ease;
+  }
+  .rbp-game-hub .gh-mnode.is-cur {
+    border-color: rgba(116, 214, 255, 0.62);
+    box-shadow: 0 0 22px rgba(98, 198, 242, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .rbp-game-hub .gh-wire-play,
+  .rbp-game-hub .gh-wire-next { min-width: 40px; min-height: 40px; border-radius: 11px; }
+
+  /* ───── Видеозвонок врача с медкартой: всё помещается в экран, поле ответа на виду ───── */
+  body.s3 .o-conv.o-ui-video {
+    gap: 6px;
+    padding-top: calc(56px + var(--safe-top));
+    padding-bottom: var(--safe-bottom);
+  }
   body.s3 .o-conv.o-ui-video .o-stage { flex: 0 1 auto; min-height: 0; gap: 6px; justify-content: flex-start; }
 
-  /* Экран врача — невысокая полоса, лицо в кадре */
-  body.s3 .o-conv.o-ui-video .o-vc { flex: none; width: 100%; max-width: none; height: clamp(116px, 17dvh, 156px); max-height: none; aspect-ratio: auto; }
+  body.s3 .o-conv.o-ui-video .o-vc {
+    flex: none; width: 100%; max-width: none;
+    height: clamp(100px, 14dvh, 130px) !important;
+    min-height: 0 !important; max-height: none; aspect-ratio: auto;
+    border-radius: 16px;
+  }
   body.s3 .o-conv.o-ui-video .o-vc-grid { height: 100%; min-height: 0; }
   body.s3 .o-conv.o-ui-video .o-tile:not(.self) { height: 100%; min-height: 0; }
   body.s3 .o-conv.o-ui-video .o-tile:not(.self) .o-face-slot { width: 100%; height: 100%; }
   body.s3 .o-conv.o-ui-video .o-tile:not(.self) .o-photo { width: 100%; height: 100%; object-fit: cover; object-position: center 27%; }
-  body.s3 .o-conv.o-ui-video .o-tile.self { width: 56px; height: 56px; right: 8px; bottom: 8px; border-radius: 12px; }
+  body.s3 .o-conv.o-ui-video .o-tile.self { width: 54px; height: 54px; right: 8px; bottom: 8px; border-radius: 12px; }
   body.s3 .o-conv.o-ui-video .o-tile.self .o-tag { display: none; }
-  /* Реплика поверх лица не нужна: она же стоит в ленте ниже, с кнопками «медленно» и RU */
   body.s3 .o-conv.o-ui-video .o-cc { display: none !important; }
+  body.s3 .o-conv.o-ui-video .rb-doc-away { padding: 8px 12px; gap: 4px; }
 
   /* Медкарта — плотнее, бланк листается внутри */
   body.s3 .o-conv.o-ui-video .o-stage-extra { width: 100%; min-height: 0; flex: 0 1 auto; }
-  body.s3 .o-conv.o-ui-video .rb-chart.in-stage { max-width: none; padding: 8px 10px; gap: 6px; }
-  body.s3 .o-conv.o-ui-video .rb-chart.in-stage:not(.folded) .rb-chart-paper { max-height: clamp(112px, 19dvh, 176px); }
+  body.s3 .o-conv.o-ui-video .rb-chart.in-stage { max-width: none; padding: 8px 10px; gap: 6px; border-radius: 14px; }
+  body.s3 .o-conv.o-ui-video .rb-chart.in-stage:not(.folded) .rb-chart-paper { max-height: clamp(92px, 15.5dvh, 142px); }
   body.s3 .o-conv.o-ui-video .rb-chart-thought {
     font-size: 12px; line-height: 1.3; padding: 0 4px;
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
@@ -37,138 +349,174 @@
   body.s3 .o-conv.o-ui-video .rb-chart-fold { min-height: 36px; padding-inline: 12px; }
   body.s3 .o-conv.o-ui-video .rb-chart-headbar { align-items: center; }
 
-  /* Нижняя панель: лента тянется, подсказка и кнопки сжаты, ответ прилип к низу */
+  /* Нижняя панель диалога */
   body.s3 .o-conv.o-ui-video .o-side { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-  body.s3 .o-conv.o-ui-video .o-log { flex: 1 1 84px; min-height: 84px; padding: 8px 10px; gap: 8px; }
-  body.s3 .o-conv.o-ui-video .o-log .msg { max-width: 94%; }
+  body.s3 .o-conv.o-ui-video .o-log { flex: 1 1 112px; min-height: 112px; padding: 8px 10px; gap: 8px; }
+  body.s3 .o-conv.o-ui-video .o-log .msg { max-width: 94%; border-radius: 16px; }
   body.s3 .o-conv.o-ui-video .o-hint { padding: 7px 12px; gap: 5px; font-size: 13px; }
   body.s3 .o-conv.o-ui-video .o-hint p { line-height: 1.35; }
   body.s3 .o-conv.o-ui-video .o-gadgets { padding: 6px 10px 0; }
-  body.s3 .o-conv.o-ui-video .o-gadgets .gadget { min-height: 36px; padding-block: 5px; }
+  body.s3 .o-conv.o-ui-video .o-gadgets .gadget { min-height: 38px; padding-block: 5px; }
   body.s3 .o-conv.o-ui-video .o-reply {
-    position: sticky; bottom: 0; z-index: 3; padding: 7px 10px 8px;
-    background: rgba(11, 18, 28, 0.97);
+    position: sticky; bottom: 0; z-index: 3;
+    padding: 8px 10px calc(10px + var(--safe-bottom));
+    background: rgba(9, 15, 24, 0.98);
+    border-top: 1px solid rgba(132, 204, 248, 0.16);
   }
-  body.s3 .o-conv.o-ui-video .o-reply .reply { gap: 6px; }
-  body.s3 .o-conv.o-ui-video .o-reply .mic-btn { min-height: 46px; height: 46px; padding-block: 4px; }
+  body.s3 .o-conv.o-ui-video .o-reply .reply { gap: 7px; }
+  body.s3 .o-conv.o-ui-video .o-reply .mic-btn {
+    min-height: 48px; height: 48px; padding-block: 4px; border-radius: 15px;
+  }
+  body.s3 .o-conv.o-ui-video .o-reply .mic-btn.on {
+    border-color: rgba(255, 102, 122, 0.85);
+    box-shadow: 0 0 22px rgba(255, 93, 108, 0.34);
+  }
   body.s3 .o-conv.o-ui-video .o-reply .mic-btn .mic-ico { width: 34px; height: 34px; }
-  body.s3 .o-conv.o-ui-video .o-reply .type-row input { height: 44px; min-width: 0; }
-  body.s3 .o-conv.o-ui-video .o-reply .type-row .btn { height: 44px; min-height: 44px; }
+  body.s3 .o-conv.o-ui-video .o-reply .type-row input { height: 44px; min-width: 0; border-radius: 14px; }
+  body.s3 .o-conv.o-ui-video .o-reply .type-row .btn { height: 44px; min-height: 44px; border-radius: 14px; }
 
   /* Кнопки под репликой врача — под палец */
-  body.s3 .o-log .msg-tools button { min-height: 36px; padding-inline: 12px; }
-  body.s3 .rb-chart-fold { min-height: 36px; padding-inline: 12px; }
+  body.s3 .o-log .msg-tools button { min-height: 36px; padding-inline: 12px; border-radius: 10px; }
   body.s3 .rb-say-legend { min-height: 36px; padding-inline: 10px; display: inline-flex; align-items: center; }
-  body.s3 .rb-ch-tab { min-height: 36px; }
-  body.s3 .o-gadgets .gadget { min-height: 36px; }
-}
+  body.s3 .rb-ch-tab { min-height: 38px; }
 
-/* Низкие телефоны: мысль под картой убираем, чтобы лента не сжималась */
-@media (max-width: 760px) and (max-height: 720px) {
-  body.s3 .o-conv.o-ui-video .rb-chart-thought { display: none; }
-  body.s3 .o-conv.o-ui-video .o-log { flex-basis: 72px; min-height: 72px; }
-}
-
-@media (max-width: 760px) {
-  /* Экран врача чуть компактнее, чтобы лента диалога и карта не резали реплики */
-  body.s3 .o-conv.o-ui-video .o-vc { height: clamp(100px, 14dvh, 130px) !important; min-height: 0 !important; }
-  body.s3 .o-conv.o-ui-video .rb-chart.in-stage:not(.folded) .rb-chart-paper { max-height: clamp(92px, 15.5dvh, 142px); }
-  body.s3 .o-conv.o-ui-video .o-log { min-height: 112px; }
-
-  /* Кнопки перемотки в разговоре — в углу экрана врача, а не поверх поля ввода */
-  body:has(.o-conv) #skip-bar {
-    top: calc(70px + env(safe-area-inset-top, 0px)) !important;
-    bottom: auto !important; left: auto !important; right: 16px !important;
-    opacity: 0.3;
-  }
-
-  /* ───── Мелкие кнопки «Повтор / 0.8× / RU» — под палец (>= 36px) ───── */
-  .rc-tools { gap: 8px; flex-wrap: wrap; }
-  .rc-tools button { min-height: 36px; min-width: 42px; padding: 6px 12px; font-size: 12px; }
-  .rbp-ghost-ctl { min-height: 36px; min-width: 42px; padding: 6px 10px; font-size: 12px; }
-  .rbp-lt-replay { min-width: 40px; min-height: 36px; }
-  .rc-ghost { min-height: 38px; }
-  #skip-bar button { min-width: 36px; min-height: 36px; }
-
-  /* ───── Главный экран (хаб): вкладки сезонов переносятся и не обрезаются справа ───── */
-  .rbp-game-hub .gh-seasons { flex-wrap: wrap; overflow-x: visible; gap: 6px; }
-  .rbp-game-hub .gh-season-tab { min-height: 36px; padding: 6px 11px; font-size: 11.5px; }
-  .rbp-game-hub .gh-wire-play,
-  .rbp-game-hub .gh-wire-next { min-width: 36px; min-height: 36px; }
-
-  /* ───── Холодное открытие: подпись не лезет под «Пропустить», рука с датчиком в кадре ───── */
-  .rc-cold .rc-cold-stamp { right: auto; max-width: calc(100vw - 150px); }
-  .rc-cold .rc-skip { min-height: 38px; padding: 8px 14px; top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; }
-  .rc-cold .rc-shot[data-shot="poly-hand"] { object-position: 36% 60%; }
-
-  /* ───── Планшет в палате: браслет под планшетом виден без прокрутки ───── */
-  .rbp-tablet-stage .rbp-ipad-chassis .rb-tablet.rbp-ipad-screen { max-height: calc(100dvh - 212px - env(safe-area-inset-bottom, 0px)); }
-  .rbp-tablet-stage .rbp-os-btn { min-height: 42px; }
-  body:has(.rbp-tablet-stage) #skip-bar {
-    top: calc(62px + env(safe-area-inset-top, 0px)) !important;
-    bottom: auto !important; left: auto !important; right: 12px !important;
-  }
-}
-
-@media (max-width: 760px) {
-  /* Перемотка в разговоре — в левом верхнем углу экрана врача */
-  body:has(.o-conv) #skip-bar { left: 16px !important; right: auto !important; }
-
-  /* Сборка ответа из карточек: карточкам отдаём экран врача и строку ввода текста; микрофон остаётся — собранную фразу можно сказать вслух */
+  /* Сборка ответа из карточек: отдаём максимум места карточкам, микрофон оставляем */
   body.s3 .o-conv.o-ui-video:has(.o-hint:not([hidden]) .rb-tb-toggle.on) .o-vc,
   body.s3 .o-conv.o-ui-video:has(.o-hint:not([hidden]) .rb-tb-toggle.on) .rb-chart-thought,
   body.s3 .o-conv.o-ui-video:has(.o-hint:not([hidden]) .rb-tb-toggle.on) .o-hint > p,
   body.s3 .o-conv.o-ui-video:has(.o-hint:not([hidden]) .rb-tb-toggle.on) .o-reply .type-row { display: none; }
   body.s3 .o-conv.o-ui-video:has(.o-hint:not([hidden]) .rb-tb-toggle.on) .o-log { flex: 1 1 60px; min-height: 60px; }
   body.s3 .o-conv.o-ui-video:has(.o-hint:not([hidden]) .rb-tb-toggle.on) .rb-chart.in-stage:not(.folded) .rb-chart-paper { max-height: clamp(84px, 12dvh, 104px); }
-  body.s3 .o-conv.o-ui-video .rb-tb-toggle { min-height: 40px; }
-  body.s3 .o-conv.o-ui-video .rb-tb-tile { min-height: 44px; }
-  body.s3 .o-conv.o-ui-video .rb-tb-submit, body.s3 .o-conv.o-ui-video .rb-tb-listen { min-height: 44px; }
+  body.s3 .o-conv.o-ui-video .rb-tb-toggle { min-height: 42px; border-radius: 12px; }
+  body.s3 .o-conv.o-ui-video .rb-tb-tile { min-height: 44px; border-radius: 11px; }
+  body.s3 .o-conv.o-ui-video .rb-tb-submit,
+  body.s3 .o-conv.o-ui-video .rb-tb-listen { min-height: 44px; border-radius: 12px; }
+
+  /* Когда открыта экранная клавиатура Android — скрываем верх видео/карты, чтобы ввод и чат не обрезались */
+  body.kb-open .o-conv.o-ui-video .o-vc,
+  body.kb-open .o-conv.o-ui-video .o-stage-extra,
+  body.kb-open .o-conv.o-ui-video .o-gadgets { display: none !important; }
+  body.kb-open .o-conv.o-ui-video .o-reply { padding-bottom: 8px; }
+
+  /* ───── Кнопки управления репликой и микрофоном в кадровых сценах ───── */
+  .rc-tools { gap: 7px; flex-wrap: wrap; }
+  .rc-tools button { min-height: 38px; min-width: 44px; padding: 6px 12px; font-size: 12px; border-radius: 9px; }
+  .rbp-ghost-ctl { min-height: 38px; min-width: 44px; padding: 6px 12px; font-size: 12.5px; border-radius: 10px; }
+  .rbp-lt-replay { min-width: 42px; min-height: 38px; }
+  .rc-ghost,
+  .rbp-ghost-mic {
+    min-height: 42px;
+    padding: 8px 14px;
+    border-radius: 11px;
+    font-size: 13px;
+  }
+  .rc-ghost.is-live,
+  .rbp-ghost-mic.is-live {
+    box-shadow: 0 0 18px rgba(255, 93, 108, 0.32);
+    animation: mob-mic-pulse 1.3s ease-in-out infinite;
+  }
+  @keyframes mob-mic-pulse {
+    0%, 100% { box-shadow: 0 0 12px rgba(255, 93, 108, 0.25); }
+    50% { box-shadow: 0 0 24px rgba(255, 93, 108, 0.55); }
+  }
+  .rc-opt {
+    min-height: 48px;
+    padding: 11px 12px;
+    border-radius: 12px;
+  }
+  .rc-tip { display: none; }
+  .rc-lower {
+    padding-bottom: calc(18px + var(--safe-bottom));
+  }
+
+  /* ───── Палата 204 и Планшет ───── */
+  .rbp-wake-outer {
+    padding-top: calc(64px + var(--safe-top));
+    padding-bottom: calc(20px + var(--safe-bottom));
+  }
+  .rbp-tablet-stage .rbp-ipad-chassis .rb-tablet.rbp-ipad-screen {
+    max-height: calc(100dvh - 212px - var(--safe-top) - var(--safe-bottom));
+  }
+  .rbp-tablet-stage .rbp-os-btn { min-height: 44px; border-radius: 12px; }
+
+  /* ───── Лифт и Полиграф: защита от нижней полоски Android ───── */
+  .rl-scene .rbp-alex-pane { bottom: calc(12px + var(--safe-bottom)); }
+  .lx-scene {
+    padding-top: calc(96px + var(--safe-top));
+    padding-bottom: calc(16px + var(--safe-bottom));
+  }
+  .rc-pg .rc-lower {
+    padding-bottom: calc(20px + var(--safe-bottom));
+  }
+  .pg-key { min-height: 72px; border-radius: 12px; }
+
+  /* ───── Панель перемотки (#skip-bar): ненавязчиво под шапкой ───── */
+  #skip-bar button { min-width: 36px; min-height: 36px; border-radius: 10px; }
+  body.s3 #skip-bar {
+    top: calc(60px + var(--safe-top)) !important;
+    bottom: auto !important; left: auto !important; right: 10px !important;
+    transform: none !important;
+    opacity: 0.42;
+  }
+  body.s3:has(.o-conv) #skip-bar {
+    top: calc(66px + var(--safe-top)) !important;
+    left: 14px !important; right: auto !important;
+    opacity: 0.34;
+  }
+  body:has(.rbp-tablet-stage) #skip-bar {
+    top: calc(60px + var(--safe-top)) !important;
+    bottom: auto !important; left: auto !important; right: 12px !important;
+  }
+  body:has(.rl-scene) #skip-bar {
+    top: calc(58px + var(--safe-top)) !important;
+    bottom: auto !important; left: auto !important; right: 8px !important;
+  }
+
+  /* ───── Полиграф: тосты не закрывают монитор пульса ───── */
+  body.s3[data-pack="rubicon"]:has(.rc-poly) #toasts,
+  body.s3[data-pack="rubicon"]:has(.rc-pg) #toasts {
+    top: auto;
+    bottom: calc(12px + var(--safe-bottom));
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+
+  /* ───── Карточки провала и итогов ───── */
+  .card-scene {
+    padding: calc(74px + var(--safe-top)) 14px calc(24px + var(--safe-bottom));
+  }
+  .story-card {
+    padding: 22px 18px;
+    border-radius: 22px;
+  }
+  .story-card .row .btn { min-height: 48px; flex: 1 1 140px; border-radius: 14px; }
 }
 
-/* Низкие телефоны: микрофон и поле ввода в одну строку, экран врача и карта ниже */
+/* ───── Низкие телефоны (высота <= 720px): компактный звонок врача ───── */
 @media (max-width: 760px) and (max-height: 720px) {
-  body.s3 .o-conv.o-ui-video .o-vc { height: 96px !important; }
-  body.s3 .o-conv.o-ui-video .rb-chart.in-stage:not(.folded) .rb-chart-paper { max-height: 104px; }
+  body.s3 .o-conv.o-ui-video .rb-chart-thought { display: none; }
+  body.s3 .o-conv.o-ui-video .o-vc { height: 92px !important; }
+  body.s3 .o-conv.o-ui-video .rb-chart.in-stage:not(.folded) .rb-chart-paper { max-height: 98px; }
+  body.s3 .o-conv.o-ui-video .o-log { flex-basis: 76px; min-height: 76px; }
   body.s3 .o-conv.o-ui-video .o-reply .reply { grid-template-columns: 52px minmax(0, 1fr); align-items: center; }
   body.s3 .o-conv.o-ui-video .o-reply .mic-btn { width: 52px; height: 44px; min-height: 44px; padding: 0; justify-content: center; }
-  body.s3 .o-conv.o-ui-video .o-reply .mic-btn .mic-txt { display: none; }
+  body.s3 .o-conv.o-ui-video .o-reply .mic-btn .mic-txt,
+  body.s3 .o-conv.o-ui-video .o-reply .mic-btn .mic-wave { display: none; }
   body.s3 .o-conv.o-ui-video .o-reply .type-row .btn { padding-inline: 10px; }
 }
 
-@media (max-width: 760px) {
-  /* ───── Настройки: длинный список провайдеров не раздвигает окно вбок ───── */
-  #modal .modal-card { overflow-x: hidden; max-width: calc(100vw - 20px); box-sizing: border-box; }
-  #modal .modal-card section, #modal .modal-card label { min-width: 0; max-width: 100%; }
-  #modal .modal-card select,
-  #modal .modal-card input[type="text"],
-  #modal .modal-card input[type="password"] { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; text-overflow: ellipsis; }
-  #modal .modal-card input[type="range"] { width: 100%; min-height: 28px; }
+/* ───── Узкие телефоны (до 380px): шапка не наезжает на часы ───── */
+@media (max-width: 380px) {
+  body.s3 #hud { gap: 5px; padding-inline: 8px; }
+  body.s3 #hud .hud-r { gap: 5px; }
+  body.s3 #hud .icon-btn { width: 38px; height: 38px; }
+  body.s3 #hud:has(.combochip) #hud-time { display: none; }
 }
 
-/* Подсказки про клавиши на телефоне не нужны */
-@media (hover: none) and (pointer: coarse) {
-  .rc-yn-btn small { display: none; }
-}
-
-@media (max-width: 760px) {
-  /* ───── Перемотка сцен: всегда в свободном углу под шапкой, не поверх кнопок ответа ───── */
-  body.s3 #skip-bar {
-    top: calc(62px + env(safe-area-inset-top, 0px)) !important;
-    bottom: auto !important; left: auto !important; right: 10px !important;
-    transform: none !important;
-  }
-  body.s3:has(.o-conv) #skip-bar { top: calc(70px + env(safe-area-inset-top, 0px)) !important; left: 16px !important; right: auto !important; }
-
-  /* ───── Полиграф: сообщение о засветке не закрывает монитор пульса ───── */
-  body.s3[data-pack="rubicon"]:has(.rc-poly) #toasts,
-  body.s3[data-pack="rubicon"]:has(.rc-pg) #toasts { top: auto; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); left: 10px; right: 10px; width: auto; }
-}
-
-/* ───── Телефон на боку: сцены собраны под вертикальный экран, просим повернуть ─────
-   min-width отсекает случай, когда экран стал низким из-за клавиатуры. Блок можно убрать целиком. */
+/* ───── В веб-браузере просим вертикальный экран (в Android-приложении портрет закреплён нативно) ───── */
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 560px) and (hover: none) and (pointer: coarse) {
-  body.s3::after {
+  body.s3:not(.is-android)::after {
     content: "Поверни телефон вертикально";
     position: fixed; inset: 0; z-index: 10000;
     display: grid; place-items: center; padding: 24px; text-align: center;
@@ -177,7 +525,7 @@
     font: 600 18px/1.4 "Manrope", "Segoe UI", system-ui, sans-serif;
     letter-spacing: 0.02em;
   }
-  body.s3::before {
+  body.s3:not(.is-android)::before {
     content: ""; position: fixed; z-index: 10001; left: 50%; top: calc(50% - 74px);
     width: 26px; height: 44px; margin-left: -13px;
     border: 2px solid #62c6f2; border-radius: 6px;
@@ -185,21 +533,3 @@
   }
 }
 @keyframes mob-rotate { 0%, 20% { transform: rotate(90deg); } 60%, 100% { transform: rotate(0deg); } }
-
-/* ───── Узкие телефоны (до 380px): шапка не наезжает на часы, когда появляется серия ×2 ───── */
-@media (max-width: 380px) {
-  body.s3 #hud { gap: 5px; padding-inline: 8px; }
-  body.s3 #hud .hud-r { gap: 5px; }
-  body.s3 #hud .icon-btn { width: 40px; height: 40px; }
-  body.s3 #hud:has(.combochip) #hud-time { display: none; }
-}
-
-/* ───── Лифт: кнопки Алекса не попадают под полоску «домой» на айфоне ───── */
-@media (max-width: 760px) {
-  .rl-scene .rbp-alex-pane { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
-}
-
-/* Плашка «врач вышел» помещается в невысокий экран врача */
-@media (max-width: 760px) {
-  body.s3 .o-conv.o-ui-video .rb-doc-away { padding: 8px 12px; gap: 4px; }
-}

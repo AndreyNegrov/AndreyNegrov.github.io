@@ -395,7 +395,6 @@ function inferVoScene(file, who, text) {
   if (file === "rubicon-ch1.js") {
     const t = String(text || "").toLowerCase();
     if (who === "guard") return "r1-pocket";
-    if (t.includes("is your name alex frost") || t.includes("простой вопрос")) return "r1-cold";
     if (t.includes("cameras saw nothing") || t.includes("семьдесят два удара") || t.includes("слепая зона") || t.includes("слепую зону") || t.includes("поручил мне найти")) return "r1-exit";
     if (t.includes("стеклянными этажами")) return "r1-next";
     return "r1-pocket";
@@ -403,7 +402,6 @@ function inferVoScene(file, who, text) {
   if (file === "rubicon-ch1a.js") {
     if (who === "miller") return "r1-doctor-fresh";
     if (who === "kevin") return "r1-lift-fresh";
-    if (who === "vance") return "r1-cold-fresh";
     return "r1-fresh";
   }
   const m = file.match(/rubicon-(ch\d+[a-z0-9-]*)\.js/i);

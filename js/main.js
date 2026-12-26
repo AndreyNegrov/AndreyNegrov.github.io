@@ -57,6 +57,7 @@ const Game = {
   title(pick) {
     this.leave();
     this.playing = false;
+    if (typeof AppBridge !== "undefined") AppBridge.keepScreenOn(false);
     const sb = $("#skip-bar");
     if (sb) sb.hidden = true;
     let last = null;
@@ -141,10 +142,13 @@ const Game = {
       const waveBars = [...probeEl.querySelectorAll(".rbp-ptt-wave i")];
       const pttTitle = $("#rbp-ptt-title", probeEl);
       const pttSub = $("#rbp-ptt-sub", probeEl);
-      let pttActive = false, pttStartedAt = 0, heardVoice = false, lastTranscript = "";
+      let pttActive = false, pttStartedAt = 0, heardVoice = false, lastTranscript = "", nativeRms = 0;
       let micStream = null, micAnalyser = null, micData = null, micSrc = null, pttRaf = 0, resetTimer = 0;
+      const unsubProbeRms = (Mic.onRms) ? Mic.onRms((r) => { nativeRms = r; if (r > 0.14) heardVoice = true; }) : null;
+      const isNativeMic = typeof AppBridge !== "undefined" && AppBridge.isNativeAndroid;
 
       const ensureMicMeter = async () => {
+        if (isNativeMic) return true;
         if (micAnalyser) return true;
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
         try {
@@ -166,7 +170,13 @@ const Game = {
       const renderWave = (now) => {
         if (!probeEl.isConnected) return;
         const t = now * 0.001;
-        if (pttActive && micAnalyser && micData) {
+        if (pttActive && isNativeMic) {
+          waveBars.forEach((bar, idx) => {
+            const center = 1 - Math.abs(idx - 5.5) / 6.5;
+            const h = Math.round(22 + Math.min(78, nativeRms * 88 * (0.55 + center * 0.6) + 10 * Math.abs(Math.sin(t * 9 + idx * 0.7))));
+            bar.style.height = h + "%";
+          });
+        } else if (pttActive && micAnalyser && micData) {
           micAnalyser.getByteFrequencyData(micData);
           let sum = 0;
           for (let i = 1; i < 16; i++) sum += micData[i];
@@ -275,6 +285,7 @@ const Game = {
       window.addEventListener("blur", onProbeUp);
 
       this.onLeave(() => {
+        if (unsubProbeRms) unsubProbeRms();
         clearTimeout(resetTimer);
         cancelAnimationFrame(pttRaf);
         if (pttActive) { pttActive = false; if (typeof Music.duck === "function") Music.duck(false); }
@@ -427,6 +438,7 @@ const Game = {
         return launchRun(() => {
           Store.use(season);
           Store.reset();
+          if (sp && sp.migrate) sp.migrate(state);
           state.season = 3; state.started = true; state.step = 0; Store.save();
         });
       } else if (a.dataset.act === "continue") {
@@ -503,8 +515,8 @@ const Game = {
     UI.hud(sc);
     Sound.setAmbience(sc.ambience || (sc.look === "night" ? "night" : "room"));
     if (typeof Pack !== "undefined" && Pack.cur === "rubicon") {
-      // Холодное открытие и выход в коридор идут без музыки; пост охраны и полиграф — со своими низкими тонами.
-      const mKind = (sc.id === "r1-cold" || sc.id === "r1-exit") ? ""
+      // Выход в коридор идёт без музыки; пост охраны и полиграф — со своими низкими тонами.
+      const mKind = sc.id === "r1-exit" ? ""
         : sc.id === "r1-tablet" ? "tense"
         : sc.id === "r1-pocket" ? "gate"
         : sc.id === "r1-polygraph" ? "poly"
@@ -576,15 +588,19 @@ const Game = {
   menu() {
     if (!this.playing) return;
     this.paused = true;
+    const isMob = typeof AppBridge !== "undefined" && AppBridge.isMobile;
+    const hint = isMob
+      ? "Нажми на любое английское слово для перевода · Кнопка «Назад» открывает паузу."
+      : "Пробел — говорить. N — блокнот. Esc — пауза. Любое английское слово можно нажать.";
     UI.modal(`
       <h2>Пауза</h2>
       <div class="menu-list">
         <button class="btn primary" data-m="resume">Продолжить</button>
-        <button class="btn ghost" data-m="settings">Настройки и сложность</button>
+        <button class="btn ghost" data-m="settings">Настройки и микрофон</button>
         <button class="btn ghost" data-m="retry">Переиграть сцену</button>
         <button class="btn ghost" data-m="title">Главное меню</button>
       </div>
-      <p class="muted small">Пробел — говорить. N — блокнот. Esc — пауза. Любое английское слово можно нажать.</p>`, "menu");
+      <p class="muted small">${hint}</p>`, "menu");
     $("#modal").onclick = (e) => {
       const b = e.target.closest("[data-m]");
       if (!b) return;
@@ -605,34 +621,65 @@ const Game = {
     const s = Settings.get();
     this.paused = true;
     const provs = Object.entries(AI.PROVIDERS).map(([k, p]) => `<option value="${k}" ${s.provider === k ? "selected" : ""}>${esc(p.label)}</option>`).join("");
+    const sttModes = [
+      ["auto", "Авто (системный микрофон → Whisper)"],
+      ["native", "Системный (Android / браузер, бесплатно)"],
+      ["native_offline", "Оффлайн Android (без интернета)"],
+      ["whisper", "Облачный Whisper (точнее для акцента)"]
+    ].map(([k, lbl]) => `<option value="${k}" ${(s.sttMode || "auto") === k ? "selected" : ""}>${esc(lbl)}</option>`).join("");
+    const sttProvs = Object.entries((typeof Mic !== "undefined" && Mic.STT_PROVIDERS) || {
+      openai: { label: "OpenAI Whisper" },
+      groq: { label: "Groq Whisper Turbo (быстро)" },
+      custom: { label: "Свой Whisper-сервер" }
+    }).map(([k, p]) => `<option value="${k}" ${(s.sttProvider || "openai") === k ? "selected" : ""}>${esc(p.label)}</option>`).join("");
     const m = UI.modal(`
       <h2>Настройки</h2>
       <section><h4>Сложность</h4>
         <div class="levels compact">${Object.entries(LEVELS).map(([k, l]) => `<button class="level ${s.difficulty === k ? "on" : ""}" data-level="${k}"><b>${l.name}</b><span>${esc(l.desc)}</span></button>`).join("")}</div>
       </section>
-      <section><h4>Языковая модель</h4>
+      <section><h4>Голос и распознавание речи</h4>
+        <label>Движок распознавания <select name="sttMode">${sttModes}</select></label>
+        <label class="f-stt-prov">Сервис Whisper <select name="sttProvider">${sttProvs}</select></label>
+        <label class="f-stt-key">Ключ STT API <input name="sttApiKey" type="password" value="${esc(s.sttApiKey || "")}" placeholder="если пусто — берётся ключ LLM ниже" autocomplete="off"></label>
+        <label class="f-stt-model">Модель Whisper <input name="sttModel" value="${esc(s.sttModel || "")}" placeholder=""></label>
+        <label class="f-stt-url">Адрес Whisper <input name="sttBaseUrl" value="${esc(s.sttBaseUrl || "")}" placeholder="http://localhost:8000/v1/audio/transcriptions"></label>
+        <div class="row f-mic-test"><button class="btn ghost small" data-s="mictest">Проверить микрофон</button><span class="mic-res muted"></span></div>
+        <p class="muted small">По умолчанию на Android работает встроенное распознавание Google без ключей. Whisper — дополнительный режим: лучше понимает русский акцент на уровне A1–B1 (подойдёт ключ OpenAI или бесплатный Groq).</p>
+      </section>
+      <section><h4>Языковая модель (проверка смысла)</h4>
         <label>Провайдер <select name="provider">${provs}</select></label>
         <label class="f-key">Ключ API <input name="apiKey" type="password" value="${esc(s.apiKey)}" placeholder="вставьте ключ" autocomplete="off"></label>
         <label class="f-model">Модель <input name="model" value="${esc(s.model)}" placeholder=""></label>
         <label class="f-url">Адрес <input name="baseUrl" value="${esc(s.baseUrl)}" placeholder="${esc(AI.PROVIDERS.custom.url)}"></label>
         <label class="check f-cloud"><input type="checkbox" name="cloudVoices" ${s.cloudVoices ? "checked" : ""}> Живые голоса OpenAI: глухо через стену, хрип рации</label>
         <div class="row f-ping"><button class="btn ghost small" data-s="ping">Проверить связь</button><span class="ping-res muted"></span></div>
-        <p class="muted small">Ключ хранится только в этом браузере. Ваши ответы и реплики сцены уходят выбранному провайдеру. Без модели игра проверяет ответы по ключевым словам и работает без сети.</p>
+        <p class="muted small">Ключ хранится только на этом устройстве. Без модели игра проверяет ответы по ключевым словам и работает без сети.</p>
       </section>
-      <section><h4>Звук</h4>
+      <section><h4>Звук и отклик</h4>
         <label>Голоса <input type="range" name="voiceVol" min="0" max="1" step="0.05" value="${s.voiceVol}"></label>
         <label>Фон <input type="range" name="ambVol" min="0" max="1" step="0.05" value="${s.ambVol}"></label>
         <label>Музыка <input type="range" name="musicVol" min="0" max="1" step="0.05" value="${s.musicVol ?? 0.5}"></label>
+        <label class="check"><input type="checkbox" name="haptics" ${s.haptics !== false ? "checked" : ""}> Вибрация (пульс, полиграф, звонки)</label>
       </section>
       <div class="row"><button class="btn primary" data-s="close">Готово</button><button class="btn ghost danger-text" data-s="reset">Стереть прогресс</button></div>`, "settings");
     const sync = () => {
-      const p = Settings.get().provider;
+      const cur = Settings.get();
+      const p = cur.provider;
       $(".f-key", m).hidden = p === "none";
       $(".f-model", m).hidden = p === "none";
       $(".f-url", m).hidden = p !== "custom";
       $(".f-cloud", m).hidden = p !== "openai";
       $(".f-ping", m).hidden = p === "none";
       $('[name="model"]', m).placeholder = (AI.PROVIDERS[p] && AI.PROVIDERS[p].model) || "";
+
+      const showWhisper = cur.sttMode === "whisper";
+      const sp = cur.sttProvider || "openai";
+      $(".f-stt-prov", m).hidden = !showWhisper;
+      $(".f-stt-key", m).hidden = !showWhisper;
+      $(".f-stt-model", m).hidden = !showWhisper;
+      $(".f-stt-url", m).hidden = !showWhisper || sp !== "custom";
+      const sttPreset = Mic && Mic.STT_PROVIDERS && Mic.STT_PROVIDERS[sp];
+      $('[name="sttModel"]', m).placeholder = (sttPreset && sttPreset.model) || "whisper-1";
     };
     sync();
     const applySettingField = (t) => {
@@ -669,12 +716,51 @@ const Game = {
       }
       const b = e.target.closest("[data-s]");
       if (!b) return;
-      if (b.dataset.s === "ping") {
+      if (b.dataset.s === "mictest") {
+        const out = $(".mic-res", m);
+        out.textContent = "запрашиваю доступ…";
+        out.className = "mic-res muted";
+        const ok = await Mic.ask();
+        if (!ok) {
+          out.textContent = "Доступ к микрофону отклонён.";
+          out.className = "mic-res bad";
+          return;
+        }
+        const bk = Mic.backend ? Mic.backend() : "none";
+        if (bk === "none") {
+          out.textContent = "Нет активного движка STT — выберите Whisper или включите Google Speech на телефоне.";
+          out.className = "mic-res bad";
+          return;
+        }
+        const bkName = bk === "native" ? "Android Speech" : bk.startsWith("whisper") ? "Whisper" : "Web Speech";
+        out.textContent = `Готов (${bkName}) · скажи фразу…`;
+        out.className = "mic-res ok";
+        let stopped = false;
+        Mic.start((txt) => {
+          if (txt) out.textContent = `«${txt}»`;
+        }, () => {
+          if (stopped) return;
+          stopped = true;
+          Mic.stop().then((finalTxt) => {
+            out.textContent = finalTxt ? `Распознано: «${finalTxt}»` : `Микрофон работает (${bkName})`;
+            out.className = "mic-res ok";
+          });
+        });
+        setTimeout(() => {
+          if (stopped) return;
+          stopped = true;
+          Mic.stop().then((finalTxt) => {
+            out.textContent = finalTxt ? `Распознано: «${finalTxt}»` : `Микрофон работает (${bkName})`;
+            out.className = "mic-res ok";
+          });
+        }, 4200);
+      } else if (b.dataset.s === "ping") {
         const out = $(".ping-res", m);
         out.textContent = "проверяю…";
         try { await AI.ping(); out.textContent = "Связь есть."; out.className = "ping-res ok"; }
         catch (err) { out.textContent = "Не вышло: " + err.message; out.className = "ping-res bad"; }
       } else if (b.dataset.s === "close") {
+        if (typeof Mic !== "undefined" && Mic.abort) Mic.abort();
         UI.closeModal();
         m.oninput = null;
         m.onchange = null;
@@ -683,6 +769,7 @@ const Game = {
         if (onClose) onClose();
       } else if (b.dataset.s === "reset") {
         if (!confirm("Стереть весь прогресс игры и личное дело (уровень, репутацию, стикеры и главы)?")) return;
+        if (typeof Mic !== "undefined" && Mic.abort) Mic.abort();
         Store.resetAll();
         Profile.reset();
         if (typeof Juice !== "undefined") Juice.combo = 0;
@@ -724,7 +811,6 @@ const ENGINES = {
   rubPocket: (sc, tok) => RubiconPlay.pocket(sc, tok),
   rubPolygraph: (sc, tok) => RubiconPlay.polygraph(sc, tok),
   rubNext: (sc) => RubiconPlay.next(sc),
-  rubCold: (sc, tok) => RubiconPlay.cold(sc, tok),
   rubDoctor: (sc, tok) => RubiconPlay.doctor(sc, tok),
   rubExit: (sc, tok) => RubiconPlay.exit(sc, tok)
 };

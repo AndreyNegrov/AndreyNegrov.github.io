@@ -414,7 +414,20 @@ const Sound = (() => {
       tone(587.33, 0.48, { vol: 0.048, type: "sine", at: 0.040 });
     }
   };
+  const HAPTIC_SFX = {
+    "ptt-on": "ptt",
+    "ptt-off": "tap",
+    ok: "ok",
+    bad: "bad",
+    wrong: "warn",
+    stamp: "heavy",
+    msgpush: "ring",
+    callpick: "ok",
+    "menu-launch": "heavy",
+    "menu-select": "tap"
+  };
   function sfx(name) {
+    if (typeof AppBridge !== "undefined" && HAPTIC_SFX[name]) AppBridge.haptic(HAPTIC_SFX[name]);
     if (!ensure()) return;
     if (typeof RubAudio !== "undefined" && RubAudio.playRubiconSfx && RubAudio.playRubiconSfx(name)) return;
     if (!SFX[name]) return;
@@ -507,7 +520,7 @@ const Voice = (() => {
     if (localLoading) return localLoading;
     localLoading = Promise.all([
       fetch("audio/office/manifest.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-      fetch("audio/rubicon/manifest.json?v=40").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+      fetch("audio/rubicon/manifest.json?v=41").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
     ]).then(([officeM, rubiconM]) => {
       localManifest = { ...(officeM || {}), ...(rubiconM || {}) };
       return localManifest;

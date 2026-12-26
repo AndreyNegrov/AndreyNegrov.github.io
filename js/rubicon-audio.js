@@ -10,7 +10,6 @@ const RubAudio = (() => {
   let attached = false;
   let sceneId = "";
   let sceneType = "";
-  let coldCutLocked = false;
   let stingLocked = false;
   let liftDoorsOpen = false;
   let exitEchoActive = false;
@@ -345,8 +344,8 @@ const RubAudio = (() => {
     worldDuck.gain.cancelScheduledValues(t);
     worldDuck.gain.setTargetAtTime(Math.max(0.0001, wDuck), t, opts.duckTime ?? 0.11);
 
-    // 3. Мир: вакуум (3.4) / предтитровая тишина (4.7) / вата (4.1 защищена по cottonWoolUntil) / обрыв cold.cut
-    if (!opts.keepWorldFilter && !coldCutLocked) {
+    // 3. Мир: вакуум (3.4) / предтитровая тишина (4.7) / вата (4.1 защищена по cottonWoolUntil)
+    if (!opts.keepWorldFilter) {
       const inCottonWool = cottonWoolUntil > t;
       if (mix.exitSilence) {
         worldGain.gain.cancelScheduledValues(t);
@@ -455,7 +454,7 @@ const RubAudio = (() => {
       // Большой гулкий холл (камень + стекло)
       irBuf = irs && irs.hall;
       wetLevel = 0.34;
-    } else if (who === "vance" && (sceneId === "r1-polygraph" || sceneId === "r1-cold")) {
+    } else if (who === "vance" && sceneId === "r1-polygraph") {
       // Мёртвый близкий кабинет-«шкатулка» с ковром и панелями
       irBuf = irs && irs.poly;
       wetLevel = 0.13;
@@ -562,9 +561,8 @@ const RubAudio = (() => {
     } catch { /* ok */ }
   }
 
-  function onPulseBeat(bpmRaw, beatScene) {
+  function onPulseBeat(bpmRaw) {
     if (!isRubicon()) return;
-    if (coldCutLocked && (beatScene === "cold" || sceneId === "r1-cold")) return;
     const cx = ensureGraph();
     if (!cx) return;
 
@@ -946,7 +944,6 @@ const RubAudio = (() => {
     clearTimeout(breathExhaleTimer);
     clearTimeout(wipedVoidTimer);
 
-    coldCutLocked = false;
     stingLocked = false;
     liftDoorsOpen = false;
     exitEchoActive = false;
@@ -978,10 +975,7 @@ const RubAudio = (() => {
     if (!isRubicon()) return;
     const cx = ensureGraph();
 
-    if (id === "r1-cold") {
-      preloadSet(["amb-cold-room", "hb-mid-1", "hb-mid-2", "hb-mid-3", "hb-hot-1", "hb-hot-2", "hb-hot-3", "spike-heavy", "cold-title"]);
-      startCustomAmb("amb-cold-room", 0.55, 0.4);
-    } else if (id === "r1-wake") {
+    if (id === "r1-wake") {
       preloadSet(["ui-wake-ring", "ui-callpick"]);
       // 4.1: первые 4–5 с всё звучит как через вату, затем проясняется!
       if (cx && worldFilter) {
@@ -1076,49 +1070,6 @@ const RubAudio = (() => {
             stopDocTyping();
           }
         }
-        break;
-      }
-
-      // ─── 4.0 Холодное открытие ───
-      case "cold.start":
-        coldCutLocked = false;
-        break;
-      case "cold.sensor":
-        playBuf(sfxUrl("poly-sensor"), { bus: "ui", vol: 0.78 });
-        break;
-      case "cold.spike":
-        playBuf(sfxUrl("spike-heavy"), { bus: "heart", vol: 1.0 });
-        setTinnitus(0.022, 0.16);
-        break;
-      case "cold.cut": {
-        // ОБРЫВ НА ПОЛУДАРЕ: 0.5 с абсолютного цифрового нуля!
-        coldCutLocked = true;
-        stopTinnitusHard();
-        stopCustomAmb(0.005);
-        const cx = ctx();
-        if (cx && heartGate && worldGain) {
-          const t = cx.currentTime;
-          heartGate.gain.cancelScheduledValues(t);
-          heartGate.gain.setValueAtTime(0, t);
-          worldGain.gain.cancelScheduledValues(t);
-          worldGain.gain.setValueAtTime(0, t);
-        }
-        break;
-      }
-      case "cold.title": {
-        // Титр «Часом ранее»: один далёкий низкий удар, из него вырастает дождь палаты
-        coldCutLocked = false;
-        const cx = ctx();
-        if (cx && worldGain) {
-          const t = cx.currentTime;
-          worldGain.gain.cancelScheduledValues(t);
-          worldGain.gain.setValueAtTime(0.0001, t);
-          worldGain.gain.linearRampToValueAtTime(1.0, t + 1.8);
-        }
-        playBuf(sfxUrl("cold-title"), { bus: "ui", vol: 0.92 });
-        setTimeout(() => {
-          if (sceneId === "r1-cold" && typeof Sound !== "undefined") Sound.setAmbience("rain-soft");
-        }, 420);
         break;
       }
 
@@ -1607,7 +1558,7 @@ const RubAudio = (() => {
     }
     if (name === "win" || name === "combo" || name === "levelup" || name === "star" || name === "coin" || name === "xp") {
       // Никаких фанфар, звёздочек, «комбо» и победных звуков в Рубиконе!
-      if (sceneId === "r1-tablet" || sceneId === "r1-polygraph" || sceneId === "r1-pocket" || sceneId === "r1-cold" || sceneId === "r1-exit") {
+      if (sceneId === "r1-tablet" || sceneId === "r1-polygraph" || sceneId === "r1-pocket" || sceneId === "r1-exit") {
         return true;
       }
       if (sceneId === "r1-debrief" || sceneId === "r1-next") {

@@ -885,8 +885,6 @@
           const a = act.dataset.act;
           if (a === "tr") { st.tr = !st.tr; renderNpc(); }
           else if (a === "optTr") { st.optTr = !st.optTr; renderMe(); }
-          else if (a === "again" && st.npcText && !st.speaking) Voice.say(st.npcText, { who: "guard" });
-          else if (a === "slow" && st.npcText && !st.speaking) Voice.say(st.npcText, { who: "guard", rate: 0.8 });
           else if (a === "mic" && vp) { vp.toggle(); setTimeout(renderMe, 60); }
           else if (a === "yes") finalPick("yes", false);
           else if (a === "giveUp") finalPick("tray", false);

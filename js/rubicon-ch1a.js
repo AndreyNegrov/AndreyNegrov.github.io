@@ -2,7 +2,6 @@
 // Игроку эти версии не понравились (сцены стали хуже прежних, кадры во весь экран выглядят типовыми),
 // поэтому в игре идут прежние сцены из js/rubicon.js. Здесь всё оставлено как запас и включается
 // только адресом с ?fresh=1:
-//   0. холодное открытие, в которое играют (палец на датчик → вопрос → Yes / No);
 //   1. палата «Пока звонит» (функция ward) — не подключена даже в этом режиме, идёт прежняя палата;
 //   2. врач «Отчёт пишется при тебе»: проверка памяти и пометка, которую можно оспорить;
 //   3. планшет «Он уже отправляет»: здесь только его тексты (RubiconPlay.tab), сама сцена — в js/rubicon.js;
@@ -138,175 +137,6 @@
   // После прежней палаты герой ничего о себе не искал: имя, место и день он читает в карте пациента,
   // которая открыта на экране видеовызова (как в прежней версии осмотра).
   const CHART = { title: "Карта пациента · на экране", slots: { name: "Пациент", place: "Клиника", day: "Сегодня" }, rows: [["Поступил", "Tue 02:05 AM"]] };
-
-  // ───────── 0. Холодное открытие: палец на датчик, один вопрос, один ответ ─────────
-  const COLD = {
-    ask: E("vance", "Is your name Alex Frost?", "Вас зовут Алекс Фрост?", "первый раз — буднично, как пункт анкеты; он смотрит не на тебя, а на экран")
-  };
-  const YES = P("Yes.", "Да.");
-  const NO = P("No.", "Нет.");
-
-  function cold(sc, tok) {
-    return new Promise((resolve) => {
-      const host = $("#scene");
-      let bpm = 92, target = 92, done = false, skipping = false, trace = null, iv = 0, unhold = null, raf = 0;
-      let sensorOn = false, holding = false, holdT0 = 0, holdRes = null, ynRes = null, cd = null;
-      preload(["poly-hand", "poly-vance-cold", "poly-vance-eyes"]);
-      cine(true);
-      host.innerHTML = stageHTML("rc-cold", "poly-hand", `
-        <div class="rc-cold-black is-on"></div>
-        <p class="rc-cold-stamp">Вторник · 09:04 · Rubicon, служба безопасности</p>
-        <div class="rc-cold-mon"><canvas class="rc-trace"></canvas><div class="rc-bpm-box"><b class="rc-bpm">--</b><small>BPM</small></div></div>
-        <div class="rc-cold-cap"><p class="rc-cold-en english"></p><p class="rc-cold-ru"></p></div>
-        <div class="rc-cold-hold">
-          ${ringHTML("data-hold", "Датчик")}
-          <div class="rc-breath-txt"><b>Положи палец на датчик и держи</b><span>${finePointer() ? "Зажми круг мышью или держи пробел." : "Прижми круг пальцем и не отпускай."}</span></div>
-        </div>
-        <div class="rc-cold-yn">
-          <div class="rc-timer"><i class="rc-timer-fill"></i></div>
-          <div class="rc-yn">
-            <button type="button" class="rc-yn-btn" data-yn="yes"><b class="english">${esc(YES)}</b><small>1 · да</small></button>
-            <button type="button" class="rc-yn-btn" data-yn="no"><b class="english">${esc(NO)}</b><small>2 · нет</small></button>
-          </div>
-        </div>
-        <div class="rc-cold-title"><span>Часом ранее</span></div>
-        <button type="button" class="rc-skip" data-act="skip">Пропустить</button>`);
-      const shot = shots(host, "poly-hand");
-      const el = (s) => $(s, host);
-      const bpmEl = el(".rc-bpm");
-      trace = pulseTrace(el(".rc-trace"), () => bpm, { flat: () => !sensorOn, onBeat: (b) => { if (!done) cue("pulse.beat", { bpm: Math.round(b), scene: "cold" }); } });
-      iv = setInterval(() => {
-        bpm += (target - bpm) * (target > 125 ? 0.3 : 0.09);
-        if (bpmEl && sensorOn) { bpmEl.textContent = String(Math.round(bpm)); bpmEl.classList.toggle("is-red", bpm > 110); }
-      }, 90);
-
-      const cleanup = () => {
-        clearInterval(iv);
-        cancelAnimationFrame(raf);
-        if (trace) trace.stop();
-        if (unhold) unhold();
-        if (cd) cd.stop();
-        window.removeEventListener("keydown", onKey);
-        host.onclick = null;
-        cine(false);
-      };
-      const finish = async () => {
-        if (done) return;
-        done = true;
-        Voice.stop();
-        cue("cold.cut");
-        el(".rc-cold-black").classList.add("is-on");
-        el(".rc-stage").classList.add("is-cut");
-        await wait(tok, 500);
-        if (tok.dead) return;
-        el(".rc-cold-title").classList.add("is-on");
-        cue("cold.title");
-        await wait(tok, skipping ? 1100 : 2300);
-        if (tok.dead) return;
-        cleanup();
-        resolve();
-      };
-      const skip = () => {
-        if (done) return;
-        skipping = true;
-        if (holdRes) { const r = holdRes; holdRes = null; r(); }
-        if (ynRes) { const r = ynRes; ynRes = null; r(""); }
-        finish();
-      };
-      const answer = (a) => { if (ynRes) { const r = ynRes; ynRes = null; r(a); } };
-      const onKey = (e) => {
-        if (tok.dead || done || Game.paused || !$("#modal").hidden) return;
-        if (!ynRes) return;
-        const k = e.key.toLowerCase();
-        if (k === "1" || k === "y" || k === "н" || e.key === "ArrowLeft") { e.preventDefault(); answer("yes"); }
-        else if (k === "2" || k === "n" || k === "т" || e.key === "ArrowRight") { e.preventDefault(); answer("no"); }
-      };
-      window.addEventListener("keydown", onKey);
-      host.onclick = (e) => {
-        if (e.target.closest("[data-act='skip']")) { skip(); return; }
-        const yn = e.target.closest("[data-yn]");
-        if (yn) answer(yn.dataset.yn);
-      };
-      Game.onLeave(() => { cleanup(); Voice.stop(); });
-
-      // Палец на датчике: кольцо заполняется, пока держишь.
-      const HOLD_MS = 950;
-      unhold = bindHold(host, "[data-hold]", ["Space", "KeyB"], () => {
-        if (!holdRes || holding) return;
-        holding = true;
-        holdT0 = performance.now();
-        cue("cold.hold.start");
-      }, () => {
-        if (!holding) return;
-        holding = false;
-        if (holdRes) { setRing(host, 0); cue("cold.hold.drop"); }
-      });
-      const holdLoop = () => {
-        if (done || tok.dead) return;
-        const lung = el(".rc-cold-hold .rc-lung");
-        if (holding && holdRes) {
-          const k = (performance.now() - holdT0) / (HOLD_MS / fastK());
-          setRing(host, k);
-          if (lung) lung.classList.add("is-hold");
-          if (k >= 1) { holding = false; const r = holdRes; holdRes = null; r(); }
-        } else if (lung) lung.classList.remove("is-hold");
-        raf = requestAnimationFrame(holdLoop);
-      };
-
-      (async () => {
-        cue("cold.start");
-        const live = () => !tok.dead && !skipping && !done;
-        await wait(tok, 500);
-        if (!live()) return;
-        el(".rc-cold-black").classList.remove("is-on");
-        el(".rc-cold-stamp").classList.add("is-on");
-        el(".rc-cold-mon").classList.add("is-on");
-        await wait(tok, 900);
-        if (!live()) return;
-        el(".rc-cold-hold").classList.add("is-on");
-        raf = requestAnimationFrame(holdLoop);
-        await new Promise((r) => { holdRes = r; });
-        if (!live()) return;
-        // Датчик поймал пульс.
-        sensorOn = true;
-        target = 101;
-        cue("cold.sensor");
-        Sound.sfx("tick");
-        el(".rc-cold-hold").classList.remove("is-on");
-        await wait(tok, 1500);
-        if (!live()) return;
-        shot("poly-vance-cold", { push: "slow" });
-        el(".rc-cold-en").innerHTML = enHTML(COLD.ask);
-        el(".rc-cold-ru").textContent = K.ruLine(COLD.ask);
-        el(".rc-cold-cap").classList.add("is-on");
-        target = 114;
-        await speak(tok, "vance", COLD.ask, { hold: 1.1 });
-        if (!live()) return;
-        // Ответ. Пока молчишь, пульс ползёт вверх.
-        el(".rc-cold-yn").classList.add("is-on");
-        cue("cold.wait");
-        target = 124;
-        const fill = el(".rc-timer-fill");
-        cd = countdown(tok, 6500 * slow(), (k) => { if (fill) fill.style.width = (k * 100) + "%"; });
-        cd.promise.then((v) => { if (v === "timeout") answer("silent"); });
-        const a = await new Promise((r) => { ynRes = r; });
-        if (cd) cd.stop();
-        if (!live()) return;
-        state.flags.rbColdAnswer = a;
-        const btn = a === "silent" ? null : el(`[data-yn="${a}"]`);
-        if (btn) btn.classList.add("is-picked");
-        el(".rc-cold-yn").classList.add("is-locked");
-        cue("cold.answer", { answer: a });
-        target = 131;
-        cue("cold.spike");
-        shot("poly-vance-eyes", { push: "slow" });
-        el(".rc-cold-cap").classList.remove("is-on");
-        await wait(tok, 1500);
-        if (!live()) return;
-        finish();
-      })();
-    });
-  }
 
   // ───────── 1. Палата «Пока звонит» ─────────
   const HELLO = P("Hello?", "Алло?");
@@ -768,8 +598,6 @@
         const a = act.dataset.act;
         if (a === "tr") { st.tr = !st.tr; renderNpc(); }
         else if (a === "optTr") { st.optTr = !st.optTr; renderMe(); }
-        else if (a === "again" && st.text && !st.speaking) Voice.say(st.text, { who: st.who });
-        else if (a === "slow" && st.text && !st.speaking) Voice.say(st.text, { who: st.who, rate: 0.8 });
         else if (a === "mic" && vp) { vp.toggle(); setTimeout(renderMe, 60); }
         else if (cfg.onAct) cfg.onAct(a, act, e);
         return;
@@ -1820,10 +1648,9 @@
   RubiconPlay.board = board;
   RubiconPlay.doctor = doctor;
   // По умолчанию в игре прежние сцены. Пересобранные подключаются только при ?fresh=1.
-  RubiconPlay.classic = { cold: RubiconPlay.cold, wake: RubiconPlay.wake, lift: RubiconPlay.lift };
-  RubiconPlay.fresh = { cold, ward, doctor, lift, board };
+  RubiconPlay.classic = { wake: RubiconPlay.wake, lift: RubiconPlay.lift };
+  RubiconPlay.fresh = { ward, doctor, lift, board };
   if (!window.RUB_CLASSIC) {
-    RubiconPlay.cold = cold;
     // RubiconPlay.wake не трогаем: палата — прежняя, из js/rubicon.js.
     RubiconPlay.lift = lift;
   }

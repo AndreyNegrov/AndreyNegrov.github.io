@@ -67,6 +67,7 @@ const Settings = {
   key: "iney-v1pro-settings",
   data: null,
   defaults: { difficulty: "calm", provider: "none", apiKey: "", model: "", baseUrl: "", cloudVoices: false,
+    sttMode: "auto", sttProvider: "openai", sttApiKey: "", sttModel: "", sttBaseUrl: "", haptics: true,
     menuMusicMuted: false, voiceVol: 1, ambVol: 0.7, musicVol: 0.5 },
   get() {
     if (!this.data) {
@@ -627,8 +628,15 @@ function noteHTML(n, { draggable = false } = {}) {
 function ReplyBox(host, opts = {}) {
   const ph = opts.placeholder || "или напиши по-английски и нажми Enter";
   let label = opts.label || "Говорить";
-  const touch = matchMedia("(pointer: coarse)").matches;
-  const idle = !Mic.supported() ? "голос работает в Chrome и Edge" : touch ? "нажми, скажи и нажми ещё раз" : "нажми и говори · или держи пробел";
+  const touch = matchMedia("(pointer: coarse)").matches || (typeof AppBridge !== "undefined" && AppBridge.isMobile);
+  const isApp = typeof AppBridge !== "undefined" && AppBridge.isNativeAndroid;
+  const idleText = () => {
+    if (!Mic.supported()) return isApp ? "ответь текстом или карточками" : "голос работает в Chrome и Edge";
+    const bk = Mic.backend ? Mic.backend() : "";
+    if (bk && bk.startsWith("whisper")) return touch ? "нажми, скажи и нажми «Стоп» · Whisper" : "нажми и говори · Whisper";
+    return touch ? "нажми и скажи по-английски" : "нажми и говори · или держи пробел";
+  };
+  let idle = idleText();
   host.innerHTML = `
     <div class="reply">
       <button type="button" class="mic-btn">
@@ -643,11 +651,14 @@ function ReplyBox(host, opts = {}) {
     </div>`;
   const btn = $(".mic-btn", host), form = $("form", host), input = $("input", host);
   const micB = $(".mic-txt b", host), micS = $(".mic-txt small", host);
-  let resolver = null, enabled = false, live = false, asking = false, mode = "tap";
+  const waveBars = $$(".mic-wave i", host);
+  let resolver = null, enabled = false, live = false, asking = false, mode = "tap", unsubRms = null;
   function paint(on) {
+    idle = idleText();
     btn.classList.toggle("on", on);
     micB.textContent = on ? "Слушаю…" : label;
-    micS.textContent = on ? (mode === "hold" ? "отпусти пробел, когда договоришь" : "нажми ещё раз, когда договоришь") : idle;
+    micS.textContent = on ? (mode === "hold" ? "отпусти пробел, когда договоришь" : "говори — или нажми ещё раз") : idle;
+    if (!on) waveBars.forEach((b) => { b.style.transform = ""; });
   }
 
   function setEnabled(on) {
@@ -669,20 +680,31 @@ function ReplyBox(host, opts = {}) {
   const handler = {
     start(how = "hold") {
       if (!enabled || live || asking) return;
-      if (!Mic.supported()) { UI.toast("Голосовой ввод работает в Chrome и Edge. Напиши текстом.", "info"); input.focus(); return; }
-      if (Mic.perm() === "denied") {
-        UI.toast("Микрофон для этой страницы запрещён. Нажми на значок слева от адреса сайта и разреши микрофон. Пока можно отвечать текстом.", "info", 9000);
+      if (!Mic.supported()) {
+        UI.toast(isApp ? "Голосовой ввод не настроен. Ответь текстом или включи Whisper в Настройках." : "Голосовой ввод работает в Chrome и Edge. Напиши текстом.", "info");
         input.focus();
         return;
       }
-      // Первый раз спрашиваем доступ отдельно: окно браузера не обрывает запись, а ответ запоминается.
+      if (Mic.perm() === "denied") {
+        UI.toast(isApp
+          ? "Доступ к микрофону запрещён. Включи его в настройках приложения Android → Разрешения."
+          : "Микрофон для этой страницы запрещён. Нажми на значок слева от адреса сайта и разреши микрофон. Пока можно отвечать текстом.", "info", 9000);
+        input.focus();
+        return;
+      }
+      // Первый раз спрашиваем доступ отдельно: системное окно не обрывает запись, а ответ запоминается.
       if (Mic.perm() === "prompt" && !Mic.isFile()) {
         asking = true;
-        UI.toast("Браузер спросит про микрофон. Разреши один раз — дальше спрашивать не будет.", "info", 7000);
+        if (!isApp) UI.toast("Браузер спросит про микрофон. Разреши один раз — дальше спрашивать не будет.", "info", 7000);
         Mic.ask().then((ok) => {
           asking = false;
-          if (!ok) { UI.toast("Без микрофона можно отвечать текстом. Включить его можно значком слева от адреса сайта.", "info", 8000); return; }
-          if (how === "tap") handler.start("tap");
+          if (!ok) {
+            UI.toast(isApp
+              ? "Без микрофона можно отвечать карточками и текстом."
+              : "Без микрофона можно отвечать текстом. Включить его можно значком слева от адреса сайта.", "info", 8000);
+            return;
+          }
+          if (how === "tap" || isApp) handler.start("tap");
           else UI.toast("Микрофон включён. Держи пробел и говори.", "ok");
         });
         return;
@@ -690,8 +712,20 @@ function ReplyBox(host, opts = {}) {
       Mic.fileNote();
       if (!opts.keepVoice) Voice.stop();
       Sound.sfx("ptt-on");
+      if (typeof AppBridge !== "undefined") AppBridge.haptic("ptt");
       mode = how;
       if (!Mic.start((t) => { input.value = t; }, () => handler.end())) { UI.toast("Микрофон не запустился. Напиши текстом.", "bad"); return; }
+      if (unsubRms) { unsubRms(); unsubRms = null; }
+      if (Mic.onRms && waveBars.length) {
+        unsubRms = Mic.onRms((rms) => {
+          if (!live) return;
+          waveBars.forEach((bar, i) => {
+            const mult = 0.55 + ((i % 2) * 0.35) + (i === 1 || i === 2 ? 0.25 : 0);
+            const scale = 0.35 + Math.min(1.15, rms * 1.45 * mult);
+            bar.style.transform = `scaleY(${scale.toFixed(2)})`;
+          });
+        });
+      }
       if (opts.onStart) opts.onStart();
       live = true;
       paint(true);
@@ -701,16 +735,18 @@ function ReplyBox(host, opts = {}) {
     async end() {
       if (!live) return;
       live = false;
+      if (unsubRms) { unsubRms(); unsubRms = null; }
       paint(false);
       Sound.sfx("ptt-off");
+      if (typeof AppBridge !== "undefined") AppBridge.haptic("tap");
       if (opts.onEnd) opts.onEnd();
       const t = await Mic.stop();
       input.placeholder = ph;
       if (!t) {
         const err = Mic.error();
         UI.toast(err === "not-allowed" || err === "service-not-allowed"
-          ? "Нет доступа к микрофону. Разреши его значком слева от адреса сайта."
-          : err === "network" ? "Распознаванию речи нужен интернет. Пока можно ответить текстом."
+          ? (isApp ? "Нет доступа к микрофону. Разреши его в настройках приложения Android." : "Нет доступа к микрофону. Разреши его значком слева от адреса сайта.")
+          : err === "network" ? "Распознаванию речи нужен интернет (или скачай оффлайн-пакет English в настройках Android). Пока можно ответить текстом."
           : "Не расслышал. Скажи ещё раз — погромче и ближе к микрофону.", "info", 6000);
         return;
       }

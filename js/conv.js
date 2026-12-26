@@ -81,8 +81,9 @@ const Conv = {
   async play(sc, tok, ui, lv) {
     const ctx = { sc, tok, ui, lv, history: [], st: Mission.stats(sc.mission), last: "", lastWho: sc.npc, bonusDone: new Set(), cur: null };
     ctx.forbid = (val(sc.forbid, state) || []).map(resolveFact);
-    ui.onGadget = (id) => this.gadget(ctx, id);
-    ui.gadgets(["whisper", "freeze"]);
+    const gids = sc.gadgets === false ? [] : (Array.isArray(sc.gadgets) ? sc.gadgets : ["whisper", "freeze"]);
+    ui.onGadget = gids.length ? (id) => this.gadget(ctx, id) : null;
+    ui.gadgets(gids);
     if (sc.stageExtra) ui.extra(val(sc.stageExtra, state));
     if (sc.streets) {
       state.flags.streets = sc.streets;
@@ -558,12 +559,6 @@ const ConvUI = {
     });
     const scroll = () => { log.scrollTop = log.scrollHeight; };
     root.addEventListener("click", (e) => {
-      const rep = e.target.closest("[data-replay]");
-      if (rep) {
-        const rp = PEOPLE[rep.dataset.who];
-        Voice.say(rep.dataset.replay, { who: rep.dataset.who, rate: rp && rp.lang === "ru" ? 1 : 0.8 });
-        return;
-      }
       const trBtn = e.target.closest("[data-tr-toggle]");
       if (trBtn) {
         const msgEl = trBtn.closest(".msg");
@@ -677,7 +672,6 @@ const ConvUI = {
         const el = document.createElement("div");
         el.className = "msg npc" + (hidden ? " hidden-text" : "") + (aside || ru ? " aside" : "") + (thought ? " thought" : "");
         const tools = [];
-        if (!hidden && (!ru || voiced)) tools.push(`<button type="button" data-replay="${esc(text)}" data-who="${who}">${ru ? "🔊 Прослушать" : "Повторить медленно"}</button>`);
         if (!ru && !thought) tools.push(`<button type="button" class="msg-tr-btn" data-tr-toggle>RU перевод</button>`);
         if (hidden && hints > 0) tools.push(`<button type="button" data-reveal>Текст · ${hints}</button>`);
         const whoTag = thought ? `💭 ${esc(p.name)}` : `${esc(p.name)}${ru ? " · чат" : aside ? " · в сторону" : ""}`;

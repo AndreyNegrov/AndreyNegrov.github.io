@@ -4,3 +4,17 @@
 __pycache__/
 audio/**/.gemini_tts_cache.json
 **/.gemini_tts_cache.json
+**/.v2_tts_cache.json
+
+# Mobile / Tauri build artifacts
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/android/app/build/
+src-tauri/gen/android/.gradle/
+src-tauri/gen/android/local.properties
+src-tauri/plugins/*/target/
+*.keystore
+*.jks
+*.apk
+

@@ -266,9 +266,7 @@
         p.innerHTML = `<div class="rbp-k-plate">
             <span class="rbp-kevin-spk ${st.kSpeaking ? "is-speaking" : ""}"><span class="rb-eq" aria-hidden="true"><i></i><i></i><i></i></span><b>KEVIN</b></span>
             <span class="rbp-k-line"></span>
-            ${L.length ? `<button type="button" class="rbp-ghost-ctl" data-act="again" title="Повторить реплику">Повтор</button>
-            <button type="button" class="rbp-ghost-ctl" data-act="slow" title="Повторить медленнее">0.8×</button>
-            <button type="button" class="rbp-ghost-ctl ${st.trK ? "on" : ""}" data-act="trK">RU ${st.trK ? "скрыть" : "перевод"}</button>` : ""}
+            ${L.length ? `<button type="button" class="rbp-ghost-ctl ${st.trK ? "on" : ""}" data-act="trK">RU ${st.trK ? "скрыть" : "перевод"}</button>` : ""}
           </div>${body}`;
       };
 
@@ -281,6 +279,107 @@
         if (!p) return;
         const thought = st.thought ? `<p class="rbp-alex-thought rl-thought">${esc(st.thought)}</p>` : "";
         const goal = st.goal ? `<p class="rl-goal">${st.goal}</p>` : "";
+        const cupSVG = (c, idx) => {
+          const id = c.id;
+          const tilt = idx % 2 === 0 ? -2.2 : 1.8;
+          return `<svg class="lx-cup-svg" viewBox="0 0 160 206" aria-hidden="true">
+            <defs>
+              <linearGradient id="lx-body-${id}" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e5dccb"/>
+                <stop offset="22%" stop-color="#fbf6ec"/>
+                <stop offset="56%" stop-color="#efe6d4"/>
+                <stop offset="86%" stop-color="#cbbda5"/>
+                <stop offset="100%" stop-color="#b5a58c"/>
+              </linearGradient>
+              <linearGradient id="lx-sleeve-${id}" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#9e764d"/>
+                <stop offset="24%" stop-color="#cfa97b"/>
+                <stop offset="58%" stop-color="#b68d5f"/>
+                <stop offset="88%" stop-color="#87623d"/>
+                <stop offset="100%" stop-color="#6e4e2e"/>
+              </linearGradient>
+              <linearGradient id="lx-lid-${id}" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ddd6c8"/>
+                <stop offset="24%" stop-color="#ffffff"/>
+                <stop offset="60%" stop-color="#f2ece0"/>
+                <stop offset="88%" stop-color="#cfc7b8"/>
+                <stop offset="100%" stop-color="#b8afa0"/>
+              </linearGradient>
+              <linearGradient id="lx-lidtop-${id}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#dcd5c7"/>
+                <stop offset="100%" stop-color="#f7f2e8"/>
+              </linearGradient>
+              <linearGradient id="lx-sticker-${id}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fffdf8"/>
+                <stop offset="100%" stop-color="#ece5d6"/>
+              </linearGradient>
+              <clipPath id="lx-sclip-${id}">
+                <path d="M31 85 Q80 94 129 85 L121 151 Q80 159 39 151 Z"/>
+              </clipPath>
+            </defs>
+
+            <!-- Пар от горячего кофе -->
+            <g class="lx-cup-steam" fill="none" stroke="rgba(245, 236, 222, 0.58)" stroke-linecap="round">
+              <path class="s1" d="M98 24 C95 17, 103 13, 99 6" stroke-width="2.2"/>
+              <path class="s2" d="M108 26 C112 19, 105 15, 110 9" stroke-width="1.8" opacity="0.72"/>
+            </g>
+
+            <!-- Тень под донышком -->
+            <ellipse class="lx-cup-shadow" cx="80" cy="195" rx="42" ry="7" fill="rgba(0, 0, 0, 0.48)"/>
+
+            <!-- Конусный бумажный стакан -->
+            <path d="M30 56 L130 56 L114 188 Q80 197 46 188 Z" fill="url(#lx-body-${id})" stroke="#221912" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Блик слева и тень под крышкой -->
+            <path d="M44 63 L55 186 L65 187 L56 64 Z" fill="rgba(255, 255, 255, 0.28)"/>
+            <path d="M31 56 Q80 65 129 56 L128 65 Q80 74 32 65 Z" fill="rgba(28, 19, 12, 0.2)"/>
+            <!-- Тень под картонным капхолдером -->
+            <path d="M40 151 Q80 159 120 151 L119 158 Q80 166 41 158 Z" fill="rgba(28, 19, 12, 0.16)"/>
+            <!-- Кантик дна -->
+            <path d="M47 183 Q80 191 113 183" fill="none" stroke="rgba(34, 25, 18, 0.26)" stroke-width="1.4"/>
+
+            <!-- Крафтовая манжета (капхолдер) -->
+            <path d="M31 85 Q80 94 129 85 L121 151 Q80 159 39 151 Z" fill="url(#lx-sleeve-${id})" stroke="#221912" stroke-width="2.3" stroke-linejoin="round"/>
+            <!-- Рифление крафт-картона -->
+            <g clip-path="url(#lx-sclip-${id})" stroke="rgba(48, 30, 14, 0.14)" stroke-width="1.2">
+              <line x1="42" y1="84" x2="48" y2="158"/>
+              <line x1="52" y1="85" x2="57" y2="159"/>
+              <line x1="62" y1="86" x2="66" y2="160"/>
+              <line x1="72" y1="87" x2="75" y2="160"/>
+              <line x1="82" y1="87" x2="84" y2="160"/>
+              <line x1="92" y1="87" x2="93" y2="160"/>
+              <line x1="102" y1="86" x2="102" y2="160"/>
+              <line x1="112" y1="85" x2="111" y2="159"/>
+              <line x1="122" y1="84" x2="120" y2="158"/>
+              <path d="M45 87 L52 156 L62 157 L57 88 Z" fill="rgba(255, 240, 215, 0.16)" stroke="none"/>
+            </g>
+
+            <!-- Наклейка заказа из кофейни -->
+            <g transform="rotate(${tilt} 80 121)">
+              <rect x="43" y="96" width="74" height="49" rx="3.5" fill="rgba(22, 14, 8, 0.24)" transform="translate(1.5, 2.5)"/>
+              <rect x="43" y="96" width="74" height="49" rx="3.5" fill="url(#lx-sticker-${id})" stroke="#2a2017" stroke-width="1.5"/>
+              <line x1="47" y1="106.5" x2="113" y2="106.5" stroke="rgba(42, 32, 23, 0.22)" stroke-width="1" stroke-dasharray="2.5 2"/>
+              <text x="80" y="103.5" text-anchor="middle" font-family="'JetBrains Mono','Courier New',monospace" font-size="6.4" font-weight="700" letter-spacing="1.1" fill="#7a6855">RUBICON CAFE</text>
+              <text x="80" y="123" text-anchor="middle" font-family="'JetBrains Mono','Courier New',monospace" font-size="14.5" font-weight="700" letter-spacing="0.4" fill="#18120c">${esc(c.l1)}</text>
+              <text x="80" y="138.5" text-anchor="middle" font-family="'JetBrains Mono','Courier New',monospace" font-size="12" font-weight="700" letter-spacing="0.6" fill="#473322">${esc(c.l2)}</text>
+            </g>
+
+            <!-- Пластиковая крышка с выступающим ободком и ступенькой -->
+            <!-- Нижний ободок крышки (шире стакана) -->
+            <path d="M21 47 Q21 44 25 44 L135 44 Q139 44 139 47 L139 55 Q80 64 21 55 Z" fill="url(#lx-lid-${id})" stroke="#221912" stroke-width="2.4" stroke-linejoin="round"/>
+            <!-- Ступенька крышки -->
+            <path d="M26 44 L31 35 Q80 31 129 35 L134 44 Q80 51 26 44 Z" fill="url(#lx-lid-${id})" stroke="#221912" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Верхний купол крышки -->
+            <path d="M32 35 L36 28 Q80 23 124 28 L128 35 Q80 41 32 35 Z" fill="url(#lx-lid-${id})" stroke="#221912" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Углубление сверху крышки -->
+            <ellipse cx="80" cy="29.5" rx="39" ry="4.4" fill="url(#lx-lidtop-${id})" stroke="rgba(34, 25, 18, 0.38)" stroke-width="1.2"/>
+            <!-- Отверстие для питья и крошечное воздушное отверстие -->
+            <ellipse cx="104" cy="31.3" rx="6.8" ry="2.2" fill="#231a13"/>
+            <circle cx="56" cy="29.5" r="1.4" fill="#463a30"/>
+            <!-- Блик на ободке крышки -->
+            <path d="M29 48.5 Q52 51.5 76 51.5" fill="none" stroke="rgba(255, 255, 255, 0.72)" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>`;
+        };
+
         if (st.mode === "action") {
           p.innerHTML = `${plateHTML(st.plate || "ALEX FROST", st.phase === "outro")}${thought}${goal}
             <div class="rbp-a-foot"><button type="button" class="btn primary rbp-split-cta" data-act="action">${esc(st.action)}</button></div>`;
@@ -300,7 +399,7 @@
         } else if (st.mode === "cups") {
           p.innerHTML = `${plateHTML("ALEX · КОТОРЫЙ ТВОЙ?")}${goal}
             <div class="lx-cups">
-              ${st.cups.map((c) => `<button type="button" class="lx-cup" data-cup="${c.id}"><i></i><b class="english">${c.l1}</b><span class="english">${c.l2}</span></button>`).join("")}
+              ${st.cups.map((c, idx) => `<button type="button" class="lx-cup" data-cup="${c.id}" aria-label="${esc(c.l1 + " " + c.l2)}">${cupSVG(c, idx)}</button>`).join("")}
             </div>`;
         } else if (st.mode === "bio") {
           const now = Math.round(Math.min(st.bpm, st.target));
@@ -1035,8 +1134,6 @@
           else if (a === "pTr") { st.pTr = !st.pTr; Sound.sfx("click"); renderP(); }
           else if (a === "trK") { st.trK = !st.trK; Sound.sfx("click"); renderK(); }
           else if (a === "optTr") { st.optTr = !st.optTr; Sound.sfx("click"); renderA(); }
-          else if (a === "again" && st.lastK && !st.kSpeaking) Voice.say(st.lastK, { who: "kevin" });
-          else if (a === "slow" && st.lastK && !st.kSpeaking) Voice.say(st.lastK, { who: "kevin", rate: 0.8 });
           else if (a === "mic" && vp) { vp.toggle(); setTimeout(renderA, 60); }
           return;
         }

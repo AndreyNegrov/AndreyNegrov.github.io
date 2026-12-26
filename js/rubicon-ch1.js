@@ -1,4 +1,4 @@
-// Глава 1 «Чужой голос»: общий набор для сцен-кадров, холодное открытие, пост охраны, выход и тизер главы 2.
+// Глава 1 «Чужой голос»: общий набор для сцен-кадров, пост охраны, выход и тизер главы 2.
 // Подключается после js/rubicon.js и до js/packs.js. Полиграф — в js/rubicon-poly.js.
 //
 // Звук: в этом файле нет ни одного нового звука. Все места, где звук должен вступить, отмечены
@@ -177,21 +177,50 @@ const RubStage = (() => {
   function voicePick(tok, host, getOpts, onPick) {
     const ok = typeof Mic !== "undefined" && Mic.supported();
     let live = false;
+    let asking = false;
+    let livePill = null;
+    const setLiveText = (txt) => {
+      if (!txt) {
+        if (livePill) { livePill.remove(); livePill = null; }
+        return;
+      }
+      if (!livePill) {
+        livePill = document.createElement("div");
+        livePill.className = "rc-voice-live";
+        host.appendChild(livePill);
+      }
+      livePill.textContent = "🎤 «" + txt + "»";
+    };
     const h = {
       start() {
-        if (live || tok.dead || !getOpts().length) return;
+        if (live || asking || tok.dead || !getOpts().length) return;
+        if (Mic.perm && Mic.perm() === "prompt" && !Mic.isFile()) {
+          asking = true;
+          Mic.ask().then((granted) => {
+            asking = false;
+            if (granted && !tok.dead) h.start();
+            else if (!granted) UI.toast("Разреши микрофон в настройках или выбери фразу на экране.", "info", 3200);
+          });
+          return;
+        }
         live = true;
         Voice.stop();
         Sound.sfx("ptt-on");
-        Mic.start();
+        if (typeof AppBridge !== "undefined") AppBridge.haptic("ptt");
         host.classList.add("rc-mic-on");
+        Mic.start(
+          (txt) => { if (live && !tok.dead) setLiveText(txt); },
+          () => { if (live) h.end(); }
+        );
       },
       async end() {
         if (!live) return;
         live = false;
         host.classList.remove("rc-mic-on");
         Sound.sfx("ptt-off");
+        if (typeof AppBridge !== "undefined") AppBridge.haptic("tap");
         const said = norm(await Mic.stop());
+        setLiveText("");
         if (!said || tok.dead) return;
         const opts = getOpts();
         if (!opts.length) return;
@@ -203,8 +232,8 @@ const RubStage = (() => {
           const s = ws.length ? ws.filter((x) => sw.has(x)).length / ws.length : 0;
           if (s > score) { score = s; best = i; }
         });
-        if (best >= 0 && score >= 0.5) onPick(best, true);
-        else UI.toast("Не расслышал фразу целиком. Повтори чётче или выбери ответ на экране.", "info", 2800);
+        if (best >= 0 && score >= 0.45) onPick(best, true);
+        else UI.toast("Расслышал «" + said + "» — повтори чётче или нажми на фразу.", "info", 2800);
       }
     };
     if (ok) PTT.bind(h);
@@ -212,7 +241,11 @@ const RubStage = (() => {
       ok,
       get live() { return live; },
       toggle() { if (live) h.end(); else h.start(); },
-      stop() { if (ok) PTT.unbind(h); if (live) { live = false; try { Mic.stop(); } catch { /* уже остановлен */ } host.classList.remove("rc-mic-on"); } }
+      stop() {
+        if (ok) PTT.unbind(h);
+        setLiveText("");
+        if (live) { live = false; try { Mic.abort ? Mic.abort() : Mic.stop(); } catch { /* уже остановлен */ } host.classList.remove("rc-mic-on"); }
+      }
     };
   }
 
@@ -229,8 +262,6 @@ const RubStage = (() => {
         <span class="rc-eq ${speaking ? "on" : ""}" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <b>${esc(name)}</b><em>${esc(tag || "")}</em><i class="rc-line"></i>
         ${tools && text ? `<span class="rc-tools">
-          <button type="button" data-act="again" title="Повторить реплику">Повтор</button>
-          <button type="button" data-act="slow" title="Повторить медленнее">0.8×</button>
           <button type="button" data-act="tr" class="${tr ? "on" : ""}" title="Перевод реплики">RU</button>
         </span>` : ""}
       </div>
@@ -379,102 +410,6 @@ window.RubVO = RubStage.VO;
     ["PAID: CASH", "b"],
     ["Thank you! Drive safe.", "s"]
   ];
-
-  // ───────── 0. Холодное открытие: кресло полиграфа за час до титра ─────────
-  const COLD = {
-    ask: E("vance", "Is your name Alex Frost?", "Вас зовут Алекс Фрост?", "первый раз — буднично, как пункт анкеты; он смотрит не на тебя, а на экран"),
-    thought: M("Простой вопрос. Почему же так страшно ответить «да»?", "почти шёпотом, на фоне собственного сердца")
-  };
-
-  RubiconPlay.cold = function (sc, tok) {
-    return new Promise((resolve) => {
-      const host = $("#scene");
-      let bpm = 92, target = 92, done = false, skipping = false, trace = null, iv = 0;
-      preload(["poly-hand", "poly-vance-cold", "poly-vance-eyes"]);
-      cine(true);
-      host.innerHTML = stageHTML("rc-cold", "poly-hand", `
-        <div class="rc-cold-black is-on"></div>
-        <p class="rc-cold-stamp">Вторник · 09:04 · Rubicon, служба безопасности</p>
-        <div class="rc-cold-mon"><canvas class="rc-trace"></canvas><div class="rc-bpm-box"><b class="rc-bpm">92</b><small>BPM</small></div></div>
-        <div class="rc-cold-cap"><p class="rc-cold-en english"></p><p class="rc-cold-ru"></p></div>
-        <p class="rc-cold-thought"></p>
-        <div class="rc-cold-title"><span>Часом ранее</span></div>
-        <button type="button" class="rc-skip" data-act="skip">Пропустить</button>`);
-      const shot = shots(host, "poly-hand");
-      const el = (s) => $(s, host);
-      const bpmEl = el(".rc-bpm");
-      trace = pulseTrace(el(".rc-trace"), () => bpm, { onBeat: (b) => cue("pulse.beat", { bpm: Math.round(b), scene: "cold" }) });
-      iv = setInterval(() => {
-        bpm += (target - bpm) * 0.09;
-        if (bpmEl) { bpmEl.textContent = String(Math.round(bpm)); bpmEl.classList.toggle("is-red", bpm > 110); }
-      }, 90);
-
-      const cleanup = () => {
-        clearInterval(iv);
-        if (trace) trace.stop();
-        window.removeEventListener("keydown", onKey);
-        host.onclick = null;
-        cine(false);
-      };
-      const finish = async () => {
-        if (done) return;
-        done = true;
-        Voice.stop();
-        cue("cold.cut");
-        el(".rc-cold-black").classList.add("is-on");
-        el(".rc-stage").classList.add("is-cut");
-        await wait(tok, 500);
-        if (tok.dead) return;
-        el(".rc-cold-title").classList.add("is-on");
-        cue("cold.title");
-        await wait(tok, skipping ? 1100 : 2300);
-        if (tok.dead) return;
-        cleanup();
-        resolve();
-      };
-      const skip = () => { if (done) return; skipping = true; finish(); };
-      const onKey = (e) => {
-        if (tok.dead || Game.paused || !$("#modal").hidden) return;
-        if (e.key === "Enter" || e.key === "Escape" || e.code === "Space") { e.preventDefault(); skip(); }
-      };
-      window.addEventListener("keydown", onKey);
-      host.onclick = (e) => { if (e.target.closest("[data-act='skip']")) skip(); };
-      Game.onLeave(() => { cleanup(); Voice.stop(); });
-
-      (async () => {
-        cue("cold.start");
-        const live = () => !tok.dead && !skipping;
-        await wait(tok, 500);
-        if (!live()) return;
-        el(".rc-cold-black").classList.remove("is-on");
-        el(".rc-cold-stamp").classList.add("is-on");
-        el(".rc-cold-mon").classList.add("is-on");
-        target = 101;
-        await wait(tok, 2600);
-        if (!live()) return;
-        shot("poly-vance-cold", { push: "slow" });
-        el(".rc-cold-en").innerHTML = enHTML(COLD.ask);
-        el(".rc-cold-ru").textContent = K.ruLine(COLD.ask);
-        el(".rc-cold-cap").classList.add("is-on");
-        target = 118;
-        await speak(tok, "vance", COLD.ask, { hold: 1.1 });
-        if (!live()) return;
-        target = 131;
-        cue("cold.spike");
-        await wait(tok, 900);
-        if (!live()) return;
-        shot("poly-vance-eyes", { push: "slow" });
-        el(".rc-cold-cap").classList.remove("is-on");
-        const th = el(".rc-cold-thought");
-        th.textContent = COLD.thought;
-        th.classList.add("is-on");
-        thinkAloud(COLD.thought);
-        await wait(tok, 3600);
-        if (!live()) return;
-        finish();
-      })();
-    });
-  };
 
   // ───────── 5. Пост охраны: обыскать самого себя на глазах у Коула ─────────
   RubiconPlay.pocket = function (sc, tok) {
@@ -949,8 +884,6 @@ window.RubVO = RubStage.VO;
           const a = act.dataset.act;
           if (a === "tr") { st.tr = !st.tr; renderNpc(); }
           else if (a === "optTr") { st.optTr = !st.optTr; renderMe(); }
-          else if (a === "again" && st.npcText && !st.speaking) Voice.say(st.npcText, { who: "guard" });
-          else if (a === "slow" && st.npcText && !st.speaking) Voice.say(st.npcText, { who: "guard", rate: 0.8 });
           else if (a === "mic" && vp) { vp.toggle(); setTimeout(renderMe, 60); }
           else if (a === "confirm") confirm(false);
           else if (a === "waitBack" && !st.busy) endAway();

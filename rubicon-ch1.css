@@ -168,8 +168,7 @@
 
 .rc-tools { display: inline-flex; gap: 6px; }
 .rc-tools button,
-.rc-ghost,
-.rc-skip {
+.rc-ghost {
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(8, 14, 22, 0.66);
   color: rgba(226, 236, 248, 0.9);
@@ -181,13 +180,11 @@
   cursor: pointer;
   transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
 }
-.rc-ghost,
-.rc-skip { padding: 6px 12px; font-size: 12.5px; }
+.rc-ghost { padding: 6px 12px; font-size: 12.5px; }
 .rc-tools button:hover,
 .rc-tools button.on,
 .rc-ghost:hover,
-.rc-ghost.on,
-.rc-skip:hover {
+.rc-ghost.on {
   border-color: var(--rc-cyan);
   background: rgba(108, 202, 245, 0.18);
   color: #ffffff;
@@ -1077,129 +1074,6 @@ body.rc-cine #skip-bar { display: none !important; }
   body:has(.rc-stage) #skip-bar { left: 50%; transform: translateX(-50%); bottom: 6px; }
 }
 
-.rc-cold .rc-shade {
-  background:
-    linear-gradient(0deg, rgba(6, 10, 16, 0.94) 0, rgba(6, 10, 16, 0) 48%),
-    linear-gradient(180deg, rgba(6, 10, 16, 0.66) 0, rgba(6, 10, 16, 0) 22%);
-}
-.rc-cold-black {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  background: #05080d;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.5s ease;
-}
-.rc-cold-black.is-on { opacity: 1; }
-.rc-cold-stamp {
-  position: absolute;
-  top: clamp(22px, 5vh, 46px);
-  left: var(--rc-edge);
-  right: 130px;
-  z-index: 5;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(226, 236, 248, 0.9);
-  text-shadow: var(--rc-shadow);
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-.rc-cold-stamp.is-on { opacity: 1; }
-.rc-cold-mon {
-  position: absolute;
-  left: var(--rc-edge);
-  bottom: clamp(26px, 7vh, 70px);
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: min(380px, 60vw);
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-.rc-cold-mon.is-on { opacity: 1; }
-.rc-cold-mon .rc-trace { height: 74px; }
-.rc-cold-mon .rc-bpm { font-size: 52px; }
-.rc-cold-cap {
-  position: absolute;
-  right: var(--rc-edge);
-  bottom: clamp(26px, 7vh, 70px);
-  z-index: 5;
-  width: min(600px, 52vw);
-  text-align: right;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-.rc-cold-cap.is-on { opacity: 1; transform: none; }
-.rc-cold-en {
-  font-size: clamp(25px, 3.1vw, 42px);
-  font-weight: 700;
-  line-height: 1.2;
-  text-shadow: var(--rc-shadow);
-}
-.rc-cold-ru {
-  margin-top: 6px !important;
-  font-size: 14.5px;
-  font-weight: 500;
-  color: var(--rc-dim);
-  text-shadow: var(--rc-shadow);
-}
-.rc-cold-thought {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(120px, 24vh, 220px);
-  z-index: 5;
-  width: min(700px, 88vw);
-  transform: translateX(-50%);
-  text-align: center;
-  font-size: clamp(19px, 2.2vw, 28px);
-  font-weight: 600;
-  font-style: italic;
-  line-height: 1.4;
-  color: #dcf2ff;
-  text-shadow: var(--rc-shadow);
-  opacity: 0;
-  transition: opacity 0.7s ease;
-}
-.rc-cold-thought.is-on { opacity: 1; }
-.rc-cold-title {
-  position: absolute;
-  inset: 0;
-  z-index: 7;
-  display: grid;
-  place-items: center;
-  opacity: 0;
-  pointer-events: none;
-}
-.rc-cold-title.is-on { opacity: 1; }
-.rc-cold-title span {
-  padding-left: 0.3em;
-  font-family: "Oswald", var(--font-display);
-  font-size: clamp(26px, 4.4vw, 58px);
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: #f4f7fb;
-}
-.rc-cold-title.is-on span { animation: rc-title-in 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-@keyframes rc-title-in { from { opacity: 0; letter-spacing: 0.5em; } 30% { opacity: 1; } to { opacity: 1; letter-spacing: 0.3em; } }
-.rc-skip {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  z-index: 9;
-}
-.rc-stage.is-cut .rc-skip,
-.rc-stage.is-cut .rc-cold-stamp,
-.rc-stage.is-cut .rc-cold-mon,
-.rc-stage.is-cut .rc-cold-cap,
-.rc-stage.is-cut .rc-cold-thought { opacity: 0 !important; pointer-events: none; }
-
 /* ── выход: коридор и камера ── */
 .rc-exit .rc-shot {
   object-position: 50% 0;
@@ -1657,19 +1531,6 @@ body.s3[data-pack="rubicon"] .o-sova.o-thought-box p {
   .rc-poly .rc-breath-txt b { min-height: 0; font-size: 12px; }
   .rc-poly .rc-breath-txt span { display: block; }
 
-  .rc-cold .rc-shot[data-shot="poly-hand"] { object-position: 72% 50%; }
-  .rc-cold .rc-shot[data-shot="poly-vance-cold"] { object-position: 80% 30%; }
-  .rc-cold .rc-shot[data-shot="poly-vance-eyes"] { object-position: 48% 30%; }
-  .rc-cold-stamp { right: 110px; font-size: 10.5px; letter-spacing: 0.14em; line-height: 1.5; }
-  .rc-cold-mon { bottom: 26px; width: calc(100% - 28px); }
-  .rc-cold-cap {
-    left: var(--rc-edge);
-    bottom: 132px;
-    width: auto;
-    text-align: left;
-  }
-  .rc-cold-thought { bottom: 150px; }
-
   .rc-cam { width: 120px; }
 
   .rc-next-lower {
@@ -1777,45 +1638,6 @@ html.rub-fresh body.s3[data-pack="rubicon"] .o-ch-line {
 }
 @keyframes rc-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 @keyframes rc-stampin { from { opacity: 0; transform: scale(1.06) translateY(-6px); } to { opacity: 1; transform: none; } }
-
-/* ── открытие: палец на датчик, Yes / No ── */
-.rc-cold-hold,
-.rc-cold-yn {
-  position: absolute;
-  left: 50%;
-  z-index: 5;
-  transform: translateX(-50%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s ease;
-}
-.rc-cold-hold {
-  bottom: clamp(130px, 25vh, 230px);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 22px 12px 12px;
-  background: var(--rc-panel);
-  border-left: 3px solid var(--rc-cyan);
-}
-.rc-cold-hold .rc-lung { width: 96px; height: 96px; }
-.rc-cold-hold .rc-breath-txt b { font-size: 14px; }
-.rc-cold-yn {
-  left: var(--rc-edge);
-  bottom: calc(clamp(26px, 7vh, 70px) + 104px);
-  transform: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: min(380px, 60vw);
-}
-.rc-cold-hold.is-on,
-.rc-cold-yn.is-on { opacity: 1; pointer-events: auto; }
-.rc-cold-yn.is-locked { pointer-events: none; }
-.rc-cold-yn.is-locked .rc-yn-btn:not(.is-picked) { opacity: 0.3; }
-.rc-cold-yn.is-locked .rc-timer { visibility: hidden; }
-.rc-stage.is-cut .rc-cold-hold,
-.rc-stage.is-cut .rc-cold-yn { opacity: 0 !important; pointer-events: none; }
 
 /* ── карточка «Кто я» ── */
 .rc-who {
@@ -2620,17 +2442,6 @@ body.s3 .rc-note .w:hover { background: rgba(240, 150, 60, 0.32); color: inherit
 .rc-board .rc-cta { align-self: flex-end; }
 
 @media (max-width: 860px) {
-  .rc-cold-hold {
-    bottom: 150px;
-    width: calc(100% - 28px);
-  }
-  .rc-cold-yn {
-    left: 14px;
-    right: 14px;
-    bottom: 262px;
-    width: auto;
-  }
-
   .rc-ward { --ward-h: 50vh; }
   .rc-ward .rc-shade {
     background: linear-gradient(180deg, rgba(8, 13, 20, 0.74) 0, rgba(8, 13, 20, 0) 8vh, rgba(8, 13, 20, 0) 42vh, #0a1119 50vh);
