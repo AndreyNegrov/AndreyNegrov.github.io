@@ -1,7 +1,7 @@
 // Сезон «Рубикон» (корпорация Rubicon, Огайо).
 // Новый главный сюжет на общем мультяшном движке (theme: "toon"). Старые сезоны не затрагиваются.
 // Сцена 1 (Глава 1.1): Пробуждение в клинике Rubicon → Видеоосмотр доктора Миллер («говорил во сне по-русски»)
-// → Интерактивный взлом прикроватного планшета за 60 секунд до отправки отчёта Артуру Вэнсу → Вызов на полиграф.
+// → Интерактивный взлом прикроватного планшета до отправки отчёта Артуру Вэнсу (без отсчёта времени) → Вызов на полиграф.
 
 let RubiconPlay;
 
@@ -13,20 +13,20 @@ const RUBICON = (() => {
     },
     miller: {
       name: "Dr. David Miller", role: "дежурный врач · клиника Rubicon", gender: "m",
-      img: "art/rubicon/p-miller-calm.jpg?v=9",
+      img: "art/rubicon/p-miller-calm.jpg?v=20",
       faces: {
-        calm: "art/rubicon/p-miller-calm.jpg?v=9",
-        happy: "art/rubicon/p-miller-happy.jpg?v=9",
-        wow: "art/rubicon/p-miller-happy.jpg?v=9",
-        sus: "art/rubicon/p-miller-sus.jpg?v=9",
-        hm: "art/rubicon/p-miller-sus.jpg?v=9",
-        angry: "art/rubicon/p-miller-worried.jpg?v=9",
-        sad: "art/rubicon/p-miller-worried.jpg?v=9",
-        worried: "art/rubicon/p-miller-worried.jpg?v=9"
+        calm: "art/rubicon/p-miller-calm.jpg?v=20",
+        happy: "art/rubicon/p-miller-happy.jpg?v=20",
+        wow: "art/rubicon/p-miller-happy.jpg?v=20",
+        sus: "art/rubicon/p-miller-sus.jpg?v=20",
+        hm: "art/rubicon/p-miller-sus.jpg?v=20",
+        angry: "art/rubicon/p-miller-worried.jpg?v=20",
+        sad: "art/rubicon/p-miller-worried.jpg?v=20",
+        worried: "art/rubicon/p-miller-worried.jpg?v=20"
       },
       face: { bg: "#1c3c47" },
       voice: {
-        g: "m", pitch: 0.98, rate: 0.96,
+        g: "m", pitch: 0.98, rate: 1.0,
         prefer: ["Andrew", "Brian", "Davis", "Christopher", "David", "en-US"],
         cloud: "echo",
         style: "Warm, observant forty-six-year-old American male physician. Clear, calm, reassuring English."
@@ -34,16 +34,16 @@ const RUBICON = (() => {
     },
     vance: {
       name: "Arthur Vance", role: "директор безопасности · Rubicon", gender: "m",
-      img: "art/rubicon/p-vance-calm.jpg?v=10",
+      img: "art/rubicon/p-vance-calm.jpg?v=20",
       faces: {
-        calm: "art/rubicon/p-vance-calm.jpg?v=10",
-        sus: "art/rubicon/p-vance-sus.jpg?v=10",
-        hm: "art/rubicon/p-vance-sus.jpg?v=10",
-        angry: "art/rubicon/p-vance-sus.jpg?v=10"
+        calm: "art/rubicon/p-vance-calm.jpg?v=20",
+        sus: "art/rubicon/p-vance-sus.jpg?v=20",
+        hm: "art/rubicon/p-vance-sus.jpg?v=20",
+        angry: "art/rubicon/p-vance-sus.jpg?v=20"
       },
       face: { bg: "#141d38" },
       voice: {
-        g: "m", pitch: 0.88, rate: 0.94,
+        g: "m", pitch: 0.88, rate: 1.0,
         prefer: ["Guy", "Christopher", "Andrew", "Eric", "David", "en-US"],
         cloud: "onyx",
         style: "Calm, icy, polite fifty-four-year-old corporate security director and ex-counterintelligence officer."
@@ -51,12 +51,12 @@ const RUBICON = (() => {
     },
     kevin: {
       name: "Kevin Brooks", role: "ведущий инженер · отдел AI Security", gender: "m",
-      img: "art/rubicon/p-kevin-calm.jpg?v=10",
+      img: "art/rubicon/p-kevin-calm.jpg?v=20",
       faces: {
-        calm: "art/rubicon/p-kevin-calm.jpg?v=10",
-        happy: "art/rubicon/p-kevin-happy.jpg?v=10",
-        hm: "art/rubicon/p-kevin-hm.jpg?v=10",
-        sus: "art/rubicon/p-kevin-hm.jpg?v=10"
+        calm: "art/rubicon/p-kevin-calm.jpg?v=20",
+        happy: "art/rubicon/p-kevin-happy.jpg?v=20",
+        hm: "art/rubicon/p-kevin-hm.jpg?v=20",
+        sus: "art/rubicon/p-kevin-hm.jpg?v=20"
       },
       face: { bg: "#1d2c48" },
       voice: {
@@ -68,16 +68,16 @@ const RUBICON = (() => {
     },
     guard: {
       name: "Officer Cole", role: "пост досмотра · Rubicon Security", gender: "m",
-      img: "art/rubicon/p-cole-calm.jpg?v=10",
+      img: "art/rubicon/p-cole-calm.jpg?v=20",
       faces: {
-        calm: "art/rubicon/p-cole-calm.jpg?v=10",
-        sus: "art/rubicon/p-cole-sus.jpg?v=10",
-        hm: "art/rubicon/p-cole-sus.jpg?v=10",
-        angry: "art/rubicon/p-cole-sus.jpg?v=10"
+        calm: "art/rubicon/p-cole-calm.jpg?v=20",
+        sus: "art/rubicon/p-cole-sus.jpg?v=20",
+        hm: "art/rubicon/p-cole-sus.jpg?v=20",
+        angry: "art/rubicon/p-cole-sus.jpg?v=20"
       },
       face: { bg: "#16213a" },
       voice: {
-        g: "m", pitch: 0.93, rate: 0.96,
+        g: "m", pitch: 0.93, rate: 1.0,
         prefer: ["Christopher", "Guy", "Eric", "David", "en-US"],
         cloud: "echo",
         style: "Calm, professional corporate security checkpoint officer."
@@ -85,7 +85,7 @@ const RUBICON = (() => {
     },
     you: {
       name: "Вы", role: "Alex Frost · Lead Security", face: "self",
-      img: "art/rubicon/p-alex-clinic.jpg?v=11",
+      img: "art/rubicon/p-alex-clinic.jpg?v=20",
       voice: { g: "m" }
     },
     alex_ru: {
@@ -787,7 +787,44 @@ const RUBICON = (() => {
     "badge, phone, keys. is that everything from your pockets, mr. frost?": "Пропуск, телефон, ключи. Это всё из ваших карманов, мистер Фрост?",
     "just confirm in english that your pockets are empty, sir.": "Просто подтвердите по-английски, что ваши карманы пусты, сэр.",
     "thank you, sir. step right in — mr. vance is waiting.": "Спасибо, сэр. Проходите — мистер Вэнс уже ждёт.",
-    "sorry, sir? english only at the checkpoint.": "Простите, сэр? На посту досмотра — только по-английски."
+    "sorry, sir? english only at the checkpoint.": "Простите, сэр? На посту досмотра — только по-английски.",
+
+    // Доктор Миллер: вопросы про семью, русский язык и сон
+    "you don't remember? then i can't let you go, alex. and i have to call security. look at your chart.": "Не помнишь? Тогда я не могу тебя отпустить, Алекс. И обязан вызвать охрану. Посмотри в свою карту.",
+    "at the clinic? no, alex — you're the patient here. check the employer line on your chart.": "В клинике? Нет, Алекс, здесь ты пациент. Посмотри строку Employer (работодатель) в карте.",
+    "your emergency contact is empty. no family, alex? who do i call?": "Графа «кому звонить в экстренном случае» пустая. Семьи нет, Алекс? Кому мне звонить?",
+    "really? your file says no family. i'll note that for mr. vance.": "Правда? В твоём деле написано: семьи нет. Я отмечу это для мистера Вэнса.",
+    "you don't know if you have a family? that's not a concussion answer, alex.": "Ты не знаешь, есть ли у тебя семья? Сотрясением такое не объяснить, Алекс.",
+    "alone, then. i'll put mr. vance's office as your contact.": "Значит, один. Запишу контактом офис мистера Вэнса.",
+    "is there anyone i should call, alex? family? your office?": "Мне есть кому позвонить, Алекс? Семья? Твой офис?",
+    "alex, i have five minutes of it on tape. don't tell me you don't speak it.": "Алекс, у меня пять минут этого на записи. Не говори, что ты на нём не говоришь.",
+    "you think in russian? that's not in your file. mr. vance will want to hear this.": "Ты думаешь по-русски? В твоём деле этого нет. Мистер Вэнс захочет это услышать.",
+    "huh. that would explain a word or two.": "Хм. Это объяснило бы слово-другое.",
+    "still groggy, huh? probably old movies.": "Голова ещё гудит, да? Наверное, старые фильмы.",
+    "but it didn't sound like a movie, alex. you were talking to someone. do you remember the dream?": "Но на кино это было не похоже, Алекс. Ты с кем-то разговаривал. Помнишь этот сон?",
+    "a friend? at three in the morning, in russian? interesting. i'll note that.": "С другом? В три часа ночи, по-русски? Любопытно. Я это запишу.",
+    "the recording? it's already in your file for security. why — is something on it?": "Запись? Она уже в твоём файле для службы безопасности. А что — на ней что-то есть?",
+    "fair enough. give me a minute — i need my stamp. then your file goes to arthur vance. with the night recording.": "Справедливо. Дай мне минуту — схожу за печатью. Потом твой файл уйдёт Артуру Вэнсу. Вместе с ночной записью.",
+    "still groggy, huh? never mind. give me a minute — i need my stamp. then your file goes to arthur vance. with the night recording.": "Голова ещё гудит, да? Ладно, неважно. Дай мне минуту — схожу за печатью. Потом твой файл уйдёт Артуру Вэнсу. Вместе с ночной записью.",
+    "so what was it, alex? a dream? do you remember any of it?": "Так что это было, Алекс? Сон? Ты хоть что-нибудь из него помнишь?",
+
+    // Кевин в лифте: этажи 6 и 7
+    "careful up there. vance never raises his voice. he asks about small things, then he goes quiet — and your pulse jumps. you're the last lead with core access.": "Осторожнее там, наверху. Вэнс никогда не повышает голос. Он спрашивает о мелочах, потом замолкает — и у тебя прыгает пульс. Ты последний ведущий с допуском к Ядру.",
+    "no, man — listen. he goes quiet, and that's the trap. and you're the last lead left with core access!": "Нет, слушай. Он замолкает — это и есть ловушка. И ты последний ведущий, у кого остался допуск к Ядру!",
+    "so when he goes quiet, i keep my answers short. and i'm the last lead — no pressure.": "Значит, когда он замолкает, я отвечаю коротко. И я последний ведущий — никакого давления.",
+    "ha. no pressure at all, boss. friday's washington review rides on you now.": "Ха. Совсем никакого, босс. Пятничная проверка из Вашингтона теперь держится на тебе.",
+    "he goes quiet… and then what? what was his real question?": "Он замолкает… а потом что? Какой был его настоящий вопрос?",
+    "where i was at midnight. home, asleep — but try saying that with a sensor on your finger.": "Где я был в полночь. Дома, спал — но попробуй скажи это с датчиком на пальце.",
+    "if i'm the last lead, maybe he already thinks it was me.": "Если я последний ведущий, может, он уже думает, что это был я.",
+    "don't even joke about that. you built half of our defenses — he trusts you more than any of us.": "Даже не шути так. Ты построил половину нашей защиты — тебе он доверяет больше, чем любому из нас.",
+    "my floor. one thing, boss. last night you said you were going straight home. but you crashed on highway 9 at one-forty. vance asked me. i said i didn't know.": "Мой этаж. Одно, босс. Вчера ты сказал, что едешь сразу домой. А разбился на Шоссе 9 в час сорок. Вэнс меня спрашивал. Я сказал, что не знаю.",
+    "no — you said you were going straight home. and the crash was on highway 9. man, that concussion really got you.": "Нет — ты сказал, что едешь сразу домой. А авария была на Шоссе 9. Да, сотрясение тебя крепко задело.",
+    "i was going straight home. then i couldn't sleep and went for a drive on highway 9. that's all.": "Я ехал сразу домой. Потом не смог уснуть и поехал прокатиться по Шоссе 9. Вот и всё.",
+    "a night drive. in that rain. okay — say it just like that upstairs. one rule: never tell vance \"i don't remember\". he hates that answer.": "Ночная поездка. В такой дождь. Ладно — наверху скажи точно так же. Одно правило: никогда не говори Вэнсу «я не помню». Этот ответ он терпеть не может.",
+    "honestly? i don't remember, kevin. the crash knocked it out of my head.": "Честно? Я не помню, Кевин. Авария выбила это у меня из головы.",
+    "do not say that upstairs. \"i don't remember\" is the one answer vance never believes. find something better, boss.": "НЕ говори этого наверху. «Я не помню» — единственный ответ, которому Вэнс не верит никогда. Придумай что-нибудь получше, босс.",
+    "why did vance ask you about my night on highway 9?": "Почему Вэнс спрашивал тебя о моей ночи на Шоссе 9?",
+    "because you're the last one, boss. he checks everybody twice. one rule: never tell him \"i don't remember\". he hates that answer.": "Потому что ты последний, босс. Он всех проверяет дважды. Одно правило: никогда не говори ему «я не помню». Этот ответ он терпеть не может."
   };
 
   function ruLine(text) {
@@ -827,14 +864,16 @@ const RUBICON = (() => {
 
   // Фразы-инструменты разговорника (открыты со старта для помощи игроку)
   const PHRASES = [
-    { id: "hear", en: "Yes, I can hear you.", ru: "Да, я вас слышу.", use: "Подтвердить связь на звонке.", any: ["i can hear", "hear you", "loud and clear"] },
     { id: "iam", en: "My name is Alex Frost.", ru: "Меня зовут Алекс Фрост.", use: "Назвать имя по легенде.", any: ["my name is alex", "im alex frost", "i am alex frost", "alex frost"] },
     { id: "workat", en: "I work at Rubicon.", ru: "Я работаю в Rubicon.", use: "Подтвердить место работы.", any: ["work at rubicon", "work for rubicon", "security at rubicon"] },
     { id: "movies", en: "I learned a little from movies in college.", ru: "Немного выучил по фильмам в колледже.", use: "Бытовая отмазка, откуда знаешь чужое слово.", any: ["from movies", "in college", "at college", "at school", "watched movies", "old movies"] },
     { id: "delete", en: "Delete my audio file, Room 204.", ru: "Удалите мой аудиофайл, палата 204.", use: "Голосовая команда сброса записи пациента.", any: ["delete my audio", "delete audio file", "delete the audio", "erase my audio"] },
-    { id: "pockets", en: "Yes, my pockets are empty.", ru: "Да, мои карманы пусты.", use: "Подтвердить выкладку вещей на посту досмотра.", any: ["pockets are empty", "that is everything", "thats everything", "pockets empty"] },
+    { id: "pockets", en: "Yes, that's everything.", ru: "Да, это всё.", use: "Подтвердить охране, что карманы пусты.", any: ["thats everything", "that is everything", "pockets are empty", "pockets empty"] },
+    { id: "water", en: "Could I get some water first?", ru: "Можно сначала воды?", use: "Вежливая просьба, которая выигрывает несколько секунд.", any: ["could i get some water", "get some water", "some water first", "glass of water"] },
+    { id: "alone", en: "No family. I live alone.", ru: "Семьи нет. Я живу один.", use: "Закрыть вопрос о близких, которых нет в личном деле.", any: ["no family", "i live alone", "live alone"] },
     { id: "aurora", en: "We locked the session and left at eight PM.", ru: "Мы закрыли сессию и ушли в 8 вечера.", use: "Рабочее алиби вчерашней смены для полиграфа.", any: ["locked the session", "closed the session", "left at eight", "clocked out at eight", "with kevin"] },
-    { id: "nocore", en: "No, I did not help anyone break in.", ru: "Нет, я никому не помогал взломать сервер.", use: "Прямой ответ на главный вопрос детектора лжи.", any: ["did not help", "didn't help", "did not break", "no i did not", "outside group"] },
+    { id: "nocore", en: "No. I did not break in.", ru: "Нет. Я не взламывал сервер.", use: "Прямой ответ на главный вопрос детектора лжи.", any: ["did not break", "didnt break", "did not help", "didnt help", "no i did not", "outside group"] },
+    { id: "drive", en: "I couldn't sleep, so I went for a drive.", ru: "Мне не спалось, и я поехал прокатиться.", use: "Бытовое объяснение ночной поездки.", any: ["went for a drive", "couldnt sleep", "could not sleep", "night drive"] },
     { id: "repeat", en: "Sorry, could you repeat that?", ru: "Простите, можете повторить?", use: "Если не расслышал(а) фразу — повторят медленнее.", any: ["repeat", "say that again", "say it again", "pardon", "one more time"] }
   ];
 
@@ -842,12 +881,18 @@ const RUBICON = (() => {
 
   const CLUES = {
     russianSleep: { ru: "По документам я Алекс Фрост из Огайо, но думаю по-русски и ночью говорил в палате на чистом русском." },
-    audioWiped: { ru: "Ночная аудиозапись из палаты №204 удалена через мой служебный доступ Lead AI Security (Level 4) за секунды до отправки отчёта Артуру Вэнсу." },
+    audioWiped: { ru: "Ночная аудиозапись из палаты №204 удалена через мой служебный доступ Lead AI Security (Level 4) за секунды до отправки отчёта Артуру Вэнсу. Сама запись стёрта, но в журнале клиники осталась строка: кто и когда применил допуск." },
     nightWhisper: { ru: "На записи в 03:14 мой собственный голос полушёпотом сказал: «…три четырнадцать… имена уже поплыли… ищи слепую зону… удачи тебе там, сменщик»." },
     vancePolygraph: { ru: "Директор безопасности Артур Вэнс вызвал всех ведущих инженеров к 09:00 на полиграф в главный корпус кампуса (8 этаж)." },
     auroraAlibi: { ru: "Из разговора с Кевином в лифте: ночью в 00:00 изнутри взломали тестовый сервер (Главное ядро офлайн, но код общий перед контрактом с Вашингтоном в пятницу). Вчера мы работали на тестовом сервере, закрыли сессию и ушли вдвоём в 20:00; остальных троих лидов уже отстранили." },
-    receiptTrashed: { ru: "Размокший чек из кафе на Шоссе 9 (01:15 ночи, 2 кофе, оплата наличными) выброшен перед досмотром — версия «ехал один» сохранена." },
-    polygraphCleared: { ru: "Полиграф Артура Вэнса показал 72 уд/мин (чистая правда): остальных троих отстранили, и только у меня остался допуск к Главному ядру до пятницы." }
+    coffeeReceipt: { ru: "В кармане куртки — размокший чек: VOLT & BREW, зарядная станция на Шоссе 9, вторник 01:15, два флэт уайта, оплата наличными. Через 25 минут после него я разбился. Второй кофе был для кого-то." },
+    blisterEmpty: { ru: "В другом кармане — пустой блистер на одну капсулу, без единой надписи. При этом анализ крови в клинике чистый." },
+    receiptTrashed: { ru: "Чек с Шоссе 9 ушёл в урну у кулера, пока офицер Коул отвернулся. В журнал досмотра он не попал." },
+    receiptLogged: { ru: "Чек с Шоссе 9 внесён в журнал досмотра. Артур Вэнс знает про два кофе в 01:15." },
+    receiptFound: { ru: "Офицер Коул нашёл у меня в руке вещь, которую я пытался пронести мимо лотка. В журнале — отдельная пометка для Вэнса." },
+    polygraphCleared: { ru: "На вопрос о взломе полиграф показал ровные 72 удара: нельзя солгать о том, чего не помнишь. Вэнс оставил допуск к Главному ядру только мне — до комиссии в пятницу в девять." },
+    millerWitness: { ru: "Доктор Миллер рассказал Вэнсу, что я разговариваю во сне и что запись пропала. На каком языке — Вэнс пока не спросил." },
+    blindSpot: { ru: "Вэнс: «камеры ничего не видели». Мой голос на ночной записи: «ищи слепую зону». Похоже, это одно и то же место." }
   };
 
   const SUSPECTS = ["vance", "miller", "kevin"];
@@ -940,7 +985,10 @@ const RUBICON = (() => {
     const clean = String(rawText || "").replace(/^💭\s*/, "").trim();
     if (!clean) return;
     if (!force && Voice.busy()) return;
-    const play = () => Voice.say(clean, { who: "mind" });
+    const play = () => {
+      if (window.RubCue) window.RubCue("thought", { text: clean });
+      Voice.say(clean, { who: "mind" });
+    };
     Sound.ensure();
     if (Sound.ctx && Sound.ctx.state === "suspended") {
       const unlock = () => {
@@ -989,7 +1037,7 @@ const RUBICON = (() => {
         el.innerHTML = `
           <div class="rb-tbuilder ${opts.compact ? "compact" : ""}">
             <div class="rb-tb-head">
-              <b>🧩 ${esc(opts.title || "Собери ответ из карточек")}</b>
+              <b>${opts.plain ? "" : "🧩 "}${esc(opts.title || "Собери ответ из карточек")}</b>
               ${picked.length
                 ? `<button type="button" class="rb-tb-reset" data-tb-clear>↺ Сброс</button>`
                 : `<small>нажимай фразы по порядку</small>`}
@@ -1015,7 +1063,7 @@ const RUBICON = (() => {
             ${picked.length ? `
               <div class="rb-tb-acts">
                 <button type="button" class="btn ghost small rb-tb-listen" data-tb-listen title="Прослушать собранную фразу">
-                  🔊 Прослушать
+                  ${opts.plain ? "Прослушать" : "🔊 Прослушать"}
                 </button>
                 <button type="button" class="btn primary small rb-tb-submit ${lockedMsg ? "locked" : ""}" data-tb-submit>
                   ${esc(lockedMsg || opts.submitLabel || "✓ Ответить этой фразой →")}
@@ -1224,10 +1272,10 @@ const RUBICON = (() => {
     ChartState.focus = focus;
     ChartState.mode = mode;
     const isWake = mode === "wake";
-    if ((focus === "id" || focus === "ohio") && focus !== prevFocus) {
+    if ((focus === "id" || focus === "ohio" || focus === "nocontact") && focus !== prevFocus) {
       ChartState.tab = "id";
       ChartState.folded = false;
-      ChartState.note = focus === "ohio" ? "ohio" : "name";
+      ChartState.note = focus === "ohio" ? "ohio" : focus === "nocontact" ? "nocontact" : "name";
     }
     if (ChartState.tab === "items") {
       ChartState.tab = "id";
@@ -1249,7 +1297,7 @@ const RUBICON = (() => {
       <div class="rb-chart-paper">
         <div class="rb-paper-head">
           <div class="rb-patient-photo">
-            <img src="art/rubicon/p-alex-clinic.jpg?v=11" alt="Alex Frost">
+            <img src="art/rubicon/p-alex-clinic.jpg?v=20" alt="Alex Frost">
           </div>
           <div class="rb-patient-meta">
             <div class="rb-meta-top">
@@ -1415,12 +1463,29 @@ const RUBICON = (() => {
     }
   });
 
+  // Первая половина главы (вступление, палата, врач, планшет, лифт) идёт в прежнем виде.
+  // Пересобранные версии этих сцен (js/rubicon-ch1a.js) игроку не понравились и по умолчанию выключены;
+  // посмотреть их можно адресом с ?fresh=1.
+  const CLASSIC = (window.RUB_CLASSIC = !/[?&]fresh=1\b/.test(location.search));
+  if (!CLASSIC) document.documentElement.classList.add("rub-fresh");
+
   // ───────── СЦЕНЫ ГЛАВЫ 1 (СЦЕНА 1) ─────────
   const S = {
+    "r1-cold": {
+      type: "rubCold",
+      mission: 1,
+      missionStart: true,
+      time: "09:04",
+      place: "Кабинет Вэнса",
+      bg: "art/rubicon/poly-vance-cold.jpg?v=1",
+      look: "day",
+      ambience: "none",
+      goal: ""
+    },
+
     "r1-wake": {
       type: "rubWake",
       mission: 1,
-      missionStart: true,
       chapter: { n: 1, title: "Чужой голос", sub: "Вторник, 08:12 · Клиника кампуса Rubicon, Огайо" },
       time: "08:12",
       place: "Палата 204",
@@ -1431,12 +1496,12 @@ const RUBICON = (() => {
       boot(s) {
         resetChartState();
         s.legend = { city: "ohio", job: "sec", hobby: "movies" };
-        ["hear", "iam", "workat", "movies", "delete", "repeat"].forEach((id) => Phrases.unlock(id));
+        ["iam", "workat", "alone", "movies", "delete", "repeat"].forEach((id) => Phrases.unlock(id));
       }
     },
 
     "r1-doctor": {
-      type: "conv",
+      type: CLASSIC ? "conv" : "rubDoctor",
       ui: "video",
       mission: 1,
       npc: "miller",
@@ -1454,60 +1519,20 @@ const RUBICON = (() => {
       failText: "Засветка 100. Врач вызвал службу безопасности Rubicon прямо в палату — легенда рухнула.",
       beats: [
         {
-          lines: [
-            { who: "mind", text: "Камера включилась. Не показывай, что в голове пусто — просто отвечай спокойно по-английски." }
-          ],
-          say: "Good morning, Alex! Can you hear me okay?",
-          hint: "Подтверди по-английски, что слышишь врача (например: Yes, I can hear you).",
-          model: "Yes, I can hear you.",
-          tiles: [
-            { en: "Yes,", ru: "да," },
-            { en: "I can", ru: "я могу" },
-            { en: "hear you.", ru: "вас слышать" },
-            { en: "No, goodbye.", ru: "нет, пока", trap: true }
-          ],
-          facts: [
-            {
-              id: "hearOk", label: "подтвердить, что слышишь врача",
-              ai: "confirms they can hear the doctor or says good morning / yes / okay",
-              any: ["yes", "yeah", "yep", "hear", "okay", "ok", "fine", "good morning", "morning", "loud", "clear", "sure"]
-            }
-          ],
-          forbid: [
-            {
-              id: "hangup", label: "попытка оборвать осмотр врача",
-              ai: "refuses to talk or says goodbye to hang up on the doctor",
-              any: ["goodbye", "bye", "hang up"],
-              sus: 14
-            }
-          ],
-          bonus: [
-            {
-              id: "askWhat", label: "спросил, что случилось",
-              ai: "asks what happened or where they are",
-              any: ["what happened", "where am i", "how did i get here"],
-              reply: "Don't worry — you're safe in the Rubicon clinic."
-            }
-          ],
-          ok: "Great, your voice sounds clear.",
-          ask: { hearOk: "Alex? Can you hear me? Just say yes if the sound works." }
-        },
-
-        {
           stageExtra: () => chartHTML(false, "id"),
           effect: () => Sound.sfx("pop"),
           lines: [
-            { who: "mind", text: "Вот она, медкарта — если спросит имя или работу, подсматриваем слева." }
+            { who: "mind", text: "Имя… пусто. Стоп — слева на экране моя медкарта. Там должно быть всё." }
           ],
           say: "Your car hit a road barrier in the rain last night. Mild concussion, nothing broken. Let's check your memory — what is your full name, and where do you work?",
-          hint: "Подсмотри своё имя и компанию в медкарте слева и ответь врачу по-английски.",
+          hint: "Ответ есть в медкарте слева: имя пациента и место работы.",
           model: "My name is Alex Frost. I work in security at Rubicon.",
           tiles: [
             { en: "My name is Alex Frost.", ru: "меня зовут Алекс Фрост" },
-            { en: "My name is David Brooks.", ru: "меня зовут Дэвид Брукс", trap: true },
             { en: "I work", ru: "я работаю" },
             { en: "at Rubicon.", ru: "в Rubicon" },
-            { en: "at Horizon.", ru: "в Horizon", trap: true }
+            { en: "I don't remember.", ru: "я не помню", trap: true },
+            { en: "at the clinic.", ru: "в клинике", trap: true }
           ],
           spell: "Rubicon",
           facts: [
@@ -1524,16 +1549,18 @@ const RUBICON = (() => {
           ],
           forbid: [
             {
-              id: "wrongName", label: "назвать чужое имя вместо Alex Frost",
-              ai: "gives a wrong name like David Brooks instead of Alex Frost",
-              any: ["david brooks", "brooks"],
-              sus: 18
+              id: "admitAmnesia", label: "признаться врачу, что ничего не помнишь",
+              ai: "says they do not remember their own name, who they are or where they work",
+              test: (text, t) => /\b(dont|do not|cant|cannot|can not) (remember|recall|know)\b/.test(t) || /\b(amnesia|no memory|lost my memory|who am i|forgot everything|no idea)\b/.test(t),
+              sus: 16,
+              reply: "You don't remember? Then I can't let you go, Alex. And I have to call Security. Look at your chart."
             },
             {
-              id: "wrongCompany", label: "назвать чужую компанию вместо Rubicon",
-              ai: "says they work at Horizon instead of Rubicon",
-              any: ["horizon"],
-              sus: 18
+              id: "wrongCompany", label: "назвать клинику своим местом работы",
+              ai: "says they work at the clinic or hospital instead of Rubicon security",
+              any: ["at the clinic", "in the clinic", "at the hospital", "work here"],
+              sus: 12,
+              reply: "At the clinic? No, Alex — you're the patient here. Check the Employer line on your chart."
             }
           ],
           replies: {
@@ -1547,36 +1574,45 @@ const RUBICON = (() => {
         },
 
         {
-          stageExtra: () => chartHTML(false, "ohio", { noAnim: true }),
+          stageExtra: () => chartHTML(false, "nocontact", { noAnim: true }),
           lines: [
-            { who: "mind", text: "Прокатило — врач даже не моргнул. Но по карте я родился в Огайо, а в графе близких пусто… Кто я вообще такой?" }
+            { who: "mind", text: "Сработало. Но дальше в карте прочерк: ни семьи, ни одного близкого. Кто я вообще такой?" }
           ],
-          say: "And one last check on your file: you were born here in Ohio, right?",
-          hint: "Сверь город рождения в медкарте слева и подтверди врачу по-английски.",
-          model: "I was born in Columbus, Ohio.",
+          say: "Your emergency contact is empty. No family, Alex? Who do I call?",
+          hint: "В карте ответа нет — придётся говорить самому. Коротко: семьи нет, живёшь один.",
+          model: "No family. I live alone.",
           tiles: [
-            { en: "I was born", ru: "я родился" },
-            { en: "in Columbus, Ohio.", ru: "в Колумбусе, Огайо" },
-            { en: "in Chicago, Illinois.", ru: "в Чикаго, Иллинойс", trap: true },
-            { en: "in Moscow, Russia.", ru: "в Москве, Россия", trap: true }
+            { en: "No family.", ru: "семьи нет" },
+            { en: "I live alone.", ru: "я живу один" },
+            { en: "Call my office.", ru: "звоните мне на работу" },
+            { en: "I don't know.", ru: "я не знаю", trap: true },
+            { en: "Call my wife.", ru: "позвоните моей жене", trap: true }
           ],
           facts: [
             {
-              id: "bornOhio", label: "подтвердить рождение в Огайо",
-              ai: "confirms being born in Ohio or agrees (yes / right / correct / in Ohio)",
-              any: ["yes", "yeah", "right", "correct", "ohio", "columbus", "sure", "true", "born here", "of course"]
+              id: "noFamily", label: "объяснить пустую графу: семьи нет, живёшь один или пусть звонят на работу",
+              ai: "explains the empty emergency contact: says he has no family, lives alone, is single, or tells the doctor to call his office / work / Rubicon / a colleague",
+              any: ["no family", "alone", "nobody", "no one", "noone", "single", "not married", "office", "my work", "rubicon", "colleague*", "coworker*", "my team", "none", "no"]
             }
           ],
           forbid: [
             {
-              id: "wrongCity", label: "перепутать город рождения из медкарты",
-              ai: "says they were born in Chicago or Illinois instead of Columbus, Ohio",
-              any: ["chicago", "illinois"],
-              sus: 18
+              id: "inventFamily", label: "выдумать родственника, которого нет в личном деле",
+              ai: "invents a specific relative or partner to call (wife, mother, father, brother, sister, girlfriend)",
+              any: ["my wife", "my mother", "my mom", "my father", "my dad", "my brother", "my sister", "my girlfriend", "my parents"],
+              sus: 16,
+              reply: "Really? Your file says no family. I'll note that for Mr. Vance."
+            },
+            {
+              id: "unsureFamily", label: "не знать, есть ли у тебя семья",
+              ai: "says he does not know or is not sure whether he has a family",
+              any: ["i dont know", "i do not know", "not sure", "no idea", "maybe"],
+              sus: 14,
+              reply: "You don't know if you have a family? That's not a concussion answer, Alex."
             }
           ],
-          ok: "Good, memory looks solid.",
-          ask: { bornOhio: "Your chart says Columbus, Ohio. That's right, isn't it?" }
+          ok: "Alone, then. I'll put Mr. Vance's office as your contact.",
+          ask: { noFamily: "Is there anyone I should call, Alex? Family? Your office?" }
         },
 
         {
@@ -1592,33 +1628,93 @@ const RUBICON = (() => {
             { who: "mind", text: "Чёрт… Значит, русский не только у меня в голове — я пять минут болтал вслух под запись! Спокойно, надо быстро отшутиться, пока врач не насторожился." }
           ],
           say: "Pretty fluent, too! Where did a guy from Ohio learn Russian — college, or movies?",
-          hint: "Не паникуй! Дай спокойную бытовую отмазку по-английски: из фильмов или учил в колледже (From movies / In college).",
+          hint: "Нужна безобидная причина, откуда американец знает русские слова: кино, колледж, сосед по комнате.",
           model: "I learned a little from movies in college.",
           tiles: [
             { en: "I learned a little", ru: "я немного выучил" },
             { en: "from movies", ru: "по фильмам" },
             { en: "in college.", ru: "в колледже" },
-            { en: "I am a secret agent.", ru: "я секретный агент", trap: true }
+            { en: "I don't speak Russian.", ru: "я не говорю по-русски", trap: true },
+            { en: "I think in Russian.", ru: "я думаю по-русски", trap: true }
           ],
           facts: [
             {
               id: "excuse", label: "дать правдоподобную бытовую отмазку (фильмы / колледж / друзья)",
-              ai: "gives a casual harmless explanation for knowing some Russian words (movies, films, college, school, books, games, internet, friend, studied a bit)",
+              ai: "gives a casual harmless explanation for knowing some Russian words (movies, films, college, school, books, games, internet, friend, roommate, studied a bit)",
               any: [
                 "movie*", "film*", "cinema", "college", "school", "university", "class*", "studi*", "study",
-                "learn*", "friend*", "game*", "music", "song*", "book*", "youtube", "internet", "online", "app", "tv", "show*"
+                "learn*", "friend*", "roommate*", "game*", "music", "song*", "book*", "youtube", "internet", "online", "app", "tv", "show*"
               ]
             }
           ],
-          ok: "Haha, movies really stick in your head! Give me one minute — I'll grab my stamp at the front desk. Then this full file goes straight to Arthur Vance at Rubicon Security.",
+          forbid: [
+            {
+              id: "denyRussian", label: "отрицать русскую речь, которая записана на плёнку",
+              ai: "flatly denies speaking or knowing any Russian, or claims it was not Russian",
+              test: (text, t) => /\b(dont|do not|cant|cannot|never) (speak|know|understand)\b.*\brussian\b/.test(t) || /\b(not russian|no russian|wasnt russian|was not russian)\b/.test(t),
+              sus: 14,
+              reply: "Alex, I have five minutes of it on tape. Don't tell me you don't speak it."
+            },
+            {
+              id: "thinkRussian", label: "признаться, что думаешь по-русски",
+              ai: "admits he thinks in Russian, is fluent in Russian or that Russian is his native language",
+              test: (text, t) => /\bthink in russian\b|\b(native|mother|first) (language|tongue)\b|\bfluent\b/.test(t) && !/\b(not|dont|do not)\b/.test(t),
+              sus: 24,
+              reply: "You think in Russian? That's not in your file. Mr. Vance will want to hear this."
+            }
+          ],
+          ok: "Huh. That would explain a word or two.",
           ask: { excuse: "Come on, was it college classes or old action movies?" },
-          giveUp: "Still groggy, huh? Probably old movies. Give me one minute — I'll grab my stamp at the front desk before sending your file to Arthur Vance."
+          giveUp: "Still groggy, huh? Probably old movies."
+        },
+
+        {
+          mood: "sus",
+          lines: [
+            { who: "mind", text: "Он не отстаёт. Ещё шаг — и это попадёт в отчёт для службы безопасности." }
+          ],
+          say: "But it didn't sound like a movie, Alex. You were talking to someone. Do you remember the dream?",
+          hint: "Спиши всё на сон после аварии: обычный кошмар, снов ты не помнишь.",
+          model: "It was just a bad dream. I don't remember it.",
+          tiles: [
+            { en: "It was just", ru: "это был просто" },
+            { en: "a bad dream.", ru: "плохой сон" },
+            { en: "I don't remember it.", ru: "я его не помню" },
+            { en: "I was talking to a friend.", ru: "я говорил с другом", trap: true },
+            { en: "Can I hear the recording?", ru: "можно послушать запись?", trap: true }
+          ],
+          facts: [
+            {
+              id: "justDream", label: "списать всё на сон или удар головой",
+              ai: "brushes it off as just a dream or nightmare, says he does not remember his dreams, or blames the concussion, the crash, the medication or sleep talking",
+              any: ["dream*", "nightmare*", "dont remember", "do not remember", "cant remember", "concussion", "crash", "accident", "medic*", "sedat*", "sleep talk*", "in my sleep", "my head", "nothing"]
+            }
+          ],
+          forbid: [
+            {
+              id: "talkedToSomeone", label: "подтвердить, что во сне говорил с кем-то конкретным",
+              ai: "confirms he was talking to a specific person (a friend, a contact, a partner) in his sleep",
+              any: ["talking to a friend", "to my friend", "to a friend", "talking to someone", "my partner", "my contact"],
+              sus: 16,
+              reply: "A friend? At three in the morning, in Russian? Interesting. I'll note that."
+            },
+            {
+              id: "askRecording", label: "просить запись прямо при враче",
+              ai: "asks to hear, see or get the recording or audio file",
+              any: ["hear the recording", "the recording", "the audio", "the file", "listen to it", "play it"],
+              sus: 10,
+              reply: "The recording? It's already in your file for Security. Why — is something on it?"
+            }
+          ],
+          ok: "Fair enough. Give me a minute — I need my stamp. Then your file goes to Arthur Vance. With the night recording.",
+          ask: { justDream: "So what was it, Alex? A dream? Do you remember any of it?" },
+          giveUp: "Still groggy, huh? Never mind. Give me a minute — I need my stamp. Then your file goes to Arthur Vance. With the night recording."
         }
       ],
       holdEnd: {
-        kicker: "⚠️ Врач вышел на минуту",
+        kicker: "Врач вышел на минуту",
         text: "Отчёт вместе с записью твоего русского сна сейчас уйдёт шефу безопасности Артуру Вэнсу! Пока доктор отошёл за печатью — открой планшет у кровати и сотри голосовой файл.",
-        label: "💻 Открыть планшет палаты →",
+        label: "Открыть планшет палаты →",
         onShow(root, ui) {
           const urgentThought = "Полный отчёт уйдёт Артуру Вэнсу?! Если безопасник услышит, как «уроженец Огайо» пять минут говорит во сне по-русски — меня расколют за час. Пока врач отошёл за печатью, надо стереть аудиофайл!";
           UI.goal("Стереть запись сна с планшета, пока врач вышел");
@@ -1664,14 +1760,16 @@ const RUBICON = (() => {
     "r1-pocket": {
       type: "rubPocket",
       mission: 1,
+      npc: "guard",
       time: "08:57",
-      place: "Пост досмотра · 8 этаж",
-      bg: "art/rubicon/bg-elevator.jpg",
+      place: "Пост охраны · 8 этаж",
+      bg: "art/rubicon/gate-cole-watch.jpg?v=1",
       look: "day",
       ambience: "room",
-      goal: "Выложить вещи в лоток досмотра и избавиться от ночной улики",
+      goal: "Пройти досмотр у офицера Коула",
       boot() {
         Phrases.unlock("pockets");
+        Phrases.unlock("water");
       }
     },
 
@@ -1681,41 +1779,59 @@ const RUBICON = (() => {
       npc: "vance",
       time: "09:00",
       place: "Кабинет Вэнса · Полиграф",
-      bg: "art/rubicon/bg-polygraph.jpg?v=9",
+      bg: "art/rubicon/poly-vance-calm.jpg?v=1",
       look: "day",
       ambience: "room",
-      goal: "Пройти полиграф Артура Вэнса, контролируя легенду и пульс",
+      goal: "Пройти полиграф Артура Вэнса",
+      // После провала у Вэнса игра возвращает на пост охраны: там решается, с чем ты придёшь на полиграф.
+      failBack: "r1-pocket",
+      failBackLabel: "Вернуться на пост охраны",
+      failBackNote: "Начнёшь с поста охраны. Что Коул запишет в журнал — с тем ты и придёшь к Вэнсу.",
       boot() {
         Phrases.unlock("aurora");
+        Phrases.unlock("drive");
         Phrases.unlock("nocore");
       }
+    },
+
+    "r1-exit": {
+      type: "rubExit",
+      mission: 1,
+      time: "09:21",
+      place: "Коридор · 8 этаж",
+      bg: "art/rubicon/exit-corridor.jpg?v=1",
+      look: "day",
+      ambience: "rain-soft",
+      goal: ""
     },
 
     "r1-debrief": {
       type: "debrief",
       mission: 1,
-      time: "09:18",
+      time: "09:24",
       place: "Коридор службы безопасности",
-      bg: "art/rubicon/bg-title.jpg?v=10",
+      bg: "art/rubicon/exit-corridor.jpg?v=1",
       look: "day",
       title: "Глава 1 · Чужой голос",
-      thought: "Пустая голова обманула даже полиграф Артура Вэнса. Остальных троих отстранили, а у меня — три дня до комиссии в пятницу и единственный допуск к Главному ядру. Пора выяснить, как взломали тестовый сервер и что мой ночной «сменщик» спрятал в слепой зоне.",
-      nextLabel: "Далее: Глава 2 — «Слепая зона» →"
+      thought: (st) => (st.flags.rbPolyFlagged
+        ? "Допуск мне оставили, но Вэнс смотрел так, будто уже что-то решил. Три дня до пятницы. И доктор Миллер, который помнит, на каком языке я говорил во сне."
+        : "Пустая голова обманула полиграф. Три дня до пятницы, единственный допуск к Главному ядру — и доктор Миллер, который помнит, на каком языке я говорил во сне."),
+      nextLabel: "Что дальше →"
     },
 
     "r1-next": {
       type: "rubNext",
       mission: 1,
-      time: "09:20",
+      time: "09:25",
       place: "Кампус Rubicon",
-      bg: "art/rubicon/bg-title.jpg?v=10",
+      bg: "art/rubicon/teaser-b1.jpg?v=1",
       look: "day"
     }
   };
 
   Object.entries(S).forEach(([id, sc]) => { SCENES[id] = sc; });
 
-  const FLOW = ["r1-wake", "r1-doctor", "r1-tablet", "r1-lift", "r1-pocket", "r1-polygraph", "r1-debrief", "r1-next"];
+  const FLOW = ["r1-cold", "r1-wake", "r1-doctor", "r1-tablet", "r1-lift", "r1-pocket", "r1-polygraph", "r1-exit", "r1-debrief", "r1-next"];
 
   // ───────── ИНТЕРАКТИВНЫЕ СЦЕНЫ ГЛАВЫ 1 ─────────
   RubiconPlay = {
@@ -1731,7 +1847,7 @@ const RUBICON = (() => {
         let answering = false;
         let callReady = false;
 
-        if (Voice.preload) Voice.preload("miller", "Good morning, Alex! Can you hear me okay?");
+        if (Voice.preload) Voice.preload("miller", "Your car hit a road barrier in the rain last night. Mild concussion, nothing broken. Let's check your memory — what is your full name, and where do you work?");
 
         const cleanup = () => {
           ChartState.onUpdate = null;
@@ -1747,6 +1863,7 @@ const RUBICON = (() => {
           answered = true;
           cleanup();
           Voice.stop();
+          if (window.RubCue) window.RubCue("wake.answer");
           Sound.setAmbience(null);
           ChartState.tab = "id";
           ChartState.note = "name";
@@ -1792,7 +1909,7 @@ const RUBICON = (() => {
                 <div class="rb-inc-ava rbp-ws-ava">
                   <i class="rb-ring-wave w1"></i>
                   <i class="rb-ring-wave w2"></i>
-                  <img src="art/rubicon/p-miller-calm.jpg?v=9" alt="Dr. David Miller">
+                  <img src="art/rubicon/p-miller-calm.jpg?v=20" alt="Dr. David Miller">
                   <span class="rb-ring-dot"></span>
                 </div>
                 <div class="rb-inc-kicker rbp-ws-kicker">
@@ -1947,6 +2064,7 @@ const RUBICON = (() => {
           }
           if (!stopRing && Sound.videoRing) {
             stopRing = Sound.videoRing();
+            if (window.RubCue) window.RubCue("wake.ring");
           }
         };
 
@@ -1964,7 +2082,7 @@ const RUBICON = (() => {
             const elapsed = Date.now() - startedAt;
             const ready = voiceMuted
               ? elapsed >= 2600
-              : ((elapsed >= 1200 && !Voice.busy()) || elapsed >= 16500);
+              : ((elapsed >= 1200 && !Voice.busy()) || elapsed >= 6500);
             if (ready) {
               clearInterval(ringWaitIv);
               ringWaitIv = null;
@@ -1997,7 +2115,7 @@ const RUBICON = (() => {
       });
     },
 
-    // 2. Взлом больничного планшета за 60 секунд, пока врач отошла за печатью
+    // 2. Взлом больничного планшета, пока врач отошёл за печатью (в основном маршруте — без отсчёта времени)
     tablet(sc, tok) {
       return new Promise((resolve) => {
         let secs = 60;
@@ -2031,6 +2149,57 @@ const RUBICON = (() => {
         let tbPool2 = null;
         let tbPicked2 = [];
         let tbInst = null;
+
+        // Новая версия сцены: запись сама начинает уходить Вэнсу, и её можно придержать авиарежимом.
+        const NT = !window.RUB_CLASSIC && RubiconPlay.tab ? RubiconPlay.tab : null;
+        const cueT = (name, data) => { if (window.RubCue) window.RubCue(name, data || {}); };
+        const docNote = Object.assign({ fluent: true, someone: true }, (state.flags && state.flags.rbNote) || {});
+        const upTotal = (docNote.fluent ? 13 : 18) * (typeof level === "function" && level().sus < 1 ? 1.3 : 1);
+        let up = 0;          // сколько процентов записи уже ушло
+        let upOn = false;
+        let air = false;     // авиарежим: отправка стоит, но и сервер не слышит команду
+        let thKey = listened ? "heard" : "start";
+        let thBack = thKey;
+        const setTh = (k, aloud = true) => {
+          if (!NT) return;
+          if (k !== "air") thBack = k;
+          thKey = k;
+          const p = $(".rbp-os-thought p", host);
+          if (p) p.textContent = NT.th[k];
+          if (aloud && window.RubStage) window.RubStage.thinkAloud(NT.th[k]);
+        };
+        const tx = (key, old) => (NT && NT.msg[key]) || old;
+        const upPill = () => (air ? "PAUSED · NO NETWORK" : upOn ? `SENDING TO VANCE · ${Math.round(up)}%` : "QUEUED FOR VANCE");
+        const netNote = () => (air ? "offline" : upOn ? "sending 02_night_sleep_audio.wav" : "online");
+        const syncUp = () => {
+          const scr = $(".rbp-ipad-screen", host);
+          if (!scr) return;
+          scr.classList.toggle("is-air", air);
+          const net = $(".rbp-os-net", host);
+          if (net) {
+            net.classList.toggle("is-air", air);
+            net.classList.toggle("is-live", upOn && !air && !deleted);
+            const em = $(".rbp-osn-wifi em", net);
+            if (em) em.textContent = netNote();
+            const b = $('[data-act="air"]', net);
+            if (b) b.setAttribute("aria-pressed", air ? "true" : "false");
+          }
+          const pill = $(".rbp-os-file.is-danger .rbp-osf-pill", host);
+          if (pill) pill.innerHTML = enHTML(upPill());
+          const box = $(".rbp-up", host);
+          if (box) {
+            box.hidden = !upOn;
+            const fill = $("i", box);
+            if (fill) fill.style.width = `${up}%`;
+          }
+        };
+        const startUpload = () => {
+          upOn = true;
+          cueT("tablet.upload.start", { total: Math.round(upTotal) });
+          UI.toast(NT.ui.upToast, "bad", 4600);
+          setTh("up");
+          syncUp();
+        };
 
         const VANCE_OPTS = (() => {
           const list = [
@@ -2113,7 +2282,24 @@ const RUBICON = (() => {
 
         let iv = setInterval(() => {
           if (tok.dead || deleted || phase !== "tablet" || Game.paused || whisperPlaying) return;
+          // Основной маршрут — без отсчёта: игрок читает планшет в своём темпе. Отсчёт остался только в ?fresh=1.
+          if (!NT) return;
+          if (NT) {
+            // Пока игрок читает перевод слова, время стоит: перевод не должен стоить провала.
+            const g = $("#gloss");
+            if (g && g.hidden === false) return;
+          }
           secs = Math.max(0, secs - 1);
+          if (NT && !upOn && secs <= 36) startUpload();
+          else if (NT && upOn && !air) {
+            up = Math.min(100, up + 100 / upTotal);
+            cueT("tablet.upload.tick", { pct: Math.round(up) });
+            syncUp();
+            if (up >= 100) {
+              cueT("tablet.upload.done");
+              return triggerTabletFail(NT.ui.upFail);
+            }
+          }
           const tEl = $(".rb-tab-timer", host);
           if (tEl) {
             tEl.textContent = `⏱ 00:${String(secs).padStart(2, "0")}`;
@@ -2126,6 +2312,7 @@ const RUBICON = (() => {
             fillEl.classList.toggle("urgent", secs <= 18);
           }
           if (secs === 15) Sound.sfx("tick");
+          cueT("tablet.tick", { secs });
           if (secs === 0) {
             // Мягкий откат без тупика: врач задержался у стойки, но засветка выросла ощутимо
             Heat.add(20, "врач почти вернулся");
@@ -2133,11 +2320,22 @@ const RUBICON = (() => {
               return triggerTabletFail("Засветка 100. Доктор Миллер вернулся слишком рано и застал тебя за служебным планшетом — запись сна ушла к Артуру Вэнсу.");
             }
             secs = 35;
-            UI.toast("Шаги в коридоре стихли — медсестра отвлекла доктора Миллера ещё на полминуты! Быстрее стирай файл.", "info", 4800);
+            UI.toast(NT ? NT.ui.backToast : "Шаги в коридоре стихли — медсестра отвлекла доктора Миллера ещё на полминуты! Быстрее стирай файл.", "info", 4800);
           }
         }, 1000);
 
         Game.onLeave(() => { stopTimer(); destroyReply(); Voice.stop(); });
+
+        // В авиарежиме команда никуда не уходит: набранное остаётся на месте, игрок включает сеть и повторяет.
+        const noNet = () => {
+          if (!NT || !air) return false;
+          statusMsg = NT.msg.noNet;
+          statusBad = true;
+          Sound.sfx("wrong");
+          cueT("tablet.nonet");
+          renderLockOnly();
+          return true;
+        };
 
         const checkAuthCommand = async (rawText) => {
           const text = String(rawText || "").trim();
@@ -2145,13 +2343,14 @@ const RUBICON = (() => {
           if (text === "__SKIP__") {
             return finishDelete(false);
           }
+          if (noNet()) return;
           Phrases.detect(text);
           if (isRussian(text)) {
             Heat.add(12, "русская речь при голосовой авторизации");
             if (Heat.over()) {
               return triggerTabletFail("Засветка 100. Система безопасности MedBay зафиксировала русскую речь при голосовой авторизации.");
             }
-            statusMsg = "Терминал понимает только английский! Скажи или введи: I am Alex Frost, Lead AI Security, Level 4.";
+            statusMsg = tx("ru", "Терминал понимает только английский! Скажи или введи: I am Alex Frost, Lead AI Security, Level 4.");
             statusBad = true;
             clearTb();
             renderLockOnly();
@@ -2167,7 +2366,7 @@ const RUBICON = (() => {
             if (Heat.over()) {
               return triggerTabletFail("Засветка 100. Тревожный триггер в терминале MedBay поднял охрану Rubicon.");
             }
-            statusMsg = "Стоп! Не упоминай Россию в служебном терминале — назови имя, должность (Lead AI Security) и уровень (Level 4).";
+            statusMsg = tx("russia", "Стоп! Не упоминай Россию в служебном терминале — назови имя, должность (Lead AI Security) и уровень (Level 4).");
             statusBad = true;
             clearTb();
             renderLockOnly();
@@ -2178,7 +2377,7 @@ const RUBICON = (() => {
             if (Heat.over()) {
               return triggerTabletFail("Засветка 100. Слишком много отказов доступа на служебном терминале MedBay — сработала тревога.");
             }
-            statusMsg = "Отказано: у обычного пациента (Patient) нет прав на удаление! Назови свою должность из карточки слева: Lead AI Security.";
+            statusMsg = tx("patient", "Отказано: у обычного пациента (Patient) нет прав на удаление! Назови свою должность из карточки слева: Lead AI Security.");
             statusBad = true;
             clearTb();
             renderLockOnly();
@@ -2189,7 +2388,7 @@ const RUBICON = (() => {
             if (Heat.over()) {
               return triggerTabletFail("Засветка 100. Слишком много ошибок верификации допуска на служебном терминале MedBay.");
             }
-            statusMsg = "Неверный уровень допуска! Для служебного обхода нужен твой уровень из карточки слева — Level 4.";
+            statusMsg = tx("level", "Неверный уровень допуска! Для служебного обхода нужен твой уровень из карточки слева — Level 4.");
             statusBad = true;
             clearTb();
             renderLockOnly();
@@ -2200,7 +2399,7 @@ const RUBICON = (() => {
             if (Heat.over()) {
               return triggerTabletFail("Засветка 100. Попытка авторизации чужим именем заблокировала терминал MedBay.");
             }
-            statusMsg = "Arthur Vance — получатель отчёта, а не твоё имя! Голосовой слепок не совпадёт — в карточке слева указан Alex Frost.";
+            statusMsg = tx("vance", "Arthur Vance — получатель отчёта, а не твоё имя! Голосовой слепок не совпадёт — в карточке слева указан Alex Frost.");
             statusBad = true;
             clearTb();
             renderLockOnly();
@@ -2211,20 +2410,22 @@ const RUBICON = (() => {
             tbPicked = [];
             lockStep = 2;
             secs = Math.max(secs, 40);
-            statusMsg = "Доступ Level 4 открыт! Проверь номер палаты на браслете внизу и отдай команду удаления:";
+            statusMsg = tx("granted", "Доступ Level 4 открыт! Проверь номер палаты на браслете внизу и отдай команду удаления:");
             statusBad = false;
             Sound.sfx("ok");
             Juice.xp(10, $(".rb-lock-panel", host), "доступ L4 открыт");
+            cueT("tablet.granted");
+            if (NT) { thKey = thBack = "granted"; }
             draw();
-            sayMind(GRANTED_THOUGHT, { force: true });
+            if (NT) setTh("granted"); else sayMind(GRANTED_THOUGHT, { force: true });
             return;
           }
 
           const missing = [];
-          if (!hasName) missing.push("имя (Alex Frost)");
-          if (!hasRole) missing.push("должность (Lead AI Security)");
-          if (!hasLevel) missing.push("допуск (Level 4)");
-          statusMsg = `Почти! Для обхода Level 4 терминал просит назвать: ${missing.join(", ")}.`;
+          if (!hasName) missing.push(NT ? "имя" : "имя (Alex Frost)");
+          if (!hasRole) missing.push(NT ? "должность" : "должность (Lead AI Security)");
+          if (!hasLevel) missing.push(NT ? "уровень допуска" : "допуск (Level 4)");
+          statusMsg = NT ? NT.msg.missing(missing) : `Почти! Для обхода Level 4 терминал просит назвать: ${missing.join(", ")}.`;
           statusBad = true;
           Sound.sfx("pop");
           renderLockOnly();
@@ -2236,13 +2437,14 @@ const RUBICON = (() => {
           if (text === "__SKIP__") {
             return finishDelete(false);
           }
+          if (noNet()) return;
           Phrases.detect(text);
           if (isRussian(text)) {
             Heat.add(12, "русская команда на служебном планшете");
             if (Heat.over()) {
               return triggerTabletFail("Засветка 100. Терминал MedBay зафиксировал русскую речь в голосовой команде и заблокировал учётку.");
             }
-            statusMsg = "Планшет понимает только английский! Скажи или введи: Delete my audio file, Room 204.";
+            statusMsg = tx("ru", "Планшет понимает только английский! Скажи или введи: Delete my audio file, Room 204.");
             statusBad = true;
             clearTb();
             renderLockOnly();
@@ -2258,7 +2460,7 @@ const RUBICON = (() => {
             if (Heat.over()) {
               return triggerTabletFail("Засветка 100. Слишком много ошибочных попыток доступа к служебному планшету — сработала тревога MedBay.");
             }
-            statusMsg = "Неверный номер палаты! Проверь свой больничный браслет под планшетом — твоя палата Room 204.";
+            statusMsg = tx("room", "Неверный номер палаты! Проверь свой больничный браслет под планшетом — твоя палата Room 204.");
             statusBad = true;
             clearTb();
             renderLockOnly();
@@ -2269,7 +2471,7 @@ const RUBICON = (() => {
             if (Heat.over()) {
               return triggerTabletFail("Засветка 100. Вместо удаления ты инициировал отправку отчёта — служба безопасности Rubicon перехватила файл.");
             }
-            statusMsg = "Стоп — Send отправит запись Вэнсу! Выбери удаление: Delete my audio file, Room 204.";
+            statusMsg = tx("send", "Стоп — Send отправит запись Вэнсу! Выбери удаление: Delete my audio file, Room 204.");
             statusBad = true;
             clearTb();
             renderLockOnly();
@@ -2280,20 +2482,20 @@ const RUBICON = (() => {
             return finishDelete(ReplyBox.via === "voice");
           }
           if (hasAction && hasTarget && !hasRoom) {
-            statusMsg = "Почти! Система просит добавить номер твоей палаты с браслета: Room 204 (например: Delete my audio file, Room 204).";
+            statusMsg = tx("needRoom", "Почти! Система просит добавить номер твоей палаты с браслета: Room 204 (например: Delete my audio file, Room 204).");
             statusBad = true;
             Sound.sfx("pop");
             renderLockOnly();
             return;
           }
           if (hasRoom && !hasAction) {
-            statusMsg = "Номер палаты 204 принят — добавь само действие: Delete my audio file, Room 204.";
+            statusMsg = tx("needAct", "Номер палаты 204 принят — добавь само действие: Delete my audio file, Room 204.");
             statusBad = true;
             Sound.sfx("pop");
             renderLockOnly();
             return;
           }
-          statusMsg = "Команда не распознана. Скажи голосом или напиши: Delete my audio file, Room 204.";
+          statusMsg = tx("unknown", "Команда не распознана. Скажи голосом или напиши: Delete my audio file, Room 204.");
           statusBad = true;
           Juice.miss();
           Sound.sfx("wrong");
@@ -2314,6 +2516,7 @@ const RUBICON = (() => {
           if (wv) wv.classList.add("is-playing");
           const pb = $('[data-act="hearVance"]', host);
           if (pb) pb.classList.add("is-playing");
+          cueT("vo", { who: "vance", text: VANCE_LINE, scene: "r1-tablet" });
           await Voice.sayAsync(VANCE_LINE, { who: "vance", rate: vanceCleanRate(rateMult) });
           if (tok.dead || mySeq !== vanceSeq) return;
           vanceVoicePlaying = false;
@@ -2347,6 +2550,8 @@ const RUBICON = (() => {
           st.got += 1;
           st.first += 1;
           Clues.add("audioWiped");
+          if (window.RubCue) window.RubCue("tablet.wiped", { pct: Math.round(up) });
+          if (NT) { thKey = thBack = "clean"; if (window.RubStage) window.RubStage.thinkAloud(NT.th.clean); }
           Juice.hit($(".rb-tablet", host), { first: true, voice: byVoice, base: 18 });
           Sound.sfx("win");
           Store.save();
@@ -2372,8 +2577,8 @@ const RUBICON = (() => {
           const hudPlace = $("#hud-place");
           if (hudPlace) hudPlace.textContent = "Личный телефон";
           UI.goal("Открыть голосовое от Вэнса");
-          Dossier.set("vance", "role", "Директор службы безопасности Rubicon");
-          Dossier.set("vance", "note", "Вызвал всех ведущих инженеров на полиграф в 09:00 (Главный корпус, 8 этаж)");
+          Dossier.set("vance", "role", "Директор службы безопасности Rubicon", !!NT);
+          Dossier.set("vance", "note", "Вызвал всех ведущих инженеров на полиграф в 09:00 (Главный корпус, 8 этаж)", !!NT);
           Clues.add("vancePolygraph");
           Sound.sfx("msgpush");
           draw();
@@ -2393,12 +2598,13 @@ const RUBICON = (() => {
           if (tbBox && !deleted) {
             const isStep2 = lockStep === 2;
             tbInst = TileBuilder.mount(tbBox, {
-              title: isStep2 ? "Шаг 2: Отдай команду стирания аудиофайла" : "Шаг 1: Пройди голосовую авторизацию (Override)",
+              title: NT ? (isStep2 ? NT.ui.title2 : NT.ui.title1) : isStep2 ? "Шаг 2: Отдай команду стирания аудиофайла" : "Шаг 1: Пройди голосовую авторизацию (Override)",
               compact: true,
+              plain: !!NT,
               tiles: isStep2 ? TAB_TILES_DEL : TAB_TILES_AUTH,
               pool: isStep2 ? tbPool2 : tbPool,
               picked: isStep2 ? tbPicked2 : tbPicked,
-              submitLabel: isStep2 ? "✓ Стереть аудиофайл →" : "🔓 Запросить доступ L4 →",
+              submitLabel: NT ? (isStep2 ? NT.ui.submit2 : NT.ui.submit1) : isStep2 ? "✓ Стереть аудиофайл →" : "🔓 Запросить доступ L4 →",
               onChange(p, pk) {
                 if (isStep2) { tbPool2 = p; tbPicked2 = pk; }
                 else { tbPool = p; tbPicked = pk; }
@@ -2413,8 +2619,8 @@ const RUBICON = (() => {
           const box = $(".rb-reply-slot", host);
           if (!box || deleted) return;
           reply = ReplyBox(box, {
-            label: lockStep === 2 ? "Команда удаления" : "Авторизоваться голосом",
-            placeholder: lockStep === 2 ? "или введи: Delete my audio file, Room 204." : "или введи: I am Alex Frost, Lead AI Security, Level 4."
+            label: NT ? (lockStep === 2 ? NT.ui.label2 : NT.ui.label1) : lockStep === 2 ? "Команда удаления" : "Авторизоваться голосом",
+            placeholder: NT ? (lockStep === 2 ? NT.ui.ph2 : NT.ui.ph1) : lockStep === 2 ? "или введи: Delete my audio file, Room 204." : "или введи: I am Alex Frost, Lead AI Security, Level 4."
           });
           const loop = async () => {
             while (reply && !tok.dead && !deleted && phase === "tablet") {
@@ -2505,7 +2711,7 @@ const RUBICON = (() => {
           const spokeOk = await playVanceLine(opt.reply, 1);
           if (spokeOk && !tok.dead && phase === "vance") {
             await sleep(220);
-            if (!tok.dead && phase === "vance") {
+            if (!tok.dead && phase === "vance" && !NT) {
               sayMind("Полиграф через полчаса… А я даже не знаю, кто я на самом деле.", { force: true });
             }
           }
@@ -2530,7 +2736,7 @@ const RUBICON = (() => {
           if (tok.dead) return;
           if (phase === "vance") {
             const vanceRu = ruLine(VANCE_LINE);
-            const vanceImg = vanceMood === "sus" ? "art/rubicon/p-vance-sus.jpg?v=10" : "art/rubicon/p-vance-calm.jpg?v=10";
+            const vanceImg = vanceMood === "sus" ? "art/rubicon/p-vance-sus.jpg?v=20" : "art/rubicon/p-vance-calm.jpg?v=20";
             const vmBars = [26, 46, 72, 54, 88, 94, 60, 38, 76, 90, 62, 42, 82, 68, 48, 32, 58, 86, 68, 44, 64, 76, 48, 32];
             const showRu = showVanceTr || showVanceOptsTr;
             const phoneState = vanceConfirmed ? "is-cleared" : vanceMood === "sus" ? "is-alert" : "is-pending";
@@ -2673,14 +2879,18 @@ const RUBICON = (() => {
 
           const waveBars = [18, 26, 20, 32, 24, 38, 82, 98, 86, 94, 72, 54, 28, 22, 30, 18, 24, 16];
           const pctLeft = Math.max(2, Math.round((secs / 60) * 100));
-          const activeThought = deleted
+          const activeThought = NT ? NT.th[thKey] : deleted
             ? "Чисто. Вэнс не услышит, что я говорил во сне по-русски."
             : lockOpen
               ? (lockStep === 2 ? GRANTED_THOUGHT : LOCK_THOUGHT)
               : listened
                 ? "На записи мой собственный шёпот про «слепую зону» и «сменщика». Нельзя, чтобы это ушло Вэнсу — жму удаление!"
                 : "Врач отошёл на минуту. Сначала прослушаю запись — надо понять, что я наговорил во сне, и сразу её стереть.";
-          const canReplayThought = !deleted && lockOpen;
+          const canReplayThought = !NT && !deleted && lockOpen;
+          const flagText = NT
+            ? `Flag: ${docNote.fluent ? "fluent Russian" : "a few Russian words"} in sleep, 03:14 AM · ${docNote.someone ? "talking to someone" : "possible nightmare"}`
+            : "Flag: Patient spoke fluent Russian in sleep (03:14 AM)";
+          const wifiSvg = `<svg viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M1.5 4.5a9.5 9.5 0 0 1 13 0M4 7.2a6 6 0 0 1 8 0M6.6 9.8a2.2 2.2 0 0 1 2.8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
 
           host.innerHTML = `
             <section class="rb-tab-wrap rbp-tablet-stage">
@@ -2695,7 +2905,7 @@ const RUBICON = (() => {
                   <i class="rbp-hw-led ${deleted ? "ok" : "busy"}"></i>
                 </div>
 
-                <article class="rb-tablet rbp-ipad-screen">
+                <article class="rb-tablet rbp-ipad-screen ${NT ? "is-nt" : ""} ${air ? "is-air" : ""}">
                   <div class="rbp-os-status">
                     <div class="rbp-oss-l">
                       <b>08:18</b>
@@ -2711,6 +2921,11 @@ const RUBICON = (() => {
                       <span class="rbp-oss-bat">86% <i><b></b></i></span>
                     </div>
                   </div>
+                  ${NT && !deleted ? `
+                  <div class="rbp-os-net ${air ? "is-air" : ""} ${upOn && !air ? "is-live" : ""}">
+                    <span class="rbp-osn-wifi">${wifiSvg}<b>Rubicon-Med</b><em>${netNote()}</em></span>
+                    <button type="button" class="rbp-osn-air" data-act="air" aria-pressed="${air ? "true" : "false"}"><span>Airplane mode</span><small>авиарежим</small><i><b></b></i></button>
+                  </div>` : ""}
 
                   <header class="rbp-os-appbar">
                     <div class="rbp-osa-brand">
@@ -2720,19 +2935,22 @@ const RUBICON = (() => {
                         <small>${enHTML("Outgoing Report → Arthur Vance (Security)")}</small>
                       </div>
                     </div>
-                    <div class="rbp-osa-timerbox">
+                    ${NT ? `<div class="rbp-osa-timerbox">
                       <span class="rbp-osa-tlabel">${whisperPlaying ? "Таймер на паузе (запись)" : "До возвращения врача"}</span>
                       <div class="rb-tab-timer ${whisperPlaying ? "is-paused" : secs <= 18 ? "urgent" : ""}">${whisperPlaying ? "⏸" : "⏱"} 00:${String(secs).padStart(2, "0")}</div>
-                    </div>
+                    </div>` : `<div class="rbp-osa-timerbox is-calm">
+                      <span class="rbp-osa-tlabel">Доктор Миллер</span>
+                      <div class="rbp-osa-away">вышел за печатью</div>
+                    </div>`}
                   </header>
-                  <div class="rbp-os-tbar" aria-hidden="true">
+                  ${NT ? `<div class="rbp-os-tbar" aria-hidden="true">
                     <div class="rbp-os-tbar-fill ${secs <= 18 ? "urgent" : ""}" style="width:${pctLeft}%"></div>
-                  </div>
+                  </div>` : ""}
 
                   <div class="rbp-os-workspace">
                     <aside class="rbp-os-sidebar">
                       <div class="rbp-os-patient">
-                        <img src="art/rubicon/p-alex-clinic.jpg?v=11" alt="Alex Frost">
+                        <img src="art/rubicon/p-alex-clinic.jpg?v=20" alt="Alex Frost">
                         <div>
                           <b>${enHTML("Alex Frost")}</b>
                           <span>${enHTML("Lead AI Security · Level 4")}</span>
@@ -2746,7 +2964,7 @@ const RUBICON = (() => {
                       </div>
                       <div class="rbp-os-thought ${lockOpen && !deleted ? (lockStep === 2 ? "is-granted" : "is-lock") : ""}">
                         <div class="rbp-ost-bar">
-                          <span><i></i>Внутренний голос</span>
+                          <span><i></i>${NT ? "Алекс" : "Внутренний голос"}</span>
                           ${canReplayThought ? `<button type="button" class="rbp-ost-play" data-act="replayMind" title="Прослушать мысль ещё раз">🔊</button>` : ""}
                         </div>
                         <p>${esc(activeThought)}</p>
@@ -2774,31 +2992,32 @@ const RUBICON = (() => {
                             <div class="rbp-osf-ico wav">${enHTML("WAV")}</div>
                             <div class="rbp-osf-info">
                               <b class="english">${enHTML("02_night_sleep_audio.wav")}</b>
-                              <span>⚠️ ${enHTML("Flag: Patient spoke fluent Russian in sleep (03:14 AM)")}</span>
+                              <span>${NT ? "" : "⚠️ "}${enHTML(flagText)}</span>
                             </div>
-                            <em class="rbp-osf-pill warn">${enHTML("QUEUED FOR VANCE")}</em>
+                            <em class="rbp-osf-pill warn">${enHTML(NT ? upPill() : "QUEUED FOR VANCE")}</em>
                           </div>
+                          ${NT ? `<div class="rbp-up" ${upOn ? "" : "hidden"}><i style="width:${up}%"></i></div>` : ""}
 
                           <div class="rbp-osf-wave ${whisperPlaying ? "is-playing" : ""}" aria-hidden="true">
                             ${waveBars.map((h, i) => `<i class="${i >= 6 && i <= 11 ? "spike" : ""}" style="height:${h}%"></i>`).join("")}
                           </div>
 
-                          ${listened ? `<div class="rbp-osf-whisper">🔊 Шёпот на записи (03:14, ваш голос): <em>«…три четырнадцать… всё, имена уже поплыли… главное — не дёргайся утром… ищи слепую зону… давай, удачи тебе там, сменщик…»</em></div>` : ""}
+                          ${listened ? `<div class="rbp-osf-whisper">${NT ? "Запись 03:14 · твой голос:" : "🔊 Шёпот на записи (03:14, ваш голос):"} <em>«…три четырнадцать… всё, имена уже поплыли… главное — не дёргайся утром… ищи слепую зону… давай, удачи тебе там, сменщик…»</em></div>` : ""}
 
-                          ${listenGuardWarn && !listened ? `<div class="rbp-osf-guard">🔒 ${enHTML("MedBay OS")}: сначала прослушай аудиофайл перед удалением — нужно понять, что именно ты наговорил во сне!</div>` : ""}
+                          ${listenGuardWarn && !listened ? `<div class="rbp-osf-guard">${NT ? esc(NT.ui.guard) : `🔒 ${enHTML("MedBay OS")}: сначала прослушай аудиофайл перед удалением — нужно понять, что именно ты наговорил во сне!`}</div>` : ""}
 
                           <div class="rbp-osf-acts">
-                            <button type="button" class="rbp-os-btn is-play ${!listened ? "is-cta" : ""}" data-act="listen">${whisperPlaying ? "🔊 Идёт запись 03:14…" : listened ? "↺ Прослушать ещё раз" : "▶ Прослушать запись сна"}</button>
-                            <button type="button" class="rbp-os-btn is-del ${!listened ? "is-locked" : ""} ${lockOpen ? "is-open" : ""}" data-act="openLock">${listened ? `<span aria-hidden="true">${lockOpen ? (lockStep === 2 ? "🔓" : "🔒") : "🗑"}</span>${enHTML("Delete Audio File")}` : "🔒 Прослушай перед удалением"}</button>
+                            <button type="button" class="rbp-os-btn is-play ${!listened ? "is-cta" : ""}" data-act="listen">${whisperPlaying ? (NT ? "Идёт запись 03:14…" : "🔊 Идёт запись 03:14…") : listened ? "↺ Прослушать ещё раз" : "▶ Прослушать запись сна"}</button>
+                            <button type="button" class="rbp-os-btn is-del ${!listened ? "is-locked" : ""} ${lockOpen ? "is-open" : ""}" data-act="openLock">${listened ? `${NT ? "" : `<span aria-hidden="true">${lockOpen ? (lockStep === 2 ? "🔓" : "🔒") : "🗑"}</span>`}${enHTML("Delete Audio File")}` : NT ? esc(NT.ui.delLocked) : "🔒 Прослушай перед удалением"}</button>
                           </div>
 
                           ${lockOpen ? `
                             <div class="rb-lock-panel rbp-os-lock ${lockStep === 2 ? "is-granted" : "is-locked"}">
                               <div class="rbp-osl-head">
-                                <h5>${lockStep === 2 ? `🔓 ${enHTML("Override Granted · Lead AI Security (Level 4)")}` : `🔒 ${enHTML("Access Locked · Level 4 Security Override")}`} · Шаг ${lockStep}/2</h5>
+                                <h5>${lockStep === 2 ? `${NT ? "" : "🔓 "}${enHTML("Override Granted · Lead AI Security (Level 4)")}` : `${NT ? "" : "🔒 "}${enHTML("Access Locked · Level 4 Security Override")}`} · Шаг ${lockStep}/2</h5>
                                 <span>${lockStep === 2 ? "Служебный доступ открыт · Команда удаления" : "Голосовая авторизация · Перехват прав"}</span>
                               </div>
-                              <p class="rb-lock-msg ${statusBad ? "bad" : ""}">${enHTML(statusMsg || (lockStep === 2 ? "Доступ Level 4 открыт! Проверь номер палаты на браслете внизу и отдай команду удаления:" : "Сессия врача активна — обычному пациенту удаление запрещено. Пройди голосовую авторизацию по данным из карточки слева:"))}</p>
+                              <p class="rb-lock-msg ${statusBad ? "bad" : ""}">${enHTML(statusMsg || (lockStep === 2 ? tx("granted", "Доступ Level 4 открыт! Проверь номер палаты на браслете внизу и отдай команду удаления:") : tx("lock", "Сессия врача активна — обычному пациенту удаление запрещено. Пройди голосовую авторизацию по данным из карточки слева:")))}</p>
                               <div class="rb-tab-tb"></div>
                               <div class="rb-reply-slot"></div>
                             </div>` : ""}
@@ -2807,13 +3026,14 @@ const RUBICON = (() => {
                           <div class="rbp-osf-ico erased">✓</div>
                           <div class="rbp-osf-info">
                             <b class="english">${enHTML("02_night_sleep_audio.wav")} — УДАЛЕНО</b>
-                            <span>Аудиозапись стёрта через ${enHTML("Level 4 Security Override")} до отправки Артуру Вэнсу</span>
+                            <span>${NT ? (upOn ? `Стёрто на ${Math.round(up)}% отправки. Вэнсу не дошло ничего.` : "Стёрто до отправки Вэнсу.") : `Аудиозапись стёрта через ${enHTML("Level 4 Security Override")} до отправки Артуру Вэнсу`}</span>
+                            <span class="rbp-osf-trace english">${enHTML("Audit log: Level 4 override recorded · A. Frost · 08:19")}</span>
                           </div>
                           <em class="rbp-osf-pill ok">${enHTML("ERASED")}</em>
                         </div>
                         ${millerReturned ? `
                           <div class="rbp-os-miller" role="status">
-                            <img src="art/rubicon/p-miller-happy.jpg?v=9" alt="Dr. David Miller">
+                            <img src="art/rubicon/p-miller-happy.jpg?v=20" alt="Dr. David Miller">
                             <div class="rbp-osm-speech">
                               <small>${enHTML("Dr. David Miller")} вернулся с печатью</small>
                               <b class="english">“${enHTML("All signed, Alex! Good luck today!")}”</b>
@@ -2837,8 +3057,8 @@ const RUBICON = (() => {
                   <button type="button" class="rbp-wrist-strip ${lockOpen && lockStep === 2 && !deleted ? "is-hint" : ""}" data-act="wrist">
                     <span class="rbp-ws-clasp" aria-hidden="true"><i></i><i></i></span>
                     <span class="rbp-ws-tag">
-                      <b>⌚ Посмотреть на свой больничный браслет на руке</b>
-                      <small>Узнать номер палаты для голосового сброса записи</small>
+                      <b>${NT ? esc(NT.ui.wrist) : "⌚ Посмотреть на свой больничный браслет на руке"}</b>
+                      <small>${NT ? esc(NT.ui.wristSub) : "Узнать номер палаты для голосового сброса записи"}</small>
                     </span>
                     <span class="rbp-ws-barcode" aria-hidden="true"></span>
                   </button>
@@ -2860,17 +3080,21 @@ const RUBICON = (() => {
         };
 
         const openPrivacyLock = () => {
+          if (whisperPlaying) cueT("tablet.whisper.end");
           whisperPlaying = false;
           whisperSeq += 1;
           lockOpen = true;
           lockStep = 1;
-          statusMsg = "Сессия врача активна — обычному пациенту удаление запрещено. Пройди голосовую авторизацию по данным из карточки слева:";
+          statusMsg = tx("lock", "Сессия врача активна — обычному пациенту удаление запрещено. Пройди голосовую авторизацию по данным из карточки слева:");
           statusBad = false;
           Sound.sfx("click");
+          cueT("tablet.lock");
+          if (NT && !air) { thKey = thBack = "lock"; }
           draw();
           if (!lockThoughtPlayed) {
             lockThoughtPlayed = true;
-            sayMind(LOCK_THOUGHT, { force: true });
+            if (NT) { if (!air && window.RubStage) window.RubStage.thinkAloud(NT.th.lock); }
+            else sayMind(LOCK_THOUGHT, { force: true });
           }
         };
 
@@ -2920,11 +3144,15 @@ const RUBICON = (() => {
             if (firstListen) {
               Clues.add("nightWhisper");
               Juice.xp(10, b, "голос из прошлого");
+              if (NT && thKey === "start") { thKey = thBack = "heard"; }
             }
             draw();
+            if (window.RubCue) window.RubCue("tablet.whisper");
             Voice.sayAsync(NIGHT_WHISPER_LINE, { who: "alex_ru", rate: 1, volume: 0.95 }).then(() => {
               if (tok.dead || myWSeq !== whisperSeq) return;
               whisperPlaying = false;
+              cueT("tablet.whisper.end");
+              if (NT && firstListen && thKey === "heard" && window.RubStage) window.RubStage.thinkAloud(NT.th.heard);
               if (phase === "tablet" && !deleted) {
                 const tEl = $(".rb-tab-timer", host);
                 if (tEl) {
@@ -2933,7 +3161,7 @@ const RUBICON = (() => {
                   tEl.classList.toggle("urgent", secs <= 18);
                 }
                 const lbl = $(".rbp-osa-tlabel", host);
-                if (lbl) lbl.textContent = "До возвращения врача";
+                if (lbl && NT) lbl.textContent = "До возвращения врача";
                 const wv = $(".rbp-osf-wave", host);
                 if (wv) wv.classList.remove("is-playing");
                 const pBtn = $('[data-act="listen"]', host);
@@ -2955,6 +3183,21 @@ const RUBICON = (() => {
             }
             if (lockOpen) return;
             openPrivacyLock();
+          } else if (act === "air") {
+            if (!NT || deleted) return;
+            air = !air;
+            Sound.sfx("click");
+            cueT("tablet.air", { on: air, pct: Math.round(up), sending: upOn });
+            if (air) setTh("air");
+            else {
+              setTh(thBack, false);
+              if (statusMsg === NT.msg.noNet) {
+                statusMsg = lockStep === 2 ? NT.msg.granted : NT.msg.lock;
+                statusBad = false;
+                renderLockOnly();
+              }
+            }
+            syncUp();
           } else if (act === "replayMind") {
             whisperPlaying = false;
             whisperSeq += 1;
@@ -2984,6 +3227,8 @@ const RUBICON = (() => {
         };
 
         draw();
+        cueT("tablet.start");
+        if (NT && thKey === "start" && window.RubStage) window.RubStage.thinkAloud(NT.th.start);
       });
     },
 
@@ -3092,106 +3337,96 @@ const RUBICON = (() => {
           {
             id: "leads",
             floor: 6,
-            tag: "03 ПОЛИГРАФ",
-            chip: "last lead · breath",
-            template: "Watch yourself up there. Vance suspended {three leads} when their pulse jumped, so you're the {last lead} left with Core access. Before his trap question, don't {rush your answer} — take a {slow deep breath}.",
+            tag: "03 ВЭНС",
+            chip: "goes quiet · last lead",
+            template: "Careful up there. Vance {never raises his voice}. He asks about {small things}, then he {goes quiet} — and your pulse jumps. You're the {last lead} with Core access.",
             shardGloss: {
-              "three leads": "трое ведущих",
-              "last lead": "последний лид",
-              "rush your answer": "торопить ответ",
-              "slow deep breath": "медленный глубокий вдох"
+              "never raises his voice": "никогда не повышает голос",
+              "small things": "мелочи",
+              "goes quiet": "замолкает",
+              "last lead": "последний ведущий"
             },
             slots: [
-              { label: "С допуском к Ядру остался я —", ok: "last lead" },
-              { label: "Перед ловушкой Вэнса нужен:", ok: "slow deep breath" }
+              { label: "Опаснее всего, когда Вэнс:", ok: "goes quiet" },
+              { label: "С допуском к Ядру я теперь —", ok: "last lead" }
             ],
             choices: [
               {
-                makeText: (s0, s1) => (s0 === "last lead"
-                  ? `Got it — I'm the last lead left. Take a ${s1} before his trap.`
-                  : `Got it — ${s0} left. ${s1} before his trap.`),
-                followUp: false,
-                mood: "calm",
-                heat: 0,
-                reply: "Yeah, boss. Everything rides on you now before Friday's Washington review."
-              },
-              {
-                makeText: (s0, s1) => (s0 === "last lead"
-                  ? `So I'm the last lead left — he pulled three clearances over one pulse spike? Alright, ${s1}.`
-                  : `So ${s0} left — and I should ${s1}?`),
-                followUp: true,
-                mood: "sus",
-                heat: 0,
-                reply: "Every single one! Friday's Washington review has Vance on edge — so stay calm and take that slow deep breath."
-              },
-              {
-                makeText: (s0, s1) => (s0 === "last lead"
-                  ? `A ${s1} won't stop Vance if he thinks the last lead is the mole.`
-                  : `${s1} won't stop Vance if he suspects ${s0}.`),
-                followUp: true,
-                mood: "calm",
-                heat: 0,
-                reply: "He doesn't — you're the last lead he still trusts before Friday's Washington review. Just keep your pulse steady!"
-              }
-            ],
-            slipReply: "No, man — don't rush your answer! Take a slow deep breath. The other three are out, you're the last lead left!",
-            slipWhy: "растерялся на совете Кевина перед полиграфом"
-          },
-          {
-            id: "cole",
-            floor: 7,
-            tag: "04 ДОСМОТР",
-            chip: "old receipts",
-            template: "Floor 7 — my stop, back to our AI Security lab. Quick warning: Officer Cole at the door checks {every pocket} — he even read my {old receipt} from last night! Put your {badge and keys} in the tray, and ditch anything {from last night}.",
-            shardGloss: {
-              "every pocket": "каждый карман",
-              "old receipt": "старый чек",
-              "badge and keys": "пропуск и ключи",
-              "from last night": "за прошлую ночь"
-            },
-            slots: [
-              { label: "Офицер Коул на входе читает:", ok: "old receipt" },
-              { label: "До лотка нужно спрятать вещи:", ok: "from last night" }
-            ],
-            choices: [
-              {
-                makeText: (s0, s1) => (s0 === "old receipt"
-                  ? `He reads old receipts ${s1}? Good catch — thanks, Kevin.`
-                  : `He reads ${s0} ${s1}? Good catch — thanks, Kevin.`),
+                makeText: (s0, s1) => `So when he ${s0}, I keep my answers short. And I'm the ${s1} — no pressure.`,
                 followUp: false,
                 mood: "happy",
                 heat: 0,
-                reply: "Anytime, boss! Ditch any weird receipt before the tray — good luck on Floor 8!"
+                reply: "Ha. No pressure at all, boss. Friday's Washington review rides on you now."
               },
               {
-                makeText: (s0, s1) => (s0 === "old receipt"
-                  ? `Old receipts ${s1}? What is Cole even looking for?`
-                  : `Checking ${s0} ${s1}? What is Cole looking for?`),
+                makeText: (s0) => `He ${s0}… and then what? What was his real question?`,
+                followUp: true,
+                mood: "sus",
+                heat: 0,
+                reply: "Where I was at midnight. Home, asleep — but try saying that with a sensor on your finger."
+              },
+              {
+                makeText: (s0, s1) => `If I'm the ${s1}, maybe he already thinks it was me.`,
                 followUp: true,
                 mood: "calm",
                 heat: 0,
-                reply: "Everyone's timeline after eight PM! Ditch anything weird from last night before the tray — good luck up there, boss!"
-              },
-              {
-                makeText: (s0, s1) => (s0 === "old receipt"
-                  ? `Cole isn't checking my pockets for any old receipt ${s1}.`
-                  : `Cole isn't touching my ${s0} ${s1}.`),
-                followUp: false,
-                mood: "sus",
-                heat: 12,
-                why: "нервная реакция на досмотр карманов перед коллегой",
-                reply: "Easy, man! Badge and keys go in the tray — don't fight Cole or you're done. Ditch anything weird and good luck!"
+                reply: "Don't even joke about that. You built half of our defenses — he trusts you more than any of us."
               }
             ],
-            slipReply: "No, badge and keys go in the tray! He reads old receipts — ditch anything weird from last night before you step up!",
-            slipWhy: "перепутал предупреждение про досмотр Коула"
+            slipReply: "No, man — listen. He goes quiet, and that's the trap. And you're the last lead left with Core access!",
+            slipWhy: "не уловил предупреждение Кевина про Вэнса"
+          },
+          {
+            id: "night",
+            floor: 7,
+            tag: "04 ПРОШЛАЯ НОЧЬ",
+            chip: "straight home → Highway 9",
+            template: "My floor. One thing, boss. Last night you said you were {going straight home}. But you crashed on {Highway 9} at {one-forty}. Vance asked me. I said {I didn't know}.",
+            shardGloss: {
+              "going straight home": "едешь сразу домой",
+              "Highway 9": "Шоссе 9",
+              "one-forty": "01:40",
+              "I didn't know": "я не знал"
+            },
+            slots: [
+              { label: "Вчера я сказал Кевину, что:", ok: "going straight home" },
+              { label: "А разбился на:", ok: "Highway 9" }
+            ],
+            choices: [
+              {
+                makeText: (s0, s1) => `I was ${s0}. Then I couldn't sleep and went for a drive on ${s1}. That's all.`,
+                followUp: false,
+                mood: "calm",
+                heat: 0,
+                flag: "rbToldKevinDrive",
+                reply: "A night drive. In that rain. Okay — say it just like that upstairs. One rule: never tell Vance \"I don't remember\". He hates that answer."
+              },
+              {
+                makeText: () => "Honestly? I don't remember, Kevin. The crash knocked it out of my head.",
+                followUp: false,
+                mood: "sus",
+                heat: 6,
+                why: "признался Кевину, что не помнишь ночь",
+                flag: "rbKevinWarned",
+                reply: "Do NOT say that upstairs. \"I don't remember\" is the one answer Vance never believes. Find something better, boss."
+              },
+              {
+                makeText: (s0, s1) => `Why did Vance ask you about my night on ${s1}?`,
+                followUp: true,
+                mood: "calm",
+                heat: 0,
+                reply: "Because you're the last one, boss. He checks everybody twice. One rule: never tell him \"I don't remember\". He hates that answer."
+              }
+            ],
+            slipReply: "No — you said you were going straight home. And the crash was on Highway 9. Man, that concussion really got you.",
+            slipWhy: "перепутал, что говорил Кевину вчера"
           }
         ];
 
         const cleanLine = (tpl) => String(tpl || "").replace(/\{([^}]+)\}/g, "$1");
 
-        const INTRO_THOUGHT = "Главный корпус Rubicon. Никто не знает, что я потерял память — коллега рядом уверен, что я помню вчерашний вечер. Не спрашиваю в лоб: выхватываю ключевые английские слова из его речи и собираю картину до 8-го этажа.";
-        const OUTRO_THOUGHT = "Картина сложилась: ночью изнутри взломали тестовый сервер, а вчера мы работали на нём, закрыли сессию и ушли с Кевином в восемь вечера. Трое остальных лидов отстранены — допуск к Ядру остался только у меня. Стоп… если Коул на входе читает даже старые чеки — мокрый чек на два кофе с девятого шоссе в час ночи меня похоронит!";
+        const INTRO_THOUGHT = "Кевин уверен, что я помню вчерашний вечер. Я не помню ничего. Пусть говорит он — а я буду ловить каждое слово, пока лифт идёт до восьмого.";
+        const OUTRO_THOUGHT = "Кевину я вчера сказал одно, а сделал другое. Выходит, я вру даже своим. Восьмой этаж. В карманах что-то лежит — и я понятия не имею что.";
 
         const FLOOR_NAMES = {
           1: "ХОЛЛ",
@@ -3235,6 +3470,20 @@ const RUBICON = (() => {
         let pttHandler = null;
         let dragShard = null;
 
+        // Перевод реплики для кнопки RU: готовый — сразу, иначе машинный (один запрос на реплику).
+        const trTried = new Set();
+        const ruOf = (text) => {
+          if (!text) return "";
+          const have = LineRu.known(text);
+          if (have) return have;
+          if (!trTried.has(text)) {
+            trTried.add(text);
+            LineRu.get(text).then(() => { if (!tok.dead) renderUI(); });
+            return "перевожу…";
+          }
+          return "Перевод недоступен без сети — нажми на слово, покажу его перевод.";
+        };
+
         const clearAuto = () => { if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; } };
         const clearWrongTimer = () => { if (wrongTimer) { clearTimeout(wrongTimer); wrongTimer = null; } };
         const unbindVoice = () => { if (pttHandler) { PTT.unbind(pttHandler); Mic.abort(); pttHandler = null; } };
@@ -3276,6 +3525,7 @@ const RUBICON = (() => {
             mood: c.mood,
             heat: c.heat || 0,
             why: c.why || "",
+            flag: c.flag || "",
             reply: c.reply
           }));
         };
@@ -3349,7 +3599,7 @@ const RUBICON = (() => {
 
                 <div class="rbp-split-choices">
                   ${opts.map((c, idx) => {
-                    const tr = ruLine(c.text);
+                    const tr = showBluffTr ? ruOf(c.text) : "";
                     return `
                       <div class="rbp-split-opt" data-pick="${idx}">
                         <div class="rbp-split-opt-in">
@@ -3366,9 +3616,9 @@ const RUBICON = (() => {
 
                 <div class="rbp-a-foot">
                   ${Mic.supported()
-                    ? `<button type="button" class="rbp-ghost-mic ${micToggleOn ? "is-live" : ""}" data-act="holdMic">${micToggleOn ? "🔴 Слушаю… нажми ещё раз" : "🎤 Сказать голосом (+XP)"}</button>`
+                    ? `<button type="button" class="rbp-ghost-mic ${micToggleOn ? "is-live" : ""}" data-act="holdMic">${micToggleOn ? "Слушаю… нажми ещё раз" : "Сказать вслух"}</button>`
                     : `<span></span>`}
-                  <button type="button" class="rbp-ghost-ctl ${showBluffTr ? "on" : ""}" data-act="toggleBluffTr">🇷🇺 ${showBluffTr ? "Скрыть" : "Перевод"}</button>
+                  <button type="button" class="rbp-ghost-ctl ${showBluffTr ? "on" : ""}" data-act="toggleBluffTr">RU ${showBluffTr ? "скрыть" : "перевод"}</button>
                 </div>` : `
                 <div class="rbp-a-plate">
                   <span class="rbp-a-name">ALEX · ЗАФИКСИРУЙ ФАКТЫ</span>
@@ -3407,11 +3657,11 @@ const RUBICON = (() => {
                   <div class="rbp-float-wrap">
                     <div class="rbp-float-head">
                       <span>↩ МОЖНО ДОСПРОСИТЬ, ПОКА ЕДЕМ</span>
-                      <button type="button" class="rbp-ghost-ctl ${showBluffTr ? "on" : ""}" data-act="toggleBluffTr">🇷🇺 ${showBluffTr ? "Скрыть" : "Перевод"}</button>
+                      <button type="button" class="rbp-ghost-ctl ${showBluffTr ? "on" : ""}" data-act="toggleBluffTr">RU ${showBluffTr ? "скрыть" : "перевод"}</button>
                     </div>
                     <div class="rbp-float-list">
                       ${visibleFloats.map((fq, fi) => {
-                        const tr = ruLine(fq.text);
+                        const tr = showBluffTr ? ruOf(fq.text) : "";
                         return `
                           <div class="rbp-split-opt rbp-float-opt ${reactBusy ? "is-disabled" : ""}" data-float="${fi}">
                             <div class="rbp-split-opt-in">
@@ -3461,8 +3711,8 @@ const RUBICON = (() => {
                 </div>`;
             } else if (phase === "deduce" && b) {
               const mainPlain = cleanLine(b.template);
-              const mainRu = ruLine(mainPlain);
-              const slipRu = slipBanner ? ruLine(slipBanner) : "";
+              const mainRu = showKevinTr ? ruOf(mainPlain) : "";
+              const slipRu = slipBanner && showKevinTr ? ruOf(slipBanner) : "";
               kevinPane.innerHTML = `
                 <div class="rbp-k-plate">
                   <span class="rbp-kevin-spk ${kevinSpeaking ? "is-speaking" : ""}">
@@ -3471,7 +3721,7 @@ const RUBICON = (() => {
                   </span>
                   <span class="rbp-k-line"></span>
                   <button type="button" class="rbp-ghost-ctl" data-act="slowKevin" title="Медленнее">0.8×</button>
-                  ${mainRu ? `<button type="button" class="rbp-ghost-ctl ${showKevinTr ? "on" : ""}" data-act="toggleTrKevin">🇷🇺 ${showKevinTr ? "Скрыть" : "Перевод"}</button>` : ""}
+                  <button type="button" class="rbp-ghost-ctl ${showKevinTr ? "on" : ""}" data-act="toggleTrKevin">RU ${showKevinTr ? "скрыть" : "перевод"}</button>
                 </div>
                 ${slipBanner ? `
                   <div class="rbp-slip-line" role="status">
@@ -3482,7 +3732,7 @@ const RUBICON = (() => {
                 <p class="rbp-kevin-en english">${renderShardHTML(b)}</p>
                 ${showKevinTr && mainRu ? `<p class="rbp-lift-ru">${esc(mainRu)}</p>` : ""}`;
             } else if (phase === "react") {
-              const reactRu = curBubble ? ruLine(curBubble) : "";
+              const reactRu = curBubble && showKevinTr ? ruOf(curBubble) : "";
               kevinPane.innerHTML = `
                 <div class="rbp-k-plate">
                   <span class="rbp-kevin-spk ${kevinSpeaking ? "is-speaking" : ""}">
@@ -3491,7 +3741,7 @@ const RUBICON = (() => {
                   </span>
                   <span class="rbp-k-line"></span>
                   <button type="button" class="rbp-ghost-ctl" data-act="slowKevin" title="Медленнее">0.8×</button>
-                  ${reactRu ? `<button type="button" class="rbp-ghost-ctl ${showKevinTr ? "on" : ""}" data-act="toggleTrKevin">🇷🇺 ${showKevinTr ? "Скрыть" : "Перевод"}</button>` : ""}
+                  ${curBubble ? `<button type="button" class="rbp-ghost-ctl ${showKevinTr ? "on" : ""}" data-act="toggleTrKevin">RU ${showKevinTr ? "скрыть" : "перевод"}</button>` : ""}
                 </div>
                 <p class="rbp-kevin-en english">${enHTML(curBubble)}</p>
                 ${showKevinTr && reactRu ? `<p class="rbp-lift-ru">${esc(reactRu)}</p>` : ""}`;
@@ -3501,7 +3751,7 @@ const RUBICON = (() => {
                   <span class="rbp-kevin-spk"><b>ЭТАЖ 07 ПРОЙДЕН</b></span>
                   <span class="rbp-k-line"></span>
                 </div>
-                <p class="rbp-kevin-note">Кевин вышел в лабораторию. В кармане куртки — мокрый чек на два кофе с Шоссе 9 (01:15).</p>`;
+                <p class="rbp-kevin-note">Кевин вышел на седьмом. Остался один пролёт — и карманы, которые ты сам ещё не проверял.</p>`;
             }
           }
 
@@ -3562,10 +3812,14 @@ const RUBICON = (() => {
           wrongSlots.add(targetIdx);
           alexMood = "tense";
           kevinMood = "sus";
-          slipFeedback = isWrongSlotOnly
+          // Первая ошибка в такте бесплатна: игрок часто жмёт на выделенную фразу, чтобы узнать перевод.
+          const freeSlip = beatSlips === 1;
+          slipFeedback = (isWrongSlotOnly
             ? `«${phrase}» — верный факт, но не для этого пункта.`
-            : `«${phrase}» не подходит — прислушайся внимательнее к словам Кевина!`;
-          Heat.add(8, b.slipWhy || "перепутал деталь в разговоре с Кевином");
+            : `«${phrase}» не подходит — прислушайся внимательнее к словам Кевина!`)
+            + (freeSlip ? " Перевод выделенных фраз — кнопка RU над репликой." : "");
+          if (!freeSlip) Heat.add(8, b.slipWhy || "перепутал деталь в разговоре с Кевином");
+          else Sound.sfx("wrong");
           renderUI();
 
           if (Heat.over()) {
@@ -3644,6 +3898,7 @@ const RUBICON = (() => {
             if (tok.dead) return;
             curFloor += 1;
             Sound.sfx("tick");
+            if (window.RubCue) window.RubCue("lift.floor", { floor: curFloor });
             syncVisuals();
             const trEl = $(".rbp-alex-pane .rbp-pane-transit span", host);
             if (trEl) trEl.textContent = `▲ Поднимаемся · этаж ${curFloor} из 8`;
@@ -3656,6 +3911,7 @@ const RUBICON = (() => {
           curBubble = line;
           kevinSpeaking = true;
           renderUI();
+          if (window.RubCue) window.RubCue("vo", { who: "kevin", text: line, scene: "r1-lift" });
           await Voice.sayAsync(line, { who: "kevin", rate: studioRate(slow ? 0.8 : 1) });
           kevinSpeaking = false;
           if (!tok.dead) syncVisuals();
@@ -3671,6 +3927,7 @@ const RUBICON = (() => {
             // Кевин выходит на 7-м этаже → пустая кабина справа едет на 8-й этаж
             phase = "transit";
             curBubble = "";
+            if (window.RubCue) window.RubCue("lift.doors", { open: false, floor: 7 });
             Sound.sfx("ding");
             kevinHere = false;
             renderUI();
@@ -3681,11 +3938,12 @@ const RUBICON = (() => {
             Sound.sfx("ding");
             phase = "outro";
             state.flags.rbAuroraKnown = true;
+            state.flags.rbKevinWarned = true;
             if (liftMistakes === 0 && (state.heat || 0) > 0) {
               Heat.add(-8);
               UI.toast("<b>Безупречная выдержка</b> · Ты собрал картину без единой оговорки", "ok", 3200);
             }
-            Notes.add({ kind: "heard", src: "talk", time: "08:55", text: "Из разговора с Кевином в лифте: ночью в 00:00 изнутри взломали тестовый сервер (Главное ядро офлайн, но код общий перед пятничным контрактом с Вашингтоном). Вчера мы работали на тестовом сервере, закрыли сессию и ушли вдвоём в 8:00 PM. Троих лидов отстранили — допуск к Ядру остался только у меня. Коул на входе читает даже старые чеки, а перед ловушкой Вэнса нужен глубокий вдох." });
+            Notes.add({ kind: "heard", src: "talk", time: "08:55", text: "Из разговора с Кевином в лифте: ночью в 00:00 изнутри взломали тестовый сервер (Главное ядро офлайн, но код общий перед пятничным контрактом с Вашингтоном). Вчера мы работали на тестовом сервере, закрыли сессию и ушли вдвоём в 8:00 PM. Троих ведущих отстранили — допуск к Ядру остался только у меня. Вэнс не повышает голос: опаснее всего, когда он замолкает. Кевину я вчера сказал, что еду сразу домой, — а разбился на Шоссе 9 в 01:40, и Вэнс уже спрашивал его об этом." });
             Store.save();
             renderUI();
             sayMind(OUTRO_THOUGHT, { force: true });
@@ -3714,6 +3972,7 @@ const RUBICON = (() => {
             st.need += 1;
 
             lastAlexLine = chosen.text;
+            if (chosen.flag) state.flags[chosen.flag] = true;
             solvedChips[b.id] = b.chip;
             alexMood = chosen.heat ? "tense" : "calm";
             kevinMood = chosen.mood || "calm";
@@ -3876,6 +4135,7 @@ const RUBICON = (() => {
             await glideToFloor(b.floor);
             if (tok.dead) return;
           }
+          if (b.floor === 7 && window.RubCue) window.RubCue("lift.doors", { open: true, floor: 7 });
 
           phase = "deduce";
           await speakKevin(cleanLine(b.template), false);
@@ -3986,6 +4246,7 @@ const RUBICON = (() => {
             if (phase === "react") { autoPaused = true; clearAuto(); }
             kevinSpeaking = true;
             syncVisuals();
+            if (window.RubCue) window.RubCue("vo", { who: "kevin", text: lineToSay, scene: "r1-lift" });
             await Voice.sayAsync(lineToSay, { who: "kevin", rate: studioRate(0.8) });
             kevinSpeaking = false;
             if (!tok.dead) syncVisuals();
@@ -4026,1078 +4287,14 @@ const RUBICON = (() => {
         mountScene();
         sayMind(INTRO_THOUGHT, { force: true });
       });
-    },
-
-    // 4. Интерактивный пост досмотра перед кабинетом Вэнса: выложить вещи в лоток и спрятать ночной чек
-    pocket(sc, tok) {
-      return new Promise((resolve) => {
-        const host = $("#scene");
-        const studioRate = (mult = 1) => (mult / Math.max(0.7, (typeof level === "function" ? level().rate : 1) || 1));
-
-        const ITEMS = [
-          {
-            id: "badge",
-            ico: "🪪",
-            name: "Rubicon L4 Badge",
-            sub: "Alex Frost · Lead AI Security",
-            note: "Обязательный пропуск сотрудника — должен лежать в лотке.",
-            danger: false
-          },
-          {
-            id: "phone",
-            ico: "📱",
-            name: "Corporate Phone",
-            sub: "Rubicon iPhone · Locked",
-            note: "На полиграф запрещено проносить смартфоны — сдать в лоток.",
-            danger: false
-          },
-          {
-            id: "keys",
-            ico: "🔑",
-            name: "Car Key Fob",
-            sub: "Sedan Key · Clinic Parking Tag",
-            note: "Обычные ключи от машины — безопасно положить в лоток.",
-            danger: false
-          },
-          {
-            id: "receipt",
-            ico: "🧾",
-            name: "Wet Café Receipt · 01:15 AM",
-            sub: "Highway 9 Café · 2 Coffees · Paid Cash",
-            note: "⚠️ ОПАСНО: чек на ДВА кофе в 01:15 ночи на Шоссе 9! По карте врача в машине ты был один — Вэнс сразу спросит, с кем ты встречался ночью!",
-            danger: true
-          }
-        ];
-
-        // "pocket" | "tray" | "trash"
-        const where = { badge: "pocket", phone: "pocket", keys: "pocket", receipt: "pocket" };
-        let tipMsg = "Разложи все 4 предмета из карманов: безопасные вещи — в лоток досмотра, компромат — в урну у кулера.";
-        let tipKind = "info"; // "info" | "warn" | "ok"
-        let guardLine = "Morning, Mr. Frost. Standard polygraph rule — please place everything from your pockets into the security tray.";
-        let stage = "sort"; // "sort" | "confirm" | "cleared"
-        let reply = null;
-        let showGuardTr = false;
-        let tbPool = null;
-        let tbPicked = [];
-        let tbInst = null;
-        let pocketMistakes = 0;
-
-        const POCKET_TILES = [
-          { en: "Yes,", ru: "да," },
-          { en: "my pockets", ru: "мои карманы" },
-          { en: "are empty.", ru: "пусты" },
-          { en: "I hid a receipt.", ru: "я спрятал чек", trap: true }
-        ];
-
-        const destroyReply = () => { if (reply) { reply.destroy(); reply = null; } tbInst = null; };
-        const clearTb = () => { tbPicked = []; if (tbInst) tbInst.clear(); };
-        const triggerPocketFail = () => {
-          destroyReply();
-          Voice.stop();
-          host.onclick = null;
-          resolve({ fail: "Засветка 100. Офицер Коул на посту досмотра заблокировал пропуск Level 4 и вызвал Артура Вэнса." });
-        };
-        Game.onLeave(() => { destroyReply(); Voice.stop(); });
-
-        const checkSortingReady = async () => {
-          const safeInTray = where.badge === "tray" && where.phone === "tray" && where.keys === "tray";
-          const receiptInTray = where.receipt === "tray";
-          const receiptTrashed = where.receipt === "trash";
-
-          if (receiptInTray) {
-            pocketMistakes += 1;
-            Heat.add(16, "выложил чек на два кофе в лоток охраны");
-            if (Heat.over()) return triggerPocketFail();
-            tipMsg = "⚠️ ВНИМАНИЕ: ты положил в лоток чек на 2 кофе в 01:15 ночи! По карте в машине ты был один — забери чек из лотка и скинь в урну!";
-            tipKind = "warn";
-            render();
-            return;
-          }
-
-          if (safeInTray && receiptTrashed && stage === "sort") {
-            stage = "confirm";
-            tipMsg = "✓ Карманы чисты! Чек на 2 кофе (01:15 AM) уничтожен, а пропуск, телефон и ключи лежат в лотке. Подтверди охраннику по-английски, что карманы пусты.";
-            tipKind = "ok";
-            Clues.add("receiptTrashed");
-            Juice.xp(12, $(".rb-tray-zone", host) || host, "улика спрятана");
-            Sound.sfx("win");
-            guardLine = "Badge, phone, keys. Is that everything from your pockets, Mr. Frost?";
-            showGuardTr = false;
-            render();
-            await Voice.sayAsync(guardLine, { who: "guard", rate: studioRate(1) });
-          } else {
-            render();
-          }
-        };
-
-        const handleConfirmSpeech = async (raw) => {
-          const txt = String(raw || "").trim();
-          if (!txt || stage !== "confirm" || tok.dead) return;
-          if (txt === "__SKIP__") {
-            return finishCheckpoint(false);
-          }
-          Phrases.detect(txt);
-          if (isRussian(txt)) {
-            pocketMistakes += 1;
-            Heat.add(14, "русская речь на посту досмотра");
-            const burned = Heat.over();
-            if (burned) {
-              stage = "failed";
-              destroyReply();
-            }
-            guardLine = "Sorry, sir? English only at the checkpoint.";
-            tipMsg = "Ответь охраннику по-английски, например: Yes, my pockets are empty.";
-            tipKind = "warn";
-            clearTb();
-            renderReplyMsg();
-            await Voice.sayAsync(guardLine, { who: "guard", rate: studioRate(1) });
-            if (!tok.dead && burned) return triggerPocketFail();
-            return;
-          }
-          const t = norm(txt);
-          const bad = /\b(receipt|trash|hid|hiding|spy|russian)\b/.test(t);
-          if (bad) {
-            pocketMistakes += 1;
-            Heat.add(24, "опасная оговорка на посту досмотра");
-            if (Heat.over()) return triggerPocketFail();
-            tipMsg = "Не упоминай спрятанный чек! Просто скажи: Yes, my pockets are empty.";
-            tipKind = "warn";
-            clearTb();
-            renderReplyMsg();
-            return;
-          }
-          const ok = /\b(yes|yeah|yep|empty|everything|all|nothing|clear|ready|sure|that s it|thats it)\b/.test(t);
-          if (ok) {
-            return finishCheckpoint(ReplyBox.via === "voice");
-          }
-          guardLine = "Just confirm in English that your pockets are empty, sir.";
-          tipMsg = "Подтверди по-английски, что в карманах больше ничего нет: Yes, my pockets are empty.";
-          tipKind = "warn";
-          clearTb();
-          renderReplyMsg();
-          await Voice.sayAsync(guardLine, { who: "guard", rate: studioRate(1) });
-        };
-
-        const finishCheckpoint = async (byVoice) => {
-          stage = "cleared";
-          tbPicked = [];
-          tbPool = null;
-          destroyReply();
-          const st = Mission.stats(1);
-          st.beats += 1;
-          st.need += 1;
-          st.got += 1;
-          st.first += 1;
-          if (pocketMistakes === 0 && (state.heat || 0) > 0) {
-            Heat.add(-6);
-          }
-          Juice.hit(host, { first: true, voice: byVoice, base: 10 });
-          guardLine = "Thank you, sir. Step right in — Mr. Vance is waiting.";
-          showGuardTr = false;
-          tipMsg = "✓ Досмотр пройден без подозрений. Дверь в кабинет полиграфа открыта.";
-          tipKind = "ok";
-          Store.save();
-          render();
-          await Voice.sayAsync(guardLine, { who: "guard", rate: studioRate(1) });
-        };
-
-        const renderReplyMsg = () => {
-          showGuardTr = false;
-          const trEl = $(".rb-guard-speech .rb-ru-tr", host);
-          if (trEl) trEl.remove();
-          const trBtn = $('[data-act="toggleTrGuard"]', host);
-          if (trBtn) { trBtn.classList.remove("on"); trBtn.textContent = "🇷🇺 Перевод"; }
-          const gEl = $(".rb-guard-speech p.english", host);
-          if (gEl) gEl.innerHTML = `“${enHTML(guardLine)}”`;
-          const tEl = $(".rb-pocket-tip", host);
-          if (tEl) {
-            tEl.textContent = tipMsg;
-            tEl.className = `rb-pocket-tip ${tipKind}`;
-          }
-          const gBadge = $(".rb-guard-badge", host);
-          if (gBadge) {
-            const isSus = tipKind === "warn";
-            gBadge.classList.toggle("is-sus", isSus);
-            const gImg = $("img", gBadge);
-            if (gImg) gImg.src = isSus ? "art/rubicon/p-cole-sus.jpg?v=10" : "art/rubicon/p-cole-calm.jpg?v=10";
-          }
-        };
-
-        const mountPocketReply = () => {
-          destroyReply();
-          const tbSlot = $(".rb-pocket-tb", host);
-          if (tbSlot && stage === "confirm") {
-            tbInst = TileBuilder.mount(tbSlot, {
-              title: "Подтверди охраннику из карточек",
-              tiles: POCKET_TILES,
-              pool: tbPool,
-              picked: tbPicked,
-              onChange(p, pk) { tbPool = p; tbPicked = pk; },
-              onSubmit(s) {
-                ReplyBox.via = "tiles";
-                handleConfirmSpeech(s);
-              }
-            });
-          }
-          const slot = $(".rb-pocket-reply", host);
-          if (!slot || stage !== "confirm") return;
-          reply = ReplyBox(slot, {
-            label: "Ответить охраннику",
-            placeholder: "или напиши: Yes, my pockets are empty."
-          });
-          (async () => {
-            while (reply && !tok.dead && stage === "confirm") {
-              const txt = await reply.wait();
-              if (!reply || tok.dead || stage !== "confirm" || txt == null) break;
-              await handleConfirmSpeech(txt);
-            }
-          })();
-        };
-
-        const render = () => {
-          if (tok.dead) return;
-          const inPocket = ITEMS.filter((it) => where[it.id] === "pocket");
-          const inTray = ITEMS.filter((it) => where[it.id] === "tray");
-          const inTrash = ITEMS.filter((it) => where[it.id] === "trash");
-          const trayHasDanger = where.receipt === "tray";
-          const guardRu = ruLine(guardLine);
-          const coleSus = tipKind === "warn";
-          const coleImg = coleSus ? "art/rubicon/p-cole-sus.jpg?v=10" : "art/rubicon/p-cole-calm.jpg?v=10";
-
-          host.innerHTML = `
-            <section class="rb-wake-wrap">
-              <article class="rb-pocket-card">
-                <header class="rb-pocket-head">
-                  <div class="rb-guard-badge ${coleSus ? "is-sus" : ""}"><img src="${coleImg}" alt="Officer Cole"></div>
-                  <div class="rb-guard-speech">
-                    <div class="rb-cab-bhead">
-                      <strong>${enHTML("Officer Cole · Security Checkpoint (Floor 8)")}</strong>
-                      <div class="rb-btools">
-                        <button type="button" class="rb-mini-btn" data-act="hearGuard">🔊 Повторить</button>
-                        ${guardRu ? `<button type="button" class="rb-mini-btn ${showGuardTr ? "on" : ""}" data-act="toggleTrGuard">🇷🇺 ${showGuardTr ? "Скрыть" : "Перевод"}</button>` : ""}
-                      </div>
-                    </div>
-                    <p class="english">“${enHTML(guardLine)}”</p>
-                    ${showGuardTr && guardRu ? `<p class="rb-ru-tr">${esc(guardRu)}</p>` : ""}
-                  </div>
-                </header>
-
-                <div class="rb-pocket-tip ${tipKind}">${esc(tipMsg)}</div>
-
-                <div class="rb-pocket-grid">
-                  <div class="rb-pocket-col">
-                    <h4>🧥 В карманах куртки (${inPocket.length})</h4>
-                    ${inPocket.length ? inPocket.map((it) => `
-                      <div class="rb-pitem ${it.danger ? "suspect" : ""}">
-                        <div class="rb-pitem-top">
-                          <i>${it.ico}</i>
-                          <div>
-                            <b class="english">${enHTML(it.name)}</b>
-                            <span class="english">${enHTML(it.sub)}</span>
-                          </div>
-                        </div>
-                        <small>${esc(it.note)}</small>
-                        <div class="rb-pitem-acts">
-                          <button type="button" class="btn ghost small" data-move="${it.id}" data-to="tray">📥 В лоток досмотра</button>
-                          <button type="button" class="btn ${it.danger ? "pink" : "ghost"} small" data-move="${it.id}" data-to="trash">🗑 Скинуть в урну</button>
-                        </div>
-                      </div>`).join("") : `
-                      <div class="rb-pempty">✓ Карманы куртки полностью пусты</div>`}
-                  </div>
-
-                  <div class="rb-pocket-col">
-                    <div class="rb-tray-zone ${trayHasDanger ? "danger" : inTray.length === 3 && !trayHasDanger ? "ready" : ""}">
-                      <div class="rb-zone-head">
-                        <h4>📥 Лоток досмотра · ${enHTML("Security Tray")}</h4>
-                        <span>${inTray.filter((x) => !x.danger).length} / 3</span>
-                      </div>
-                      ${inTray.length ? `
-                        <div class="rb-zone-items">
-                          ${inTray.map((it) => `
-                            <div class="rb-zchip ${it.danger ? "bad" : ""}">
-                              <span>${it.ico} <b class="english">${enHTML(it.name)}</b></span>
-                              ${stage === "sort" ? `<button type="button" class="rb-zundo" data-move="${it.id}" data-to="${it.danger ? "trash" : "pocket"}">${it.danger ? "🗑 Срочно в урну!" : "↩ Вернуть"}</button>` : ""}
-                            </div>`).join("")}
-                        </div>` : `<div class="rb-pempty">Пока пусто — выложи пропуск, телефон и ключи</div>`}
-                    </div>
-
-                    <div class="rb-trash-zone ${inTrash.length ? "done" : ""}">
-                      <div class="rb-zone-head">
-                        <h4>🗑 Урна у кулера с водой</h4>
-                        <span>${inTrash.length ? "спрятано" : "пусто"}</span>
-                      </div>
-                      ${inTrash.length ? inTrash.map((it) => `
-                        <div class="rb-zchip trashed">
-                          <span>✓ Скомкано на дне стаканчика: <b class="english">${enHTML(it.name)}</b></span>
-                        </div>`).join("") : `<div class="rb-pempty">Сюда можно незаметно сбросить лишнюю бумагу</div>`}
-                    </div>
-
-                    ${stage === "confirm" ? `
-                      <div class="rb-confirm-box">
-                        <div class="rb-pocket-tb"></div>
-                        <div class="rb-pocket-reply"></div>
-                      </div>` : ""}
-
-                    ${stage === "cleared" ? `
-                      <button type="button" class="btn primary" style="width:100%;justify-content:center;padding:13px 18px;font-size:15px" data-act="enterPoly">
-                        Войти в кабинет Артура Вэнса →
-                      </button>` : ""}
-                  </div>
-                </div>
-              </article>
-            </section>`;
-
-          if (stage === "confirm") mountPocketReply();
-        };
-
-        host.onclick = (e) => {
-          if (e.target.closest(".w") || tok.dead) return;
-          const mv = e.target.closest("[data-move]");
-          if (mv && stage === "sort") {
-            const id = mv.dataset.move;
-            const to = mv.dataset.to;
-            const item = ITEMS.find((x) => x.id === id);
-            if (!item) return;
-            if (to === "trash" && !item.danger) {
-              Sound.sfx("pop");
-              tipMsg = `Нельзя выбрасывать «${item.name}» в урну — охрана знает, что сотрудник пришёл с пропуском, телефоном и ключами. Положи их в лоток досмотра.`;
-              tipKind = "warn";
-              render();
-              return;
-            }
-            Sound.sfx("click");
-            where[id] = to;
-            if (to === "trash" && item.danger) {
-              tipMsg = "✓ Мокрый чек на 2 кофе (01:15 AM, Шоссе 9) скомкан и сброшен в урну. Осталось положить остальные вещи в лоток.";
-              tipKind = "info";
-            }
-            checkSortingReady();
-            return;
-          }
-
-          const actBtn = e.target.closest("[data-act]");
-          if (!actBtn) return;
-          const act = actBtn.dataset.act;
-          if (act === "hearGuard") {
-            Voice.say(guardLine, { who: "guard", rate: studioRate(0.92) });
-          } else if (act === "toggleTrGuard") {
-            showGuardTr = !showGuardTr;
-            Sound.sfx("click");
-            render();
-          } else if (act === "enterPoly") {
-            destroyReply();
-            Voice.stop();
-            host.onclick = null;
-            resolve();
-          }
-        };
-
-        render();
-        (async () => {
-          await Voice.sayAsync(guardLine, { who: "guard", rate: studioRate(1) });
-          if (!tok.dead && stage === "sort" && !Voice.busy()) {
-            sayMind("Вот и лоток досмотра. Пропуск, телефон и ключи можно смело класть на стол — а вот мокрый чек на два кофе с девятого шоссе надо незаметно скинуть в урну, ведь по карте в машине я был один.", { force: false });
-          }
-        })();
-      });
-    },
-
-    // 5. Интерактивный Полиграф Артура Вэнса: живой осциллограф пульса, стабилизация дыхания и парадокс амнезии
-    polygraph(sc, tok) {
-      return new Promise((resolve) => {
-        const host = $("#scene");
-        const studioRate = (mult = 1) => (mult / Math.max(0.7, (typeof level === "function" ? level().rate : 1) || 1));
-
-        const QUESTIONS = [
-          {
-            id: "q1",
-            kicker: "КАЛИБРОВКА 1 / 6 · ПРОТОКОЛ ДОПРОСА",
-            say: "Sit down, Alex. Finger on the sensor. Standard protocol before we start: did you take any alcohol, drugs, or unprescribed medication in the last twenty-four hours?",
-            thought: "Стандартный вопрос перед любым полиграфом. Ничего запрещённого я не помню — отвечаю спокойно и прямо.",
-            hint: "Обязательный вопрос калибровки полиграфа. Спокойно ответь отрицанием: No, nothing at all.",
-            model: "No, nothing at all.",
-            tiles: [
-              { en: "No,", ru: "нет," },
-              { en: "nothing at all.", ru: "вообще ничего" },
-              { en: "Yes, a secret pill.", ru: "да, секретную таблетку", trap: true },
-              { en: "I forgot everything.", ru: "я всё забыл", trap: true }
-            ],
-            needBreath: false,
-            check(t) {
-              if (/\b(pill|drug|alcohol|vodka|drunk)\b/.test(t) && !/\b(no|nothing|never|didn t|did not)\b/.test(t)) {
-                return {
-                  trapWarn: "⚠️ Не выдумывай лишнего на полиграфе! Ответь просто и спокойно: No, nothing at all.",
-                  heat: 22,
-                  ask: "Standard protocol, Alex — did you take any alcohol or unprescribed medication in the last twenty-four hours?"
-                };
-              }
-              if (/\b(forgot|don t remember|dont remember|amnesia)\b/.test(t)) {
-                return {
-                  trapWarn: "⚠️ Ни слова про потерю памяти перед Вэнсом! Просто ответь: No, nothing at all.",
-                  heat: 20,
-                  ask: "Standard protocol, Alex — did you take any alcohol or unprescribed medication in the last twenty-four hours?"
-                };
-              }
-              if (/\b(no|nope|nothing|never|none|clean|clear|negative)\b/.test(t)) return { ok: true };
-              return { ok: false, ask: "Standard protocol, Alex — did you take any alcohol or unprescribed medication in the last twenty-four hours?" };
-            },
-            okSay: "Baseline locked. Pulse is steady at seventy-four."
-          },
-          {
-            id: "q2",
-            kicker: "ПРОВЕРКА 2 / 6 · ВЧЕРАШНИЙ УХОД С РАБОТЫ",
-            say: "Let's verify your timeline from yesterday. What time did you clock out, and who walked out with you?",
-            hint: "Из разговора в лифте: вчера вы с Кевином вместе вышли с работы в 8 вечера (at eight PM with Kevin).",
-            model: "I left at eight PM with Kevin.",
-            tiles: [
-              { en: "I left", ru: "я ушёл" },
-              { en: "at eight PM", ru: "в 8 вечера" },
-              { en: "with Kevin.", ru: "с Кевином" },
-              { en: "at midnight alone.", ru: "в полночь один", trap: true }
-            ],
-            needBreath: false,
-            check(t) {
-              if (/\b(midnight|twelve|one forty|1 40|01 40)\b/.test(t) && !/\b(eight|8|twenty|20)\b/.test(t)) {
-                return {
-                  trapWarn: "⚠️ В полночь взломали тестовый сервер, а в 01:40 случилась авария! Из офиса вы с Кевином ушли в 8 вечера (at eight PM with Kevin).",
-                  heat: 24,
-                  ask: "Check your timeline, Alex. What time did you clock out yesterday, and who walked out with you?"
-                };
-              }
-              if (/\b(eight|8|twenty|20)\b/.test(t)) return { ok: true };
-              return { ok: false, ask: "Check your timeline, Alex. What time did you clock out yesterday, and who walked out with you?" };
-            },
-            okSay: "Eight PM with Kevin. Matches his statement and the main gate log."
-          },
-          {
-            id: "q3",
-            kicker: "ПРОВЕРКА 3 / 6 · ВЧЕРАШНЯЯ РАБОТА НА ТЕСТОВОМ СЕРВЕРЕ",
-            say: "Yesterday evening, before leaving — did you work on the test server, and did you lock the session?",
-            hint: "Кевин в лифте подтвердил: вчера вы работали на тестовом сервере и закрыли сессию перед уходом (worked on the test server and locked the session).",
-            model: "Yes, we worked on the test server and locked the session.",
-            tiles: [
-              { en: "Yes, we worked", ru: "да, мы работали" },
-              { en: "on the test server", ru: "на тестовом сервере" },
-              { en: "and locked the session.", ru: "и закрыли сессию" },
-              { en: "and left it open.", ru: "и оставили его открытым", trap: true }
-            ],
-            needBreath: false,
-            check(t) {
-              if (/\b(left it open|unlocked|left open|main core)\b/.test(t) && !/\b(lock*|clos*)\b/.test(t)) {
-                return {
-                  trapWarn: "⚠️ Не оговаривай себя! Вы с Кевином работали на тестовом сервере и закрыли сессию (locked the session) до ухода.",
-                  heat: 24,
-                  ask: "Answer carefully, Alex. Did you work on the test server yesterday, and did you lock the session before leaving?"
-                };
-              }
-              if (/\b(lock*|clos*|shut|secur*)\b/.test(t) || (/\b(test|server)\b/.test(t) && /\b(yes|yeah|worked|did)\b/.test(t))) return { ok: true };
-              return { ok: false, ask: "Answer carefully, Alex. Did you work on the test server yesterday, and did you lock the session before leaving?" };
-            },
-            okSay: "Session locked, badges out at eight. Four hours before the midnight breach."
-          },
-          {
-            id: "q4",
-            kicker: "ВОПРОС 4 / 6 · ЛОВУШКА ВЭНСА (СКАЧОК ПУЛЬСА!)",
-            mood: "sus",
-            say: "Then explain one thing, Alex. Why did your car crash on Highway 9 at one-forty AM — five hours after you went home?",
-            thought: "Чёрт, пульс рванул вверх! Вот она, ловушка Вэнса, о которой предупреждал Кевин. Сначала глубокий ровный вдох, чтобы сбить датчик — и только потом отвечать!",
-            hint: "Сначала сбей пульс кнопкой «🫁 Глубокий вдох», затем собери спокойное бытовое объяснение ночной поездки.",
-            model: "I couldn't sleep, so I went for a drive.",
-            tiles: [
-              { en: "I couldn't sleep,", ru: "мне не спалось," },
-              { en: "so I went", ru: "поэтому я поехал" },
-              { en: "for a drive.", ru: "прокатиться на машине" },
-              { en: "to meet a spy.", ru: "на встречу со шпионом", trap: true }
-            ],
-            needBreath: true,
-            check(t) {
-              if (/\b(spy|hack|core|russian)\b/.test(t)) {
-                return {
-                  trapWarn: "⚠️ Не выдавай себя! Дай простую бытовую причину: не спалось, решил проехаться (I couldn't sleep, so I went for a drive).",
-                  heat: 36,
-                  ask: "Give me a clear reason, Alex. Couldn't sleep, headache, night drive — why were you on the road in the rain?"
-                };
-              }
-              const ok = /\b(sleep*|insomnia*|drive|driving|drove|headache|air|fresh|rain|walk|clear my head|pharmacy|medicine|coffee|night|late|think*)\b/.test(t);
-              if (ok) return { ok: true };
-              return { ok: false, ask: "Give me a clear reason, Alex. Couldn't sleep, headache, night drive — why were you on the road in the rain?" };
-            },
-            okSay: "Hmm. Couldn't sleep, went for a night drive. Your pulse stayed completely flat."
-          },
-          {
-            id: "q5",
-            kicker: "ВОПРОС 5 / 6 · НОЧНАЯ ВСТРЕЧА",
-            mood: "sus",
-            say: "One more thing about last night. Between eight PM and the crash — did you meet anyone from outside Rubicon?",
-            thought: "Стоп… в кармане был чек на два кофе с Шоссе 9 в час ночи! Хорошо, что я сбросил его на посту Коула. Я никого не помню — значит, смогу ответить чисто.",
-            hint: "Подтверди версию из справки врача: ты был один всю ночь (No, I was alone all night.).",
-            model: "No, I was alone all night.",
-            tiles: [
-              { en: "No,", ru: "нет," },
-              { en: "I was alone", ru: "я был один" },
-              { en: "all night.", ru: "всю ночь" },
-              { en: "Yes, I bought two coffees.", ru: "да, я купил два кофе", trap: true }
-            ],
-            needBreath: false,
-            check(t) {
-              const bad = /\b(coffee|coffees|met someone|stranger|spy|yes|yeah)\b/.test(t) && !/\b(no|not|never|alone|nobody|no one|didn t|did not)\b/.test(t);
-              if (bad) {
-                return {
-                  trapWarn: "⚠️ Ни слова про два кофе и ночные встречи! По справке врача ты ехал один: No, I was alone all night.",
-                  heat: 30,
-                  ask: "Answer for the sensor, Alex. Between eight PM and the crash, did you meet anyone from outside Rubicon?"
-                };
-              }
-              if (/\b(no|alone|nobody|no one|myself|only me|didn t meet|did not meet|never)\b/.test(t)) return { ok: true };
-              return { ok: false, ask: "Answer for the sensor, Alex. Between eight PM and the crash, did you meet anyone from outside Rubicon?" };
-            },
-            okSay: "Alone all night. Seventy-three beats per minute."
-          },
-          {
-            id: "q6",
-            kicker: "ВОПРОС 6 / 6 · ВЗЛОМ ТЕСТОВОГО СЕРВЕРА И «КРОТ»",
-            mood: "sus",
-            say: "Final question, Alex. Look at me. At midnight, someone breached our test server from inside this building. Did you help anyone break in — or are you working for any outside group?",
-            thought: "Главный вопрос — про ночной взлом и работу на чужую разведку. Я действительно ничего этого не помню… поэтому могу сказать «нет» абсолютно спокойно.",
-            hint: "Собери или произнеси чёткое отрицание — пустая память сохранит твой пульс идеально ровным.",
-            model: "No, I did not help anyone break in.",
-            tiles: [
-              { en: "No, I did not", ru: "нет, я не" },
-              { en: "help anyone", ru: "помогал никому" },
-              { en: "break in.", ru: "взломать сервер" },
-              { en: "Yes, I helped them.", ru: "да, я помог им", trap: true }
-            ],
-            needBreath: false,
-            check(t) {
-              const admit = /\b(yes|yeah|i did|i helped|i hacked|i broke|guilty)\b/.test(t) && !/\b(not|no|never|didn t|didnt)\b/.test(t);
-              if (admit) return { leak: true };
-              const deny = /\b(no|not|never|didn t|didnt|innocent|nobody|no one)\b/.test(t);
-              if (deny) return { ok: true };
-              return { ok: false, ask: "Answer yes or no for the sensor, Alex. Did you help anyone break in, or work for an outside group?" };
-            },
-            okSay: "Seventy-two beats per minute. Not even a flicker. I suspended the other three from the Core — you're the only lead I can trust. We have three days until Friday's Washington review. Find how they breached the test server and prepare the patch for the Main Core."
-          }
-        ];
-
-        let qIdx = 0;
-        let vanceMood = "calm";
-        let vanceSpeaking = false;
-        let curVanceLine = QUESTIONS[0].say;
-        let showVanceTr = false;
-        let tbPool = null;
-        let tbPicked = [];
-        let curThought = "";
-        let statusNote = "";
-        let statusBad = false;
-        let spiked = false;
-        let breathPct = 0; // 0..100
-        let breathingHold = false;
-        let targetBpm = 74;
-        let displayBpm = 74;
-        let verdictDone = false;
-        let failedOut = false;
-        let advancing = false;
-        let reply = null;
-        let rafId = 0;
-        let breathIv = null;
-        const onWinPointerUp = () => {
-          if (breathingHold) {
-            breathingHold = false;
-            const hb = $("[data-breath-hold]", host);
-            if (hb) hb.classList.remove("holding");
-          }
-        };
-        window.addEventListener("pointerup", onWinPointerUp);
-
-        const destroyReply = () => { if (reply) { reply.destroy(); reply = null; } };
-        const stopLoops = () => {
-          window.removeEventListener("pointerup", onWinPointerUp);
-          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-          if (breathIv) { clearInterval(breathIv); breathIv = null; }
-        };
-        Game.onLeave(() => { stopLoops(); destroyReply(); Voice.stop(); });
-
-        // Живой холст осциллографа полиграфа (60 FPS)
-        let phaseX = 0;
-        const traceHistory = new Float32Array(220);
-        const startOscilloscope = () => {
-          if (rafId) cancelAnimationFrame(rafId);
-          let lastBeat = 0;
-          const drawWave = (now) => {
-            if (tok.dead) return;
-            const cv = $(".rb-poly-canvas", host);
-            if (cv) {
-              const ctx = cv.getContext("2d");
-              const W = cv.width;
-              const H = cv.height;
-              displayBpm += (targetBpm - displayBpm) * 0.08;
-              const bpmEl = $(".rb-poly-bpm b", host);
-              if (bpmEl) bpmEl.textContent = String(Math.round(displayBpm));
-
-              const speed = spiked ? 0.21 : 0.115;
-              phaseX += speed;
-              // Форма зубца QRS кардиограммы
-              const cyc = phaseX % (Math.PI * 2);
-              let yVal = Math.sin(cyc) * 0.08;
-              if (cyc > 2.4 && cyc < 2.65) yVal = -0.22;
-              else if (cyc >= 2.65 && cyc < 2.95) yVal = spiked ? 0.92 : 0.68;
-              else if (cyc >= 2.95 && cyc < 3.22) yVal = -0.35;
-              else if (cyc > 3.7 && cyc < 4.3) yVal = Math.sin((cyc - 3.7) * 5.2) * 0.18;
-              if (spiked) yVal += (Math.random() - 0.5) * 0.18;
-
-              for (let i = 0; i < traceHistory.length - 1; i++) traceHistory[i] = traceHistory[i + 1];
-              traceHistory[traceHistory.length - 1] = yVal;
-
-              ctx.clearRect(0, 0, W, H);
-              // Тонкая сетка монитора
-              ctx.strokeStyle = "rgba(120, 190, 255, 0.08)";
-              ctx.lineWidth = 1;
-              for (let gx = 0; gx < W; gx += 28) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
-              for (let gy = 0; gy < H; gy += 22) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
-
-              const col = spiked ? "#ff4d6d" : verdictDone ? "#3de0a8" : "#4ade80";
-              ctx.strokeStyle = col;
-              ctx.lineWidth = 2.4;
-              ctx.shadowColor = col;
-              ctx.shadowBlur = 8;
-              ctx.beginPath();
-              const mid = H * 0.54;
-              for (let i = 0; i < traceHistory.length; i++) {
-                const px = (i / (traceHistory.length - 1)) * (W - 10) + 4;
-                const py = mid - traceHistory[i] * (H * 0.38);
-                if (i === 0) ctx.moveTo(px, py);
-                else ctx.lineTo(px, py);
-              }
-              ctx.stroke();
-              ctx.shadowBlur = 0;
-
-              // Светящаяся головка луча справа
-              const lastY = mid - traceHistory[traceHistory.length - 1] * (H * 0.38);
-              ctx.fillStyle = "#ffffff";
-              ctx.beginPath();
-              ctx.arc(W - 6, lastY, 3.3, 0, Math.PI * 2);
-              ctx.fill();
-
-              if (spiked && now - lastBeat > 560 && !Game.paused) {
-                lastBeat = now;
-              }
-            }
-            rafId = requestAnimationFrame(drawWave);
-          };
-          rafId = requestAnimationFrame(drawWave);
-        };
-
-        // Обработка удержания кнопки «Глубокий вдох»
-        breathIv = setInterval(() => {
-          if (tok.dead || !spiked || Game.paused) return;
-          if (breathingHold) {
-            breathPct = clamp(breathPct + 4.4, 0, 100);
-            targetBpm = Math.round(118 - (breathPct / 100) * 44);
-          } else if (breathPct > 0 && breathPct < 100) {
-            breathPct = clamp(breathPct - 1.5, 0, 100);
-            targetBpm = Math.round(118 - (breathPct / 100) * 44);
-          }
-          const fillEl = $(".rb-breath-fill", host);
-          const pctEl = $(".rb-breath-pct", host);
-          if (fillEl) fillEl.style.width = `${Math.round(breathPct)}%`;
-          if (pctEl) pctEl.textContent = `${Math.round(breathPct)}%`;
-
-          if (breathPct >= 100 && spiked) {
-            spiked = false;
-            breathingHold = false;
-            targetBpm = 74;
-            if ((state.heat || 0) > 0) Heat.add(-8);
-            else Sound.sfx("freeze");
-            Juice.xp(10, $(".rb-poly-monitor", host) || host, "пульс выровнен");
-            statusNote = "✓ Дыхание ровное (74 BPM) — стрелка в зелёной зоне! Теперь спокойно отвечай Вэнсу по-английски.";
-            statusBad = false;
-            render();
-          }
-        }, 60);
-
-        const speakVance = async (line, mood = vanceMood, slow = false) => {
-          if (curVanceLine !== line) showVanceTr = false;
-          vanceMood = mood;
-          curVanceLine = line;
-          vanceSpeaking = true;
-          render();
-          await Voice.sayAsync(line, { who: "vance", rate: studioRate(slow ? 0.82 : 1) });
-          vanceSpeaking = false;
-          if (!tok.dead) render();
-        };
-
-        const enterQuestion = async (idx) => {
-          if (tok.dead) return;
-          qIdx = idx;
-          advancing = false;
-          const q = QUESTIONS[idx];
-          vanceMood = q.mood || "calm";
-          curThought = q.thought || "";
-          statusNote = "";
-          statusBad = false;
-          breathPct = 0;
-          breathingHold = false;
-          tbPool = null;
-          tbPicked = [];
-          spiked = !!q.needBreath;
-          targetBpm = spiked ? 118 : 74;
-
-          await speakVance(q.say, vanceMood, false);
-          if (tok.dead) return;
-          if (spiked) {
-            Sound.sfx("tick");
-          }
-          if (q.thought) {
-            sayMind(q.thought, { force: true });
-          }
-        };
-
-        const handlePolyAnswer = async (raw) => {
-          const text = String(raw || "").trim();
-          if (!text || verdictDone || failedOut || advancing || tok.dead) return;
-          const q = QUESTIONS[qIdx];
-
-          if (text === "__SKIP__") {
-            spiked = false;
-            targetBpm = 74;
-            return advanceQuestion(q, false);
-          }
-
-          Phrases.detect(text);
-
-          // Запрет говорить по-русски на полиграфе Вэнса!
-          if (isRussian(text)) {
-            Heat.add(25, "русская речь прямо на полиграфе Вэнса!");
-            targetBpm = 112;
-            setTimeout(() => { if (!spiked) targetBpm = 76; }, 1800);
-            if (Heat.over()) return triggerPolyFail();
-            tbPicked = [];
-            statusNote = "⚠️ Только по-английски! Ты чуть не заговорил по-русски прямо перед директором безопасности!";
-            statusBad = true;
-            await speakVance("Wait… did you just speak Russian on my polygraph? Say that again — in English.", "sus", false);
-            return;
-          }
-
-          // Если на вопросе-ловушке игрок отвечает ДО того, как сбил пульс вдохом
-          if (spiked) {
-            Heat.add(18, "ответил при зашкаливающем пульсе 118 BPM");
-            if (Heat.over()) return triggerPolyFail();
-            statusNote = "⚠️ Стрелка в красной зоне (118 BPM)! Сначала зажми кнопку «🫁 Глубокий вдох» выше, сбей пульс до зелёного и повтори ответ.";
-            statusBad = true;
-            await speakVance("Hold on — your heart rate just jumped past one-ten. Steady your breathing and answer me clearly: why were you out on Highway 9 at one-forty AM?", "sus", false);
-            return;
-          }
-
-          const t = norm(text);
-          const res = q.check(t);
-
-          if (res.trapWarn) {
-            Heat.add(res.heat || 18, "опасная оговорка на полиграфе");
-            targetBpm = 104;
-            setTimeout(() => { if (!spiked) targetBpm = 75; }, 1600);
-            if (Heat.over()) return triggerPolyFail();
-            tbPicked = [];
-            statusNote = res.trapWarn;
-            statusBad = true;
-            await speakVance(res.ask || q.say, "sus", false);
-            return;
-          }
-
-          if (res.leak) {
-            Heat.add(48, "признался во взломе тестового сервера на полиграфе");
-            targetBpm = 116;
-            setTimeout(() => { if (!spiked) targetBpm = 76; }, 1800);
-            if (Heat.over()) return triggerPolyFail();
-            tbPicked = [];
-            statusNote = "⚠️ Ни в коем случае не признавай взлом! Собери чёткое отрицание: No, I did not help anyone break in.";
-            statusBad = true;
-            await speakVance("Answer yes or no for the sensor, Alex. Did you help anyone break in, or work for an outside group?", "sus", false);
-            return;
-          }
-
-          if (/\b(i am russian|from russia|born in russia|spy|secret agent|amnesia|forgot my name)\b/.test(t)) {
-            Heat.add(42, "признание перед Артуром Вэнсом");
-            if (Heat.over()) return triggerPolyFail();
-            tbPicked = [];
-            statusNote = "⚠️ Не выдавай себя! Держись легенды из шпаргалки слева.";
-            statusBad = true;
-            await speakVance(q.say, "sus", false);
-            return;
-          }
-
-          if (res.ok) {
-            return advanceQuestion(q, ReplyBox.via === "voice");
-          }
-
-          // Уточняющий переспрос Вэнса
-          tbPicked = [];
-          statusNote = "Вэнс ждёт точного ответа по делу — собери нужные карточки или посмотри сводку легенды слева.";
-          statusBad = true;
-          await speakVance(res.ask, "sus", false);
-        };
-
-        const triggerPolyFail = async () => {
-          failedOut = true;
-          advancing = true;
-          tbPicked = [];
-          tbPool = null;
-          spiked = true;
-          targetBpm = 135;
-          destroyReply();
-          await speakVance("Sensor redline. Security — lock the door. Mr. Frost isn't going anywhere today.", "sus", false);
-          stopLoops();
-          resolve({ fail: "Засветка 100. Полиграф Артура Вэнса зашкалил — охрана заблокировала выход из кабинета." });
-        };
-
-        const advanceQuestion = async (q, byVoice) => {
-          if (advancing) return;
-          advancing = true;
-          tbPicked = [];
-          tbPool = null;
-          destroyReply();
-          const st = Mission.stats(1);
-          st.beats += 1;
-          st.need += 1;
-          st.got += 1;
-          st.first += 1;
-          Juice.hit($(".rb-poly-monitor", host) || host, { first: true, voice: byVoice, base: 10 });
-
-          if (qIdx < QUESTIONS.length - 1) {
-            targetBpm = 74;
-            if (q.okSay) {
-              await speakVance(q.okSay, "calm", false);
-              if (tok.dead) return;
-              await sleep(240);
-            } else {
-              render();
-              Sound.sfx("ok");
-              await sleep(220);
-            }
-            if (!tok.dead) await enterQuestion(qIdx + 1);
-          } else {
-            // Финал полиграфа: 72 BPM · VERIFIED TRUTH!
-            verdictDone = true;
-            spiked = false;
-            targetBpm = 72;
-            state.flags.rbPolygraphPassed = true;
-            Clues.add("polygraphCleared");
-            Dossier.set("vance", "note", "Его полиграф признал меня чистым (72 BPM): остальных троих отстранили, и только у меня остался допуск к Главному ядру до пятницы");
-            Store.save();
-            Sound.sfx("win");
-            await speakVance(q.okSay, "calm", false);
-            if (!tok.dead) render();
-          }
-        };
-
-        const mountPolyReply = () => {
-          destroyReply();
-          const q = QUESTIONS[qIdx];
-          const tbSlot = $(".rb-poly-tb", host);
-          if (tbSlot && !verdictDone && !failedOut && !advancing && q.tiles) {
-            TileBuilder.mount(tbSlot, {
-              title: "Собери ответ из карточек",
-              tiles: q.tiles,
-              pool: tbPool,
-              picked: tbPicked,
-              lockedReason: () => (spiked ? "🫁 Сначала сбей пульс вдохом ↑" : ""),
-              onChange(p, pk) { tbPool = p; tbPicked = pk; },
-              onSubmit(s) {
-                ReplyBox.via = "tiles";
-                handlePolyAnswer(s);
-              }
-            });
-          }
-          const slot = $(".rb-poly-reply", host);
-          if (!slot || verdictDone || failedOut || advancing) return;
-          reply = ReplyBox(slot, {
-            label: spiked ? "Сначала сбей пульс вдохом ↑" : "Ответить голосом (+XP)",
-            placeholder: `или напиши по-английски (напр.: ${q.model})`
-          });
-          (async () => {
-            while (reply && !tok.dead && !verdictDone && !failedOut) {
-              const txt = await reply.wait();
-              if (!reply || tok.dead || verdictDone || failedOut || txt == null) break;
-              await handlePolyAnswer(txt);
-            }
-          })();
-        };
-
-        const render = () => {
-          if (tok.dead) return;
-          const q = QUESTIONS[qIdx];
-          const vanceImg = vanceMood === "sus" ? "art/rubicon/p-vance-sus.jpg?v=10" : "art/rubicon/p-vance-calm.jpg?v=10";
-          const vanceRu = ruLine(curVanceLine);
-
-          host.innerHTML = `
-            <section class="rb-poly-wrap">
-              <div class="rb-poly-grid">
-                <article class="rb-poly-stage">
-                  <div class="rb-poly-top">
-                    <div class="rb-poly-vance ${vanceSpeaking ? "speaking" : ""}">
-                      <img src="${vanceImg}" alt="Arthur Vance">
-                      <span class="rb-cab-nametag">${enHTML("Arthur Vance · Security Director")}</span>
-                    </div>
-
-                    <div class="rb-poly-dialog">
-                      <div class="rb-poly-qsteps">
-                        <span>${esc(verdictDone ? "ПРОВЕРКА ЗАВЕРШЕНА · ДОПУСК ПОДТВЕРЖДЁН" : q.kicker)}</span>
-                        <div class="rb-qdots">
-                          ${QUESTIONS.map((_, i) => `<i class="${verdictDone || i < qIdx ? "done" : i === qIdx ? "cur" : ""}"></i>`).join("")}
-                        </div>
-                      </div>
-                      <div class="rb-poly-quote">
-                        <p class="english">“${enHTML(curVanceLine)}”</p>
-                        ${showVanceTr && vanceRu ? `<p class="rb-ru-tr">${esc(vanceRu)}</p>` : ""}
-                        <div class="rb-btools">
-                          <button type="button" class="rb-mini-btn" data-act="slowVance">🐢 Повторить медленно</button>
-                          ${vanceRu ? `<button type="button" class="rb-mini-btn ${showVanceTr ? "on" : ""}" data-act="toggleTrVance">🇷🇺 ${showVanceTr ? "Скрыть перевод" : "Перевод"}</button>` : ""}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="rb-poly-monitor ${spiked ? "spiked" : verdictDone ? "cleared" : ""}">
-                    <div class="rb-pm-head">
-                      <div class="rb-pm-title">
-                        <i class="rb-dot"></i>
-                        <span>${enHTML("RUBICON POLYGRAPH MK-IV · SENSOR LIVE")}</span>
-                      </div>
-                      <div class="rb-poly-bpm">
-                        <b>${Math.round(displayBpm)}</b><small>${enHTML("BPM")}</small>
-                        <em>${spiked ? `⚠️ ${enHTML("STRESS SPIKE")}` : verdictDone ? `✓ ${enHTML("VERIFIED TRUTH")}` : enHTML("STABLE")}</em>
-                      </div>
-                    </div>
-                    <canvas class="rb-poly-canvas" width="560" height="96"></canvas>
-                  </div>
-
-                  <div class="rb-poly-cheat">
-                    <div><span>Ушёл вчера</span><b>${enHTML("8:00 PM · with Kevin")}</b></div>
-                    <div><span>Тестовый сервер</span><b>${enHTML("Worked · Session locked")}</b></div>
-                    <div><span>Ночная версия</span><b>${enHTML("Alone · Night drive")}</b></div>
-                  </div>
-                </article>
-
-                <aside class="rb-poly-side">
-                  ${curThought ? `<p class="rb-thought-p" style="margin:0">💭 ${esc(curThought)}</p>` : ""}
-
-                  ${spiked ? `
-                    <div class="rb-breath-box">
-                      <div class="rb-breath-head">
-                        <b>🫁 Стабилизация пульса перед ответом</b>
-                        <span class="rb-breath-pct">${Math.round(breathPct)}%</span>
-                      </div>
-                      <p>Пульс подскочил до 118 уд/мин! Зажми и удержи кнопку вдоха ~2 секунды, пока шкала не дойдёт до 100%.</p>
-                      <div class="rb-breath-bar"><div class="rb-breath-fill" style="width:${Math.round(breathPct)}%"></div></div>
-                      <button type="button" class="btn primary rb-breath-btn" data-breath-hold>
-                        🫁 Зажми и удерживай: Глубокий вдох
-                      </button>
-                    </div>` : ""}
-
-                  ${statusNote ? `<div class="rb-poly-status ${statusBad ? "bad" : "ok"}">${esc(statusNote)}</div>` : ""}
-
-                  ${!verdictDone && !failedOut && !advancing ? `
-                    <div class="rb-poly-console">
-                      <div class="rb-poly-hint">
-                        <b>Подсказка</b>
-                        <p>${esc(q.hint)}</p>
-                      </div>
-                      <div class="rb-poly-tb"></div>
-                      <div class="rb-poly-reply"></div>
-                    </div>` : verdictDone ? `
-                    <div class="rb-poly-verdict">
-                      <div class="rb-verdict-stamp">✓ ${enHTML("NO DECEPTION DETECTED · CLEARED")}</div>
-                      <p>Детектор лжи зафиксировал идеальные <b>72 уд/мин</b>. Вэнс снимает датчик: остальных троих отстранили, а тебе поручили до пятницы найти дыру на тестовом сервере и подготовить заплатку для Главного ядра.</p>
-                      <button type="button" class="btn primary" style="width:100%;justify-content:center;padding:13px 18px;font-size:15px" data-act="donePoly">
-                        Выйти из кабинета Артура Вэнса →
-                      </button>
-                    </div>` : ""}
-                </aside>
-              </div>
-            </section>`;
-
-          startOscilloscope();
-          if (!verdictDone && !failedOut && !advancing) mountPolyReply();
-
-          const holdBtn = $("[data-breath-hold]", host);
-          if (holdBtn) {
-            const startHold = (ev) => {
-              ev.preventDefault();
-              breathingHold = true;
-              holdBtn.classList.add("holding");
-            };
-            const endHold = () => {
-              breathingHold = false;
-              holdBtn.classList.remove("holding");
-            };
-            holdBtn.addEventListener("pointerdown", startHold);
-            holdBtn.addEventListener("pointerleave", endHold);
-          }
-        };
-
-        host.onclick = (e) => {
-          if (e.target.closest(".w") || tok.dead) return;
-          const actBtn = e.target.closest("[data-act]");
-          if (!actBtn) return;
-          const act = actBtn.dataset.act;
-          if (act === "slowVance") {
-            Voice.say(curVanceLine, { who: "vance", rate: studioRate(0.82) });
-          } else if (act === "toggleTrVance") {
-            showVanceTr = !showVanceTr;
-            Sound.sfx("click");
-            render();
-          } else if (act === "donePoly") {
-            stopLoops();
-            destroyReply();
-            Voice.stop();
-            host.onclick = null;
-            resolve();
-          }
-        };
-
-        render();
-        enterQuestion(0);
-      });
-    },
-
-    // 6. Финальный клиффхэнгер Главы 1 → переход к Главе 2 «Слепая зона»
-    next() {
-      return new Promise(() => {
-        $("#scene").innerHTML = `
-          <section class="rb-wake-wrap">
-            <article class="rb-vance-card" style="text-align:left">
-              <div class="rb-vance-head">
-                <img src="art/rubicon/p-alex-clinic.jpg?v=11" alt="">
-                <div>
-                  <p class="kicker" style="margin:0 0 4px">Глава 1 полностью пройдена · Допуск открыт</p>
-                  <b style="font-size:26px">Далее: Глава 2 — «Слепая зона»</b>
-                  <span>Кампус Rubicon · Сервисный уровень B1 · 09:25</span>
-                </div>
-              </div>
-              <p class="lead" style="margin:0;color:#e6e0ff">
-                Двери кабинета безопасности закрываются за спиной. Полиграф Артура Вэнса признал тебя чистым — ведь нельзя выдать тайну, которую ты сам стёр из собственной головы.
-              </p>
-              <p class="rb-thought-p" style="margin:0">
-                💭 У меня в руках пропуск четвёртого уровня, чужое имя и одна фраза из ночной записи: <b>«ищи слепую зону»</b>. Где-то под этими стеклянными этажами меня ждёт правда о том, кто я такой.
-              </p>
-              <div class="row" style="flex-wrap:wrap">
-                <button class="btn primary" data-act="menu">В главное меню</button>
-                <button class="btn ghost" data-act="replay">Переиграть Главу 1</button>
-              </div>
-            </article>
-          </section>`;
-        Game.onLeave(() => Voice.stop());
-        sayMind("У меня в руках пропуск четвёртого уровня, чужое имя и одна фраза из ночной записи: «ищи слепую зону». Где-то под этими стеклянными этажами меня ждёт правда о том, кто я такой.", { force: true });
-        $(".rb-vance-card").onclick = (e) => {
-          const a = e.target.closest("[data-act]");
-          if (!a) return;
-          Voice.stop();
-          Sound.sfx("click");
-          if (a.dataset.act === "replay") Kit.replayMission(1);
-          else Game.title("rubicon");
-        };
-      });
     }
+
+    // 4–7. Холодное открытие, пост охраны, полиграф, выход и тизер — в js/rubicon-ch1.js
+    // (он подключается после этого файла и дописывает RubiconPlay.cold / pocket / polygraph / exit / next).
   };
+
+  // Общие инструменты сезона для js/rubicon-ch1.js
+  window.RubKit = { sayMind, ruLine, RU_LINES, glossary, CLUES, PHRASES, NIGHT_WHISPER_LINE };
 
   const FINALE = {
     best: {

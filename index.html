@@ -71,7 +71,8 @@
   <link rel="stylesheet" href="game.css" data-theme="toon" media="not all" />
   <link rel="stylesheet" href="arcade.css" data-theme="toon" media="not all" />
   <link rel="stylesheet" href="rubicon.css?v=17" />
-  <link rel="stylesheet" href="noir-prod.css?v=67" />
+  <link rel="stylesheet" href="noir-prod.css?v=69" />
+  <link rel="stylesheet" href="rubicon-ch1.css?v=11" />
 </head>
 <body>
   <div id="boot-loader" role="status" aria-live="polite">
@@ -110,24 +111,29 @@
   <div id="gloss" hidden></div>
   <div id="modal" hidden></div>
 
-  <script src="js/core.js?v=19"></script>
-  <script src="js/audio.js?v=47"></script>
-  <script src="js/ai.js"></script>
-  <script src="js/speech.js"></script>
+  <script src="js/core.js?v=22"></script>
+  <script src="js/audio.js?v=50"></script>
+  <script src="js/rubicon-audio.js?v=2"></script>
+  <script src="js/ai.js?v=2"></script>
+  <script src="js/speech.js?v=2"></script>
   <script src="js/talk.js?v=2"></script>
   <script src="js/face.js"></script>
-  <script src="js/juice.js?v=11"></script>
-  <script src="js/kit.js?v=10"></script>
+  <script src="js/juice.js?v=12"></script>
+  <script src="js/kit.js?v=15"></script>
   <script src="js/chat.js"></script>
-  <script src="js/conv.js?v=15"></script>
+  <script src="js/conv.js?v=18"></script>
   <script src="js/ops.js?v=2"></script>
   <script src="js/arcade.js"></script>
   <script src="js/arcade2.js?v=5"></script>
   <script src="js/office.js"></script>
-  <script src="js/rubicon.js?v=73"></script>
-  <script src="js/packs.js?v=18"></script>
-  <script src="js/toon.js?v=29"></script>
-  <script src="js/main.js?v=22"></script>
+  <script src="js/rubicon.js?v=82"></script>
+  <script src="js/rubicon-ch1.js?v=9"></script>
+  <script src="js/rubicon-lift.js?v=2"></script>
+  <script src="js/rubicon-ch1a.js?v=5"></script>
+  <script src="js/rubicon-poly.js?v=7"></script>
+  <script src="js/packs.js?v=20"></script>
+  <script src="js/toon.js?v=31"></script>
+  <script src="js/main.js?v=27"></script>
   <script>
     (() => {
       // Спокойная утренняя атмосфера кампуса Rubicon после дождя: мягкий параллакс, отблеск стеклянного атриума в такт гитаре и тонкая морось
@@ -239,19 +245,19 @@
         "art/rubicon/bg-title-hub.jpg?v=3",
         "art/rubicon/bg-clinic.jpg",
         "art/rubicon/bg-elevator.jpg",
-        "art/rubicon/bg-polygraph.jpg?v=9",
-        "art/rubicon/p-alex-clinic.jpg?v=11",
-        "art/rubicon/p-miller-calm.jpg?v=9",
-        "art/rubicon/p-miller-happy.jpg?v=9",
-        "art/rubicon/p-miller-sus.jpg?v=9",
-        "art/rubicon/p-miller-worried.jpg?v=9",
-        "art/rubicon/p-vance-calm.jpg?v=10",
-        "art/rubicon/p-vance-sus.jpg?v=10",
-        "art/rubicon/p-kevin-calm.jpg?v=10",
-        "art/rubicon/p-kevin-happy.jpg?v=10",
-        "art/rubicon/p-kevin-hm.jpg?v=10",
-        "art/rubicon/p-cole-calm.jpg?v=10",
-        "art/rubicon/p-cole-sus.jpg?v=10"
+        "art/rubicon/poly-hand.jpg?v=1",
+        "art/rubicon/poly-vance-cold.jpg?v=1",
+        "art/rubicon/poly-vance-eyes.jpg?v=1",
+        "art/rubicon/p-alex-clinic.jpg?v=20",
+        "art/rubicon/p-miller-calm.jpg?v=20",
+        "art/rubicon/p-miller-happy.jpg?v=20",
+        "art/rubicon/p-miller-sus.jpg?v=20",
+        "art/rubicon/p-miller-worried.jpg?v=20",
+        "art/rubicon/p-vance-calm.jpg?v=20",
+        "art/rubicon/p-kevin-calm.jpg?v=20",
+        "art/rubicon/p-kevin-happy.jpg?v=20",
+        "art/rubicon/p-kevin-hm.jpg?v=20",
+        "art/rubicon/p-cole-calm.jpg?v=20"
       ];
       const FETCHES = [
         "audio/rubicon/manifest.json",

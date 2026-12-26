@@ -188,10 +188,32 @@ If the player spoke mostly Russian: "facts" must be empty and the reply must ask
     return { ru: "" };
   }
 
+  // Перевод целой реплики (для кнопки «RU перевод», когда готового перевода в словаре сезона нет).
+  // Только бесплатные переводчики: фраза уходит как есть, без данных игрока.
+  async function translateLine(text) {
+    const src = String(text || "").trim();
+    if (!src) return { ru: "" };
+    const grab = async (url, pick) => {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 6000);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        if (!res.ok) return "";
+        const out = String(pick(await res.json()) || "").trim();
+        return /[а-яё]/i.test(out) ? out : "";
+      } catch { return ""; } finally { clearTimeout(t); }
+    };
+    let ru = await grab("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ru&dt=t&q=" + encodeURIComponent(src),
+      (d) => (Array.isArray(d && d[0]) ? d[0].map((seg) => (seg && seg[0]) || "").join("") : ""));
+    if (!ru) ru = await grab("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(src.slice(0, 480)) + "&langpair=en|ru",
+      (d) => d && d.responseData && d.responseData.translatedText);
+    return { ru };
+  }
+
   async function ping() {
     const out = await call("Answer with one JSON object only.", 'Say hello. JSON: {"ok": true, "hello": "..."}', 60);
     return parse(out);
   }
 
-  return { PROVIDERS, enabled, judge, translate, translateAny, ping, resetFailures: () => { failures = 0; } };
+  return { PROVIDERS, enabled, judge, translate, translateAny, translateLine, ping, resetFailures: () => { failures = 0; } };
 })();

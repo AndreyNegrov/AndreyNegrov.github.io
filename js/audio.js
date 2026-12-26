@@ -2,6 +2,8 @@
 
 const Sound = (() => {
   let ctx = null, master, amb, sfxBus, voiceBus, musicBus, musicAnalyser = null, freqData = null;
+  let worldFilter = null, worldGain = null, worldDuck = null, musicDuck = null;
+  let heartBus = null, heartDuck = null, heartGate = null, foleyBus = null, uiBus = null;
   const buffers = {};
   let current = null;
   let staticNode = null;
@@ -12,16 +14,42 @@ const Sound = (() => {
     if (!AC) return null;
     ctx = new AC();
     master = ctx.createGain(); master.connect(ctx.destination);
-    amb = ctx.createGain(); amb.connect(master);
+
+    // Слой мира и динамического микса Рубикона (на 100% прозрачен в остальных режимах)
+    worldFilter = ctx.createBiquadFilter();
+    worldFilter.type = "lowpass";
+    worldFilter.frequency.value = 18000;
+    worldFilter.Q.value = 0.6;
+    worldGain = ctx.createGain(); worldGain.gain.value = 1;
+    worldDuck = ctx.createGain(); worldDuck.gain.value = 1;
+    musicDuck = ctx.createGain(); musicDuck.gain.value = 1;
+
+    worldDuck.connect(worldFilter);
+    worldFilter.connect(worldGain);
+    worldGain.connect(master);
+
+    amb = ctx.createGain(); amb.connect(worldDuck);
+    foleyBus = ctx.createGain(); foleyBus.connect(worldDuck);
     sfxBus = ctx.createGain(); sfxBus.connect(master);
+    uiBus = ctx.createGain(); uiBus.connect(master);
     voiceBus = ctx.createGain(); voiceBus.connect(master);
+
+    // Сердце и звон в ушах идут мимо worldFilter/worldGain (остаются в фокусе во время вакуума)
+    heartBus = ctx.createGain();
+    heartDuck = ctx.createGain(); heartDuck.gain.value = 1;
+    heartGate = ctx.createGain(); heartGate.gain.value = 1;
+    heartBus.connect(heartDuck);
+    heartDuck.connect(heartGate);
+    heartGate.connect(master);
+
     musicBus = ctx.createGain();
     musicAnalyser = ctx.createAnalyser();
     musicAnalyser.fftSize = 256;
     musicAnalyser.smoothingTimeConstant = 0.78;
     freqData = new Uint8Array(musicAnalyser.frequencyBinCount);
+    musicBus.connect(musicDuck);
+    musicDuck.connect(worldFilter);
     musicBus.connect(musicAnalyser);
-    musicAnalyser.connect(master);
     applyVolumes();
     return ctx;
   }
@@ -53,6 +81,9 @@ const Sound = (() => {
     master.gain.setValueAtTime(1, t);
     amb.gain.setValueAtTime(ambGain, t);
     sfxBus.gain.setValueAtTime(sfxGain, t);
+    if (foleyBus) { foleyBus.gain.cancelScheduledValues(t); foleyBus.gain.setValueAtTime(sfxGain, t); }
+    if (uiBus) { uiBus.gain.cancelScheduledValues(t); uiBus.gain.setValueAtTime(sfxGain, t); }
+    if (heartBus) { heartBus.gain.cancelScheduledValues(t); heartBus.gain.setValueAtTime(sfxGain, t); }
     voiceBus.gain.setValueAtTime(voiceGain, t);
     musicBus.gain.setValueAtTime(musicGain, t);
   }
@@ -384,13 +415,19 @@ const Sound = (() => {
     }
   };
   function sfx(name) {
-    if (!ensure() || !SFX[name]) return;
+    if (!ensure()) return;
+    if (typeof RubAudio !== "undefined" && RubAudio.playRubiconSfx && RubAudio.playRubiconSfx(name)) return;
+    if (!SFX[name]) return;
     try { SFX[name](); } catch (e) { console.warn(e); }
   }
 
   // Мелодичный рингтон входящего видеозвонка (тёплый стеклянный перезвон с повтором и мгновенной остановкой при ответе)
   function videoRing() {
     if (!ensure()) return () => {};
+    if (typeof RubAudio !== "undefined" && RubAudio.startWakeRing) {
+      const stopRub = RubAudio.startWakeRing();
+      if (stopRub) return stopRub;
+    }
     let stopped = false;
     const ringBus = gain(1);
     const lp = filter("lowpass", 2600, 0.7);
@@ -450,7 +487,8 @@ const Sound = (() => {
   return {
     ensure, applyVolumes, setAmbience, setWindow, staticOn, staticLevel, staticOff, babble, sfx, videoRing, filter, gain, chain, musicEnergy,
     note(freq, dur = 0.12, o = {}) { if (ensure()) tone(freq, dur, { vol: 0.09, type: "triangle", ...o }); },
-    get ctx() { return ctx; }, get voiceBus() { return voiceBus; }, get musicBus() { return musicBus; }
+    get ctx() { return ctx; }, get voiceBus() { return voiceBus; }, get musicBus() { return musicBus; },
+    get _rubNodes() { return ctx ? { worldFilter, worldGain, worldDuck, musicDuck, heartBus, heartDuck, heartGate, foleyBus, uiBus } : null; }
   };
 })();
 
@@ -469,7 +507,7 @@ const Voice = (() => {
     if (localLoading) return localLoading;
     localLoading = Promise.all([
       fetch("audio/office/manifest.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-      fetch("audio/rubicon/manifest.json?v=35").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+      fetch("audio/rubicon/manifest.json?v=37").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
     ]).then(([officeM, rubiconM]) => {
       localManifest = { ...(officeM || {}), ...(rubiconM || {}) };
       return localManifest;
@@ -479,7 +517,7 @@ const Voice = (() => {
   // Загружаем карту озвучки заранее, чтобы первая реплика звучала без задержки.
   loadLocalManifest();
   const normKey = (t) => String(t || "").replace(/\s+/g, " ").trim().toLowerCase();
-  const withBust = (u) => (u && u.startsWith("audio/rubicon/") ? u + "?v=32" : u);
+  const withBust = (u) => (u && u.startsWith("audio/rubicon/") ? u + "?v=33" : u);
   function localUrl(who, text) {
     if (!localManifest) return null;
     const curPack = typeof Pack !== "undefined" ? Pack.cur : "office";
@@ -547,10 +585,21 @@ const Voice = (() => {
     u.volume = clamp(o.volume ?? 1, 0, 1);
     const words = Math.max(1, text.split(/\s+/).length);
     const est = words * 380 / u.rate + 300;
-    let t0 = performance.now(), charIdx = 0, ended = false;
-    u.onstart = () => { t0 = performance.now(); };
+    let t0 = performance.now(), charIdx = 0, ended = false, startedHook = false;
+    const notifyStart = () => {
+      if (startedHook || o._fromLocal) return;
+      startedHook = true;
+      if (typeof RubAudio !== "undefined" && RubAudio.onVoiceStart) RubAudio.onVoiceStart(o.who);
+    };
+    u.onstart = () => { t0 = performance.now(); notifyStart(); };
     u.onboundary = (e) => { charIdx = e.charIndex || charIdx; };
-    const finish = (ok) => { if (ended) return; ended = true; clearTimeout(safety); resolve(ok); };
+    const finish = (ok) => {
+      if (ended) return;
+      ended = true;
+      clearTimeout(safety);
+      if (startedHook && typeof RubAudio !== "undefined" && RubAudio.onVoiceEnd) RubAudio.onVoiceEnd(o.who);
+      resolve(ok);
+    };
     u.onend = () => finish(true);
     u.onerror = () => finish(false);
     const wait = performance.now() - lastCancel < 120 ? 120 : 0;
@@ -617,13 +666,24 @@ const Voice = (() => {
   function localSay(url, text, o) {
     let resolve;
     const done = new Promise((r) => { resolve = r; });
-    let el = null, srcNode = null, startAt = 0, dur = 0, stopped = false, ended = false, fallback = null;
-    const finish = (ok) => { if (ended) return; ended = true; resolve(ok); };
+    let el = null, srcNode = null, startAt = 0, dur = 0, stopped = false, ended = false, fallback = null, startedHook = false;
+    const notifyStart = () => {
+      if (startedHook) return;
+      startedHook = true;
+      if (typeof RubAudio !== "undefined" && RubAudio.onVoiceStart) RubAudio.onVoiceStart(o.who);
+    };
+    const finish = (ok) => {
+      if (ended) return;
+      ended = true;
+      if (startedHook && typeof RubAudio !== "undefined" && RubAudio.onVoiceEnd) RubAudio.onVoiceEnd(o.who);
+      resolve(ok);
+    };
     const runFallback = () => {
       if (stopped || ended || fallback) return;
       if (el) { el.onended = el.onerror = null; try { el.pause(); el.removeAttribute("src"); } catch { /* ignore */ } el = null; }
       if (srcNode) { srcNode.onended = null; try { srcNode.stop(); } catch { /* ignore */ } srcNode = null; }
-      fallback = browserSay(text, { ...o, volume: (o.volume ?? 1) * (FX_VOL[o.fx] || 1) });
+      notifyStart();
+      fallback = browserSay(text, { ...o, _fromLocal: true, volume: (o.volume ?? 1) * (FX_VOL[o.fx] || 1) });
       fallback.done.then((ok) => finish(ok));
     };
     const rate = clamp(o.playRate || 1, 0.72, 1.3);
@@ -641,11 +701,13 @@ const Voice = (() => {
           srcNode = ctx.createBufferSource();
           srcNode.buffer = buf;
           srcNode.playbackRate.value = rate;
-          const node = applyFx(srcNode, o.fx);
+          let node = applyFx(srcNode, o.fx);
+          if (typeof RubAudio !== "undefined" && RubAudio.routeVoice) node = RubAudio.routeVoice(node, o.who, o);
           Sound.chain(node, Sound.gain(o.volume ?? 1), Sound.voiceBus);
           srcNode.onended = () => finish(!stopped);
           startAt = ctx.currentTime;
           dur = buf.duration / rate;
+          notifyStart();
           srcNode.start();
         } catch {
           runFallback();
@@ -661,13 +723,15 @@ const Voice = (() => {
         el.playbackRate = rate;
         if (Sound.ctx) {
           const src = Sound.ctx.createMediaElementSource(el);
-          const node = applyFx(src, o.fx);
+          let node = applyFx(src, o.fx);
+          if (typeof RubAudio !== "undefined" && RubAudio.routeVoice) node = RubAudio.routeVoice(node, o.who, o);
           Sound.chain(node, Sound.gain(o.volume ?? 1), Sound.voiceBus);
         } else {
           el.volume = clamp((o.volume ?? 1) * (FX_VOL[o.fx] || 1) * Settings.get().voiceVol, 0, 1);
         }
         el.onended = () => finish(!stopped);
         el.onerror = runFallback;
+        notifyStart();
         el.play().catch(runFallback);
       } catch {
         runFallback();
@@ -761,8 +825,9 @@ const Voice = (() => {
     const lang = opts.lang || (person && person.lang) || "en";
     const s = Settings.get();
     const fx = opts.fx || "clean";
-    const playRate = (opts.rate || 1) * (lang === "ru" ? 1 : level().rate);
+    const playRate = opts.rate || 1;
     const o = {
+      who: opts.who || "guest",
       lang, fx, g: pv.g, pitch: pv.pitch, cloud: pv.cloud, style: pv.style, prefer: pv.prefer,
       seed: hash(opts.who || pv.cloud || "guest"),
       rate: playRate * (pv.rate || 1),

@@ -63,8 +63,9 @@ const Mic = (() => {
         error = e.error;
         if (e.error === "not-allowed" || e.error === "service-not-allowed") { if (!isFile) perm = "denied"; }
       };
-      r.onstart = () => { if (!isFile) perm = "granted"; };
+      r.onstart = () => { if (!isFile) perm = "granted"; if (typeof RubAudio !== "undefined") RubAudio.onMicState(true); };
       r.onend = () => {
+        if (typeof RubAudio !== "undefined") RubAudio.onMicState(false);
         const mine = rec === r;
         if (mine) rec = null;
         if (waiter) { const w = waiter; waiter = null; w(text()); }

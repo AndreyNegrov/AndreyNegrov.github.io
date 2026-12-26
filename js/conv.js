@@ -123,6 +123,8 @@ const Conv = {
     if (ctx.tok.dead || !text) return;
     const { ui, lv } = ctx;
     const p = PEOPLE[who];
+    // Метка для звукорежиссуры: началась реплика (та же, что в новых сценах). Сама ничего не играет.
+    if (window.RubCue) window.RubCue(p && p.thought ? "thought" : "vo", { who, text, scene: ctx.sc && ctx.sc.id });
     if (p.lang === "ru") {
       const voiced = !!(Voice.hasLocal && Voice.hasLocal(who, text));
       ui.npcLine(who, text, { chatOnly: true, voiced });
@@ -278,7 +280,8 @@ const Conv = {
       }
       if (fresh.length) { Sound.sfx("pop"); if (TOON()) Juice.float("ещё чуть-чуть", ui.anchor(), "ok"); }
       else if (!r.leakHits.length) { Juice.miss(); ui.mood(who, "hm", 2400); }
-      if (tries >= (b.maxTries || 3) || r.gaveUp) {
+      // «Не помню» как запретный ответ — это ошибка с последствиями, а не способ пропустить вопрос.
+      if (tries >= (b.maxTries || 3) || (r.gaveUp && !r.leakHits.length)) {
         ui.hint("");
         Juice.miss();
         ui.sys("Не прозвучало: " + missing.map((f) => f.label).join("; "), "bad");
@@ -567,8 +570,9 @@ const ConvUI = {
         const trBox = msgEl && $(".msg-ru-tr", msgEl);
         if (trBox) {
           trBox.hidden = !trBox.hidden;
+          if (!trBox.hidden && !trBox.textContent.trim()) LineRu.fill(trBox, trBox.dataset.src || "").then(scroll);
           trBtn.classList.toggle("on", !trBox.hidden);
-          trBtn.textContent = trBox.hidden ? "🇷🇺 Перевод" : "🇷🇺 Скрыть";
+          trBtn.textContent = trBox.hidden ? "RU перевод" : "RU скрыть";
           scroll();
         }
         return;
@@ -674,12 +678,12 @@ const ConvUI = {
         el.className = "msg npc" + (hidden ? " hidden-text" : "") + (aside || ru ? " aside" : "") + (thought ? " thought" : "");
         const tools = [];
         if (!hidden && (!ru || voiced)) tools.push(`<button type="button" data-replay="${esc(text)}" data-who="${who}">${ru ? "🔊 Прослушать" : "Повторить медленно"}</button>`);
-        if (!ru && tr) tools.push(`<button type="button" class="msg-tr-btn" data-tr-toggle>🇷🇺 Перевод</button>`);
+        if (!ru && !thought) tools.push(`<button type="button" class="msg-tr-btn" data-tr-toggle>RU перевод</button>`);
         if (hidden && hints > 0) tools.push(`<button type="button" data-reveal>Текст · ${hints}</button>`);
         const whoTag = thought ? `💭 ${esc(p.name)}` : `${esc(p.name)}${ru ? " · чат" : aside ? " · в сторону" : ""}`;
         el.innerHTML = `<div class="msg-who">${whoTag}</div>
           <div class="msg-txt">${ru ? esc(text) : enHTML(text)}</div><div class="msg-veil">• • •</div>
-          ${tr ? `<div class="msg-ru-tr" hidden>${esc(tr)}</div>` : ""}
+          ${!ru && !thought ? `<div class="msg-ru-tr" data-src="${esc(text)}" hidden>${esc(tr)}</div>` : ""}
           ${tools.length ? `<div class="msg-tools">${tools.join("")}</div>` : ""}`;
         log.appendChild(el);
         scroll();

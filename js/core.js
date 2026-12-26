@@ -55,10 +55,10 @@ function matchFact(text, f) {
 const isRussian = (t) => (String(t).match(/[а-яё]/gi) || []).length > String(t).replace(/\s/g, "").length * 0.4;
 
 const LEVELS = {
-  calm: { name: "Спокойно", desc: "Субтитры на экране, речь медленнее, повтор без ограничений. Засветка растёт чуть мягче.",
-    subs: "live", hints: Infinity, recorder: false, rate: 0.85, sus: 0.85, tune: 0.7, patience: 75 },
+  calm: { name: "Спокойно", desc: "Субтитры на экране, повтор без ограничений. Засветка растёт чуть мягче.",
+    subs: "live", hints: Infinity, recorder: false, rate: 1, sus: 0.85, tune: 0.7, patience: 75 },
   mission: { name: "Задание", desc: "Субтитров нет, три подсказки на сцену. Расшифровка появляется в блокноте после сцены.",
-    subs: "after", hints: 3, recorder: 3, rate: 0.95, sus: 1, tune: 0.4, patience: 50 },
+    subs: "after", hints: 3, recorder: 3, rate: 1, sus: 1, tune: 0.4, patience: 50 },
   deaf: { name: "Глухо", desc: "Ни субтитров, ни расшифровки. Только уши, диктофон, ваши записи и строгая засветка.",
     subs: "none", hints: 0, recorder: 2, rate: 1, sus: 1.25, tune: 0.3, patience: 42 }
 };
@@ -92,9 +92,9 @@ const Settings = {
 const level = () => LEVELS[Settings.get().difficulty] || LEVELS.calm;
 
 const Store = {
-  key: "iney-v1pro-rubicon",
+  key: "iney-rubicon-ch1v2",
   pack(season) { return typeof Pack !== "undefined" ? Pack.bySeason(season) : null; },
-  keyFor(season) { const p = this.pack(season); return p ? p.meta.key : "iney-v1pro-rubicon"; },
+  keyFor(season) { const p = this.pack(season); return p ? p.meta.key : "iney-rubicon-ch1v2"; },
   fresh() {
     return { season: 3, step: 0, started: false, flags: {}, sus: {}, met: {}, notes: [], words: {}, intel: {}, reports: {},
       boards: {}, gadgets: {}, live: {}, liveTrap: {}, checkpoint: null, marks: {},
@@ -347,6 +347,35 @@ const Words = {
   }
 };
 
+// Перевод целой реплики для кнопки «RU перевод». Сначала готовый перевод из словаря сезона,
+// а если его нет — машинный (нужна сеть), чтобы кнопка работала на любой реплике.
+const LineRu = {
+  cache: new Map(),
+  key: (t) => String(t || "").replace(/\s+/g, " ").trim().toLowerCase(),
+  known(text) {
+    const own = typeof window.ruLineOf === "function" ? window.ruLineOf(text) : "";
+    return own || this.cache.get(this.key(text)) || "";
+  },
+  async get(text) {
+    const have = this.known(text);
+    if (have) return have;
+    console.info("[RU] нет готового перевода реплики:", text);
+    let ru = "";
+    try { if (typeof AI !== "undefined" && AI.translateLine) ru = (await AI.translateLine(text)).ru || ""; } catch { ru = ""; }
+    if (ru) this.cache.set(this.key(text), ru);
+    return ru;
+  },
+  // Заполнить блок перевода: готовый текст сразу, машинный — после загрузки.
+  async fill(box, text) {
+    if (!box) return;
+    const have = this.known(text);
+    if (have) { box.textContent = have; return; }
+    box.textContent = "перевожу…";
+    const ru = await this.get(text);
+    if (box.isConnected) box.textContent = ru || "Перевод недоступен без сети. Нажми на любое слово — покажу его перевод.";
+  }
+};
+
 // Английский текст с нажимаемыми словами. Фразы из словаря подсвечиваются целиком.
 function enHTML(text, { gaps = false } = {}) {
   const src = String(text);
@@ -515,8 +544,9 @@ const UI = {
     const v = state.heat || 0;
     const tone = v >= 70 ? "danger" : v >= 35 ? "warn" : "calm";
     const heat = typeof heatName === "function" ? heatName() : "Засветка";
-    box.innerHTML = `<div class="sus heat ${tone} ${pulse ? "pulse" : ""}" title="${heat}: ${v} из 100.">
-      <span class="heat-ico">${TOON() ? (v >= 70 ? "🔥" : "👁") : ICON.eye}</span><div><span>${heat}</span><div class="sus-bar"><i style="width:${v}%"></i></div></div></div>`;
+    // Число видно всегда: полоска без числа читалась как украшение, и игроки её не замечали.
+    box.innerHTML = `<div class="sus heat ${tone} ${pulse ? "pulse" : ""}" title="${heat}: ${v} из 100. Растёт от проколов в разговоре. На 100 глава проваливается.">
+      <span class="heat-ico">${TOON() ? (v >= 70 ? "🔥" : "👁") : ICON.eye}</span><div><span class="sus-name"><i>${heat}</i><b>${v}</b><small>/100</small></span><div class="sus-bar"><i style="width:${v}%"></i></div></div></div>`;
   },
 
   nbTab: "notes",

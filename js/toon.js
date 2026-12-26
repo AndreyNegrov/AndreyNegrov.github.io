@@ -199,7 +199,7 @@ const Toon = {
           <header class="gh-topbar">
             <button type="button" class="gh-player-pill rbp-vitem" data-act="coll" title="Открыть профиль и награды">
               <div class="gh-ava-wrap">
-                <img src="art/rubicon/p-alex-clinic.jpg?v=11" alt="Профиль игрока">
+                <img src="art/rubicon/p-alex-clinic.jpg?v=20" alt="Профиль игрока">
                 <span class="gh-lvl-tag">УР.${rank.i + 1}</span>
               </div>
               <div class="gh-xp-info">
@@ -263,7 +263,7 @@ const Toon = {
               <div class="gh-camp-hero">
                 <div class="gh-camp-copy">
                   <h2>Рубикон: Слепая зона</h2>
-                  <p>Очнись в клинике без памяти, удержи легенду <strong class="gh-en-hl">живым английским</strong> и переиграй службу безопасности.</p>
+                  <p>По документам ты Алекс Фрост из Огайо. Думаешь ты по-русски. Через час — полиграф, и вытащит тебя только <strong class="gh-en-hl">живой английский</strong>, сказанный вслух.</p>
                 </div>
                 <button type="button" class="gh-en-mode rbp-vitem" data-act="settings" title="Настроить сложность английского и субтитры">
                   <span class="gh-en-mode-top"><b>EN</b><i>·</i><span>A2–B1</span></span>

@@ -43,12 +43,21 @@ const Heat = {
     const k = n > 0 ? level().sus : 1;
     const before = state.heat || 0;
     state.heat = clamp(Math.round(before + n * k), 0, 100);
+    // Метка для звукорежиссуры: засветка изменилась. Сама ничего не играет.
+    if (window.RubCue) window.RubCue("heat", { add: state.heat - before, total: state.heat, reason: reason || "" });
     const st = Mission.stats();
     st.heatMax = Math.max(st.heatMax || 0, state.heat);
     Store.save();
     UI.renderSus(true);
     if (n > 0) {
       UI.toast(`<b>${heatName()} +${state.heat - before}</b>${reason ? " · " + esc(reason) : ""}`, "bad");
+      // Первый прокол в сохранении: один раз объясняем, что это за шкала в шапке и чем она грозит.
+      state.flags = state.flags || {};
+      if (!state.flags.heatSeen && state.heat < 100) {
+        state.flags.heatSeen = true;
+        Store.save();
+        UI.toast(`<b>${heatName()}</b> — шкала вверху справа: насколько тебя подозревают. Каждый прокол её поднимает. На 100 глава проваливается.`, "info", 9000);
+      }
       Juice.miss();
       Juice.shake();
       Juice.flash("bad");
@@ -119,15 +128,17 @@ const Clues = {
 };
 
 const Dossier = {
-  set(who, field, value) {
+  set(who, field, value, quiet) {
     state.dossier = state.dossier || {};
     const d = state.dossier[who] || (state.dossier[who] = {});
     if (d[field] === value) return;
     d[field] = value;
     Store.save();
     const f = (DOSSIER_FIELDS.find((x) => x.id === field) || {}).ru || field;
-    UI.toast(`<b>${TOON() ? "📁 " : ""}Досье · ${esc(PEOPLE[who].name)}</b> ${esc(f)}: ${esc(value)}`, "ok", 3000);
-    Juice.xp(3, $("#btn-notes"));
+    if (!quiet) {
+      UI.toast(`<b>${TOON() ? "📁 " : ""}Досье · ${esc(PEOPLE[who].name)}</b> ${esc(f)}: ${esc(value)}`, "ok", 3000);
+      Juice.xp(3, $("#btn-notes"));
+    }
     UI.bumpNotes();
   }
 };
@@ -252,7 +263,7 @@ const Kit = {
       el.className = "o-chapter";
       document.body.dataset.m = ch.n;
       el.innerHTML = `<div class="o-ch-in">
-        ${TOON() ? `<div class="o-ch-ico">${(MISSIONS[ch.n] && MISSIONS[ch.n].emo) || "🎯"}</div><p class="o-ch-n">Миссия ${ch.n} из ${Math.max(1, Object.keys(MISSIONS).length)}</p>`
+        ${TOON() ? `<div class="o-ch-ico">${(MISSIONS[ch.n] && MISSIONS[ch.n].emo) || "🎯"}</div><p class="o-ch-n">${esc((typeof Pack !== "undefined" && Pack.meta().unit) || "Миссия")} ${ch.n} из ${Math.max(1, Object.keys(MISSIONS).length)}</p>`
           : `<p class="o-ch-n">${String(ch.n).padStart(2, "0")} / ${String(Math.max(1, Object.keys(MISSIONS).length)).padStart(2, "0")}</p>`}
         <h1>${esc(ch.title)}</h1>
         <p class="o-ch-sub">${esc(ch.sub || "")}</p>
@@ -354,12 +365,12 @@ const Kit = {
             <div class="o-xpline"><i>${T ? rank.ico : rank.mark}</i><div><b>${esc(rank.name)}</b><span class="o-xp-next">${Kit.nextText(rank)}</span><div class="xp-bar"><u style="width:${rank.pct}%"></u></div></div><em class="o-xp-n">+${xp0}</em></div>
             <div class="o-db-stickers"></div>
             ${sc.thought
-              ? `<div class="o-sova o-thought-box"><div class="o-sova-ava">${avatar("you", "sm")}</div><p><b>💭 Мысли:</b> ${esc(val(sc.thought, state))}</p></div>`
+              ? `<div class="o-sova o-thought-box"><div class="o-sova-ava">${avatar("you", "sm")}</div><p><b>Мысли:</b> ${esc(val(sc.thought, state))}</p></div>`
               : `<div class="o-sova"><div class="o-sova-ava">${T ? Toon.owl(won >= 2 ? "happy" : "") : avatar("sova", "sm")}</div><p>${esc(val(sc.sova, state))}</p></div>`}
             <div class="o-db-cols">
               <section><h4>Фразы, которые сработали</h4>
                 ${used.length ? used.map((p) => `<div class="o-ph-row"><button class="icon-btn sm" data-say="${esc(p.en)}">${ICON.play}</button><div><b class="english">${esc(p.en)}</b><span>${esc(p.ru)}</span></div></div>`).join("")
-                  : `<p class="muted">Ни одной. В следующей миссии попробуй хотя бы «Sorry, could you repeat that?»</p>`}
+                  : `<p class="muted">Ни одной. В следующий раз скажи вслух хотя бы «Sorry, could you repeat that?»</p>`}
               </section>
               <section><h4>Как сказать естественнее</h4>
                 ${better.length ? better.map((b) => b.tip

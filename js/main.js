@@ -40,6 +40,7 @@ const Game = {
     Voice.stop();
     Music.stop();
     Sound.staticOff();
+    if (typeof RubAudio !== "undefined" && RubAudio.resetSceneAudio) RubAudio.resetSceneAudio();
     PTT.unbind();
     Mic.abort();
     UI.hideGloss();
@@ -487,6 +488,10 @@ const Game = {
       Mission.begin(sc.mission);
     }
     state.checkpoint = Store.snapshot();
+    // Сцена, на которую возвращает провал другой сцены (failBack), держит свою точку возврата отдельно.
+    if (this.flow().some((k) => SCENES[k] && SCENES[k].failBack === id)) {
+      state.marks = { ...(state.marks || {}), ["cp:" + id]: state.checkpoint };
+    }
     Store.save();
     const tok = (this.tok = { dead: false });
     this.playing = true;
@@ -498,8 +503,15 @@ const Game = {
     UI.hud(sc);
     Sound.setAmbience(sc.ambience || (sc.look === "night" ? "night" : "room"));
     if (typeof Pack !== "undefined" && Pack.cur === "rubicon") {
-      const mKind = (sc.id === "r1-tablet" || sc.id === "r1-polygraph") ? "tense" : (sc.id === "r1-debrief" || sc.id === "r1-next") ? "calm" : "room";
-      Music.play(mKind);
+      // Холодное открытие и выход в коридор идут без музыки; пост охраны и полиграф — со своими низкими тонами.
+      const mKind = (sc.id === "r1-cold" || sc.id === "r1-exit") ? ""
+        : sc.id === "r1-tablet" ? "tense"
+        : sc.id === "r1-pocket" ? "gate"
+        : sc.id === "r1-polygraph" ? "poly"
+        : (sc.id === "r1-debrief" || sc.id === "r1-next") ? "calm" : "room";
+      if (mKind) Music.play(mKind); else Music.stop();
+      // Метка начала сцены для звукорежиссуры (см. story/05-zvuk-glava1-tz.txt). Сама ничего не играет.
+      if (window.RubCue) window.RubCue("scene", { id: sc.id, type: sc.type });
     }
     let result;
     try {
@@ -524,9 +536,11 @@ const Game = {
     this.run();
   },
 
-  retryScene(fromFail) {
+  retryScene(fromFail, back) {
     UI.closeModal();
-    if (state.checkpoint) Store.restore(state.checkpoint);
+    const far = back && state.marks && state.marks["cp:" + back];
+    if (far) Store.restore(far);
+    else if (state.checkpoint) Store.restore(state.checkpoint);
     if (fromFail && (state.heat || 0) >= 75) {
       state.heat = 60;
       Store.save();
@@ -539,6 +553,8 @@ const Game = {
     this.leave();
     this.playing = false;
     Sound.sfx("bad");
+    const sc = SCENES[this.flow()[state.step]] || {};
+    const back = sc.failBack && state.marks && state.marks["cp:" + sc.failBack] ? sc.failBack : "";
     $("#scene").innerHTML = `
       <section class="card-scene">
         <article class="story-card fail">
@@ -546,13 +562,14 @@ const Game = {
           <p class="kicker">${esc((typeof Pack !== "undefined" && Pack.meta().failKicker) || "Легенда сгорела")}</p>
           <h1>Провал</h1>
           <p class="lead">${esc(text)}</p>
-          <div class="row"><button class="btn primary" data-act="retry">Переиграть сцену</button><button class="btn ghost" data-act="title">Главное меню</button></div>
+          ${back && sc.failBackNote ? `<p class="fail-back">${esc(sc.failBackNote)}</p>` : ""}
+          <div class="row"><button class="btn primary" data-act="retry">${esc(back ? (sc.failBackLabel || "Переиграть") : "Переиграть сцену")}</button><button class="btn ghost" data-act="title">Главное меню</button></div>
         </article>
       </section>`;
     $(".story-card").addEventListener("click", (e) => {
       const a = e.target.closest("[data-act]");
       if (!a) return;
-      if (a.dataset.act === "retry") { this.playing = true; this.retryScene(true); } else this.title();
+      if (a.dataset.act === "retry") { this.playing = true; this.retryScene(true, back); } else this.title();
     });
   },
 
@@ -706,7 +723,10 @@ const ENGINES = {
   rubLift: (sc, tok) => RubiconPlay.lift(sc, tok),
   rubPocket: (sc, tok) => RubiconPlay.pocket(sc, tok),
   rubPolygraph: (sc, tok) => RubiconPlay.polygraph(sc, tok),
-  rubNext: (sc) => RubiconPlay.next(sc)
+  rubNext: (sc) => RubiconPlay.next(sc),
+  rubCold: (sc, tok) => RubiconPlay.cold(sc, tok),
+  rubDoctor: (sc, tok) => RubiconPlay.doctor(sc, tok),
+  rubExit: (sc, tok) => RubiconPlay.exit(sc, tok)
 };
 
 Game.boot();

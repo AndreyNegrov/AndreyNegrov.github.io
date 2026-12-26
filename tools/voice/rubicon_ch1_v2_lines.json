@@ -1,0 +1,1228 @@
+{
+ "about": "Реплики главы 1 «Чужой голос» (сезон «Рубикон»), которые нужны текущей версии игры и появились или были переписаны при её пересборке: холодное открытие, пост охраны, полиграф, коридор, тизер — целиком; врач, лифт и итоги — только изменённые реплики. Для каждой: сцена, чей голос, текст, перевод, режиссёрская пометка, есть ли уже студийный клип. Режиссёрское ТЗ целиком: story/05-zvuk-glava1-tz.txt.",
+ "manifest": "audio/rubicon/manifest.json — ключ клипа: who + '|' + текст в нижнем регистре, пробелы схлопнуты, пунктуация сохранена",
+ "voices": {
+  "miller": "Achird",
+  "vance": "Sadaltager",
+  "kevin": "Puck",
+  "mind": "Algenib (русский, внутренний голос)",
+  "guard": "Charon (офицер Коул, пост охраны)"
+ },
+ "lines": [
+  {
+   "scene": "r1-cold",
+   "who": "vance",
+   "lang": "en",
+   "text": "Is your name Alex Frost?",
+   "ru": "Вас зовут Алекс Фрост?",
+   "note": "первый раз — буднично, как пункт анкеты; он смотрит не на тебя, а на экран",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-cold",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Простой вопрос. Почему же так страшно ответить «да»?",
+   "ru": "",
+   "note": "почти шёпотом, на фоне собственного сердца",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-doctor",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Имя… пусто. Стоп — слева на экране моя медкарта. Там должно быть всё.",
+   "ru": "",
+   "note": "паника на «пусто», затем быстрый выдох находки; шёпотом, близко к микрофону",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-doctor",
+   "who": "miller",
+   "lang": "en",
+   "text": "At the clinic? No, Alex — you're the patient here. Check the Employer line on your chart.",
+   "ru": "",
+   "note": "добродушная поправка, лёгкий смешок на «No, Alex»",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-doctor",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Сработало. Но дальше в карте прочерк: ни семьи, ни одного близкого. Кто я вообще такой?",
+   "ru": "",
+   "note": "выдох облегчения на «Сработало», потом холодок; последняя фраза почти без голоса",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-doctor",
+   "who": "miller",
+   "lang": "en",
+   "text": "You don't know if you have a family? That's not a concussion answer, Alex.",
+   "ru": "",
+   "note": "медленно; врач впервые насторожился",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-doctor",
+   "who": "miller",
+   "lang": "en",
+   "text": "Alex, I have five minutes of it on tape. Don't tell me you don't speak it.",
+   "ru": "",
+   "note": "спокойно и твёрдо; не обвинение, а факт",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-doctor",
+   "who": "miller",
+   "lang": "en",
+   "text": "Huh. That would explain a word or two.",
+   "ru": "",
+   "note": "полуверит; короткое «хм», сомнение остаётся в голосе",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-doctor",
+   "who": "miller",
+   "lang": "en",
+   "text": "Still groggy, huh? Probably old movies.",
+   "ru": "",
+   "note": "отмахивается по-доброму",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-doctor",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Он не отстаёт. Ещё шаг — и это попадёт в отчёт для службы безопасности.",
+   "ru": "",
+   "note": "сжато, сквозь зубы",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-doctor",
+   "who": "miller",
+   "lang": "en",
+   "text": "A friend? At three in the morning, in Russian? Interesting. I'll note that.",
+   "ru": "",
+   "note": "три вопроса по нарастающей; «Interesting» сухо, «I'll note that» буднично",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-doctor",
+   "who": "miller",
+   "lang": "en",
+   "text": "So what was it, Alex? A dream? Do you remember any of it?",
+   "ru": "",
+   "note": "терпеливо повторяет вопрос",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-lift",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Кевин уверен, что я помню вчерашний вечер. Я не помню ничего. Пусть говорит он — а я буду ловить каждое слово, пока лифт идёт до восьмого.",
+   "ru": "",
+   "note": "ровно, собранно; «Я не помню ничего» — отдельной короткой фразой",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-lift",
+   "who": "kevin",
+   "lang": "en",
+   "text": "Ha. No pressure at all, boss. Friday's Washington review rides on you now.",
+   "ru": "",
+   "note": "нервный смешок; шутка не снимает напряжения",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-lift",
+   "who": "kevin",
+   "lang": "en",
+   "text": "Where I was at midnight. Home, asleep — but try saying that with a sensor on your finger.",
+   "ru": "",
+   "note": "досада на себя",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-lift",
+   "who": "kevin",
+   "lang": "en",
+   "text": "Don't even joke about that. You built half of our defenses — he trusts you more than any of us.",
+   "ru": "",
+   "note": "резко обрывает, потом теплее: он правда верит в Алекса",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-lift",
+   "who": "kevin",
+   "lang": "en",
+   "text": "No, man — listen. He goes quiet, and that's the trap. And you're the last lead left with Core access!",
+   "ru": "",
+   "note": "настойчиво; «that's the trap» раздельно",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-lift",
+   "who": "kevin",
+   "lang": "en",
+   "text": "No — you said you were going straight home. And the crash was on Highway 9. Man, that concussion really got you.",
+   "ru": "",
+   "note": "озадаченно, с тревогой за друга",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-lift",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Кевину я вчера сказал одно, а сделал другое. Выходит, я вру даже своим. Восьмой этаж. В карманах что-то лежит — и я понятия не имею что.",
+   "ru": "",
+   "note": "медленно; «я вру даже своим» — с отвращением к себе; на «Восьмой этаж» собирается",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "Morning, Mr. Frost. Pockets out — everything in the tray. I log it, Mr. Vance reads it.",
+   "ru": "Доброе утро, мистер Фрост. Всё из карманов — в лоток. Я записываю, мистер Вэнс читает.",
+   "note": "ровно, без угрозы; человек, который повторяет это сотый раз за утро",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "Sure. Hang on a second.",
+   "ru": "Конечно. Секунду.",
+   "note": "буднично, уже отворачиваясь",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "Here. Now — the rest of your pockets, please.",
+   "ru": "Держите. А теперь — остальные карманы, пожалуйста.",
+   "note": "вежливо, но это приказ",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "Let me check.",
+   "ru": "Сейчас проверю.",
+   "note": "коротко, глядя в монитор",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "He's finishing with someone. Two minutes.",
+   "ru": "Он заканчивает с другим. Две минуты.",
+   "note": "ровно",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "Three engineers before you. None of them walked out happy.",
+   "ru": "До вас трое инженеров. Довольным не вышел никто.",
+   "note": "сухо, почти с сочувствием; после фразы — пауза",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "Yes, sir. You really do.",
+   "ru": "Да, сэр. Обязательно.",
+   "note": "спокойно, не моргая",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "No label on this one. I'll note it.",
+   "ru": "На этом ни одной надписи. Я отмечу.",
+   "note": "медленнее обычного: ему это не нравится",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "Volt and Brew. Highway 9. One-fifteen in the morning. Two coffees.",
+   "ru": "«Вольт энд Брю». Шоссе 9. Час пятнадцать ночи. Два кофе.",
+   "note": "читает с листа, по одному факту, с паузами между ними",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "Long night, Mr. Frost?",
+   "ru": "Долгая ночь, мистер Фрост?",
+   "note": "поднимает глаза; вопрос звучит как дружелюбный, но это проверка",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "Two coffees for one driver. Thirsty man.",
+   "ru": "Два кофе на одного водителя. Сильная жажда.",
+   "note": "сухая ирония, без улыбки",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "Sure it was. I just write down what I see, sir.",
+   "ru": "Ну конечно. Я просто записываю, что вижу, сэр.",
+   "note": "не верит, но спорить не его работа",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "Then don't tell Mr. Vance you don't remember. He hates that one.",
+   "ru": "Тогда не говорите мистеру Вэнсу, что не помните. Этот ответ он терпеть не может.",
+   "note": "тише, почти по-человечески: единственный раз, когда он на твоей стороне",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "Hold it. What did you just drop, sir? Hand it over.",
+   "ru": "Стоять. Что вы сейчас бросили, сэр? Отдайте.",
+   "note": "резко, первый раз за сцену повышает темп, но не голос",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "Is that everything, Mr. Frost?",
+   "ru": "Это всё, мистер Фрост?",
+   "note": "контрольный вопрос, смотрит на руки",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "Badge, phone and keys in the tray, sir. All three.",
+   "ru": "Пропуск, телефон и ключи — в лоток, сэр. Все три.",
+   "note": "терпеливо, как ребёнку",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "Open your hands for me, sir.",
+   "ru": "Разожмите руки, сэр.",
+   "note": "очень спокойно и очень медленно; самая страшная его реплика",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "And what's this?",
+   "ru": "А это что?",
+   "note": "почти шёпотом",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "You're clear, Mr. Frost. Go on in.",
+   "ru": "Всё чисто, мистер Фрост. Проходите.",
+   "note": "нейтрально, жест на дверь",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "guard",
+   "lang": "en",
+   "text": "One piece of advice. Don't lie to him about the small things. He already knows the small things.",
+   "ru": "Один совет. Не врите ему в мелочах. Мелочи он уже знает.",
+   "note": "вполголоса, в спину; пауза перед второй фразой",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Всё, что ляжет в лоток, прочитает Вэнс. А я даже не знаю, что у меня в карманах.",
+   "ru": "",
+   "note": "сухо, быстро, про себя",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Пропуск. Лицо на фото — моё. Привыкай.",
+   "ru": "",
+   "note": "с горькой усмешкой",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Телефон меня не узнаёт. А пароль я не помню. Собственный телефон — и тот чужой.",
+   "ru": "",
+   "note": "устало",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Ключи от машины, которая сейчас всмятку на Шоссе 9.",
+   "ru": "",
+   "note": "ровно",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Час пятнадцать ночи, Шоссе 9. За двадцать пять минут до аварии. Два кофе. Наличными.",
+   "ru": "",
+   "note": "медленно, по одному факту, как будто читает приговор",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Пустой блистер на одну капсулу. Ни названия, ни аптеки. Что я выпил этой ночью?",
+   "ru": "",
+   "note": "тихо, с холодком",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Зажал в кулаке. Урна — у кулера, два шага. Надо, чтобы он отвернулся.",
+   "ru": "",
+   "note": "шёпотом, сквозь зубы",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Он смотрит мне прямо на руки. Сначала — отвлечь.",
+   "ru": "",
+   "note": "одёргивает себя, одними губами",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Ушло. Он ничего не видел.",
+   "ru": "",
+   "note": "выдох облегчения",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-pocket",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Записано. Теперь это прочитает Вэнс.",
+   "ru": "",
+   "note": "глухо",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Sit down, Alex. Finger on the sensor.",
+   "ru": "Садись, Алекс. Палец на датчик.",
+   "note": "мягко и буднично, как врач; ни капли угрозы — в этом и угроза",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "One-twelve. Everybody's nervous in that chair. Breathe. I need your resting pulse before we start.",
+   "ru": "Сто двенадцать. В этом кресле нервничают все. Дыши. Мне нужен твой пульс в покое, прежде чем мы начнём.",
+   "note": "читает цифру с экрана, потом почти заботливо; «Breathe» — отдельным словом, с паузой после",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Better. That's your baseline.",
+   "ru": "Уже лучше. Это твоя базовая линия.",
+   "note": "одобрительно, коротко",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "One rule. The machine doesn't care what you say. It cares what your pulse does when you say it.",
+   "ru": "Одно правило. Машине всё равно, что ты говоришь. Ей важно, что делает твой пульс, когда ты это говоришь.",
+   "note": "медленно, раздельно; главная фраза сцены, вторая половина тише первой",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Quick ones first. Yes or no.",
+   "ru": "Сначала быстрые. Да или нет.",
+   "note": "деловито, уже глядя в планшет",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Is today Tuesday?",
+   "ru": "Сегодня вторник?",
+   "note": "быстро, без интонации, как метроном",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Are we in Ohio?",
+   "ru": "Мы в Огайо?",
+   "note": "так же быстро",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "You didn't stay in the building after eight last night, did you?",
+   "ru": "Ты ведь не оставался в здании вчера после восьми?",
+   "note": "тот же метроном, но на «did you» — крошечный подъём: это ловушка",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Yes? So you did stay after eight?",
+   "ru": "Да? То есть ты всё-таки оставался после восьми?",
+   "note": "поднимает глаза от планшета; искренне заинтересован",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Let me ask it straight. Did you stay in the building after eight?",
+   "ru": "Спрошу прямо. Ты оставался в здании после восьми?",
+   "note": "терпеливо, раздельно",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "You don't have any family in Ohio, do you?",
+   "ru": "У тебя ведь нет семьи в Огайо?",
+   "note": "метроном",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "You do? Dr. Miller wrote \"no family\" this morning.",
+   "ru": "Есть? Доктор Миллер сегодня утром записал «семьи нет».",
+   "note": "ровно, сверяясь с планшетом",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Straight, then. Do you have any family in Ohio?",
+   "ru": "Тогда прямо. У тебя есть семья в Огайо?",
+   "note": "терпеливо",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "No? Then who exactly is sitting in my chair?",
+   "ru": "Нет? Тогда кто именно сидит в моём кресле?",
+   "note": "очень тихо, с настоящим любопытством",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Interesting. Your pulse just jumped on your own name.",
+   "ru": "Любопытно. У тебя только что подскочил пульс на собственном имени.",
+   "note": "не обвиняет — отмечает; после фразы долгая пауза",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "There are no trick questions here, Alex. Only trick answers.",
+   "ru": "Здесь нет вопросов с подвохом, Алекс. Только ответы с подвохом.",
+   "note": "с лёгкой улыбкой, как старую шутку",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Yes or no, Alex.",
+   "ru": "Да или нет, Алекс.",
+   "note": "без раздражения, чуть медленнее",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Standard question. In the last twenty-four hours — any alcohol, drugs, or medication that was not prescribed to you?",
+   "ru": "Стандартный вопрос. За последние сутки — алкоголь, наркотики или лекарства, которые тебе не прописывали?",
+   "note": "скороговоркой по форме, но последние слова — отчётливо",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Officer Cole logged an empty blister from your pocket. One capsule. No label.",
+   "ru": "Офицер Коул записал пустой блистер из твоего кармана. Одна капсула. Без надписи.",
+   "note": "кладёт факты на стол по одному, с паузами",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Nothing. The clinic's blood test agrees with you.",
+   "ru": "Ничего. Анализ крови из клиники с тобой согласен.",
+   "note": "нейтрально",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Nothing. Then whose blister was it, Alex?",
+   "ru": "Ничего. Тогда чей это был блистер, Алекс?",
+   "note": "тихо; вопрос остаётся висеть без ответа",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Saline and a mild sedative. It's in Dr. Miller's chart. Fine.",
+   "ru": "Физраствор и лёгкое успокоительное. Это есть в карте доктора Миллера. Хорошо.",
+   "note": "сверяет, кивает",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Dr. Miller's chart lists no capsules. But we'll come back to that.",
+   "ru": "В карте доктора Миллера капсул нет. Но мы к этому ещё вернёмся.",
+   "note": "спокойно; «we'll come back» — обещание",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "\"I don't remember.\" Three engineers sat in that chair this morning. Not one of them tried that.",
+   "ru": "«Я не помню». Сегодня утром в этом кресле сидели трое инженеров. Ни один до этого не додумался.",
+   "note": "повторяет твои слова без издёвки, как цитату для протокола",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "That's twice, Alex.",
+   "ru": "Это уже второй раз, Алекс.",
+   "note": "очень коротко, глядя в глаза",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Three times. That's not a memory problem. That's a strategy.",
+   "ru": "Трижды. Это не проблема с памятью. Это стратегия.",
+   "note": "тише всего, что было до этого",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Kevin Brooks says you two left at nine last night — and that you left the test session open. Correct?",
+   "ru": "Кевин Брукс говорит, что вы вдвоём ушли вчера в девять — и что ты оставил тестовую сессию открытой. Верно?",
+   "note": "ровно, не выделяя ни «nine», ни «open»: подмену надо услышать самому",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "No. Kevin said eight, and locked. Why would you agree to something that isn't true, Alex?",
+   "ru": "Нет. Кевин сказал: в восемь, и сессия закрыта. Зачем соглашаться с тем, что неправда, Алекс?",
+   "note": "первое «No» — сухо и сразу; дальше с тихим интересом",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Eight, and locked. That is exactly what Kevin said. Good.",
+   "ru": "В восемь, и закрыта. Именно так и сказал Кевин. Хорошо.",
+   "note": "удовлетворённо; ловушка не сработала",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "You left at eight. Your car hit a barrier on Highway 9 at one-forty in the morning. Five hours, Alex. Where were you going?",
+   "ru": "Ты ушёл в восемь. Твоя машина влетела в отбойник на Шоссе 9 в час сорок ночи. Пять часов, Алекс. Куда ты ехал?",
+   "note": "подаётся вперёд; «Five hours, Alex» — отдельно, почти шёпотом",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "A night drive. That's what you told Mr. Brooks, too. Consistent.",
+   "ru": "Ночная поездка. То же самое ты сказал мистеру Бруксу. Сходится.",
+   "note": "отмечает галочку",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "A night drive. In that rain.",
+   "ru": "Ночная поездка. В такой дождь.",
+   "note": "без вопроса в голосе — и это хуже вопроса",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "A night drive. Your pulse doesn't like that answer.",
+   "ru": "Ночная поездка. Твоему пульсу этот ответ не нравится.",
+   "note": "глядя на экран, не на тебя",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Not this week, it isn't.",
+   "ru": "На этой неделе — нет.",
+   "note": "мгновенно, без паузы",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "You tried to walk something past my officer. That's the part I don't like.",
+   "ru": "Ты пытался пронести кое-что мимо моего офицера. Вот это мне и не нравится.",
+   "note": "ровно, разочарованно",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Officer Cole logged a receipt from your pocket. Volt and Brew, Highway 9, one-fifteen. Two coffees. Who was the second one for?",
+   "ru": "Офицер Коул записал чек из твоего кармана. «Вольт энд Брю», Шоссе 9, час пятнадцать. Два кофе. Для кого был второй?",
+   "note": "факты — буднично, последний вопрос — медленно",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Two coffees, twenty-five minutes before you crash. You must have been wide awake.",
+   "ru": "Два кофе за двадцать пять минут до аварии. Ты, должно быть, совсем не хотел спать.",
+   "note": "сухая ирония",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Both yours. You told Officer Cole you didn't remember. Which is it?",
+   "ru": "Оба твои. А офицеру Коулу ты сказал, что не помнишь. Так что из двух?",
+   "note": "спокойно сводит два ответа вместе",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "A friend. Name?",
+   "ru": "Друг. Имя?",
+   "note": "два коротких удара",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Then I'll find out myself.",
+   "ru": "Тогда я выясню сам.",
+   "note": "без угрозы, как планы на день",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Mike from college. Good. We'll give Mike a call.",
+   "ru": "Майк из колледжа. Отлично. Мы Майку позвоним.",
+   "note": "записывает; «We'll give Mike a call» — почти весело",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Ten minutes ago you remembered it well enough for Officer Cole.",
+   "ru": "Десять минут назад для офицера Коула ты это прекрасно помнил.",
+   "note": "ровно",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Between eight and the crash — did you meet anyone?",
+   "ru": "Между восемью и аварией — ты с кем-нибудь встречался?",
+   "note": "как будто между делом",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Alone. All right.",
+   "ru": "Один. Хорошо.",
+   "note": "нейтрально",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Alone. And yet your pulse just moved.",
+   "ru": "Один. И всё же твой пульс только что дёрнулся.",
+   "note": "глядя на экран",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "I ask. You answer.",
+   "ru": "Спрашиваю я. Ты отвечаешь.",
+   "note": "первый раз жёстко, но не громко",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Last one from the standard form. Do you speak any foreign languages?",
+   "ru": "Последний из стандартной анкеты. Ты говоришь на каких-нибудь иностранных языках?",
+   "note": "подчёркнуто скучно, как формальность; глаза при этом на датчике",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Only English. Noted.",
+   "ru": "Только английский. Записал.",
+   "note": "нейтрально",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Only English. Then why did your pulse just jump on languages, Alex?",
+   "ru": "Только английский. Тогда почему у тебя сейчас подскочил пульс на языках, Алекс?",
+   "note": "очень медленно",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Russian. Interesting choice for a boy from Ohio. Say something.",
+   "ru": "Русский. Интересный выбор для парня из Огайо. Скажи что-нибудь.",
+   "note": "«Russian» — отдельным словом, с паузой; «Say something» — как просьба, от которой нельзя отказаться",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Ha. Movie Russian. Fine.",
+   "ru": "Ха. Русский из кино. Ладно.",
+   "note": "короткий сухой смешок",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "No accent at all. Not bad for movies.",
+   "ru": "Вообще без акцента. Неплохо для кино.",
+   "note": "после паузы в две секунды; холодно",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "That's about what I expected.",
+   "ru": "Примерно этого я и ждал.",
+   "note": "теряет интерес",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Because people who sell secrets usually sell them abroad. Answer the question.",
+   "ru": "Потому что те, кто продаёт секреты, обычно продают их за границу. Отвечай на вопрос.",
+   "note": "ровно, как справка",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Now the one that matters. Look at me.",
+   "ru": "А теперь тот, что имеет значение. Смотри на меня.",
+   "note": "откладывает планшет; после «Look at me» — тишина",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Last night, at midnight, someone broke into our test server from inside this building. Was it you?",
+   "ru": "Прошлой ночью, в полночь, кто-то взломал наш тестовый сервер изнутри этого здания. Это был ты?",
+   "note": "без нажима, почти ласково; «Was it you?» — после паузы",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "You don't know whether you broke into my server?",
+   "ru": "Ты не знаешь, взламывал ли ты мой сервер?",
+   "note": "впервые в его голосе настоящее удивление",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "What I think doesn't matter. The needle does.",
+   "ru": "Что думаю я, неважно. Важна стрелка.",
+   "note": "ровно",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Seventy-two. Not even a flicker.",
+   "ru": "Семьдесят два. Даже не дрогнул.",
+   "note": "читает цифру, и сам этому не до конца верит; между фразами пауза",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Three engineers sat in that chair this morning. All three lit up like Christmas trees. You are the only one I can trust.",
+   "ru": "Сегодня утром в этом кресле сидели трое инженеров. Все трое загорелись, как новогодние ёлки. Ты единственный, кому я могу доверять.",
+   "note": "тепло, почти по-отечески; тепло здесь страшнее холода",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "The machine says you're clean on the big one. My gut isn't so sure about the small ones.",
+   "ru": "Машина говорит, что в главном ты чист. Моё чутьё не так уверено насчёт мелочей.",
+   "note": "задумчиво, не сводя глаз",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "So you keep your Core access — the only one. Washington is here on Friday at nine. The cameras saw nothing last night. Either I have a ghost in my building, or somebody who knows it better than I do. Find out how they got in.",
+   "ru": "Так что допуск к Ядру остаётся у тебя — единственный. Вашингтон будет здесь в пятницу в девять. Камеры прошлой ночью ничего не видели. Либо у меня в здании призрак, либо кто-то, кто знает его лучше меня. Выясни, как они вошли.",
+   "note": "деловой темп; «The cameras saw nothing» — отдельно; на «knows it better than I do» смотрит прямо на героя",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "I know you will.",
+   "ru": "Знаю, что найдёшь.",
+   "note": "почти дружески",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Because you're the last one left, Alex.",
+   "ru": "Потому что ты последний, кто остался, Алекс.",
+   "note": "просто, как факт",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Then on Friday I start asking who was supposed to find it.",
+   "ru": "Тогда в пятницу я начну спрашивать, кто должен был это найти.",
+   "note": "с лёгкой улыбкой",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "We're done. Oh — one more thing, before you take that off.",
+   "ru": "Мы закончили. Да — ещё кое-что, пока ты не снял датчик.",
+   "note": "уже в планшет; «Oh» — как будто только что вспомнил, и это неправда",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Dr. Miller says you talk in your sleep. He wanted to send me the recording. It's gone.",
+   "ru": "Доктор Миллер говорит, что ты разговариваешь во сне. Он хотел прислать мне запись. Она исчезла.",
+   "note": "три фразы — три ступеньки вниз; «It's gone» — без вопроса, просто кладёт на стол",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Relax. It's only a doctor's note.",
+   "ru": "Расслабься. Это всего лишь заметка врача.",
+   "note": "он увидел скачок на экране и отпускает; улыбка слышна в голосе",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Get some rest tonight, Alex. You look like a man who has forgotten something.",
+   "ru": "Отдохни сегодня, Алекс. Ты выглядишь как человек, который что-то забыл.",
+   "note": "последняя реплика сцены: мягко, в спину, без единого ударения",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Sensor redline. Security — lock the door. Mr. Frost isn't going anywhere today.",
+   "ru": "Датчик в красной зоне. Охрана — заприте дверь. Мистер Фрост сегодня никуда не уходит.",
+   "note": "запись уже есть в audio/rubicon; не повышая голоса, самая спокойная его реплика",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "Take your time.",
+   "ru": "Не торопись.",
+   "note": "вежливо; он никуда не спешит",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "vance",
+   "lang": "en",
+   "text": "I asked you a question, Alex.",
+   "ru": "Я задал тебе вопрос, Алекс.",
+   "note": "тем же тоном, что «Take your time», только медленнее",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Он видит каждый удар моего сердца.",
+   "ru": "",
+   "note": "тихо, сквозь собственный пульс",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Кевин предупреждал: «не помню» Вэнс не прощает.",
+   "ru": "",
+   "note": "быстро, про себя",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Языки. Он смотрит не на меня. Он смотрит на датчик.",
+   "ru": "",
+   "note": "холодея",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Вот он. Главный вопрос.",
+   "ru": "",
+   "note": "одно дыхание",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Ровная линия. Я не вру — я просто не помню. А если бы помнил?",
+   "ru": "",
+   "note": "медленно; на последней фразе голос садится",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-polygraph",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Миллер. Файл я стёр. А врача — нет.",
+   "ru": "",
+   "note": "резко, как удар; сразу после — тишина",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-exit",
+   "who": "vance",
+   "lang": "en",
+   "text": "The cameras saw nothing last night.",
+   "ru": "Камеры прошлой ночью ничего не видели.",
+   "note": "эхо в голове героя: тише и суше, чем вживую",
+   "has_clip": true
+  },
+  {
+   "scene": "r1-exit",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Семьдесят два удара. Машина мне поверила.",
+   "ru": "",
+   "note": "выдох после кабинета, ещё не веря",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-exit",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Камеры ничего не видели. Значит, тот, кто вошёл, знал, куда они не смотрят.",
+   "ru": "",
+   "note": "медленно, складывая в голове",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-exit",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Место, куда не смотрит камера. Слепая зона.",
+   "ru": "",
+   "note": "тихо; на слове «слепая зона» — остановка",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-exit",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Мой собственный голос на ночной записи: «ищи слепую зону». Я говорил это себе.",
+   "ru": "",
+   "note": "холодеет с каждым словом",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-debrief",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Допуск мне оставили, но Вэнс смотрел так, будто уже что-то решил. Три дня до пятницы. И доктор Миллер, который помнит, на каком языке я говорил во сне.",
+   "ru": "",
+   "note": "итоговая мысль (вариант «полиграф заметил скачки»): устало, тихо, без точки в конце",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-debrief",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Пустая голова обманула полиграф. Три дня до пятницы, единственный допуск к Главному ядру — и доктор Миллер, который помнит, на каком языке я говорил во сне.",
+   "ru": "",
+   "note": "итоговая мысль (чистый проход): короткая усмешка на первой фразе, дальше трезво",
+   "has_clip": false
+  },
+  {
+   "scene": "r1-next",
+   "who": "mind",
+   "lang": "ru",
+   "text": "Под этими стеклянными этажами есть место, которого нет ни на одной записи. И, кажется, я там уже был.",
+   "ru": "",
+   "note": "тизер следующей главы: спокойно, с обещанием",
+   "has_clip": false
+  }
+ ]
+}

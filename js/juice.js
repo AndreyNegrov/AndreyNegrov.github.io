@@ -342,7 +342,9 @@ const Music = (() => {
   const NOIR_TRACKS = {
     calm: "audio/rubicon/noir-menu-drive.ogg?v=1",
     room: "audio/rubicon/noir-room.ogg",
-    tense: "audio/rubicon/noir-heist.ogg"
+    tense: "audio/rubicon/noir-heist.ogg",
+    gate: "audio/rubicon/rubicon-gate-drone.ogg?v=1",
+    poly: "audio/rubicon/rubicon-poly-drone.ogg?v=1"
   };
   const NOIR_FALLBACKS = {
     calm: "audio/rubicon/noir-menu-drive.mp3?v=1"
@@ -536,7 +538,7 @@ const Music = (() => {
       mode = m;
       style = want;
       out = Sound.ctx.createGain();
-      const targetVol = m === "room" ? 0.36 : m === "tense" ? 0.68 : 0.62;
+      const targetVol = m === "room" ? 0.34 : m === "tense" ? 0.58 : m === "gate" ? 0.48 : m === "poly" ? 0.38 : 0.62;
       baseVol = targetVol;
       const t0 = Sound.ctx.currentTime;
       out.gain.setValueAtTime(0.0001, t0);
