@@ -1212,10 +1212,11 @@ window.RubVO = RubStage.VO;
             <ul>
               ${row("Чек с Шоссе 9", receipt[0], 3, receipt[1])}
               ${row("Пустой блистер", blister[0], 3, blister[1])}
+              ${Array.isArray(f.rbPolyTrail) ? f.rbPolyTrail.map((r) => row(r[0], r[1], 0, r[2])).join("") : `
               ${row("Кофе у Вэнса", coffee[0], 3, coffee[1])}
               ${row("Анкета", file[0], 2, file[1])}
               ${row("Языки", lang[0], 3, lang[1])}
-              ${row("Фраза по-русски", reflex[0], 4, reflex[1])}
+              ${row("Фраза по-русски", reflex[0], 4, reflex[1])}`}
               ${row("Итог полиграфа", verdict[0], 2, verdict[1])}
             </ul>
             <div class="rc-next-acts">

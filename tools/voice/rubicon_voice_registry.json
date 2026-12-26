@@ -1,9 +1,10 @@
 {
   "about": "Единый авто-реестр всех реплик сезона «Рубикон» (все главы). Обновляется командой: node tools/voice/sync_voice_queue.mjs. Режиссёрские пометки (note) и spoken-переопределения сохраняются между синхронизациями.",
-  "updatedAt": "2026-12-26T00:44:34.256Z",
+  "updatedAt": "2026-12-26T17:35:49.879Z",
   "scannedFiles": [
     "js/rubicon.js",
     "js/rubicon-ch1.js",
+    "js/rubicon-gate.js",
     "js/rubicon-lift.js",
     "js/rubicon-poly.js",
     "js/rubicon-ch1a.js"
@@ -18,21 +19,18 @@
     "guest": "Enceladus"
   },
   "stats": {
-    "mainTotal": 268,
-    "mainReady": 135,
-    "mainPending": 133,
+    "mainTotal": 289,
+    "mainReady": 260,
+    "mainPending": 29,
     "mainPendingByWho": {
-      "mind": 37,
       "miller": 17,
-      "kevin": 47,
-      "guard": 6,
-      "vance": 26
+      "mind": 12
     },
     "freshTotal": 111,
     "freshReady": 11,
     "freshPending": 100,
-    "manifestEntries": 354,
-    "orphansInManifest": 152
+    "manifestEntries": 571,
+    "orphansInManifest": 215
   },
   "lines": [
     {
@@ -41,7 +39,8 @@
       "scene": "r1-cold",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-ch1.js",
+        "js/rubicon-poly.js"
       ],
       "who": "mind",
       "voice": "Algenib",
@@ -49,9 +48,9 @@
       "text": "Простой вопрос. Почему же так страшно ответить «да»?",
       "ru": "",
       "note": "почти шёпотом, на фоне собственного сердца",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_41b5e14fe7e1.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -60,7 +59,9 @@
       "scene": "r1-cold",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-ch1.js",
+        "js/rubicon-poly.js",
+        "js/rubicon-ch1a.js"
       ],
       "who": "vance",
       "voice": "Sadaltager",
@@ -87,9 +88,9 @@
       "text": "Допуск мне оставили, но Вэнс смотрел так, будто уже что-то решил. Три дня до пятницы. И доктор Миллер, который помнит, на каком языке я говорил во сне.",
       "ru": "",
       "note": "итоговая мысль (вариант «полиграф заметил скачки»): устало, тихо, без точки в конце",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_93b667b20d1b.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -106,9 +107,9 @@
       "text": "Пустая голова обманула полиграф. Три дня до пятницы, единственный допуск к Главному ядру — и доктор Миллер, который помнит, на каком языке я говорил во сне.",
       "ru": "",
       "note": "итоговая мысль (чистый проход): короткая усмешка на первой фразе, дальше трезво",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_8ad587facea6.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -752,9 +753,9 @@
       "text": "Имя… пусто. Стоп — слева на экране моя медкарта. Там должно быть всё.",
       "ru": "",
       "note": "паника на «пусто», затем быстрый выдох находки; шёпотом, близко к микрофону",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_247d3835a687.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -828,9 +829,9 @@
       "text": "Он не отстаёт. Ещё шаг — и это попадёт в отчёт для службы безопасности.",
       "ru": "",
       "note": "сжато, сквозь зубы",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_c5befcbc7693.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -904,9 +905,9 @@
       "text": "Сработало. Но дальше в карте прочерк: ни семьи, ни одного близкого. Кто я вообще такой?",
       "ru": "",
       "note": "выдох облегчения на «Сработало», потом холодок; последняя фраза почти без голоса",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_9ec46acdc4fb.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -942,29 +943,10 @@
       "text": "Вэнс поручил мне найти призрака в его здании. Кажется, я знаю, где этот призрак проснулся сегодня утром.",
       "ru": "",
       "note": "ровно, почти без выражения; последняя фраза главы",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_3a7645f52fbf.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:32:53.628Z"
-    },
-    {
-      "key": "mind|камеры ничего не видели. значит, тот, кто вошёл, знал, куда они не смотрят.",
-      "chapter": "ch1",
-      "scene": "r1-exit",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-ch1.js"
-      ],
-      "who": "mind",
-      "voice": "Algenib",
-      "lang": "ru",
-      "text": "Камеры ничего не видели. Значит, тот, кто вошёл, знал, куда они не смотрят.",
-      "ru": "",
-      "note": "медленно, складывая в голове",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
       "key": "mind|место, куда не смотрит камера. слепая зона.",
@@ -980,9 +962,9 @@
       "text": "Место, куда не смотрит камера. Слепая зона.",
       "ru": "",
       "note": "тихо; на слове «слепая зона» — остановка",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_9108bb635c68.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -1252,44 +1234,6 @@
       "addedAt": "2026-12-25T18:35:13.249Z"
     },
     {
-      "key": "kevin|\"the usual.\" \"as always.\" \"nothing special.\" your new best friends.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "\"The usual.\" \"As always.\" \"Nothing special.\" Your new best friends.",
-      "ru": "«Как обычно». «Как всегда». «Ничего особенного». Твои новые лучшие друзья.",
-      "note": "перечисляет с расстановкой; последняя фраза — с улыбкой",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "kevin|again! you're a terrible liar. i'm proud of you.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Again! You're a terrible liar. I'm proud of you.",
-      "ru": "Опять! Врать ты не умеешь совсем. Горжусь тобой.",
-      "note": "смеётся; «I'm proud of you» — тепло",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
       "key": "kevin|alex! you're alive!",
       "chapter": "ch1",
       "scene": "r1-lift",
@@ -1303,13 +1247,13 @@
       "text": "Alex! You're alive!",
       "ru": "Алекс! Живой!",
       "note": "радостно, на выдохе: он правда волновался",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_eefada17a2c8.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
-      "key": "kevin|am i holding a coffee?",
+      "key": "kevin|april seventh! i gave you that columbus mug. hometown boy.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1319,16 +1263,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "Am I holding a coffee?",
-      "ru": "У меня в руке кофе?",
-      "note": "чётко, приподняв стакан",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "April seventh! I gave you that Columbus mug. Hometown boy.",
+      "ru": "Седьмое апреля! Я подарил тебе кружку с Колумбусом. Родной город.",
+      "note": "гордо, как отличник",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_66a2f8bcae48.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|boss. black coffee. every morning. for two years.",
+      "key": "kevin|april. seventh. month first. zero-four, zero-seven.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1338,13 +1282,70 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "Boss. Black coffee. Every morning. For two years.",
-      "ru": "Босс. Чёрный кофе. Каждое утро. Два года.",
-      "note": "по одному слову, уже без улыбки",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "April. Seventh. Month first. Zero-four, zero-seven.",
+      "ru": "Апрель. Седьмое. Сначала месяц. Ноль-четыре, ноль-семь.",
+      "note": "медленно, по слову, как ребёнку",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_7acee4ec621f.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "kevin|black. no sugar. no fun. that's my boss.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Black. No sugar. No fun. That's my boss.",
+      "ru": "Чёрный. Без сахара. Без радости. Узнаю босса.",
+      "note": "три коротких удара, с улыбкой",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_36ba896cce88.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "kevin|boss! that camera is recording!",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Boss! That camera is recording!",
+      "ru": "Босс! Камера же пишет!",
+      "note": "шипит сквозь зубы, в ужасе",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_2863bde263a9.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "kevin|breathe out. slow. then say it.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Breathe out. Slow. Then say it.",
+      "ru": "Выдохни. Медленно. Потом говори.",
+      "note": "шёпотом, сам показывает выдох",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_e7bb3a5c17be.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "kevin|bzzt! badge gone. try again.",
@@ -1360,13 +1361,13 @@
       "text": "Bzzt! Badge gone. Try again.",
       "ru": "Бззз! Пропуска нет. Ещё раз.",
       "note": "изображает зуммер, весело",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_1bda76cf5b1c.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
-      "key": "kevin|dude. columbus is printed on your coffee mug.",
+      "key": "kevin|chort? what's \"chort\"?",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1376,16 +1377,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "Dude. Columbus is printed on your coffee mug.",
-      "ru": "Чувак. Колумбус написан у тебя на кружке.",
-      "note": "смех обрывается; медленно, настороженно",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "Chort? What's \"chort\"?",
+      "ru": "«Чорт»? Что такое «чорт»?",
+      "note": "растерянно, повторяя незнакомое слово с американским акцентом",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_d07e4a21941f.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|go. breathe out. and boss — be boring.",
+      "key": "kevin|go. breathe out first. and boss — be boring.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1395,16 +1396,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "Go. Breathe out. And boss — be boring.",
-      "ru": "Иди. Выдохни. И, босс, — будь скучным.",
+      "text": "Go. Breathe out first. And boss — be boring.",
+      "ru": "Иди. Сначала выдох. И, босс, — будь скучным.",
       "note": "уже из коридора, вполоборота; тепло",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_b569518cf7d9.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|ha! brain works. still single. still my boss.",
+      "key": "kevin|hold the door!",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1414,16 +1415,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "Ha! Brain works. Still single. Still my boss.",
-      "ru": "Ха! Голова работает. Всё ещё холост. Всё ещё мой босс.",
-      "note": "смеётся с облегчением; три короткие фразы",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "Hold the door!",
+      "ru": "Придержи дверь!",
+      "note": "издалека, на бегу, запыхавшись",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_d0fb40cb1e57.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|he asked if i ever took anything from the building.",
+      "key": "kevin|i got coffee. one of these is yours.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1433,16 +1434,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "He asked if I ever took anything from the building.",
-      "ru": "Он спросил, выносил ли я когда-нибудь что-то из здания.",
-      "note": "пересказывает вопрос тихим ровным голосом Вэнса",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "I got coffee. One of these is yours.",
+      "ru": "Я взял кофе. Один из них твой.",
+      "note": "быстро, протягивая два стакана",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_1b5203ee1eff.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|is it raining outside?",
+      "key": "kevin|if you're late, vance will think you ran.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1452,89 +1453,13 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "Is it raining outside?",
-      "ru": "На улице идёт дождь?",
-      "note": "чётко, как экзаменатор",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "kevin|is this elevator going down?",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Is this elevator going down?",
-      "ru": "Этот лифт едет вниз?",
-      "note": "чётко, с хитрой улыбкой",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "kevin|is your name alex frost?",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Is your name Alex Frost?",
-      "ru": "Тебя зовут Алекс Фрост?",
-      "note": "буднично, с улыбкой: для него это шутка",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "kevin|last one. easy. tell the truth this time.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Last one. Easy. Tell the truth this time.",
-      "ru": "Последний. Лёгкий. В этот раз скажи правду.",
-      "note": "расслабленно, уже почти не глядя на часы",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "kevin|love him. best boss ever.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Love him. Best boss ever.",
-      "ru": "Обожаю. Лучший начальник на свете.",
-      "note": "с каменным лицом, глядя прямо на тебя",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "If you're late, Vance will think you ran.",
+      "ru": "Опоздаешь — Вэнс решит, что ты сбежал.",
+      "note": "тише и серьёзно: это главная ставка сцены",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_4b0e3e041f1b.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "kevin|me? i can't even fix the coffee machine.",
@@ -1550,13 +1475,13 @@
       "text": "Me? I can't even fix the coffee machine.",
       "ru": "Я? Я даже кофемашину починить не могу.",
       "note": "искренне обижен, комично",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_282933fad42b.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
-      "key": "kevin|must be the concussion. breathe out before vance asks you that.",
+      "key": "kevin|me? my access is dead. i'm not touching that.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1566,16 +1491,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "Must be the concussion. Breathe out before Vance asks you that.",
-      "ru": "Наверное, сотрясение. Выдохни, прежде чем Вэнс спросит об этом.",
-      "note": "сам себя уговаривает, потом по-деловому",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "Me? My access is dead. I'm not touching that.",
+      "ru": "Я? Мой доступ мёртв. Я к этому не притронусь.",
+      "note": "отдёргивает руки, как от горячего",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_d24b5e2bde07.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|my floor. last rule. the big one.",
+      "key": "kevin|my floor. payback time. one rule for vance.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1585,13 +1510,13 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "My floor. Last rule. The big one.",
-      "ru": "Мой этаж. Последнее правило. Главное.",
-      "note": "двери открылись; придерживает их рукой, впервые совсем серьёзен",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "My floor. Payback time. One rule for Vance.",
+      "ru": "Мой этаж. Отдаю долг. Одно правило для Вэнса.",
+      "note": "двери открылись; придерживает их рукой",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_4f6d107c8bd9.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "kevin|my pulse hit one-thirty. over one red stapler.",
@@ -1607,28 +1532,9 @@
       "text": "My pulse hit one-thirty. Over one red stapler.",
       "ru": "Пульс подскочил до ста тридцати. Из-за одного красного степлера.",
       "note": "с комическим отчаянием; пауза перед «Over one red stapler»",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "kevin|my watch back. now you be vance. ask me anything.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "My watch back. Now you be Vance. Ask me anything.",
-      "ru": "Часы — обратно. Теперь ты Вэнс. Спрашивай что хочешь.",
-      "note": "оживляясь: игра продолжается",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_f07fe9a733da.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
@@ -1645,13 +1551,13 @@
       "text": "Never tell Vance \"I don't remember.\" He hears \"I'm hiding it.\"",
       "ru": "Никогда не говори Вэнсу «я не помню». Он слышит «я это скрываю».",
       "note": "медленно, глядя в глаза; фразы в кавычках выделяет голосом",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_774cd6cfcea0.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
-      "key": "kevin|no! i swear!",
+      "key": "kevin|oat latte, three sugars — that's me. black, no sugar — that's you.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1661,16 +1567,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "No! I swear!",
-      "ru": "Нет! Клянусь!",
-      "note": "слишком быстро и слишком громко",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "Oat latte, three sugars — that's me. Black, no sugar — that's you.",
+      "ru": "Овсяный латте, три сахара — это я. Чёрный, без сахара — это ты.",
+      "note": "чётко, по одному стакану на каждую половину фразы",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_05e611ceec32.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|now the trick. breathe in slow. breathe out. then lie.",
+      "key": "kevin|one-oh-eight. two more and we'd live here.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1680,32 +1586,13 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "Now the trick. Breathe in slow. Breathe out. Then lie.",
-      "ru": "Теперь фокус. Медленный вдох. Выдох. И только потом ври.",
-      "note": "тише и медленнее; сам показывает вдох и выдох",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "kevin|okay. now the truth.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Okay. Now the truth.",
-      "ru": "Ладно. Теперь правду.",
-      "note": "коротко, не сводя глаз с часов",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "One-oh-eight. Two more and we'd live here.",
+      "ru": "Сто восемь. Ещё два — и мы бы тут поселились.",
+      "note": "выдыхает; нервный смешок",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_653658d09e65.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "kevin|perfect. short, boring, and true for everybody.",
@@ -1721,13 +1608,13 @@
       "text": "Perfect. Short, boring, and true for everybody.",
       "ru": "Идеально. Коротко, скучно — и подходит кому угодно.",
       "note": "довольно, щёлкнув пальцами",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_6ed6cceab0c3.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
-      "key": "kevin|pulse school. i ask, you lie. short answers.",
+      "key": "kevin|please, boss. if security pulls me out of here, i'm done.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1737,16 +1624,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "Pulse school. I ask, you lie. Short answers.",
-      "ru": "Школа пульса. Я спрашиваю — ты врёшь. Коротко.",
-      "note": "бодро, тренерским тоном",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "Please, boss. If Security pulls me out of here, I'm done.",
+      "ru": "Пожалуйста, босс. Если охрана вытащит меня отсюда — мне конец.",
+      "note": "тихо, без шуток: первый раз просит всерьёз",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_f139ede6ab83.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|see that jump? over one-ten, vance's machine beeps.",
+      "key": "kevin|relax. your pin is your birthday. everybody on seven knows.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1756,16 +1643,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "See that jump? Over one-ten, Vance's machine beeps.",
-      "ru": "Видел скачок? Выше ста десяти — и машина Вэнса пищит.",
-      "note": "торжествующе тычет пальцем в экран часов",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "Relax. Your PIN is your birthday. Everybody on seven knows.",
+      "ru": "Расслабься. Твой ПИН — твой день рождения. На седьмом это знают все.",
+      "note": "шёпотом, с ухмылкой",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_8f352940286e.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|see? i didn't do it. it jumps anyway. that's how i failed.",
+      "key": "kevin|revoked? he said \"we'll talk later\"!",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1775,13 +1662,70 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "See? I didn't do it. It jumps anyway. That's how I failed.",
-      "ru": "Видишь? Я этого не делал. А он всё равно скачет. Так я и провалился.",
-      "note": "тычет в часы; горько и весело сразу",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "Revoked? He said \"we'll talk later\"!",
+      "ru": "Отозван? Он же сказал «поговорим позже»!",
+      "note": "читает экран и не верит; голос срывается",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_babf90bf7239.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "kevin|right. right. not here.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Right. Right. Not here.",
+      "ru": "Точно. Точно. Не здесь.",
+      "note": "косится на красный огонёк камеры, шёпотом",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_2bb09618d871.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "kevin|russian? today? don't say that word near vance.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Russian? Today? Don't say that word near Vance.",
+      "ru": "Русский? Сегодня? Не говори это слово при Вэнсе.",
+      "note": "шёпотом, оглядываясь на камеру",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_c2836c0e15b8.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "kevin|short circuit. great. we're going to die in here.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Short circuit. Great. We're going to die in here.",
+      "ru": "Короткое замыкание. Отлично. Мы тут умрём.",
+      "note": "паника нарастает с каждой фразой, комично",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_06862fc0960b.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "kevin|so vance is testing every lead. i just failed.",
@@ -1797,9 +1741,9 @@
       "text": "So Vance is testing every lead. I just failed.",
       "ru": "Теперь Вэнс проверяет каждого ведущего. Я только что провалился.",
       "note": "«I just failed» — с нервным смешком",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_5e1873472488.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
@@ -1816,13 +1760,13 @@
       "text": "Somebody hacked our test server last night. From inside.",
       "ru": "Ночью кто-то взломал наш тестовый сервер. Изнутри.",
       "note": "улыбка гаснет; вполголоса, покосившись на камеру в углу лифта",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_3250fe89d5f1.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
-      "key": "kevin|that \"did you\" at the end is his favorite trap. \"no\" means \"i didn't\".",
+      "key": "kevin|still red. breathe first, boss.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1832,16 +1776,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "That \"did you\" at the end is his favorite trap. \"No\" means \"I didn't\".",
-      "ru": "Это «did you» в конце — его любимая ловушка. «No» значит «не брал».",
-      "note": "выдыхает; объясняет медленно, как правило",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "Still red. Breathe first, boss.",
+      "ru": "Опять красный. Сначала выдох, босс.",
+      "note": "терпеливо, но уже тревожно",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_4a233a399e2f.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|that's true, boss. i said lie.",
+      "key": "kevin|still the worst pin in the building.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1851,16 +1795,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "That's true, boss. I said lie.",
-      "ru": "Это правда, босс. А я сказал — ври.",
-      "note": "со смешком, терпеливо",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "Still the worst PIN in the building.",
+      "ru": "Всё ещё худший ПИН в здании.",
+      "note": "выдыхает с облегчением, шутит",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_1b0fafd2cf4f.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|the fake one was the wife. you live alone. you okay?",
+      "key": "kevin|that was not nothing, boss.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1870,89 +1814,13 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "The fake one was the wife. You live alone. You okay?",
-      "ru": "Выдумка — это жена. Ты живёшь один. Ты в порядке?",
-      "note": "тише, с тревогой; последний вопрос искренний",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "kevin|the machine doesn't catch lies. it catches fear.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "The machine doesn't catch lies. It catches fear.",
-      "ru": "Машина ловит не ложь. Она ловит страх.",
-      "note": "серьёзно, раздельно: главная мысль сцены",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "kevin|they said you hit your head. quick test, boss.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "They said you hit your head. Quick test, boss.",
-      "ru": "Сказали, ты ударился головой. Быстрый тест, босс.",
-      "note": "заботливо и шутливо сразу, быстро",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "kevin|this watch is broken.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "This watch is broken.",
-      "ru": "Эти часы сломаны.",
-      "note": "после паузы, не моргнув",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "kevin|three things about you. one is fake. catch it.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Three things about you. One is fake. Catch it.",
-      "ru": "Три факта о тебе. Один — выдумка. Поймай его.",
-      "note": "азартно, как ведущий викторины; три коротких удара",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "That was not nothing, boss.",
+      "ru": "Это было не «ничего», босс.",
+      "note": "медленно, настороженно",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_8dc8c3657ce6.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "kevin|try it. what did you have for lunch yesterday?",
@@ -1968,13 +1836,13 @@
       "text": "Try it. What did you have for lunch yesterday?",
       "ru": "Попробуй. Что ты вчера ел на обед?",
       "note": "снова тренер; вопрос — быстро, как Вэнс",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_df16efb5f6e2.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
-      "key": "kevin|under the line! that's how you beat him.",
+      "key": "kevin|twenty minutes! your polygraph is at nine.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1984,16 +1852,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "Under the line! That's how you beat him.",
-      "ru": "Ниже черты! Вот так его и проходят.",
-      "note": "победно, но шёпотом",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "Twenty minutes! Your polygraph is at nine.",
+      "ru": "Двадцать минут! У тебя полиграф в девять.",
+      "note": "быстро, в панике за тебя",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_7844a759bd82.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|very funny. wait. no jump? you lied, and it's flat.",
+      "key": "kevin|wait. escort override. you're level 4! vouch for me!",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -2003,16 +1871,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "Very funny. Wait. No jump? You lied, and it's flat.",
-      "ru": "Очень смешно. Стоп. Скачка нет? Ты соврал — а линия ровная.",
-      "note": "сначала хмыкает, потом осекается и смотрит на часы",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "Wait. Escort override. You're Level 4! Vouch for me!",
+      "ru": "Стоп. Обход под сопровождение. У тебя Level 4! Поручись за меня!",
+      "note": "осенило; тычет пальцем в экран",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_5a93b91969e0.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|whoa. that's a huge jump. on your own name?",
+      "key": "kevin|whoa, that's mine! since when do you take sugar?",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -2022,16 +1890,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "Whoa. That's a huge jump. On your own name?",
-      "ru": "Ого. Вот это скачок. На собственном имени?",
-      "note": "смех пропал; искренне озадачен, смотрит то на часы, то на тебя",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "Whoa, that's mine! Since when do you take sugar?",
+      "ru": "Эй, это мой! С каких пор ты пьёшь с сахаром?",
+      "note": "со смехом, но удивлён всерьёз",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_5dc74c935f49.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|yes! i mean no! no, i didn't!",
+      "key": "kevin|whoa. one-twenty-eight. on your own name?",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -2041,16 +1909,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "Yes! I mean no! No, I didn't!",
-      "ru": "Да! То есть нет! Нет, не брал!",
-      "note": "паника, слова наскакивают друг на друга",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "Whoa. One-twenty-eight. On your own name?",
+      "ru": "Ого. Сто двадцать восемь. На собственном имени?",
+      "note": "смех пропал; смотрит то на экран, то на тебя",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_643bab1bb4cf.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|you drink your coffee black. no sugar.",
+      "key": "kevin|with a level 4 override. classic you.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -2060,13 +1928,13 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "You drink your coffee black. No sugar.",
-      "ru": "Ты пьёшь чёрный кофе. Без сахара.",
-      "note": "тем же ровным тоном",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "With a Level 4 override. Classic you.",
+      "ru": "Обходом четвёртого уровня. Узнаю тебя.",
+      "note": "качает головой, с усмешкой",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_2e3aeaa76bed.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "kevin|you hate pineapple. he checks details. don't invent them.",
@@ -2082,13 +1950,13 @@
       "text": "You hate pineapple. He checks details. Don't invent them.",
       "ru": "Ты ненавидишь ананасы. Он проверяет детали. Не выдумывай их.",
       "note": "морщится; потом серьёзно, загибая пальцы",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_f10770777a8e.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
-      "key": "kevin|you're from columbus, ohio.",
+      "key": "kevin|you used an override today? in the clinic?",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -2098,16 +1966,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "You're from Columbus, Ohio.",
-      "ru": "Ты из Колумбуса, штат Огайо.",
-      "note": "перечисляет ровно, не выдавая, где выдумка",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "You used an override today? In the clinic?",
+      "ru": "Ты сегодня уже пользовался обходом? В клинике?",
+      "note": "читает с экрана через твоё плечо; брови вверх",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_e332c2742846.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|you're next. give me your wrist.",
+      "key": "kevin|you vouched for me. on the record. i owe you.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -2117,16 +1985,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "You're next. Give me your wrist.",
-      "ru": "Ты следующий. Давай запястье.",
-      "note": "деловито; снимает с руки часы",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "You vouched for me. On the record. I owe you.",
+      "ru": "Ты за меня поручился. Под запись. Я твой должник.",
+      "note": "тихо и серьёзно; последняя фраза — глядя в глаза",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_52ac72519cc3.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|your wife makes great lasagna.",
+      "key": "kevin|you're asking me? april seventh. how hard did you hit your head?",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -2136,16 +2004,35 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "Your wife makes great lasagna.",
-      "ru": "Твоя жена готовит отличную лазанью.",
-      "note": "тем же ровным тоном, с честным лицом",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "You're asking me? April seventh. How hard did you hit your head?",
+      "ru": "Ты меня спрашиваешь? Седьмое апреля. Как сильно ты ударился головой?",
+      "note": "после паузы; смотрит внимательно",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_1fbfb4883c1b.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "mind|вру про дождь — пульс скачет. называю своё имя — скачет сильнее. так что из этого враньё?",
+      "key": "kevin|zero-seven-zero-four? that's july fourth. month first, boss.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Zero-seven-zero-four? That's July fourth. Month first, boss.",
+      "ru": "Ноль-семь-ноль-четыре? Это четвёртое июля. Сначала месяц, босс.",
+      "note": "со смешком; «Month first» — раздельно",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_d33b4c391a2f.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|вэнс ждёт к девяти. знать бы ещё, на каком он этаже.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -2155,13 +2042,127 @@
       "who": "mind",
       "voice": "Algenib",
       "lang": "ru",
-      "text": "Вру про дождь — пульс скачет. Называю своё имя — скачет сильнее. Так что из этого враньё?",
+      "text": "Вэнс ждёт к девяти. Знать бы ещё, на каком он этаже.",
       "ru": "",
-      "note": "медленно; последняя фраза почти шёпотом",
+      "note": "сухо, про себя, глядя на панель",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_02d0ef1a2f47.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|день — первым. так пишут не здесь. чья это привычка?",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "День — первым. Так пишут не здесь. Чья это привычка?",
+      "ru": "",
+      "note": "медленно; последний вопрос почти шёпотом",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_a663712780e4.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|за чужого человека поручился — линия ровная. назвал своё имя — машина не верит.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "За чужого человека поручился — линия ровная. Назвал своё имя — машина не верит.",
+      "ru": "",
+      "note": "медленно, складывая два факта",
       "status": "pending",
       "clip": "",
       "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|месяц — первым. здесь пишут так. рука чуть не набрала наоборот.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Месяц — первым. Здесь пишут так. Рука чуть не набрала наоборот.",
+      "ru": "",
+      "note": "тихо, с удивлением на второй фразе",
+      "status": "pending",
+      "clip": "",
+      "v2_cached": false,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|не туда. мне нужна служба безопасности.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Не туда. Мне нужна служба безопасности.",
+      "ru": "",
+      "note": "бегло",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_16d233d4cb10.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|пин. четыре цифры, которые знает алекс фрост. а я — нет.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "ПИН. Четыре цифры, которые знает Алекс Фрост. А я — нет.",
+      "ru": "",
+      "note": "сухо, с досадой",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_ece4dd7eb482.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|пропуск у меня есть. день рождения мне подсказали. а на собственном имени машина сказала: врёшь. через пять минут это спросит вэнс.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Пропуск у меня есть. День рождения мне подсказали. А на собственном имени машина сказала: врёшь. Через пять минут это спросит Вэнс.",
+      "ru": "",
+      "note": "ровно, по одному факту; последняя фраза тише",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_251364abc1bf.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "mind|рыжий парень с кофе машет мне, как старому другу. я вижу его первый раз в жизни.",
@@ -2177,10 +2178,105 @@
       "text": "Рыжий парень с кофе машет мне, как старому другу. Я вижу его первый раз в жизни.",
       "ru": "",
       "note": "настороженно, про себя; вторая фраза суше",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_c41b5cf0ed3b.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-25T22:22:02.258Z"
+    },
+    {
+      "key": "mind|седьмое апреля. набирай.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Седьмое апреля. Набирай.",
+      "ru": "",
+      "note": "коротко, сам себе",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_3e89340d2357.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|седьмой — ai security. судя по карте, мой отдел. но полиграф — у службы безопасности.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Седьмой — AI Security. Судя по карте, мой отдел. Но полиграф — у службы безопасности.",
+      "ru": "",
+      "note": "ровно, рассуждает",
       "status": "pending",
       "clip": "",
       "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|служебный этаж. мне там делать нечего.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Служебный этаж. Мне там делать нечего.",
+      "ru": "",
+      "note": "бегло, отмахиваясь",
+      "status": "pending",
+      "clip": "",
+      "v2_cached": false,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|чёрт!",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Чёрт!",
+      "ru": "",
+      "note": "ВСЛУХ, резко, на выдохе: вырвалось само, когда кабину дёрнуло",
+      "status": "pending",
+      "clip": "",
+      "v2_cached": false,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|это вырвалось вслух. по-русски.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Это вырвалось вслух. По-русски.",
+      "ru": "",
+      "note": "холодея, одними губами",
+      "status": "pending",
+      "clip": "",
+      "v2_cached": false,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "mind|я сказал правду. а сердце решило, что я соврал.",
@@ -2221,12 +2317,107 @@
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
+      "key": "guard|\"a paper that shows what you paid.\"",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "\"A paper that shows what you paid.\"",
+      "ru": "«Бумажка, где написано, сколько ты заплатил».",
+      "note": "читает с экрана, медленно, по слову",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_4584da2437a3.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|\"the usual.\" short answer. i'll write that down.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "\"The usual.\" Short answer. I'll write that down.",
+      "ru": "«Как обычно». Короткий ответ. Так и запишу.",
+      "note": "хмыкает; придраться не к чему, и он это понимает",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_95d3b5e441ae.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|alibi. hope you don't need one in there.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Alibi. Hope you don't need one in there.",
+      "ru": "«Алиби». Надеюсь, там оно вам не понадобится.",
+      "note": "первое слово — довольно; дальше улыбка гаснет, кивок на дверь Вэнса",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_022d341af02d.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|all right.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "All right.",
+      "ru": "Хорошо.",
+      "note": "кивает, но взгляд задерживается на секунду дольше, чем нужно",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_aea9f9078dab.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|and the inside pocket.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "And the inside pocket.",
+      "ru": "И внутренний карман.",
+      "note": "буднично, дописывая строку в журнал: на руки в эту секунду не смотрит",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_7f20bf97fd6a.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
       "key": "guard|and what's this?",
       "chapter": "ch1",
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "guard",
       "voice": "Charon",
@@ -2234,86 +2425,238 @@
       "text": "And what's this?",
       "ru": "А это что?",
       "note": "почти шёпотом",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "guard|badge, phone and keys in the tray, sir. all three.",
-      "chapter": "ch1",
-      "scene": "r1-pocket",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-ch1.js"
-      ],
-      "who": "guard",
-      "voice": "Charon",
-      "lang": "en",
-      "text": "Badge, phone and keys in the tray, sir. All three.",
-      "ru": "Пропуск, телефон и ключи — в лоток, сэр. Все три.",
-      "note": "терпеливо, как ребёнку",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "guard|he's finishing with someone. two minutes.",
-      "chapter": "ch1",
-      "scene": "r1-pocket",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-ch1.js"
-      ],
-      "who": "guard",
-      "voice": "Charon",
-      "lang": "en",
-      "text": "He's finishing with someone. Two minutes.",
-      "ru": "Он заканчивает с другим. Две минуты.",
-      "note": "ровно",
       "status": "ready",
-      "clip": "audio/rubicon/guard_c2446234f189.ogg",
+      "clip": "audio/rubicon/guard_3b5e94a3d43a.ogg",
       "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
-      "key": "guard|here. now — the rest of your pockets, please.",
+      "key": "guard|anything in there, mr. frost?",
       "chapter": "ch1",
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "guard",
       "voice": "Charon",
       "lang": "en",
-      "text": "Here. Now — the rest of your pockets, please.",
-      "ru": "Держите. А теперь — остальные карманы, пожалуйста.",
-      "note": "вежливо, но это приказ",
+      "text": "Anything in there, Mr. Frost?",
+      "ru": "Там что-нибудь есть, мистер Фрост?",
+      "note": "поднимает глаза; ровно, без нажима — и от этого хуже",
       "status": "ready",
-      "clip": "audio/rubicon/guard_e65fbe0f9cf7.ogg",
+      "clip": "audio/rubicon/guard_6eb4bb1711fb.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "guard|hold it. what did you just drop, sir? hand it over.",
+      "key": "guard|back pocket.",
       "chapter": "ch1",
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "guard",
       "voice": "Charon",
       "lang": "en",
-      "text": "Hold it. What did you just drop, sir? Hand it over.",
-      "ru": "Стоять. Что вы сейчас бросили, сэр? Отдайте.",
-      "note": "резко, первый раз за сцену повышает темп, но не голос",
+      "text": "Back pocket.",
+      "ru": "Задний карман.",
+      "note": "коротко, кивком",
       "status": "ready",
-      "clip": "audio/rubicon/guard_aabe508b2129.ogg",
+      "clip": "audio/rubicon/guard_2a604afb5d7b.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|badge. nice photo. you look alive in it.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Badge. Nice photo. You look alive in it.",
+      "ru": "Пропуск. Хорошее фото. На нём вы живой.",
+      "note": "сверяет фото с лицом; шутит, не улыбаясь",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_99d0cf5333ff.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|both hands. palms up.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Both hands. Palms up.",
+      "ru": "Обе руки. Ладонями вверх.",
+      "note": "медленно; последняя проверка",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_58b5be22c997.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|but first — help me. five letters. \"with nothing inside.\"",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "But first — help me. Five letters. \"With nothing inside.\"",
+      "ru": "Но сначала — помогите. Пять букв. «Внутри ничего нет».",
+      "note": "заговорщицки, вполголоса; кивает на монитор",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_c5c43088c5b5.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|car keys. i heard about the crash. sorry.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Car keys. I heard about the crash. Sorry.",
+      "ru": "Ключи от машины. Слышал про аварию. Сочувствую.",
+      "note": "тише, по-человечески; «Sorry» — отдельно",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_23f7d932c787.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|clean. sorry, mr. frost. rules are rules.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Clean. Sorry, Mr. Frost. Rules are rules.",
+      "ru": "Чисто. Извините, мистер Фрост. Правила есть правила.",
+      "note": "выдыхает, плечи опускаются; почти виновато",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_dc76c5ac693c.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|don't tell mr. vance i play at work.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Don't tell Mr. Vance I play at work.",
+      "ru": "Не говорите мистеру Вэнсу, что я играю на работе.",
+      "note": "печатает одним пальцем и не поднимает глаз; по-свойски, вполголоса",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_d9730176fcd7.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|empty! like my head this morning.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Empty! Like my head this morning.",
+      "ru": "«Пусто»! Как у меня в голове с утра.",
+      "note": "радостно, хлопнув ладонью по стойке; вторая фраза — с усмешкой над собой",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_88d3cebae4d1.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|even your phone doesn't know you today.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Even your phone doesn't know you today.",
+      "ru": "Даже телефон вас сегодня не узнаёт.",
+      "note": "глядя на экран блокировки; с сочувственной усмешкой",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_d7d5305533fe.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|five letters. \"with nothing inside.\"",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Five letters. \"With nothing inside.\"",
+      "ru": "Пять букв. «Внутри ничего нет».",
+      "note": "бормочет себе под нос, не отрываясь от монитора; медленно, по слову",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_8a4ed72d9af1.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|hang on. one more word. seven letters.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Hang on. One more word. Seven letters.",
+      "ru": "Секунду. Ещё одно слово. Семь букв.",
+      "note": "взгляд уходит в монитор, голос становится рассеянным",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_5c13c6215cd2.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "guard|is that everything, mr. frost?",
@@ -2321,7 +2664,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "guard",
       "voice": "Charon",
@@ -2329,29 +2672,48 @@
       "text": "Is that everything, Mr. Frost?",
       "ru": "Это всё, мистер Фрост?",
       "note": "контрольный вопрос, смотрит на руки",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/guard_2cf834e5012d.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
-      "key": "guard|let me check.",
+      "key": "guard|last one. six letters. \"you lose it when you forget things.\"",
       "chapter": "ch1",
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "guard",
       "voice": "Charon",
       "lang": "en",
-      "text": "Let me check.",
-      "ru": "Сейчас проверю.",
-      "note": "коротко, глядя в монитор",
+      "text": "Last one. Six letters. \"You lose it when you forget things.\"",
+      "ru": "Последнее. Шесть букв. «Её теряешь, когда всё забываешь».",
+      "note": "снова в монитор; читает с расстановкой",
       "status": "ready",
-      "clip": "audio/rubicon/guard_66a9477ba05d.ogg",
+      "clip": "audio/rubicon/guard_8beb944205f1.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|left hand.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Left hand.",
+      "ru": "Левая рука.",
+      "note": "два слова, без выражения",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_e7ae55d530c3.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "guard|long night, mr. frost?",
@@ -2359,7 +2721,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "guard",
       "voice": "Charon",
@@ -2373,12 +2735,31 @@
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
+      "key": "guard|memory! i always forget that one.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Memory! I always forget that one.",
+      "ru": "«Память»! Вечно я её забываю.",
+      "note": "смеётся собственной шутке и печатает",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_ca735b585aa5.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
       "key": "guard|morning, mr. frost. pockets out — everything in the tray. i log it, mr. vance reads it.",
       "chapter": "ch1",
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "guard",
       "voice": "Charon",
@@ -2397,7 +2778,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "guard",
       "voice": "Charon",
@@ -2411,12 +2792,126 @@
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
+      "key": "guard|no? never mind. i'll get it tomorrow.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "No? Never mind. I'll get it tomorrow.",
+      "ru": "Нет? Ладно. Добью завтра.",
+      "note": "машет рукой, закрывает кроссворд",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_bab201adebcd.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|not that one, sir.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Not that one, sir.",
+      "ru": "Не этот, сэр.",
+      "note": "терпеливо, без раздражения",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_5be62b01dd80.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|now the right one.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Now the right one.",
+      "ru": "Теперь правый.",
+      "note": "коротко",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_b8092222be80.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|now your sleeves. shake them out.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Now your sleeves. Shake them out.",
+      "ru": "Теперь рукава. Встряхните.",
+      "note": "тем же ровным тоном",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_65617c0a99ba.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|okay. left pocket first.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Okay. Left pocket first.",
+      "ru": "Ладно. Сначала левый карман.",
+      "note": "деловой тон вернулся; смотрит на руки",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_2e729a4bf8e6.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|one at a time. right hand first.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "One at a time. Right hand first.",
+      "ru": "По одной. Сначала правая.",
+      "note": "ровно, как по инструкции; смотрит на правую руку",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_2a12bb18febb.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
       "key": "guard|one piece of advice. don't lie to him about the small things. he already knows the small things.",
       "chapter": "ch1",
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "guard",
       "voice": "Charon",
@@ -2424,9 +2919,9 @@
       "text": "One piece of advice. Don't lie to him about the small things. He already knows the small things.",
       "ru": "Один совет. Не врите ему в мелочах. Мелочи он уже знает.",
       "note": "вполголоса, в спину; пауза перед второй фразой",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/guard_4af55e0ae7d7.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -2435,7 +2930,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "guard",
       "voice": "Charon",
@@ -2443,10 +2938,29 @@
       "text": "Open your hands for me, sir.",
       "ru": "Разожмите руки, сэр.",
       "note": "очень спокойно и очень медленно; самая страшная его реплика",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/guard_444c877a02f2.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
+    },
+    {
+      "key": "guard|receipt! who puts a p in that?",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Receipt! Who puts a P in that?",
+      "ru": "«Чек»! Кто вообще ставит туда букву P?",
+      "note": "обрадованно; вторая фраза — искреннее возмущение орфографией, уже печатая",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_8994cec81939.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "guard|sure it was. i just write down what i see, sir.",
@@ -2454,7 +2968,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "guard",
       "voice": "Charon",
@@ -2468,31 +2982,12 @@
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
-      "key": "guard|sure. hang on a second.",
-      "chapter": "ch1",
-      "scene": "r1-pocket",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-ch1.js"
-      ],
-      "who": "guard",
-      "voice": "Charon",
-      "lang": "en",
-      "text": "Sure. Hang on a second.",
-      "ru": "Конечно. Секунду.",
-      "note": "буднично, уже отворачиваясь",
-      "status": "ready",
-      "clip": "audio/rubicon/guard_7e6cfda0279c.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
       "key": "guard|then don't tell mr. vance you don't remember. he hates that one.",
       "chapter": "ch1",
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "guard",
       "voice": "Charon",
@@ -2506,12 +3001,31 @@
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
+      "key": "guard|there. now, where were we?",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "There. Now, where were we?",
+      "ru": "Готово. Так, на чём мы остановились?",
+      "note": "поднимает глаза от монитора, довольный собой",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_2a237b338abf.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
       "key": "guard|three engineers before you. none of them walked out happy.",
       "chapter": "ch1",
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "guard",
       "voice": "Charon",
@@ -2530,7 +3044,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "guard",
       "voice": "Charon",
@@ -2549,7 +3063,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "guard",
       "voice": "Charon",
@@ -2563,23 +3077,42 @@
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
-      "key": "guard|yes, sir. you really do.",
+      "key": "guard|wait. last word. five letters. \"proof you were somewhere else.\"",
       "chapter": "ch1",
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "guard",
       "voice": "Charon",
       "lang": "en",
-      "text": "Yes, sir. You really do.",
-      "ru": "Да, сэр. Обязательно.",
-      "note": "спокойно, не моргая",
+      "text": "Wait. Last word. Five letters. \"Proof you were somewhere else.\"",
+      "ru": "Стойте. Последнее слово. Пять букв. «Доказательство, что ты был в другом месте».",
+      "note": "окликает уже в спину; азартно, как о пустяке",
       "status": "ready",
-      "clip": "audio/rubicon/guard_79269254dac9.ogg",
+      "clip": "audio/rubicon/guard_cb5cebe59885.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "guard|you said it was empty, sir.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "You said it was empty, sir.",
+      "ru": "Вы сказали, что там пусто, сэр.",
+      "note": "очень спокойно; не упрёк — запись в журнал",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_ad8198ad6fb7.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "guard|you're clear, mr. frost. go on in.",
@@ -2587,7 +3120,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "guard",
       "voice": "Charon",
@@ -2595,10 +3128,67 @@
       "text": "You're clear, Mr. Frost. Go on in.",
       "ru": "Всё чисто, мистер Фрост. Проходите.",
       "note": "нейтрально, жест на дверь",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_29879060388f.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-25T18:34:22.853Z"
+    },
+    {
+      "key": "guard|your other left, sir.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Your other left, sir.",
+      "ru": "Другой левый, сэр.",
+      "note": "сухо, с еле заметной улыбкой",
+      "status": "ready",
+      "clip": "audio/rubicon/guard_51ed0190786b.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|«бумажка, где написано, сколько ты заплатил». она сейчас у меня в кулаке.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "«Бумажка, где написано, сколько ты заплатил». Она сейчас у меня в кулаке.",
+      "ru": "",
+      "note": "сухо; почти смешно — и от этого страшнее",
       "status": "pending",
       "clip": "",
       "v2_cached": false,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|«её теряешь, когда всё забываешь». спасибо, коул.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "«Её теряешь, когда всё забываешь». Спасибо, Коул.",
+      "ru": "",
+      "note": "с горькой усмешкой",
+      "status": "pending",
+      "clip": "",
+      "v2_cached": false,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "mind|всё, что ляжет в лоток, прочитает вэнс. а я даже не знаю, что у меня в карманах.",
@@ -2606,7 +3196,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "mind",
       "voice": "Algenib",
@@ -2614,9 +3204,9 @@
       "text": "Всё, что ляжет в лоток, прочитает Вэнс. А я даже не знаю, что у меня в карманах.",
       "ru": "",
       "note": "сухо, быстро, про себя",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_03ccea20b27b.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -2625,7 +3215,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "mind",
       "voice": "Algenib",
@@ -2633,9 +3223,9 @@
       "text": "Зажал в кулаке. Урна — у кулера, два шага. Надо, чтобы он отвернулся.",
       "ru": "",
       "note": "шёпотом, сквозь зубы",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_330b2686abd8.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -2644,7 +3234,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "mind",
       "voice": "Algenib",
@@ -2652,9 +3242,9 @@
       "text": "Записано. Теперь это прочитает Вэнс.",
       "ru": "",
       "note": "глухо",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_d617f12e227e.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -2663,7 +3253,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "mind",
       "voice": "Algenib",
@@ -2671,9 +3261,9 @@
       "text": "Ключи от машины, которая сейчас всмятку на Шоссе 9.",
       "ru": "",
       "note": "ровно",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_b6933b6ec48a.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -2682,7 +3272,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "mind",
       "voice": "Algenib",
@@ -2690,10 +3280,48 @@
       "text": "Он смотрит мне прямо на руки. Сначала — отвлечь.",
       "ru": "",
       "note": "одёргивает себя, одними губами",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_2726a1aeafad.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
+    },
+    {
+      "key": "mind|пальцы переложили сами. быстро, чисто. где я этому научился?",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Пальцы переложили сами. Быстро, чисто. Где я этому научился?",
+      "ru": "",
+      "note": "медленно, с холодком; последняя фраза — почти шёпотом",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_34074f8ac28e.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|пока он печатает слово, глаз не поднимает. запомним.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-gate.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Пока он печатает слово, глаз не поднимает. Запомним.",
+      "ru": "",
+      "note": "быстро, про себя, с прищуром",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_693da901214c.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "mind|пропуск. лицо на фото — моё. привыкай.",
@@ -2701,7 +3329,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "mind",
       "voice": "Algenib",
@@ -2709,9 +3337,9 @@
       "text": "Пропуск. Лицо на фото — моё. Привыкай.",
       "ru": "",
       "note": "с горькой усмешкой",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_cf47efd25d08.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -2720,7 +3348,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "mind",
       "voice": "Algenib",
@@ -2728,9 +3356,9 @@
       "text": "Пустой блистер на одну капсулу. Ни названия, ни аптеки. Что я выпил этой ночью?",
       "ru": "",
       "note": "тихо, с холодком",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_8e8e965b3a0d.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -2739,7 +3367,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "mind",
       "voice": "Algenib",
@@ -2747,9 +3375,9 @@
       "text": "Телефон меня не узнаёт. А пароль я не помню. Собственный телефон — и тот чужой.",
       "ru": "",
       "note": "устало",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_a7671d027e04.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -2758,7 +3386,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "mind",
       "voice": "Algenib",
@@ -2766,9 +3394,9 @@
       "text": "Ушло. Он ничего не видел.",
       "ru": "",
       "note": "выдох облегчения",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_31428830b137.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -2777,7 +3405,7 @@
       "scene": "r1-pocket",
       "mode": "main",
       "sources": [
-        "js/rubicon-ch1.js"
+        "js/rubicon-gate.js"
       ],
       "who": "mind",
       "voice": "Algenib",
@@ -2785,9 +3413,9 @@
       "text": "Час пятнадцать ночи, Шоссе 9. За двадцать пять минут до аварии. Два кофе. Наличными.",
       "ru": "",
       "note": "медленно, по одному факту, как будто читает приговор",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_3569b8ba51cb.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -2804,13 +3432,13 @@
       "text": "Вот он. Главный вопрос.",
       "ru": "",
       "note": "одно дыхание",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_559170b77ca7.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
-      "key": "mind|кевин предупреждал: «не помню» вэнс не прощает.",
+      "key": "mind|выдох перед ответом — и линия молчит. а если прикусить язык на чужой карте — будет скачок. откуда я это знаю?",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -2820,13 +3448,127 @@
       "who": "mind",
       "voice": "Algenib",
       "lang": "ru",
-      "text": "Кевин предупреждал: «не помню» Вэнс не прощает.",
+      "text": "Выдох перед ответом — и линия молчит. А если прикусить язык на чужой карте — будет скачок. Откуда я это знаю?",
       "ru": "",
-      "note": "быстро, про себя",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "note": "быстро, про себя; последняя фраза медленнее",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_8bf9cc026577.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|вэнс смотрит не туда. а мне в этот подвал — надо.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Вэнс смотрит не туда. А мне в этот подвал — надо.",
+      "ru": "",
+      "note": "тихо, решившись",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_9c2ec5485624.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|его люди уже идут в подвал. мне надо успеть раньше.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Его люди уже идут в подвал. Мне надо успеть раньше.",
+      "ru": "",
+      "note": "быстро, сквозь зубы",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_16c9bbe44135.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|женщина?.. сердце её знает. я — нет.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Женщина?.. Сердце её знает. Я — нет.",
+      "ru": "",
+      "note": "растерянно; вторая фраза тише",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_7d1da1077c37.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|зря я это показал. инженеров такому не учат.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Зря я это показал. Инженеров такому не учат.",
+      "ru": "",
+      "note": "с досадой на себя",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_3da4b754bce1.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|имя — сто тридцать один. подвал — как удар. а взлом — семьдесят два. что из этого я?",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Имя — сто тридцать один. Подвал — как удар. А взлом — семьдесят два. Что из этого я?",
+      "ru": "",
+      "note": "медленно, по одной цифре; последняя фраза почти шёпотом",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_a5d622438af7.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|кевин. я только что отдал вэнсу свой отдел.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Кевин. Я только что отдал Вэнсу свой отдел.",
+      "ru": "",
+      "note": "глухо",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_26d64aeb6947.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "mind|миллер. файл я стёр. а врача — нет.",
@@ -2842,13 +3584,13 @@
       "text": "Миллер. Файл я стёр. А врача — нет.",
       "ru": "",
       "note": "резко, как удар; сразу после — тишина",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_cc5762e9c4a6.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
-      "key": "mind|он видит каждый удар моего сердца.",
+      "key": "mind|мой этаж. тело его знает — и то слабо. а на подвал было как удар.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -2858,16 +3600,16 @@
       "who": "mind",
       "voice": "Algenib",
       "lang": "ru",
-      "text": "Он видит каждый удар моего сердца.",
+      "text": "Мой этаж. Тело его знает — и то слабо. А на подвал было как удар.",
       "ru": "",
-      "note": "тихо, сквозь собственный пульс",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "note": "ровно, сравнивая",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_a576c1137eda.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "mind|он читает и молчит. а пульс ползёт сам.",
+      "key": "mind|он не считает первый вопрос. а я — запомню.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -2877,16 +3619,16 @@
       "who": "mind",
       "voice": "Algenib",
       "lang": "ru",
-      "text": "Он читает и молчит. А пульс ползёт сам.",
+      "text": "Он не считает первый вопрос. А я — запомню.",
       "ru": "",
-      "note": "шёпотом, не шевелясь",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "note": "тихо, про себя",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_585a63f6024b.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "mind|ровная линия. я не вру — я просто не помню. а если бы помнил?",
+      "key": "mind|он решил, что это роман. а кто она на самом деле?",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -2896,16 +3638,16 @@
       "who": "mind",
       "voice": "Algenib",
       "lang": "ru",
-      "text": "Ровная линия. Я не вру — я просто не помню. А если бы помнил?",
+      "text": "Он решил, что это роман. А кто она на самом деле?",
       "ru": "",
-      "note": "медленно; на последней фразе голос садится",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "note": "тихо, про себя",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_325a0a1451a4.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "mind|стоп. «yes» здесь значит «да, семья есть». отвечать надо на факт, а не на его «do you».",
+      "key": "mind|он слышал всё. каждое слово кевина.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -2915,16 +3657,16 @@
       "who": "mind",
       "voice": "Algenib",
       "lang": "ru",
-      "text": "Стоп. «Yes» здесь значит «да, семья есть». Отвечать надо на факт, а не на его «do you».",
+      "text": "Он слышал всё. Каждое слово Кевина.",
       "ru": "",
-      "note": "быстро, с досадой на себя",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "note": "холодея, быстро",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_233d77d26b3d.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "mind|четыре строки. он ждёт, подпишу ли я не глядя.",
+      "key": "mind|память. как раз её у меня и нет.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -2934,13 +3676,32 @@
       "who": "mind",
       "voice": "Algenib",
       "lang": "ru",
-      "text": "Четыре строки. Он ждёт, подпишу ли я не глядя.",
+      "text": "Память. Как раз её у меня и нет.",
       "ru": "",
-      "note": "быстро, про себя",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "note": "с горькой усмешкой",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_1b043258a4f1.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "mind|подвал. сектор b. я там не был. или был?",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Подвал. Сектор B. Я там не был. Или был?",
+      "ru": "",
+      "note": "как удар; последняя фраза шёпотом",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_eb454449f0fd.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "mind|это было по-русски. и я понял каждое слово.",
@@ -2956,86 +3717,29 @@
       "text": "Это было по-русски. И я понял каждое слово.",
       "ru": "",
       "note": "холодея; вторая фраза медленнее",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "mind|это не вежливость. он проверяет, знаю ли я себя.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "mind",
-      "voice": "Algenib",
-      "lang": "ru",
-      "text": "Это не вежливость. Он проверяет, знаю ли я себя.",
-      "ru": "",
-      "note": "быстро, настороженно",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "mind|я даже не заметил, что он сменил язык.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "mind",
-      "voice": "Algenib",
-      "lang": "ru",
-      "text": "Я даже не заметил, что он сменил язык.",
-      "ru": "",
-      "note": "почти без голоса, с ужасом",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "mind|языки. он смотрит не на меня. он смотрит на датчик.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "mind",
-      "voice": "Algenib",
-      "lang": "ru",
-      "text": "Языки. Он смотрит не на меня. Он смотрит на датчик.",
-      "ru": "",
-      "note": "холодея",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|\"i don't remember.\" three engineers sat in that chair this morning. not one of them tried that.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "\"I don't remember.\" Three engineers sat in that chair this morning. Not one of them tried that.",
-      "ru": "«Я не помню». Сегодня утром в этом кресле сидели трое инженеров. Ни один до этого не додумался.",
-      "note": "повторяет твои слова без издёвки, как цитату для протокола",
       "status": "ready",
-      "clip": "audio/rubicon/vance_2776d1ed4dc5.ogg",
+      "clip": "audio/rubicon/mind_b5a7e4b2cf37.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-25T22:22:02.258Z"
+    },
+    {
+      "key": "mind|я даже не моргнул. а оно знает.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Я даже не моргнул. А оно знает.",
+      "ru": "",
+      "note": "медленно, с холодком",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_af9e005561c8.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "vance|у тебя шнурок развязался.",
@@ -3051,13 +3755,13 @@
       "text": "У тебя шнурок развязался.",
       "ru": "У тебя шнурок развязался.",
       "note": "ПО-РУССКИ, с лёгким американским акцентом; тихо и буднично, не поднимая глаз от планшета — как будто вырвалось случайно",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/vance_811dbceacf80.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
-      "key": "vance|a friend. name?",
+      "key": "vance|a colleague?",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3067,73 +3771,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "A friend. Name?",
-      "ru": "Друг. Имя?",
-      "note": "два коротких удара",
+      "text": "A colleague?",
+      "ru": "Коллега?",
+      "note": "метроном",
       "status": "ready",
-      "clip": "audio/rubicon/vance_8368d5e5a456.ogg",
+      "clip": "audio/rubicon/vance_8bc41758f315.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|a night drive. in that rain.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "A night drive. In that rain.",
-      "ru": "Ночная поездка. В такой дождь.",
-      "note": "без вопроса в голосе — и это хуже вопроса",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_38491577c2ce.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|a night drive. that's what you told mr. brooks, too. consistent.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "A night drive. That's what you told Mr. Brooks, too. Consistent.",
-      "ru": "Ночная поездка. То же самое ты сказал мистеру Бруксу. Сходится.",
-      "note": "отмечает галочку",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_d768bbcd8d5a.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|a night drive. your pulse doesn't like that answer.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "A night drive. Your pulse doesn't like that answer.",
-      "ru": "Ночная поездка. Твоему пульсу этот ответ не нравится.",
-      "note": "глядя на экран, не на тебя",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_8c6b915122d0.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|alone. all right.",
+      "key": "vance|a colleague. at one in the morning. i'll ask your team.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3143,16 +3790,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Alone. All right.",
-      "ru": "Один. Хорошо.",
-      "note": "нейтрально",
+      "text": "A colleague. At one in the morning. I'll ask your team.",
+      "ru": "Коллега. В час ночи. Я спрошу твою команду.",
+      "note": "записывает; «I'll ask your team» — как планы на день",
       "status": "ready",
-      "clip": "audio/rubicon/vance_a12dd7298da6.ogg",
+      "clip": "audio/rubicon/vance_bf068b52cfc1.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|alone. and yet your pulse just moved.",
+      "key": "vance|a stranger?",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3162,35 +3809,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Alone. And yet your pulse just moved.",
-      "ru": "Один. И всё же твой пульс только что дёрнулся.",
-      "note": "глядя на экран",
+      "text": "A stranger?",
+      "ru": "Незнакомец?",
+      "note": "метроном",
       "status": "ready",
-      "clip": "audio/rubicon/vance_65f2aab8c9b9.ogg",
+      "clip": "audio/rubicon/vance_aa4fef1e6f8a.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|are we in ohio?",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Are we in Ohio?",
-      "ru": "Мы в Огайо?",
-      "note": "так же быстро",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_2b8c31c69c31.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|because people who sell secrets usually sell them abroad. answer the question.",
+      "key": "vance|a stranger. at night, on a highway. that's a meeting.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3200,35 +3828,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Because people who sell secrets usually sell them abroad. Answer the question.",
-      "ru": "Потому что те, кто продаёт секреты, обычно продают их за границу. Отвечай на вопрос.",
-      "note": "ровно, как справка",
+      "text": "A stranger. At night, on a highway. That's a meeting.",
+      "ru": "Незнакомец. Ночью, на шоссе. Это называется встреча.",
+      "note": "по одному факту; последняя фраза — тихо",
       "status": "ready",
-      "clip": "audio/rubicon/vance_1b42c97b9786.ogg",
+      "clip": "audio/rubicon/vance_3bd7c1c89a97.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|because you're the last one left, alex.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Because you're the last one left, Alex.",
-      "ru": "Потому что ты последний, кто остался, Алекс.",
-      "note": "просто, как факт",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_e8d43c0e9ed6.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|before we start. coffee? cream and sugar, as always?",
+      "key": "vance|a woman?",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3238,54 +3847,35 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Before we start. Coffee? Cream and sugar, as always?",
-      "ru": "Прежде чем начнём. Кофе? Со сливками и сахаром, как всегда?",
-      "note": "гостеприимно, почти по-домашнему; «as always» — мимоходом, в этом и крючок",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "vance|better. that's your baseline.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Better. That's your baseline.",
-      "ru": "Уже лучше. Это твоя базовая линия.",
-      "note": "одобрительно, коротко",
+      "text": "A woman?",
+      "ru": "Женщина?",
+      "note": "метроном, тот же ровный тон",
       "status": "ready",
-      "clip": "audio/rubicon/vance_239d56a29ddc.ogg",
+      "clip": "audio/rubicon/vance_18be424fedd5.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|between eight and the crash — did you meet anyone?",
+      "key": "vance|a woman. good. i was starting to worry about you.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
       "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
+        "js/rubicon-poly.js"
       ],
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Between eight and the crash — did you meet anyone?",
-      "ru": "Между восемью и аварией — ты с кем-нибудь встречался?",
-      "note": "как будто между делом",
+      "text": "A woman. Good. I was starting to worry about you.",
+      "ru": "Женщина. Хорошо. Я уже начинал за тебя волноваться.",
+      "note": "впервые почти по-человечески; сухая улыбка",
       "status": "ready",
-      "clip": "audio/rubicon/vance_3fbcaedc225f.ogg",
+      "clip": "audio/rubicon/vance_d25bbce5eaf0.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|black. of course. my mistake.",
+      "key": "vance|again. new card. this time, hide it from me.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3295,35 +3885,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Black. Of course. My mistake.",
-      "ru": "Чёрный. Конечно. Моя ошибка.",
-      "note": "ровно; «My mistake» — без тени сожаления: он не ошибается",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "vance|both yours. you told officer cole you didn't remember. which is it?",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Both yours. You told Officer Cole you didn't remember. Which is it?",
-      "ru": "Оба твои. А офицеру Коулу ты сказал, что не помнишь. Так что из двух?",
-      "note": "спокойно сводит два ответа вместе",
+      "text": "Again. New card. This time, hide it from me.",
+      "ru": "Ещё раз. Новая карта. В этот раз спрячь её от меня.",
+      "note": "с лёгким вызовом; он уверен, что не выйдет",
       "status": "ready",
-      "clip": "audio/rubicon/vance_a1cbd610b153.ogg",
+      "clip": "audio/rubicon/vance_cb77f19e1609.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|columbus. good. you read before you sign.",
+      "key": "vance|an antenna, maybe. i'll send men up.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3333,13 +3904,51 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Columbus. Good. You read before you sign.",
-      "ru": "Колумбус. Хорошо. Ты читаешь, прежде чем подписать.",
-      "note": "удовлетворённо; ловушка не сработала",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "An antenna, maybe. I'll send men up.",
+      "ru": "Может быть, антенна. Отправлю людей наверх.",
+      "note": "решил; деловито",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_58f742de9b85.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|an old trick first. so you trust the machine.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "An old trick first. So you trust the machine.",
+      "ru": "Сначала старый фокус. Чтобы ты поверил машине.",
+      "note": "с тенью улыбки, достаёт колоду",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_d0bc96a70aad.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|don't answer. i guess. you say no.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Don't answer. I guess. You say no.",
+      "ru": "Не отвечай. Угадываю я. Ты говоришь «нет».",
+      "note": "три коротких удара",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_c78d7912101e.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "vance|dr. miller says you talk in your sleep. he wanted to send me the recording. it's gone.",
@@ -3437,23 +4046,137 @@
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
-      "key": "vance|eight, and locked. that is exactly what kevin said. good.",
+      "key": "vance|enough cards. now the real lists.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
       "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
+        "js/rubicon-poly.js"
       ],
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Eight, and locked. That is exactly what Kevin said. Good.",
-      "ru": "В восемь, и закрыта. Именно так и сказал Кевин. Хорошо.",
-      "note": "удовлетворённо; ловушка не сработала",
+      "text": "Enough cards. Now the real lists.",
+      "ru": "Хватит карт. Теперь настоящие списки.",
+      "note": "убирает колоду; темп деловой",
       "status": "ready",
-      "clip": "audio/rubicon/vance_dd94d9a07976.ogg",
+      "clip": "audio/rubicon/vance_6dbe4df08e31.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|family. your file says you have none.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Family. Your file says you have none.",
+      "ru": "Семья. В твоём деле написано, что её нет.",
+      "note": "поднимает глаза от планшета",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_381caed411f5.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|five places. say no.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Five places. Say no.",
+      "ru": "Пять мест. Говори «нет».",
+      "note": "два коротких удара",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_089bc8522e52.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|flat. no card at all. good breathing.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Flat. No card at all. Good breathing.",
+      "ru": "Ровно. Вообще никакой карты. Хорошее дыхание.",
+      "note": "с уважением и без тепла",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_112668d2030f.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|flat. two cups, and nobody drank the second.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Flat. Two cups, and nobody drank the second.",
+      "ru": "Ровно. Два стакана — и второй никто не пил.",
+      "note": "сухо; не верит",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_eca8abc9a7d0.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|floor seven. your floor?",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Floor seven. Your floor?",
+      "ru": "Седьмой этаж. Твой этаж?",
+      "note": "метроном",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_27eb33371ecc.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|floor seven. your own people.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Floor seven. Your own people.",
+      "ru": "Седьмой этаж. Твои собственные люди.",
+      "note": "тихо, почти с сочувствием",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_b370d610ae09.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "vance|get some rest tonight, alex. you look like a man who has forgotten something.",
@@ -3475,7 +4198,7 @@
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
-      "key": "vance|good ear. the movies again?",
+      "key": "vance|i know. i heard. an honest answer.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3485,35 +4208,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Good ear. The movies again?",
-      "ru": "Хороший слух. Опять кино?",
-      "note": "с сухой усмешкой",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "vance|good. an honest answer.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Good. An honest answer.",
-      "ru": "Хорошо. Честный ответ.",
+      "text": "I know. I heard. An honest answer.",
+      "ru": "Я знаю. Я слышал. Честный ответ.",
       "note": "коротко, одобрительно",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "status": "ready",
+      "clip": "audio/rubicon/vance_00774784acb6.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|ha. movie russian. fine.",
+      "key": "vance|i name four cards. say no to every one. even yours.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3523,70 +4227,13 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Ha. Movie Russian. Fine.",
-      "ru": "Ха. Русский из кино. Ладно.",
-      "note": "короткий сухой смешок",
+      "text": "I name four cards. Say no to every one. Even yours.",
+      "ru": "Я назову четыре карты. На каждую говори «нет». Даже на свою.",
+      "note": "ровно; «Even yours» — отдельно, с нажимом",
       "status": "ready",
-      "clip": "audio/rubicon/vance_938d9b046276.ogg",
+      "clip": "audio/rubicon/vance_cd5e5bdea0b6.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|i ask. you answer.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "I ask. You answer.",
-      "ru": "Спрашиваю я. Ты отвечаешь.",
-      "note": "первый раз жёстко, но не громко",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_d1a160a38119.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|i asked you a question, alex.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "I asked you a question, Alex.",
-      "ru": "Я задал тебе вопрос, Алекс.",
-      "note": "тем же тоном, что «Take your time», только медленнее",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_b54e3163a929.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|i know you will.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "I know you will.",
-      "ru": "Знаю, что найдёшь.",
-      "note": "почти дружески",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_766285c1b39a.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "vance|i said that in russian, alex.",
@@ -3602,13 +4249,13 @@
       "text": "I said that in Russian, Alex.",
       "ru": "Я сказал это по-русски, Алекс.",
       "note": "очень тихо, после долгой паузы; без торжества",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/vance_80506a0e7563.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
-      "key": "vance|interesting. your pulse just jumped on your own name.",
+      "key": "vance|i'll take every desk apart.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3618,16 +4265,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Interesting. Your pulse just jumped on your own name.",
-      "ru": "Любопытно. У тебя только что подскочил пульс на собственном имени.",
-      "note": "не обвиняет — отмечает; после фразы долгая пауза",
+      "text": "I'll take every desk apart.",
+      "ru": "Я разберу каждый стол.",
+      "note": "как приговор, без нажима",
       "status": "ready",
-      "clip": "audio/rubicon/vance_7f2a17362f86.ogg",
+      "clip": "audio/rubicon/vance_b342952ba312.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|is today tuesday?",
+      "key": "vance|it doesn't catch lies. it catches memory.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3637,16 +4284,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Is today Tuesday?",
-      "ru": "Сегодня вторник?",
-      "note": "быстро, без интонации, как метроном",
+      "text": "It doesn't catch lies. It catches memory.",
+      "ru": "Он ловит не ложь. Он ловит память.",
+      "note": "главная фраза сцены: раздельно, вторая половина тише первой",
       "status": "ready",
-      "clip": "audio/rubicon/vance_4e53438d9268.ogg",
+      "clip": "audio/rubicon/vance_c6c53cd9a731.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|it jumped. then you brought it down. somebody taught you to breathe.",
+      "key": "vance|last night somebody plugged a device into my network. inside this building.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3656,32 +4303,13 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "It jumped. Then you brought it down. Somebody taught you to breathe.",
-      "ru": "Он подскочил. А потом ты его сбил. Кто-то научил тебя дышать.",
-      "note": "медленно, глядя на экран; последняя фраза — почти с уважением, и от этого не легче",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "vance|kevin brooks says you two left at nine last night — and that you left the test session open. correct?",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Kevin Brooks says you two left at nine last night — and that you left the test session open. Correct?",
-      "ru": "Кевин Брукс говорит, что вы вдвоём ушли вчера в девять — и что ты оставил тестовую сессию открытой. Верно?",
-      "note": "ровно, не выделяя ни «nine», ни «open»: подмену надо услышать самому",
+      "text": "Last night somebody plugged a device into my network. Inside this building.",
+      "ru": "Прошлой ночью кто-то подключил устройство к моей сети. Внутри этого здания.",
+      "note": "ровно; «Inside this building» — отдельно",
       "status": "ready",
-      "clip": "audio/rubicon/vance_e13d06852d0b.ogg",
+      "clip": "audio/rubicon/vance_ce3bbdabbdd0.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "vance|last night, at midnight, someone broke into our test server from inside this building. was it you?",
@@ -3703,7 +4331,7 @@
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
-      "key": "vance|last night, before the crash — did you meet anyone?",
+      "key": "vance|luck. twice in one trick. no.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3713,16 +4341,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Last night, before the crash — did you meet anyone?",
-      "ru": "Прошлой ночью, до аварии — ты с кем-нибудь встречался?",
-      "note": "как будто между делом",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "Luck. Twice in one trick. No.",
+      "ru": "Везение. Дважды за один фокус. Нет.",
+      "note": "сухо; «No» — отдельно",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_975215fd3548.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|last one from the standard form. do you speak any foreign languages?",
+      "key": "vance|mr. brooks talks a lot. my elevators have ears.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3732,35 +4360,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Last one from the standard form. Do you speak any foreign languages?",
-      "ru": "Последний из стандартной анкеты. Ты говоришь на каких-нибудь иностранных языках?",
-      "note": "подчёркнуто скучно, как формальность; глаза при этом на датчике",
+      "text": "Mr. Brooks talks a lot. My elevators have ears.",
+      "ru": "Мистер Брукс много болтает. У моих лифтов есть уши.",
+      "note": "буднично, как о погоде; вторая фраза — чуть медленнее",
       "status": "ready",
-      "clip": "audio/rubicon/vance_9fe59a1efa8d.ogg",
+      "clip": "audio/rubicon/vance_c02b54d94547.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|let me ask it straight. did you stay in the building after eight?",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Let me ask it straight. Did you stay in the building after eight?",
-      "ru": "Спрошу прямо. Ты оставался в здании после восьми?",
-      "note": "терпеливо, раздельно",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_2c544e219f9c.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|mike from college. good. we'll give mike a call.",
+      "key": "vance|mr. brooks taught you to breathe. not that.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3770,16 +4379,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Mike from college. Good. We'll give Mike a call.",
-      "ru": "Майк из колледжа. Отлично. Мы Майку позвоним.",
-      "note": "записывает; «We'll give Mike a call» — почти весело",
+      "text": "Mr. Brooks taught you to breathe. Not that.",
+      "ru": "Дышать тебя научил мистер Брукс. Но не этому.",
+      "note": "медленно, глядя в глаза; «Not that» — отдельно",
       "status": "ready",
-      "clip": "audio/rubicon/vance_da50df2b15f6.ogg",
+      "clip": "audio/rubicon/vance_d5a135b0c031.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|no accent at all. not bad for movies.",
+      "key": "vance|my logs say the same. i'm sending men down. now.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3789,16 +4398,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "No accent at all. Not bad for movies.",
-      "ru": "Вообще без акцента. Неплохо для кино.",
-      "note": "после паузы в две секунды; холодно",
+      "text": "My logs say the same. I'm sending men down. Now.",
+      "ru": "Мои логи говорят то же самое. Отправляю людей вниз. Сейчас.",
+      "note": "без торжества; «Now» — отдельно",
       "status": "ready",
-      "clip": "audio/rubicon/vance_9079d96c4272.ogg",
+      "clip": "audio/rubicon/vance_7ff1fc5d3c14.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|no coffee? that's a first.",
+      "key": "vance|no lists now. no tricks. i'm watching your face.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3808,16 +4417,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "No coffee? That's a first.",
-      "ru": "Без кофе? Такое впервые.",
-      "note": "слегка удивлён, делает пометку",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "No lists now. No tricks. I'm watching your face.",
+      "ru": "Теперь без списков. Без приёмов. Я смотрю на твоё лицо.",
+      "note": "очень спокойно; три ступеньки",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_6dd0306dbf70.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|no? then who exactly is sitting in my chair?",
+      "key": "vance|nothing. five places, and nothing.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -3827,108 +4436,13 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "No? Then who exactly is sitting in my chair?",
-      "ru": "Нет? Тогда кто именно сидит в моём кресле?",
-      "note": "очень тихо, с настоящим любопытством",
+      "text": "Nothing. Five places, and nothing.",
+      "ru": "Ничего. Пять мест — и ничего.",
+      "note": "медленно; ему это не нравится",
       "status": "ready",
-      "clip": "audio/rubicon/vance_c12bf4a7990a.ogg",
+      "clip": "audio/rubicon/vance_99bee8cc1ec0.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|no? your pulse says you are.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "No? Your pulse says you are.",
-      "ru": "Нет? А пульс говорит, что да.",
-      "note": "не поднимая глаз от экрана",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "vance|no. kevin said eight, and locked. why would you agree to something that isn't true, alex?",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "No. Kevin said eight, and locked. Why would you agree to something that isn't true, Alex?",
-      "ru": "Нет. Кевин сказал: в восемь, и сессия закрыта. Зачем соглашаться с тем, что неправда, Алекс?",
-      "note": "первое «No» — сухо и сразу; дальше с тихим интересом",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_35a074a5e0bc.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|not this week, it isn't.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Not this week, it isn't.",
-      "ru": "На этой неделе — нет.",
-      "note": "мгновенно, без паузы",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_908650d7373a.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|nothing. the clinic's blood test agrees with you.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Nothing. The clinic's blood test agrees with you.",
-      "ru": "Ничего. Анализ крови из клиники с тобой согласен.",
-      "note": "нейтрально",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_f07a5a69188e.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|nothing. then whose blister was it, alex?",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Nothing. Then whose blister was it, Alex?",
-      "ru": "Ничего. Тогда чей это был блистер, Алекс?",
-      "note": "тихо; вопрос остаётся висеть без ответа",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_fa68912fb215.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "vance|nothing. thinking out loud.",
@@ -3944,10 +4458,29 @@
       "text": "Nothing. Thinking out loud.",
       "ru": "Ничего. Мысли вслух.",
       "note": "легко, уже снова в планшет",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/vance_267f5d278b9c.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
+    },
+    {
+      "key": "vance|now the list i care about.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Now the list I care about.",
+      "ru": "А теперь список, который меня волнует.",
+      "note": "откладывает ручку; смотрит прямо",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_966e624b9f20.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "vance|now the one that matters. look at me.",
@@ -3965,25 +4498,6 @@
       "note": "откладывает планшет; после «Look at me» — тишина",
       "status": "ready",
       "clip": "audio/rubicon/vance_6825b8c623df.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|officer cole logged a receipt from your pocket. volt and brew, highway 9, one-fifteen. two coffees. who was the second one for?",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Officer Cole logged a receipt from your pocket. Volt and Brew, Highway 9, one-fifteen. Two coffees. Who was the second one for?",
-      "ru": "Офицер Коул записал чек из твоего кармана. «Вольт энд Брю», Шоссе 9, час пятнадцать. Два кофе. Для кого был второй?",
-      "note": "факты — буднично, последний вопрос — медленно",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_623ae18a34d8.ogg",
       "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
@@ -4020,13 +4534,13 @@
       "text": "Officer Cole logged your receipt. Two coffees, last night. Who was the second one for?",
       "ru": "Офицер Коул записал твой чек. Два кофе, прошлой ночью. Для кого был второй?",
       "note": "факты — буднично, последний вопрос — медленно",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/vance_ebf3d018b8fd.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
-      "key": "vance|one rule. the machine doesn't care what you say. it cares what your pulse does when you say it.",
+      "key": "vance|one-thirty-one. on your own name.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -4036,16 +4550,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "One rule. The machine doesn't care what you say. It cares what your pulse does when you say it.",
-      "ru": "Одно правило. Машине всё равно, что ты говоришь. Ей важно, что делает твой пульс, когда ты это говоришь.",
-      "note": "медленно, раздельно; главная фраза сцены, вторая половина тише первой",
+      "text": "One-thirty-one. On your own name.",
+      "ru": "Сто тридцать один. На собственном имени.",
+      "note": "читает цифру с экрана; тихо, с настоящим любопытством, пауза после",
       "status": "ready",
-      "clip": "audio/rubicon/vance_5302b87743fa.ogg",
+      "clip": "audio/rubicon/vance_bddb6e8dfe26.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|one-twelve. everybody's nervous in that chair. breathe. i need your resting pulse before we start.",
+      "key": "vance|only one person knows where it is.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -4055,16 +4569,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "One-twelve. Everybody's nervous in that chair. Breathe. I need your resting pulse before we start.",
-      "ru": "Сто двенадцать. В этом кресле нервничают все. Дыши. Мне нужен твой пульс в покое, прежде чем мы начнём.",
-      "note": "читает цифру с экрана, потом почти заботливо; «Breathe» — отдельным словом, с паузой после",
+      "text": "Only one person knows where it is.",
+      "ru": "Где оно, знает только один человек.",
+      "note": "тихо, как факт",
       "status": "ready",
-      "clip": "audio/rubicon/vance_96cf46739864.ogg",
+      "clip": "audio/rubicon/vance_d0293b3cac20.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|only english. but you know russian when you hear it.",
+      "key": "vance|or you put it there. like the card.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -4074,16 +4588,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Only English. But you know Russian when you hear it.",
-      "ru": "Только английский. Но русский на слух ты узнаёшь.",
-      "note": "ровно, делая пометку",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "Or you put it there. Like the card.",
+      "ru": "Или ты сам его туда поставил. Как с картой.",
+      "note": "после паузы, не поднимая глаз",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_f0899d4e6e5e.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|only english. noted.",
+      "key": "vance|pick a card. look at it. don't show me.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -4093,51 +4607,13 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Only English. Noted.",
-      "ru": "Только английский. Записал.",
-      "note": "нейтрально",
+      "text": "Pick a card. Look at it. Don't show me.",
+      "ru": "Выбери карту. Посмотри. Мне не показывай.",
+      "note": "три коротких удара, как крупье",
       "status": "ready",
-      "clip": "audio/rubicon/vance_47ce5d22ffc3.ogg",
+      "clip": "audio/rubicon/vance_8783c15af4e0.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|only english. then why did your pulse just jump on languages, alex?",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Only English. Then why did your pulse just jump on languages, Alex?",
-      "ru": "Только английский. Тогда почему у тебя сейчас подскочил пульс на языках, Алекс?",
-      "note": "очень медленно",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_611e21f69248.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|quick ones first. yes or no.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Quick ones first. Yes or no.",
-      "ru": "Сначала быстрые. Да или нет.",
-      "note": "деловито, уже глядя в планшет",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_fa507da83365.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "vance|relax. it's only a doctor's note.",
@@ -4159,7 +4635,7 @@
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
-      "key": "vance|russian. interesting choice for a boy from ohio. say something.",
+      "key": "vance|relax. the first one always jumps. i never count it.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -4169,32 +4645,13 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Russian. Interesting choice for a boy from Ohio. Say something.",
-      "ru": "Русский. Интересный выбор для парня из Огайо. Скажи что-нибудь.",
-      "note": "«Russian» — отдельным словом, с паузой; «Say something» — как просьба, от которой нельзя отказаться",
+      "text": "Relax. The first one always jumps. I never count it.",
+      "ru": "Расслабься. Первый всегда скачет. Я его не считаю.",
+      "note": "легко, с улыбкой; отпускает — и это неправда",
       "status": "ready",
-      "clip": "audio/rubicon/vance_c547dec0f012.ogg",
+      "clip": "audio/rubicon/vance_6815b6c4c36c.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|saline and a mild sedative. it's in dr. miller's chart. fine.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Saline and a mild sedative. It's in Dr. Miller's chart. Fine.",
-      "ru": "Физраствор и лёгкое успокоительное. Это есть в карте доктора Миллера. Хорошо.",
-      "note": "сверяет, кивает",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_7b066caea6d8.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "vance|sensor redline. security — lock the door. mr. frost isn't going anywhere today.",
@@ -4254,26 +4711,7 @@
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
-      "key": "vance|so you keep your core access — the only one. washington is here on friday at nine. the cameras saw nothing last night. either i have a ghost in my building, or somebody who knows it better than i do. find out how they got in.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "So you keep your Core access — the only one. Washington is here on Friday at nine. The cameras saw nothing last night. Either I have a ghost in my building, or somebody who knows it better than I do. Find out how they got in.",
-      "ru": "Так что допуск к Ядру остаётся у тебя — единственный. Вашингтон будет здесь в пятницу в девять. Камеры прошлой ночью ничего не видели. Либо у меня в здании призрак, либо кто-то, кто знает его лучше меня. Выясни, как они вошли.",
-      "note": "деловой темп; «The cameras saw nothing» — отдельно; на «knows it better than I do» смотрит прямо на героя",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_a5e7b96deac3.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|so. any pills last night that a doctor didn't give you?",
+      "key": "vance|so you get a different test.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -4283,35 +4721,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "So. Any pills last night that a doctor didn't give you?",
-      "ru": "Итак. Были прошлой ночью таблетки, которые тебе дал не врач?",
-      "note": "«So» — отдельно, с паузой; вопрос ровный, конец — отчётливо",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:33:16.023Z"
-    },
-    {
-      "key": "vance|standard question. in the last twenty-four hours — any alcohol, drugs, or medication that was not prescribed to you?",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Standard question. In the last twenty-four hours — any alcohol, drugs, or medication that was not prescribed to you?",
-      "ru": "Стандартный вопрос. За последние сутки — алкоголь, наркотики или лекарства, которые тебе не прописывали?",
-      "note": "скороговоркой по форме, но последние слова — отчётливо",
+      "text": "So you get a different test.",
+      "ru": "Поэтому тебе достанется другой тест.",
+      "note": "деловито, убирая планшет в сторону",
       "status": "ready",
-      "clip": "audio/rubicon/vance_2a4a8e0ab8e3.ogg",
+      "clip": "audio/rubicon/vance_efed02cb3f2e.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|straight, then. do you have any family in ohio?",
+      "key": "vance|that's the whole test. i name things. your body answers.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -4321,35 +4740,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Straight, then. Do you have any family in Ohio?",
-      "ru": "Тогда прямо. У тебя есть семья в Огайо?",
-      "note": "терпеливо",
+      "text": "That's the whole test. I name things. Your body answers.",
+      "ru": "Вот и весь тест. Я называю вещи. Отвечает твоё тело.",
+      "note": "как правило игры; три короткие фразы",
       "status": "ready",
-      "clip": "audio/rubicon/vance_c27c39eaf1ea.ogg",
+      "clip": "audio/rubicon/vance_f4e93fcad3d5.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|take your time.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Take your time.",
-      "ru": "Не торопись.",
-      "note": "вежливо; он никуда не спешит",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_d0b4443fee65.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|ten minutes ago you remembered it well enough for officer cole.",
+      "key": "vance|the basement. sector b?",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -4359,16 +4759,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Ten minutes ago you remembered it well enough for Officer Cole.",
-      "ru": "Десять минут назад для офицера Коула ты это прекрасно помнил.",
-      "note": "ровно",
+      "text": "The basement. Sector B?",
+      "ru": "Подвал. Сектор B?",
+      "note": "тем же ровным тоном, не выделяя",
       "status": "ready",
-      "clip": "audio/rubicon/vance_b65eb9be04d4.ogg",
+      "clip": "audio/rubicon/vance_6f76a183acf5.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|that line is correct. look again.",
+      "key": "vance|the basement. sector b.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -4378,51 +4778,13 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "That line is correct. Look again.",
-      "ru": "Эта строка верная. Посмотри ещё раз.",
-      "note": "терпеливо, как учитель",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "vance|that's about what i expected.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "That's about what I expected.",
-      "ru": "Примерно этого я и ждал.",
-      "note": "теряет интерес",
+      "text": "The basement. Sector B.",
+      "ru": "Подвал. Сектор B.",
+      "note": "очень медленно, обводя пик на ленте",
       "status": "ready",
-      "clip": "audio/rubicon/vance_b1ce366da7a9.ogg",
+      "clip": "audio/rubicon/vance_b270cccc66ed.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|that's twice, alex.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "That's twice, Alex.",
-      "ru": "Это уже второй раз, Алекс.",
-      "note": "очень коротко, глядя в глаза",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_f4cc20d66a7e.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "vance|the cameras saw nothing last night. so i have a ghost in my building.",
@@ -4438,10 +4800,86 @@
       "text": "The cameras saw nothing last night. So I have a ghost in my building.",
       "ru": "Камеры прошлой ночью ничего не видели. Значит, у меня в здании призрак.",
       "note": "«The cameras saw nothing» — отдельно; на «a ghost» смотрит прямо на героя",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/vance_6fa7c20d612d.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
+    },
+    {
+      "key": "vance|the garage. somebody's car, then. i'll check every plate.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "The garage. Somebody's car, then. I'll check every plate.",
+      "ru": "Парковка. Значит, чья-то машина. Проверю каждый номер.",
+      "note": "записывает",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_c8ed5ccf6870.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|the king of diamonds?",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "The king of diamonds?",
+      "ru": "Король бубен?",
+      "note": "метроном, без интонации",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_618899ee934b.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|the lobby?",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "The lobby?",
+      "ru": "Вестибюль?",
+      "note": "метроном",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_a3339b762eeb.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|the lobby. through the front door. bold.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "The lobby. Through the front door. Bold.",
+      "ru": "Вестибюль. Через парадную дверь. Дерзко.",
+      "note": "сухая усмешка",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_05b660c2fec4.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "vance|the machine says you're clean on the big one. my gut isn't so sure about the small ones.",
@@ -4463,7 +4901,7 @@
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
-      "key": "vance|then i'll find out myself.",
+      "key": "vance|the parking garage?",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -4473,51 +4911,146 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Then I'll find out myself.",
-      "ru": "Тогда я выясню сам.",
-      "note": "без угрозы, как планы на день",
+      "text": "The parking garage?",
+      "ru": "Парковка?",
+      "note": "метроном",
       "status": "ready",
-      "clip": "audio/rubicon/vance_79a6534a13f7.ogg",
+      "clip": "audio/rubicon/vance_54662823a7a6.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|then on friday i start asking who was supposed to find it.",
+      "key": "vance|the queen of hearts?",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
       "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
+        "js/rubicon-poly.js"
       ],
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Then on Friday I start asking who was supposed to find it.",
-      "ru": "Тогда в пятницу я начну спрашивать, кто должен был это найти.",
-      "note": "с лёгкой улыбкой",
+      "text": "The queen of hearts?",
+      "ru": "Дама червей?",
+      "note": "метроном, без интонации",
       "status": "ready",
-      "clip": "audio/rubicon/vance_4172d0ac5d0a.ogg",
+      "clip": "audio/rubicon/vance_d97dad67e9e0.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|there are no trick questions here, alex. only trick answers.",
+      "key": "vance|the roof?",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
       "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
+        "js/rubicon-poly.js"
       ],
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "There are no trick questions here, Alex. Only trick answers.",
-      "ru": "Здесь нет вопросов с подвохом, Алекс. Только ответы с подвохом.",
-      "note": "с лёгкой улыбкой, как старую шутку",
+      "text": "The roof?",
+      "ru": "Крыша?",
+      "note": "метроном",
       "status": "ready",
-      "clip": "audio/rubicon/vance_c543a3083acd.ogg",
+      "clip": "audio/rubicon/vance_9a23db40adc5.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|the roof. my logs say basement. you say roof.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "The roof. My logs say basement. You say roof.",
+      "ru": "Крыша. Мои логи говорят «подвал». Ты говоришь «крыша».",
+      "note": "взвешивает; пауза между фразами",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_bacd9f4910ea.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|the seven of spades?",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "The seven of spades?",
+      "ru": "Семёрка пик?",
+      "note": "метроном, без интонации",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_aaf6e641306d.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|the three of clubs?",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "The three of clubs?",
+      "ru": "Тройка треф?",
+      "note": "метроном, без интонации",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_5d4ad121b21e.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|there. that's your card.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "There. That's your card.",
+      "ru": "Вот. Это твоя карта.",
+      "note": "спокойно, касаясь пика на ленте кончиком ручки",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_9618be9451fa.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|there. your card again. nobody hides it.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "There. Your card again. Nobody hides it.",
+      "ru": "Вот. Опять твоя карта. Её никто не прячет.",
+      "note": "почти сочувственно",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_7c17a285dfa5.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "vance|three engineers sat in that chair this morning. all three lit up like christmas trees. you are the only one i can trust.",
@@ -4539,7 +5072,7 @@
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
-      "key": "vance|three times. that's not a memory problem. that's a strategy.",
+      "key": "vance|three years with this machine. you're the first.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -4549,16 +5082,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Three times. That's not a memory problem. That's a strategy.",
-      "ru": "Трижды. Это не проблема с памятью. Это стратегия.",
-      "note": "тише всего, что было до этого",
+      "text": "Three years with this machine. You're the first.",
+      "ru": "Три года с этой машиной. Ты первый.",
+      "note": "после долгой паузы; очень тихо, без улыбки",
       "status": "ready",
-      "clip": "audio/rubicon/vance_2be67854de07.ogg",
+      "clip": "audio/rubicon/vance_642856c4c5a1.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|two coffees for one man. you must have been wide awake.",
+      "key": "vance|two coffee cups in your car last night. one driver.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -4568,35 +5101,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Two coffees for one man. You must have been wide awake.",
-      "ru": "Два кофе на одного. Ты, должно быть, совсем не хотел спать.",
-      "note": "сухая ирония",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "vance|two coffees, twenty-five minutes before you crash. you must have been wide awake.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Two coffees, twenty-five minutes before you crash. You must have been wide awake.",
-      "ru": "Два кофе за двадцать пять минут до аварии. Ты, должно быть, совсем не хотел спать.",
-      "note": "сухая ирония",
+      "text": "Two coffee cups in your car last night. One driver.",
+      "ru": "Вчера ночью в твоей машине было два стакана кофе. Водитель один.",
+      "note": "факты — по одному, с паузой между фразами",
       "status": "ready",
-      "clip": "audio/rubicon/vance_7132601f54fc.ogg",
+      "clip": "audio/rubicon/vance_9909a1cb8b39.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|two years, alex. you have never taken sugar.",
+      "key": "vance|two jumps. but one of them is a woman. fine.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -4606,13 +5120,51 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Two years, Alex. You have never taken sugar.",
-      "ru": "Два года, Алекс. Ты ни разу не брал сахар.",
-      "note": "после паузы, тихо; не упрёк — наблюдение",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "Two jumps. But one of them is a woman. Fine.",
+      "ru": "Два скачка. Но один из них — женщина. Ладно.",
+      "note": "отмахивается, делает пометку",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_77b8db22d89c.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|two jumps. one card. you made one of them.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Two jumps. One card. You made one of them.",
+      "ru": "Два скачка. Одна карта. Один из них сделал ты.",
+      "note": "считает на ленте; последняя фраза — утверждение, не вопрос",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_30f6063c2cef.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
+    },
+    {
+      "key": "vance|two jumps. one is the basement. my logs like the basement.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-poly.js"
+      ],
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Two jumps. One is the basement. My logs like the basement.",
+      "ru": "Два скачка. Один — подвал. Мои логи тоже любят подвал.",
+      "note": "задумчиво, постукивая ручкой по ленте",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_c49ee5570345.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "vance|washington is here on friday. find out how they got in.",
@@ -4628,9 +5180,9 @@
       "text": "Washington is here on Friday. Find out how they got in.",
       "ru": "Вашингтон будет здесь в пятницу. Выясни, как они вошли.",
       "note": "коротко; вторая фраза — приказ",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/vance_dd31852fa8af.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
@@ -4653,7 +5205,7 @@
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
-      "key": "vance|what i think doesn't matter. the needle does.",
+      "key": "vance|who was the second one for?",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -4663,16 +5215,16 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "What I think doesn't matter. The needle does.",
-      "ru": "Что думаю я, неважно. Важна стрелка.",
-      "note": "ровно",
+      "text": "Who was the second one for?",
+      "ru": "Для кого был второй?",
+      "note": "медленно, не поднимая глаз от ленты",
       "status": "ready",
-      "clip": "audio/rubicon/vance_73f0bf10e36c.ogg",
+      "clip": "audio/rubicon/vance_59b0e5734548.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "vance|yes or no, alex.",
+      "key": "vance|yes. good ear, for a boy from ohio.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -4682,32 +5234,13 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "Yes or no, Alex.",
-      "ru": "Да или нет, Алекс.",
-      "note": "без раздражения, чуть медленнее",
+      "text": "Yes. Good ear, for a boy from Ohio.",
+      "ru": "Да. Хороший слух для парня из Огайо.",
+      "note": "ровно, делая пометку",
       "status": "ready",
-      "clip": "audio/rubicon/vance_07cbf5bb4206.ogg",
+      "clip": "audio/rubicon/vance_c0475265ce40.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|yes? so you did stay after eight?",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Yes? So you did stay after eight?",
-      "ru": "Да? То есть ты всё-таки оставался после восьми?",
-      "note": "поднимает глаза от планшета; искренне заинтересован",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_b0b946cfdb6e.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "vance|you didn't catch a word. your pulse caught every one.",
@@ -4723,67 +5256,10 @@
       "text": "You didn't catch a word. Your pulse caught every one.",
       "ru": "Ты не расслышал ни слова. А твой пульс расслышал каждое.",
       "note": "медленно, глядя на экран",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/vance_7fd53a585058.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "vance|you didn't stay in the building after eight last night, did you?",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "You didn't stay in the building after eight last night, did you?",
-      "ru": "Ты ведь не оставался в здании вчера после восьми?",
-      "note": "тот же метроном, но на «did you» — крошечный подъём: это ловушка",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_96934b9b4d1a.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|you do? dr. miller wrote \"no family\" this morning.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "You do? Dr. Miller wrote \"no family\" this morning.",
-      "ru": "Есть? Доктор Миллер сегодня утром записал «семьи нет».",
-      "note": "ровно, сверяясь с планшетом",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_b9fed25f847f.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
-    },
-    {
-      "key": "vance|you don't have any family in ohio, do you?",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "You don't have any family in Ohio, do you?",
-      "ru": "У тебя ведь нет семьи в Огайо?",
-      "note": "метроном",
-      "status": "ready",
-      "clip": "audio/rubicon/vance_f1d8e51bbc86.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
       "key": "vance|you don't know whether you broke into my server?",
@@ -4805,25 +5281,6 @@
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
-      "key": "vance|you just signed \"cleveland\". you're from columbus, alex.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "You just signed \"Cleveland\". You're from Columbus, Alex.",
-      "ru": "Ты только что подписал «Кливленд». Ты из Колумбуса, Алекс.",
-      "note": "забирает планшет; тихо, с настоящим интересом",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
       "key": "vance|you keep your core access. the only one left.",
       "chapter": "ch1",
       "scene": "r1-polygraph",
@@ -4837,29 +5294,10 @@
       "text": "You keep your Core access. The only one left.",
       "ru": "Допуск к Ядру остаётся у тебя. Единственный.",
       "note": "деловой темп, как приказ",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "vance|you left at eight. your car hit a barrier on highway 9 at one-forty in the morning. five hours, alex. where were you going?",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "tools/voice/rubicon_ch1_v2_lines.json"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "You left at eight. Your car hit a barrier on Highway 9 at one-forty in the morning. Five hours, Alex. Where were you going?",
-      "ru": "Ты ушёл в восемь. Твоя машина влетела в отбойник на Шоссе 9 в час сорок ночи. Пять часов, Алекс. Куда ты ехал?",
-      "note": "подаётся вперёд; «Five hours, Alex» — отдельно, почти шёпотом",
       "status": "ready",
-      "clip": "audio/rubicon/vance_1788452e2174.ogg",
+      "clip": "audio/rubicon/vance_3927b9618c99.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T18:34:22.853Z"
+      "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
       "key": "vance|you tried to walk something past my officer. that's the part i don't like.",
@@ -4881,7 +5319,7 @@
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
-      "key": "vance|you're not nervous, are you?",
+      "key": "vance|your family?",
       "chapter": "ch1",
       "scene": "r1-polygraph",
       "mode": "main",
@@ -4891,51 +5329,13 @@
       "who": "vance",
       "voice": "Sadaltager",
       "lang": "en",
-      "text": "You're not nervous, are you?",
-      "ru": "Ты ведь не нервничаешь?",
-      "note": "тот же метроном, но с тенью улыбки: ответ он видит на экране",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "vance|your file. read it. if it's right, sign it.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Your file. Read it. If it's right, sign it.",
-      "ru": "Твоя анкета. Прочти. Если всё верно — подпиши.",
-      "note": "буднично, разворачивая планшет к герою",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "vance|your own name is wrong? look again.",
-      "chapter": "ch1",
-      "scene": "r1-polygraph",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-poly.js"
-      ],
-      "who": "vance",
-      "voice": "Sadaltager",
-      "lang": "en",
-      "text": "Your own name is wrong? Look again.",
-      "ru": "Твоё собственное имя неверно? Посмотри ещё раз.",
-      "note": "поднимает бровь; очень спокойно",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "text": "Your family?",
+      "ru": "Твоя семья?",
+      "note": "метроном",
+      "status": "ready",
+      "clip": "audio/rubicon/vance_e47ec3cc6e59.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
       "key": "alex_ru|три четырнадцать… всё, имена уже поплыли… главное — не дёргайся утром… ищи слепую зону… давай, удачи тебе там, сменщик…",
@@ -7845,6 +8245,258 @@
     {
       "key": "kevin|easy, man! badge and keys go in the tray — don't fight cole or you're done. ditch anything weird and good luck!",
       "clip": "audio/rubicon/kevin_73fccd36db1d.ogg"
+    },
+    {
+      "key": "vance|one-twelve. everybody's nervous in that chair. breathe. i need your resting pulse before we start.",
+      "clip": "audio/rubicon/vance_96cf46739864.ogg"
+    },
+    {
+      "key": "vance|better. that's your baseline.",
+      "clip": "audio/rubicon/vance_239d56a29ddc.ogg"
+    },
+    {
+      "key": "vance|one rule. the machine doesn't care what you say. it cares what your pulse does when you say it.",
+      "clip": "audio/rubicon/vance_5302b87743fa.ogg"
+    },
+    {
+      "key": "vance|quick ones first. yes or no.",
+      "clip": "audio/rubicon/vance_fa507da83365.ogg"
+    },
+    {
+      "key": "vance|is today tuesday?",
+      "clip": "audio/rubicon/vance_4e53438d9268.ogg"
+    },
+    {
+      "key": "vance|are we in ohio?",
+      "clip": "audio/rubicon/vance_2b8c31c69c31.ogg"
+    },
+    {
+      "key": "vance|you didn't stay in the building after eight last night, did you?",
+      "clip": "audio/rubicon/vance_96934b9b4d1a.ogg"
+    },
+    {
+      "key": "vance|yes? so you did stay after eight?",
+      "clip": "audio/rubicon/vance_b0b946cfdb6e.ogg"
+    },
+    {
+      "key": "vance|let me ask it straight. did you stay in the building after eight?",
+      "clip": "audio/rubicon/vance_2c544e219f9c.ogg"
+    },
+    {
+      "key": "vance|you don't have any family in ohio, do you?",
+      "clip": "audio/rubicon/vance_f1d8e51bbc86.ogg"
+    },
+    {
+      "key": "vance|you do? dr. miller wrote \"no family\" this morning.",
+      "clip": "audio/rubicon/vance_b9fed25f847f.ogg"
+    },
+    {
+      "key": "vance|straight, then. do you have any family in ohio?",
+      "clip": "audio/rubicon/vance_c27c39eaf1ea.ogg"
+    },
+    {
+      "key": "vance|no? then who exactly is sitting in my chair?",
+      "clip": "audio/rubicon/vance_c12bf4a7990a.ogg"
+    },
+    {
+      "key": "vance|interesting. your pulse just jumped on your own name.",
+      "clip": "audio/rubicon/vance_7f2a17362f86.ogg"
+    },
+    {
+      "key": "vance|there are no trick questions here, alex. only trick answers.",
+      "clip": "audio/rubicon/vance_c543a3083acd.ogg"
+    },
+    {
+      "key": "vance|yes or no, alex.",
+      "clip": "audio/rubicon/vance_07cbf5bb4206.ogg"
+    },
+    {
+      "key": "vance|standard question. in the last twenty-four hours — any alcohol, drugs, or medication that was not prescribed to you?",
+      "clip": "audio/rubicon/vance_2a4a8e0ab8e3.ogg"
+    },
+    {
+      "key": "vance|nothing. the clinic's blood test agrees with you.",
+      "clip": "audio/rubicon/vance_f07a5a69188e.ogg"
+    },
+    {
+      "key": "vance|nothing. then whose blister was it, alex?",
+      "clip": "audio/rubicon/vance_fa68912fb215.ogg"
+    },
+    {
+      "key": "vance|saline and a mild sedative. it's in dr. miller's chart. fine.",
+      "clip": "audio/rubicon/vance_7b066caea6d8.ogg"
+    },
+    {
+      "key": "vance|\"i don't remember.\" three engineers sat in that chair this morning. not one of them tried that.",
+      "clip": "audio/rubicon/vance_2776d1ed4dc5.ogg"
+    },
+    {
+      "key": "vance|that's twice, alex.",
+      "clip": "audio/rubicon/vance_f4cc20d66a7e.ogg"
+    },
+    {
+      "key": "vance|three times. that's not a memory problem. that's a strategy.",
+      "clip": "audio/rubicon/vance_2be67854de07.ogg"
+    },
+    {
+      "key": "vance|kevin brooks says you two left at nine last night — and that you left the test session open. correct?",
+      "clip": "audio/rubicon/vance_e13d06852d0b.ogg"
+    },
+    {
+      "key": "vance|no. kevin said eight, and locked. why would you agree to something that isn't true, alex?",
+      "clip": "audio/rubicon/vance_35a074a5e0bc.ogg"
+    },
+    {
+      "key": "vance|eight, and locked. that is exactly what kevin said. good.",
+      "clip": "audio/rubicon/vance_dd94d9a07976.ogg"
+    },
+    {
+      "key": "vance|you left at eight. your car hit a barrier on highway 9 at one-forty in the morning. five hours, alex. where were you going?",
+      "clip": "audio/rubicon/vance_1788452e2174.ogg"
+    },
+    {
+      "key": "vance|a night drive. that's what you told mr. brooks, too. consistent.",
+      "clip": "audio/rubicon/vance_d768bbcd8d5a.ogg"
+    },
+    {
+      "key": "vance|a night drive. in that rain.",
+      "clip": "audio/rubicon/vance_38491577c2ce.ogg"
+    },
+    {
+      "key": "vance|a night drive. your pulse doesn't like that answer.",
+      "clip": "audio/rubicon/vance_8c6b915122d0.ogg"
+    },
+    {
+      "key": "vance|not this week, it isn't.",
+      "clip": "audio/rubicon/vance_908650d7373a.ogg"
+    },
+    {
+      "key": "vance|officer cole logged a receipt from your pocket. volt and brew, highway 9, one-fifteen. two coffees. who was the second one for?",
+      "clip": "audio/rubicon/vance_623ae18a34d8.ogg"
+    },
+    {
+      "key": "vance|two coffees, twenty-five minutes before you crash. you must have been wide awake.",
+      "clip": "audio/rubicon/vance_7132601f54fc.ogg"
+    },
+    {
+      "key": "vance|both yours. you told officer cole you didn't remember. which is it?",
+      "clip": "audio/rubicon/vance_a1cbd610b153.ogg"
+    },
+    {
+      "key": "vance|a friend. name?",
+      "clip": "audio/rubicon/vance_8368d5e5a456.ogg"
+    },
+    {
+      "key": "vance|then i'll find out myself.",
+      "clip": "audio/rubicon/vance_79a6534a13f7.ogg"
+    },
+    {
+      "key": "vance|mike from college. good. we'll give mike a call.",
+      "clip": "audio/rubicon/vance_da50df2b15f6.ogg"
+    },
+    {
+      "key": "vance|ten minutes ago you remembered it well enough for officer cole.",
+      "clip": "audio/rubicon/vance_b65eb9be04d4.ogg"
+    },
+    {
+      "key": "vance|between eight and the crash — did you meet anyone?",
+      "clip": "audio/rubicon/vance_3fbcaedc225f.ogg"
+    },
+    {
+      "key": "vance|alone. all right.",
+      "clip": "audio/rubicon/vance_a12dd7298da6.ogg"
+    },
+    {
+      "key": "vance|alone. and yet your pulse just moved.",
+      "clip": "audio/rubicon/vance_65f2aab8c9b9.ogg"
+    },
+    {
+      "key": "vance|i ask. you answer.",
+      "clip": "audio/rubicon/vance_d1a160a38119.ogg"
+    },
+    {
+      "key": "vance|last one from the standard form. do you speak any foreign languages?",
+      "clip": "audio/rubicon/vance_9fe59a1efa8d.ogg"
+    },
+    {
+      "key": "vance|only english. noted.",
+      "clip": "audio/rubicon/vance_47ce5d22ffc3.ogg"
+    },
+    {
+      "key": "vance|only english. then why did your pulse just jump on languages, alex?",
+      "clip": "audio/rubicon/vance_611e21f69248.ogg"
+    },
+    {
+      "key": "vance|russian. interesting choice for a boy from ohio. say something.",
+      "clip": "audio/rubicon/vance_c547dec0f012.ogg"
+    },
+    {
+      "key": "vance|ha. movie russian. fine.",
+      "clip": "audio/rubicon/vance_938d9b046276.ogg"
+    },
+    {
+      "key": "vance|no accent at all. not bad for movies.",
+      "clip": "audio/rubicon/vance_9079d96c4272.ogg"
+    },
+    {
+      "key": "vance|that's about what i expected.",
+      "clip": "audio/rubicon/vance_b1ce366da7a9.ogg"
+    },
+    {
+      "key": "vance|because people who sell secrets usually sell them abroad. answer the question.",
+      "clip": "audio/rubicon/vance_1b42c97b9786.ogg"
+    },
+    {
+      "key": "vance|what i think doesn't matter. the needle does.",
+      "clip": "audio/rubicon/vance_73f0bf10e36c.ogg"
+    },
+    {
+      "key": "vance|so you keep your core access — the only one. washington is here on friday at nine. the cameras saw nothing last night. either i have a ghost in my building, or somebody who knows it better than i do. find out how they got in.",
+      "clip": "audio/rubicon/vance_a5e7b96deac3.ogg"
+    },
+    {
+      "key": "vance|i know you will.",
+      "clip": "audio/rubicon/vance_766285c1b39a.ogg"
+    },
+    {
+      "key": "vance|because you're the last one left, alex.",
+      "clip": "audio/rubicon/vance_e8d43c0e9ed6.ogg"
+    },
+    {
+      "key": "vance|then on friday i start asking who was supposed to find it.",
+      "clip": "audio/rubicon/vance_4172d0ac5d0a.ogg"
+    },
+    {
+      "key": "vance|take your time.",
+      "clip": "audio/rubicon/vance_d0b4443fee65.ogg"
+    },
+    {
+      "key": "vance|i asked you a question, alex.",
+      "clip": "audio/rubicon/vance_b54e3163a929.ogg"
+    },
+    {
+      "key": "guard|sure. hang on a second.",
+      "clip": "audio/rubicon/guard_7e6cfda0279c.ogg"
+    },
+    {
+      "key": "guard|here. now — the rest of your pockets, please.",
+      "clip": "audio/rubicon/guard_e65fbe0f9cf7.ogg"
+    },
+    {
+      "key": "guard|let me check.",
+      "clip": "audio/rubicon/guard_66a9477ba05d.ogg"
+    },
+    {
+      "key": "guard|he's finishing with someone. two minutes.",
+      "clip": "audio/rubicon/guard_c2446234f189.ogg"
+    },
+    {
+      "key": "guard|yes, sir. you really do.",
+      "clip": "audio/rubicon/guard_79269254dac9.ogg"
+    },
+    {
+      "key": "guard|hold it. what did you just drop, sir? hand it over.",
+      "clip": "audio/rubicon/guard_aabe508b2129.ogg"
     }
   ]
 }

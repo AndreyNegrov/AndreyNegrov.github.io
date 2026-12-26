@@ -297,17 +297,20 @@ def build_style_tag(who: str, note: str, text: str) -> str:
         elif "быстро" in n:
             tags.append("quick, hushed")
     elif who == "mind":
-        tags.append("close intimate dry Russian inner thought, natural pace, quiet")
-        if "шёпот" in n or "губами" in n or "зубы" in n or "без голоса" in n:
-            tags.append("whispered, tense")
-        elif "быстро" in n:
-            tags.append("quick, sharp")
-        elif "медленно" in n or "холод" in n:
-            tags.append("quiet, chilling")
-        elif "облегч" in n or "выдох" in n:
-            tags.append("quiet exhale")
-        elif "устало" in n or "глухо" in n:
-            tags.append("flat, quiet")
+        if "вслух" in n:
+            tags.append("sharp startled Russian exclamation spoken aloud on an exhale, sudden, crisp")
+        else:
+            tags.append("close intimate dry Russian inner thought, natural pace, quiet")
+            if "шёпот" in n or "губами" in n or "зубы" in n or "без голоса" in n:
+                tags.append("whispered, tense")
+            elif "быстро" in n:
+                tags.append("quick, sharp")
+            elif "медленно" in n or "холод" in n:
+                tags.append("quiet, chilling")
+            elif "облегч" in n or "выдох" in n:
+                tags.append("quiet exhale")
+            elif "устало" in n or "глухо" in n:
+                tags.append("flat, quiet")
 
     return "[" + ", ".join(tags) + "]"
 
@@ -715,6 +718,7 @@ def main():
         voices_map = dict(VOICES)
 
     who_filter = {w.strip().lower() for w in args.who.split(",") if w.strip()} if args.who else None
+    scene_filter = {s.strip().lower() for s in args.scene.split(",") if s.strip()} if args.scene else None
     seen_keys = set()
     pending = []
     skipped = 0
@@ -726,7 +730,7 @@ def main():
             continue
         if args.chapter and entry.get("chapter", "") != args.chapter:
             continue
-        if args.scene and entry.get("scene", "") != args.scene:
+        if scene_filter and entry.get("scene", "").lower() not in scene_filter:
             continue
         who = entry["who"]
         if who_filter and who.lower() not in who_filter:
@@ -740,7 +744,7 @@ def main():
             continue
         seen_keys.add(mkey)
 
-        if not args.force and mkey in manifest:
+        if not args.force and mkey in manifest and "/local_tmp/" not in str(manifest[mkey]):
             existing_path = ROOT / manifest[mkey]
             if existing_path.exists() and existing_path.stat().st_size > 512:
                 skipped += 1

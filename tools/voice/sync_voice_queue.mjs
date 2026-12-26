@@ -276,27 +276,40 @@ function harvestFromVm(files) {
   const harvested = [];
   const rubiconSrc = fs.readFileSync(path.join(JS_DIR, "rubicon.js"), "utf8");
 
+  let fileVo = [];
   for (const file of files) {
     const fp = path.join(JS_DIR, file);
     const src = fs.readFileSync(fp, "utf8");
+    fileVo = [];
     const beforeLen = Array.isArray(sandbox.RubVO) ? sandbox.RubVO.length : 0;
     vm.runInContext(src, ctx, { filename: file });
     const afterLen = Array.isArray(sandbox.RubVO) ? sandbox.RubVO.length : 0;
     const mode = file === "rubicon-ch1a.js" ? "fresh" : "main";
 
-    if (afterLen > beforeLen) {
-      for (let i = beforeLen; i < afterLen; i++) {
-        const item = sandbox.RubVO[i];
-        harvested.push({
-          who: item.who,
-          text: String(item.text || "").trim(),
-          ru: item.ru || "",
-          note: item.note || "",
-          scene: inferVoScene(file, item.who, item.text),
-          source: `js/${file}`,
-          mode,
-        });
-      }
+    if (file === "rubicon-ch1.js" && sandbox.RubStage) {
+      for (let i = beforeLen; i < afterLen; i++) fileVo.push(sandbox.RubVO[i]);
+      const origE = sandbox.RubStage.E;
+      const origM = sandbox.RubStage.M;
+      sandbox.RubStage.E = (who, en, ru, note) => {
+        fileVo.push({ who, text: en, ru: ru || "", note: note || "" });
+        return origE(who, en, ru, note);
+      };
+      sandbox.RubStage.M = (ru, note) => {
+        fileVo.push({ who: "mind", text: ru, ru: "", note: note || "" });
+        return origM(ru, note);
+      };
+    }
+
+    for (const item of fileVo) {
+      harvested.push({
+        who: item.who,
+        text: String(item.text || "").trim(),
+        ru: item.ru || "",
+        note: item.note || "",
+        scene: inferVoScene(file, item.who, item.text),
+        source: `js/${file}`,
+        mode,
+      });
     }
   }
 
@@ -378,6 +391,7 @@ function harvestFromVm(files) {
 function inferVoScene(file, who, text) {
   if (file === "rubicon-poly.js") return "r1-polygraph";
   if (file === "rubicon-lift.js") return "r1-lift";
+  if (file === "rubicon-gate.js") return "r1-pocket";
   if (file === "rubicon-ch1.js") {
     const t = String(text || "").toLowerCase();
     if (who === "guard") return "r1-pocket";
@@ -432,6 +446,7 @@ function main() {
   }
 
   const harvested = harvestFromVm(files);
+  const hasGateOverride = files.includes("rubicon-gate.js");
   const nowIso = new Date().toISOString();
 
   // Deduplicate by manifest key (who|normKey(text)); main mode takes precedence over fresh mode
@@ -440,6 +455,8 @@ function main() {
     if (!item.who || !item.text) continue;
     // Skip guest (player phrasebook hints) — only track cast voices & alex_ru
     if (item.who === "guest") continue;
+    // When rubicon-gate.js replaces RubiconPlay.pocket, skip shadowed old pocket lines in rubicon-ch1.js
+    if (hasGateOverride && item.source === "js/rubicon-ch1.js" && item.scene === "r1-pocket") continue;
     const mkey = `${item.who}|${normKey(item.text)}`;
     const existing = byKey.get(mkey);
     const prev = prevByKey.get(mkey) || {};
@@ -451,7 +468,8 @@ function main() {
       const cyr = (item.text.match(/[а-яё]/gi) || []).length > item.text.replace(/\s/g, "").length * 0.4;
       const lang = item.who === "mind" || item.who === "alex_ru" || cyr ? "ru" : "en";
       const relUrl = manifest[mkey] || "";
-      const fileExists = !!(relUrl && fs.existsSync(path.join(ROOT, relUrl)) && fs.statSync(path.join(ROOT, relUrl)).size > 512);
+      const isLocalTmp = relUrl.includes("/local_tmp/");
+      const fileExists = !!(relUrl && !isLocalTmp && fs.existsSync(path.join(ROOT, relUrl)) && fs.statSync(path.join(ROOT, relUrl)).size > 512);
 
       byKey.set(mkey, {
         key: mkey,
@@ -479,34 +497,8 @@ function main() {
     }
   }
 
-  // Ensure every entry from legacy rubicon_ch1_v2_lines.json is included (in case of dynamic/conditional strings)
-  if (legacyV2 && Array.isArray(legacyV2.lines)) {
-    for (const l of legacyV2.lines) {
-      const mkey = `${l.who}|${normKey(l.text)}`;
-      if (byKey.has(mkey)) continue;
-      const prev = prevByKey.get(mkey) || {};
-      const relUrl = manifest[mkey] || "";
-      const fileExists = !!(relUrl && fs.existsSync(path.join(ROOT, relUrl)) && fs.statSync(path.join(ROOT, relUrl)).size > 512);
-      byKey.set(mkey, {
-        key: mkey,
-        chapter: inferChapter(l.scene, ""),
-        scene: l.scene || "r1-other",
-        mode: "main",
-        sources: ["tools/voice/rubicon_ch1_v2_lines.json"],
-        who: l.who,
-        voice: DEFAULT_VOICES[l.who] || "",
-        lang: l.lang || (l.who === "mind" ? "ru" : "en"),
-        text: l.text,
-        ru: l.ru || "",
-        note: prev.note || l.note || "",
-        ...(prev.spoken ? { spoken: prev.spoken } : {}),
-        status: fileExists ? "ready" : "pending",
-        clip: fileExists ? relUrl : "",
-        v2_cached: Boolean(v2Cache[mkey]),
-        addedAt: prev.addedAt || nowIso,
-      });
-    }
-  }
+  // Legacy rubicon_ch1_v2_lines.json metadata is already indexed in prevByKey above;
+  // do NOT re-inject removed lines that are no longer referenced by any active JS file.
 
   // Sort deterministically: main before fresh, chapter, scene, who
   const lines = [...byKey.values()].sort((a, b) => {

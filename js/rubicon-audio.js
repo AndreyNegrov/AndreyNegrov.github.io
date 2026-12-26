@@ -5,7 +5,7 @@
 const RubAudio = (() => {
   const SFX_BASE = "audio/rubicon/sfx/";
   const AMB_BASE = "audio/rubicon/amb/";
-  const VER = "?v=1";
+  const VER = "?v=2";
 
   let attached = false;
   let sceneId = "";
@@ -77,7 +77,10 @@ const RubAudio = (() => {
     breathExhale: false,
     whisperPlaying: false,
     wipedVoid: false,
-    receiptRead: false
+    receiptRead: false,
+    handsCheck: false,
+    placesLow: false,
+    liftSlip: false
   };
 
   function isRubicon() {
@@ -317,6 +320,9 @@ const RubAudio = (() => {
       mTime = mix.silence ? 0.10 : mix.vacuum ? 0.45 : mix.wipedVoid ? 0.03 : 0.09;
     } else {
       if (mix.receiptRead) mTarget *= 0.25;
+      if (mix.handsCheck) mTarget *= 0.08;
+      if (mix.placesLow) mTarget *= 0.34;
+      if (mix.liftSlip) mTarget *= 0.14;
       if (mix.englishVo) mTarget *= 0.40;
       else if (mix.mindVo) mTarget *= 0.62;
       if (mix.micOn || mix.gateSay) mTarget *= 0.45;
@@ -827,7 +833,8 @@ const RubAudio = (() => {
         const burstPause = !h.tapered && Math.random() < 0.22 ? 260 : 0;
         h.typeTimer = setTimeout(scheduleTap, (95 + Math.random() * 90 + burstPause) * slowFactor);
       };
-      scheduleTap();
+      // Если Коул только что начал вбивать слово кроссворда (gate.word.solved), даём короткому аккорду и первым ударам доиграть плавно
+      h.typeTimer = setTimeout(scheduleTap, 680);
     }
   }
 
@@ -995,7 +1002,12 @@ const RubAudio = (() => {
       preloadSet(["amb-clinic-corridor", "tab-wake", "tab-lock", "tab-granted", "tab-wiped", "tab-msgpush", "clinic-step-mid", "clinic-step-near", "ui-stamp"]);
       startCustomAmb("amb-clinic-corridor", 0.78, 0.7);
     } else if (id === "r1-lift") {
-      preloadSet(["amb-lift-cab", "amb-lift-floor7", "lift-floor", "lift-doors-open", "lift-doors-close"]);
+      preloadSet([
+        "amb-lift-cab", "amb-lift-floor7", "lift-floor", "lift-doors-open", "lift-doors-close",
+        "lift-jolt", "lift-hold-lock", "lift-badge-scan", "lift-key-beep", "lift-release",
+        "poly-sensor", "poly-options", "spike", "spike-heavy",
+        "hb-soft-1", "hb-soft-2", "hb-soft-3", "hb-mid-1", "hb-mid-2", "hb-mid-3", "hb-hot-1", "hb-hot-2", "hb-hot-3"
+      ]);
       // 4.4: в закрытой кабине дождя нет — только ровный гул кабины и вентиляция
       if (typeof Sound !== "undefined") Sound.setAmbience(null);
       startCustomAmb("amb-lift-cab", 0.78, 0.6);
@@ -1004,13 +1016,16 @@ const RubAudio = (() => {
         "amb-gate-hall", "gate-steps", "pocket-badge", "pocket-phone", "pocket-keys", "pocket-receipt", "pocket-blister",
         "tray-badge", "tray-phone", "tray-keys", "tray-receipt", "tray-blister",
         "hold-receipt", "hold-blister", "bin-ok-receipt", "bin-ok-blister", "bin-warn", "bin-caught",
-        "gate-found", "gate-clear", "cole-chair-creak", "cole-water-pour", "cole-key-tap"
+        "gate-found", "gate-clear", "cole-chair-creak", "cole-water-pour", "cole-key-tap",
+        "gate-word-open", "gate-word-tile", "gate-word-miss", "gate-word-solved", "gate-pocket-miss", "gate-sleeve-rustle", "poly-options"
       ]);
       if (typeof Sound !== "undefined") Sound.setAmbience(null);
       startCustomAmb("amb-gate-hall", 0.80, 0.7);
     } else if (id === "r1-polygraph") {
       preloadSet([
         "amb-poly-room", "poly-door-close", "poly-chair", "poly-sensor", "poly-pen-desk", "poly-options", "poly-lock-fail",
+        "poly-cards-deal", "poly-cards-fan", "poly-card-pick", "poly-card-reveal", "poly-list-start",
+        "poly-thump", "poly-thump-heavy", "poly-bite", "poly-pen-draw",
         "hb-soft-1", "hb-soft-2", "hb-soft-3", "hb-mid-1", "hb-mid-2", "hb-mid-3", "hb-hot-1", "hb-hot-2", "hb-hot-3",
         "spike", "spike-heavy", "heat-low", "heat-mid", "heat-high"
       ]);
@@ -1196,13 +1211,59 @@ const RubAudio = (() => {
         }, 1150);
         break;
 
-      // ─── 4.4 Лифт с Кевином ───
+      // ─── 4.4 Лифт с Кевином («Стоп-кадр») ───
+      case "lift.start":
+        playBuf(sfxUrl("ui-click"), { bus: "ui", vol: 0.45 });
+        break;
       case "lift.floor": {
         lastLiftCueAt = performance.now();
         const fl = Number(detail.floor) || 2;
         playBuf(sfxUrl("lift-floor"), { bus: "foley", vol: 0.52, rate: 0.95 + (fl - 2) * 0.018 });
         break;
       }
+      case "lift.jolt":
+        lastLiftCueAt = performance.now();
+        playBuf(sfxUrl("lift-jolt"), { bus: "foley", vol: 0.95 });
+        break;
+      case "lift.slip":
+        mix.liftSlip = true;
+        syncMix({ musicTime: 0.06, duckTime: 0.08 });
+        setTimeout(() => { mix.liftSlip = false; syncMix({ musicTime: 0.7, duckTime: 0.4 }); }, 2000);
+        break;
+      case "lift.hold":
+        lastLiftCueAt = performance.now();
+        playBuf(sfxUrl("lift-hold-lock"), { bus: "ui", vol: 0.84 });
+        break;
+      case "lift.badge":
+        playBuf(sfxUrl("lift-badge-scan"), { bus: "foley", vol: 0.86 });
+        break;
+      case "lift.key":
+        playBuf(sfxUrl("lift-key-beep"), { bus: "ui", vol: 0.62, rate: 0.96 + Math.random() * 0.08 });
+        break;
+      case "lift.sensor":
+        playBuf(sfxUrl(detail.on ? "poly-sensor" : "ui-click"), { bus: "ui", vol: detail.on ? 0.78 : 0.48 });
+        break;
+      case "lift.name":
+        playBuf(sfxUrl("spike-heavy"), { bus: "heart", vol: 0.98 });
+        break;
+      case "lift.pulse.spike": {
+        lastLiftCueAt = performance.now();
+        const pk = Number(detail.peak) || 112;
+        if (detail.over || pk >= 110) {
+          playBuf(sfxUrl(pk >= 122 ? "spike-heavy" : "spike"), { bus: "heart", vol: pk >= 122 ? 0.96 : 0.82 });
+        }
+        break;
+      }
+      case "lift.release":
+        lastLiftCueAt = performance.now();
+        playBuf(sfxUrl("lift-release"), { bus: "foley", vol: 0.88 });
+        break;
+      case "lift.options":
+        playBuf(sfxUrl("poly-options"), { bus: "ui", vol: 0.42 });
+        break;
+      case "lift.answer":
+        playBuf(sfxUrl("ui-click"), { bus: "ui", vol: 0.54 });
+        break;
       case "lift.doors":
       case "lift.doors.open":
       case "lift.doors.close": {
@@ -1294,11 +1355,50 @@ const RubAudio = (() => {
         }, 4200);
         break;
       case "gate.found":
+        mix.handsCheck = false;
         playBuf(sfxUrl("gate-found"), { bus: "ui", vol: 0.94 });
         break;
       case "gate.clear":
+        mix.handsCheck = false;
+        syncMix({ musicTime: 0.7 });
         playBuf(sfxUrl("gate-clear"), { bus: "foley", vol: 0.90 });
         break;
+      case "gate.word.open":
+        playBuf(sfxUrl("gate-word-open"), { bus: "ui", vol: 0.72 });
+        break;
+      case "gate.word.tile":
+        playBuf(sfxUrl("gate-word-tile"), { bus: "ui", vol: 0.68, rate: 0.95 + Math.random() * 0.12 });
+        break;
+      case "gate.word.miss":
+        playBuf(sfxUrl("gate-word-miss"), { bus: "ui", vol: 0.76 });
+        break;
+      case "gate.word.solved":
+        lastGateSay = "vance";
+        playBuf(sfxUrl("gate-word-solved"), { bus: "foley", vol: 0.86 });
+        break;
+      case "gate.pocket.miss":
+        playBuf(sfxUrl("gate-pocket-miss"), { bus: "foley", vol: 0.72 });
+        break;
+      case "gate.options":
+        playBuf(sfxUrl("poly-options"), { bus: "ui", vol: 0.48 });
+        break;
+      case "gate.hands.start":
+        mix.handsCheck = true;
+        syncMix({ musicTime: 0.25 });
+        break;
+      case "gate.hands.look": {
+        const w = detail.where || "";
+        const pan = w === "left" ? -0.22 : w === "right" ? 0.22 : 0;
+        if (detail.hit) {
+          mix.silence = true;
+          syncMix({ musicTime: 0.05 });
+          clearTimeout(gateSilenceTimer);
+          gateSilenceTimer = setTimeout(() => { mix.silence = false; syncMix({ musicTime: 1.0 }); }, 3600);
+        } else {
+          playBuf(sfxUrl("gate-sleeve-rustle"), { bus: "foley", vol: 0.74, pan });
+        }
+        break;
+      }
 
       // ─── 4.6 Полиграф, Артур Вэнс ───
       case "poly.start":
@@ -1323,10 +1423,50 @@ const RubAudio = (() => {
       case "poly.options":
         playBuf(sfxUrl("poly-options"), { bus: "ui", vol: 0.55 });
         break;
-      case "poly.answer":
-        // Один и тот же нейтральный клик на truth / half / lie / dodge!
-        playBuf(sfxUrl("ui-click"), { bus: "ui", vol: 0.60 });
+      case "poly.cards":
+        playBuf(sfxUrl("poly-cards-deal"), { bus: "foley", vol: 0.82 });
         break;
+      case "poly.cards.fan":
+        playBuf(sfxUrl("poly-cards-fan"), { bus: "foley", vol: 0.84 });
+        break;
+      case "poly.cards.pick":
+        playBuf(sfxUrl("poly-card-pick"), { bus: "foley", vol: 0.80 });
+        break;
+      case "poly.cards.reveal":
+        playBuf(sfxUrl("poly-card-reveal"), { bus: "foley", vol: 0.88 });
+        break;
+      case "poly.list.start":
+        playBuf(sfxUrl("poly-list-start"), { bus: "foley", vol: 0.74 });
+        break;
+      case "poly.thump": {
+        const pk = Number(detail.peak) || 105;
+        const heavy = pk > 110;
+        playBuf(sfxUrl(heavy ? "poly-thump-heavy" : "poly-thump"), { bus: "heart", vol: heavy ? 1.05 : 0.90 });
+        break;
+      }
+      case "poly.bite":
+        playBuf(sfxUrl("poly-bite"), { bus: "foley", vol: 0.84 });
+        break;
+      case "poly.places":
+        mix.placesLow = true;
+        syncMix({ musicTime: 0.45 });
+        break;
+      case "poly.russian":
+        playBuf(sfxUrl("heat-mid"), { bus: "ui", vol: 0.72 });
+        break;
+      case "poly.answer": {
+        const how = detail.how || "";
+        if (how === "bite") {
+          // Укус уже прозвучал по отдельной метке poly.bite
+        } else if (how === "calm") {
+          playBuf(sfxUrl("poly-pen-draw"), { bus: "foley", vol: 0.62, rate: 0.86 });
+        } else if (how === "plain") {
+          playBuf(sfxUrl("poly-pen-draw"), { bus: "foley", vol: 0.68 });
+        } else {
+          playBuf(sfxUrl("ui-click"), { bus: "ui", vol: 0.60 });
+        }
+        break;
+      }
       case "poly.spike": {
         const pk = Number(detail.peak) || 116;
         const heavy = pk >= 124;
@@ -1349,6 +1489,7 @@ const RubAudio = (() => {
         syncMix({ musicTime: 0.95 }); // 2–3 с медленный возврат
         break;
       case "poly.vacuum.start":
+        mix.placesLow = false;
         mix.vacuum = true;
         syncMix({ musicTime: 0.48 });
         break;
@@ -1459,8 +1600,8 @@ const RubAudio = (() => {
       return true;
     }
     if (name === "stamp") {
-      // В коридоре заменён на exit.camera (сервопривод камеры)
-      if (sceneId === "r1-exit") return true;
+      // В коридоре заменён на exit.camera; в лифте заменён на lift.jolt
+      if (sceneId === "r1-exit" || sceneId === "r1-lift") return true;
       playBuf(sfxUrl("ui-stamp"), { bus: "foley", vol: 0.78 });
       return true;
     }
@@ -1488,17 +1629,18 @@ const RubAudio = (() => {
       return true;
     }
     if (name === "pop") {
-      if (sceneId === "r1-pocket") return true; // заменён на gate.tray
+      if (sceneId === "r1-pocket" || sceneId === "r1-polygraph") return true; // заменены адресными gate.* / poly.*
+      if (sceneId === "r1-lift" && performance.now() - lastLiftCueAt < 350) return true;
       playBuf(sfxUrl("ui-pop"), { bus: "ui", vol: 0.52 });
       return true;
     }
     if (name === "tick") {
-      if (sceneId === "r1-lift") return true; // заменён на lift.floor
+      if (sceneId === "r1-lift" || sceneId === "r1-polygraph") return true; // заменены на lift.floor / poly.answer / breath.out
       playBuf(sfxUrl("ui-tick"), { bus: "ui", vol: 0.48 });
       return true;
     }
     if (name === "ok") {
-      if (sceneId === "r1-tablet") return true; // заменён на tablet.granted
+      if (sceneId === "r1-tablet" || sceneId === "r1-pocket") return true; // заменены на tablet.granted / gate.word.solved / gate.hands.look
       playBuf(sfxUrl("ui-ok"), { bus: "ui", vol: 0.55 });
       return true;
     }
@@ -1516,6 +1658,7 @@ const RubAudio = (() => {
       return true;
     }
     if (name === "msgpush") {
+      if (sceneId === "r1-lift") return true; // заменён на lift.hold
       playBuf(sfxUrl("tab-msgpush"), { bus: "ui", vol: 0.82 });
       return true;
     }
