@@ -1,6 +1,6 @@
 {
   "about": "Единый авто-реестр всех реплик сезона «Рубикон» (все главы). Обновляется командой: node tools/voice/sync_voice_queue.mjs. Режиссёрские пометки (note) и spoken-переопределения сохраняются между синхронизациями.",
-  "updatedAt": "2026-12-26T20:18:17.690Z",
+  "updatedAt": "2026-12-27T18:21:22.632Z",
   "scannedFiles": [
     "js/rubicon.js",
     "js/rubicon-ch1.js",
@@ -20,12 +20,9 @@
   },
   "stats": {
     "mainTotal": 289,
-    "mainReady": 260,
-    "mainPending": 29,
-    "mainPendingByWho": {
-      "miller": 17,
-      "mind": 12
-    },
+    "mainReady": 289,
+    "mainPending": 0,
+    "mainPendingByWho": {},
     "freshTotal": 111,
     "freshReady": 11,
     "freshPending": 100,
@@ -123,9 +120,9 @@
       "text": "A friend? At three in the morning, in Russian? Interesting. I'll note that.",
       "ru": "",
       "note": "три вопроса по нарастающей; «Interesting» сухо, «I'll note that» буднично",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/miller_990690f7671d.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -161,9 +158,9 @@
       "text": "Alex, I have five minutes of it on tape. Don't tell me you don't speak it.",
       "ru": "",
       "note": "спокойно и твёрдо; не обвинение, а факт",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/miller_4bd72ff63a98.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -199,9 +196,9 @@
       "text": "Alone, then. I'll put Mr. Vance's office as your contact.",
       "ru": "",
       "note": "сочувственно и буднично, не замечая, как зловеще это звучит",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/miller_ce6e86c82ffc.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T20:41:38.683Z"
     },
     {
@@ -237,9 +234,9 @@
       "text": "At the clinic? No, Alex — you're the patient here. Check the Employer line on your chart.",
       "ru": "",
       "note": "добродушная поправка, лёгкий смешок на «No, Alex»",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/miller_ef69f5f2148c.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -256,9 +253,9 @@
       "text": "But it didn't sound like a movie, Alex. You were talking to someone. Do you remember the dream?",
       "ru": "",
       "note": "тише и ближе к микрофону; настоящий интерес, не допрос",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/miller_08b87ba44ead.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T20:41:38.683Z"
     },
     {
@@ -313,9 +310,9 @@
       "text": "Fair enough. Give me a minute — I need my stamp. Then your file goes to Arthur Vance. With the night recording.",
       "ru": "",
       "note": "отпускает тему, уже встаёт; имя Вэнса — мимоходом, как рутину; «With the night recording» — отдельно, после короткой паузы (для игрока это удар)",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/miller_758b1a9b256a.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T20:41:38.683Z"
     },
     {
@@ -370,9 +367,9 @@
       "text": "Huh. That would explain a word or two.",
       "ru": "",
       "note": "полуверит; короткое «хм», сомнение остаётся в голосе",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/miller_6864b473a5ea.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -389,9 +386,9 @@
       "text": "Is there anyone I should call, Alex? Family? Your office?",
       "ru": "",
       "note": "мягко подталкивает, без нажима",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/miller_a1803d22d0ff.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T20:41:38.683Z"
     },
     {
@@ -427,9 +424,9 @@
       "text": "Really? Your file says no family. I'll note that for Mr. Vance.",
       "ru": "",
       "note": "удивление, затем деловитость; последнюю фразу — вполголоса, уже печатая",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/miller_17cb73197b48.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T20:41:38.683Z"
     },
     {
@@ -446,9 +443,9 @@
       "text": "So what was it, Alex? A dream? Do you remember any of it?",
       "ru": "",
       "note": "терпеливо повторяет вопрос",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/miller_c2b1abf1e842.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -484,9 +481,9 @@
       "text": "Still groggy, huh? Never mind. Give me a minute — I need my stamp. Then your file goes to Arthur Vance. With the night recording.",
       "ru": "",
       "note": "устало и добродушно; конец так же мимоходом, «With the night recording» — отдельно",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/miller_380cf161c5fe.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T20:41:38.683Z"
     },
     {
@@ -503,9 +500,9 @@
       "text": "Still groggy, huh? Probably old movies.",
       "ru": "",
       "note": "отмахивается по-доброму",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/miller_8991bafb524a.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -522,9 +519,9 @@
       "text": "The recording? It's already in your file for Security. Why — is something on it?",
       "ru": "",
       "note": "буднично, затем «Why —» с живым любопытством",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/miller_e735bb8d4146.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T20:41:38.683Z"
     },
     {
@@ -560,9 +557,9 @@
       "text": "You don't know if you have a family? That's not a concussion answer, Alex.",
       "ru": "",
       "note": "медленно; врач впервые насторожился",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/miller_6040a6d57e70.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -579,9 +576,9 @@
       "text": "You don't remember? Then I can't let you go, Alex. And I have to call Security. Look at your chart.",
       "ru": "",
       "note": "тёплая тревога переходит в протокол; «call Security» — без угрозы, как формальность, от этого страшнее",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/miller_6656390c688b.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T20:41:38.683Z"
     },
     {
@@ -598,9 +595,9 @@
       "text": "You think in Russian? That's not in your file. Mr. Vance will want to hear this.",
       "ru": "",
       "note": "пауза после вопроса, голос ниже: врач понял, что услышал лишнее",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/miller_a57573dc0fc9.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T20:41:38.683Z"
     },
     {
@@ -636,9 +633,9 @@
       "text": "Your emergency contact is empty. No family, Alex? Who do I call?",
       "ru": "",
       "note": "первую фразу читает с экрана; на «No family, Alex?» поднимает глаза — искреннее участие",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/miller_291100b0223f.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T20:41:38.683Z"
     },
     {
@@ -978,9 +975,9 @@
       "text": "Мой собственный голос на ночной записи: «ищи слепую зону». Я говорил это себе.",
       "ru": "",
       "note": "холодеет с каждым словом",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_383176aebebb.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -997,9 +994,9 @@
       "text": "Семьдесят два удара. Машина мне поверила.",
       "ru": "",
       "note": "выдох после кабинета, ещё не веря",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_e81b2f8c77b1.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -2080,9 +2077,9 @@
       "text": "За чужого человека поручился — линия ровная. Назвал своё имя — машина не верит.",
       "ru": "",
       "note": "медленно, складывая два факта",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_0350bf4afd20.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
@@ -2099,9 +2096,9 @@
       "text": "Месяц — первым. Здесь пишут так. Рука чуть не набрала наоборот.",
       "ru": "",
       "note": "тихо, с удивлением на второй фразе",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_68e8bbf5b550.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
@@ -2213,9 +2210,9 @@
       "text": "Седьмой — AI Security. Судя по карте, мой отдел. Но полиграф — у службы безопасности.",
       "ru": "",
       "note": "ровно, рассуждает",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_dd4b037f9763.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
@@ -2232,9 +2229,9 @@
       "text": "Служебный этаж. Мне там делать нечего.",
       "ru": "",
       "note": "бегло, отмахиваясь",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_97ed0c382d0e.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
@@ -2251,9 +2248,9 @@
       "text": "Чёрт!",
       "ru": "",
       "note": "ВСЛУХ, резко, на выдохе: вырвалось само, когда кабину дёрнуло",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_5129259c8037.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
@@ -2270,9 +2267,9 @@
       "text": "Это вырвалось вслух. По-русски.",
       "ru": "",
       "note": "холодея, одними губами",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_c796813efc2e.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
@@ -2289,9 +2286,9 @@
       "text": "Я сказал правду. А сердце решило, что я соврал.",
       "ru": "",
       "note": "тихо, холодея; вторая фраза медленнее",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_29ba29d75334.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
@@ -2308,9 +2305,9 @@
       "text": "Под этими стеклянными этажами есть место, которого нет ни на одной записи. И, кажется, я там уже был.",
       "ru": "",
       "note": "тизер следующей главы: спокойно, с обещанием",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_5a5728db3e49.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
     },
     {
@@ -3163,9 +3160,9 @@
       "text": "«Бумажка, где написано, сколько ты заплатил». Она сейчас у меня в кулаке.",
       "ru": "",
       "note": "сухо; почти смешно — и от этого страшнее",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_e23afb12e534.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
@@ -3182,9 +3179,9 @@
       "text": "«Её теряешь, когда всё забываешь». Спасибо, Коул.",
       "ru": "",
       "note": "с горькой усмешкой",
-      "status": "pending",
-      "clip": "",
-      "v2_cached": false,
+      "status": "ready",
+      "clip": "audio/rubicon/mind_97c5b3176ef9.ogg",
+      "v2_cached": true,
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {

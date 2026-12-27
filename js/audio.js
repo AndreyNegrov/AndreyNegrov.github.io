@@ -520,7 +520,7 @@ const Voice = (() => {
     if (localLoading) return localLoading;
     localLoading = Promise.all([
       fetch("audio/office/manifest.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-      fetch("audio/rubicon/manifest.json?v=41").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+      fetch("audio/rubicon/manifest.json?v=42").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
     ]).then(([officeM, rubiconM]) => {
       localManifest = { ...(officeM || {}), ...(rubiconM || {}) };
       return localManifest;
@@ -530,7 +530,7 @@ const Voice = (() => {
   // Загружаем карту озвучки заранее, чтобы первая реплика звучала без задержки.
   loadLocalManifest();
   const normKey = (t) => String(t || "").replace(/\s+/g, " ").trim().toLowerCase();
-  const withBust = (u) => (u && u.startsWith("audio/rubicon/") ? u + "?v=40" : u);
+  const withBust = (u) => (u && u.startsWith("audio/rubicon/") ? u + "?v=42" : u);
   function localUrl(who, text) {
     if (!localManifest) return null;
     const curPack = typeof Pack !== "undefined" ? Pack.cur : "office";

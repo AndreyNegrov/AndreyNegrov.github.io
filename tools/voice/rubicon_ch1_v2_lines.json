@@ -43,7 +43,7 @@
    "text": "At the clinic? No, Alex — you're the patient here. Check the Employer line on your chart.",
    "ru": "",
    "note": "добродушная поправка, лёгкий смешок на «No, Alex»",
-   "has_clip": false
+   "has_clip": true
   },
   {
    "scene": "r1-doctor",
@@ -61,7 +61,7 @@
    "text": "You don't know if you have a family? That's not a concussion answer, Alex.",
    "ru": "",
    "note": "медленно; врач впервые насторожился",
-   "has_clip": false
+   "has_clip": true
   },
   {
    "scene": "r1-doctor",
@@ -70,7 +70,7 @@
    "text": "Alex, I have five minutes of it on tape. Don't tell me you don't speak it.",
    "ru": "",
    "note": "спокойно и твёрдо; не обвинение, а факт",
-   "has_clip": false
+   "has_clip": true
   },
   {
    "scene": "r1-doctor",
@@ -79,7 +79,7 @@
    "text": "Huh. That would explain a word or two.",
    "ru": "",
    "note": "полуверит; короткое «хм», сомнение остаётся в голосе",
-   "has_clip": false
+   "has_clip": true
   },
   {
    "scene": "r1-doctor",
@@ -88,7 +88,7 @@
    "text": "Still groggy, huh? Probably old movies.",
    "ru": "",
    "note": "отмахивается по-доброму",
-   "has_clip": false
+   "has_clip": true
   },
   {
    "scene": "r1-doctor",
@@ -106,7 +106,7 @@
    "text": "A friend? At three in the morning, in Russian? Interesting. I'll note that.",
    "ru": "",
    "note": "три вопроса по нарастающей; «Interesting» сухо, «I'll note that» буднично",
-   "has_clip": false
+   "has_clip": true
   },
   {
    "scene": "r1-doctor",
@@ -115,7 +115,7 @@
    "text": "So what was it, Alex? A dream? Do you remember any of it?",
    "ru": "",
    "note": "терпеливо повторяет вопрос",
-   "has_clip": false
+   "has_clip": true
   },
   {
    "scene": "r1-lift",
@@ -1168,7 +1168,7 @@
    "text": "Семьдесят два удара. Машина мне поверила.",
    "ru": "",
    "note": "выдох после кабинета, ещё не веря",
-   "has_clip": false
+   "has_clip": true
   },
   {
    "scene": "r1-exit",
@@ -1195,7 +1195,7 @@
    "text": "Мой собственный голос на ночной записи: «ищи слепую зону». Я говорил это себе.",
    "ru": "",
    "note": "холодеет с каждым словом",
-   "has_clip": false
+   "has_clip": true
   },
   {
    "scene": "r1-debrief",
@@ -1222,7 +1222,7 @@
    "text": "Под этими стеклянными этажами есть место, которого нет ни на одной записи. И, кажется, я там уже был.",
    "ru": "",
    "note": "тизер следующей главы: спокойно, с обещанием",
-   "has_clip": false
+   "has_clip": true
   }
  ]
 }
