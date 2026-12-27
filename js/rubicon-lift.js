@@ -1,96 +1,85 @@
-// Глава 1 «Чужой голос», сцена 4: лифт с Кевином — «Стоп-кадр».
-// Лифт встаёт между этажами: у Кевина после проваленного полиграфа отозвали пропуск. Снять блокировку может только
-// сотрудник с допуском Level 4 — ты. Но свой допуск ты не помнишь:
-//   1) что у тебя ЕСТЬ — пропуск (и в нём след утреннего удаления файла);
-//   2) что ты ЗНАЕШЬ — ПИН, свой день рождения, который приходится выудить у Кевина (и набрать по-американски: месяц первым);
-//   3) кто ты ЕСТЬ — пульс и голос: на собственном имени линия уходит за черту, её сбивают выдохом.
-// До остановки: выбрать этаж, взять свой кофе, услышать про взлом. После: правило Кевина про «I don't remember».
-// Отсчётов времени нет. Подключается после js/rubicon-ch1.js. Звука здесь нет: готовые Sound.sfx и точки RubCue.
+// Глава 1 «Чужой голос», сцена 4: лифт с Кевином — «Доступ на восьмой».
+// Ты вызываешь лифт на 8-й этаж (служба безопасности), в закрывающиеся двери вбегает Кевин с двумя стаканами кофе.
+// По дороге в ливень кабину на секунду дёргает — вырывается русское «Чёрт!», но лифт едет дальше до 7-го этажа.
+// На 7-м этаже кончается общая зона: чтобы подняться выше, на закрытый 8-й этаж СБ, нужно подтвердить допуск Level 4:
+//   1) пропуск (и на экране всплывает утренний обход в клинике под камерой REC);
+//   2) дата рождения из анкеты (которую приходится выудить у Кевина и набрать по-американски: месяц первым).
+// После проверки Кевин выходит на своём 7-м этаже с коротким советом перед Вэнсом, а ты поднимаешься один на 8-й.
+// Отсчётов времени нет. Подключается после js/rubicon-ch1.js.
 
 (() => {
   if (typeof RubiconPlay === "undefined" || !window.RubStage) return;
-  const { K, cue, E, P, M, wait, speak, thinkAloud, pulseTrace, voicePick } = RubStage;
+  const { K, cue, E, P, M, wait, speak, thinkAloud, voicePick } = RubStage;
 
-  // Фразы и улика нужны и полиграфу.
+  // Фразы и улика нужны и следующим сценам.
   K.PHRASES.push(
     { id: "usual", en: "The usual.", ru: "Как обычно.", use: "Короткий ответ вместо «не помню»: подходит почти к любому бытовому вопросу.", any: ["the usual", "as always", "nothing special"] },
     { id: "black", en: "Black. No sugar.", ru: "Чёрный. Без сахара.", use: "Сказать, какой кофе ты пьёшь.", any: ["black no sugar", "no sugar"] },
     { id: "catch", en: "Sorry? I didn't catch that.", ru: "Простите? Я не расслышал.", use: "Переспросить — или сделать вид, что не понял.", any: ["didnt catch that", "did not catch that"] }
   );
-  K.CLUES.kevinSchool = { ru: "Лифт с Кевином Бруксом. Машина проверяет не слова, а пульс: перед ответом надо выдохнуть. На собственном имени мой пульс ушёл за черту. Вэнсу нельзя говорить «я не помню» и нельзя выдумывать детали." };
+  K.CLUES.kevinSchool = { ru: "Лифт с Кевином Бруксом. Вэнс снял с него допуск к Ядру после полиграфа. Совет Кевина: никогда не говорить Вэнсу «я не помню» — он слышит «я это скрываю», а перед ответом медленно выдохнуть, чтобы пульс оставался ровным." };
 
   if (/[?&]lift=old\b/.test(location.search)) return;
 
   Object.assign(K.glossary, {
-    alive: "живой", "you're alive": "ты живой", "hold the door": "придержи дверь", "oat latte": "латте на овсяном молоке", oat: "овсяный", latte: "латте",
-    sugars: "порции сахара", "no sugar": "без сахара", "no fun": "никакого веселья", "that's mine": "это моё", "since when": "с каких это пор",
-    hacked: "взломал", "test server": "тестовый сервер", "from inside": "изнутри", testing: "проверяет", lead: "ведущий инженер", "every lead": "каждого ведущего",
-    failed: "провалил, не прошёл", "i just failed": "я только что провалился", "coffee machine": "кофемашина", fix: "починить",
-    "hit one-thirty": "подскочил до ста тридцати", "one-thirty": "сто тридцать (130)", stapler: "степлер", chort: "«чорт» — так Кевин услышал русское слово",
+    alive: "живой", "you're alive": "ты живой", "hold the door": "придержи дверь", "pull up": "подъехать, остановиться у входа", pull: "тянуть; подъехать",
+    "oat latte": "латте на овсяном молоке", oat: "овсяный", latte: "латте", sugars: "порции сахара", "no sugar": "без сахара",
+    sugar: "сахар", "no fun": "никакого веселья", fun: "веселье, радость", "that's mine": "это моё", "since when": "с каких это пор",
+    since: "с (каких пор)", hacked: "взломал", "test server": "тестовый сервер", "from inside": "изнутри", testing: "проверяет",
+    lead: "ведущий инженер", "every lead": "каждого ведущего", failed: "провалил, не прошёл", "core access": "допуск к Главному ядру",
+    "coffee machine": "кофемашина", fix: "починить", asked: "спросил", "small stuff": "мелочи", "went quiet": "замолчал", quiet: "тихий, замолчал",
+    "hit one-thirty": "подскочил до ста тридцати", "one-thirty": "сто тридцать (130)", chort: "«чорт» — так Кевин услышал русское слово",
     "short circuit": "короткое замыкание", short: "короткий", circuit: "цепь, контур", russian: "русский", "old movies": "старые фильмы",
-    "forget it": "забудь", revoked: "отозван, аннулирован", "we'll talk later": "поговорим позже", "twenty minutes": "двадцать минут",
-    late: "опоздавший", "you're late": "ты опоздал", "you ran": "ты сбежал", ran: "сбежал (от run)", escort: "сопровождение", override: "служебный обход блокировки",
-    "escort override": "снять блокировку под свою ответственность", vouch: "поручиться", "vouch for me": "поручись за меня", "i vouch for": "я ручаюсь за",
-    "pulls me out": "вытащит меня", "i'm done": "мне конец", clinic: "клиника", "signed myself out": "выписал себя сам", hospitals: "больницы",
-    "classic you": "узнаю тебя", "not here": "не здесь", recording: "записывает", deleted: "удалил", pin: "ПИН-код", birthday: "день рождения",
-    "everybody on seven": "все на седьмом этаже", quiz: "викторина, проверка", "april seventh": "седьмое апреля", mug: "кружка", hometown: "родной город",
-    "hometown boy": "парень из родного города", "how hard": "как сильно", "hit your head": "ударился головой", "my access is dead": "мой доступ аннулирован",
-    "july fourth": "четвёртое июля (День независимости США)", "month first": "сначала месяц", "zero-four": "ноль-четыре", "zero-seven": "ноль-семь",
-    "worst pin": "худший ПИН", "one-twenty-eight": "сто двадцать восемь (128)", "your own name": "твоё собственное имя", "breathe out": "выдохни",
-    slow: "медленно", "still red": "всё ещё красный", "one-oh-eight": "сто восемь (108)", "we'd live here": "мы бы тут поселились",
-    vouched: "поручился", "on the record": "под запись, официально", "i owe you": "я твой должник", owe: "быть должным", "my floor": "мой этаж",
-    payback: "ответная услуга", "payback time": "пора отдавать долг", rule: "правило", "i'm hiding it": "я это скрываю", hears: "слышит",
-    "try it": "попробуй", lunch: "обед", yesterday: "вчера", bzzt: "бззз (звук зуммера)", "badge gone": "пропуска нет", "try again": "ещё раз",
-    pineapple: "ананас", details: "детали", invent: "выдумывать", "don't invent them": "не выдумывай их", perfect: "идеально", boring: "скучный",
-    "true for everybody": "верно для кого угодно", "the usual": "как обычно", "be boring": "будь скучным", pizza: "пицца", "did you do it": "это сделал ты",
-    "security office": "служба безопасности", "data center": "дата-центр", "research labs": "исследовательские лаборатории", legal: "юристы",
-    cafeteria: "столовая", conference: "переговорные", lobby: "холл", service: "служебный этаж", "security hold": "блокировка службой безопасности",
-    "on board": "в кабине", notified: "уведомлена", "limit": "черта, предел", rejected: "отклонено", accepted: "принято", verified: "подтверждено"
+    "forget it": "забудь", die: "умереть", word: "слово", elevator: "лифт", general: "общий, для всех сотрудников",
+    ends: "заканчивается", restricted: "закрытый, с ограниченным доступом", "access granted": "доступ разрешён",
+    clinic: "клиника", "signed myself out": "выписал себя сам", hospitals: "больницы",
+    "classic you": "узнаю тебя", classic: "типичный, в твоём духе", "not here": "не здесь", later: "позже", recording: "записывает",
+    camera: "камера", deleted: "удалил", birthday: "день рождения", birthdate: "дата рождения", identity: "личность",
+    digits: "цифры", "four digits": "четыре цифры", quiz: "викторина, проверка", "april seventh": "седьмое апреля", april: "апрель",
+    seventh: "седьмое", mug: "кружка", hometown: "родной город", "hometown boy": "парень из родного города", "how hard": "как сильно",
+    "hit your head": "ударился головой", type: "набрать, напечатать", "july fourth": "четвёртое июля (День независимости США)", july: "июль",
+    fourth: "четвёртое", "month first": "сначала месяц", "zero-four": "ноль-четыре", "zero-seven": "ноль-семь",
+    "zero-seven-zero-four": "ноль-семь-ноль-четыре (0704)", "invalid date": "неверная дата", invalid: "неверный", date: "дата",
+    mm: "месяц (MM)", dd: "день (DD)", "my floor": "мой этаж", "go up": "подняться наверх", warning: "предупреждение",
+    "i'm hiding it": "я это скрываю", hears: "слышит", "breathe out": "выдохни", breathe: "дышать", slow: "медленно",
+    keeps: "держит, сохраняет", flat: "ровный, без скачков", "when's": "когда (when is)",
+    "security office": "служба безопасности", "data center": "дата-центр", data: "данные", center: "центр",
+    "research labs": "исследовательские лаборатории", research: "исследовательский", legal: "юристы", hr: "отдел кадров",
+    cafeteria: "столовая", conference: "переговорные", lobby: "холл", service: "служебный этаж", directory: "справочник этажей",
+    "car stopped": "кабина остановлена", stopped: "остановлен", "did you do it": "это сделал ты",
+    "level 4 verified": "допуск Level 4 подтверждён", verified: "подтверждено", active: "активен, действует"
   });
 
   const KV = {
     door: E("kevin", "Hold the door!", "Придержи дверь!", "издалека, на бегу, запыхавшись"),
     hi: E("kevin", "Alex! You're alive!", "Алекс! Живой!", "радостно, на выдохе: он правда волновался"),
-    coffee: E("kevin", "I got coffee. One of these is yours.", "Я взял кофе. Один из них твой.", "быстро, протягивая два стакана"),
+    coffee: E("kevin", "Saw Vance's car pull up. Grabbed you a coffee.", "Увидел, как подъехала машина Вэнса. Захватил тебе кофе.", "быстро, с улыбкой, протягивая два стакана"),
     which: E("kevin", "Oat latte, three sugars — that's me. Black, no sugar — that's you.", "Овсяный латте, три сахара — это я. Чёрный, без сахара — это ты.", "чётко, по одному стакану на каждую половину фразы"),
     cupOk: E("kevin", "Black. No sugar. No fun. That's my boss.", "Чёрный. Без сахара. Без радости. Узнаю босса.", "три коротких удара, с улыбкой"),
     cupNo: E("kevin", "Whoa, that's mine! Since when do you take sugar?", "Эй, это мой! С каких пор ты пьёшь с сахаром?", "со смехом, но удивлён всерьёз"),
     hack: E("kevin", "Somebody hacked our test server last night. From inside.", "Ночью кто-то взломал наш тестовый сервер. Изнутри.", "улыбка гаснет; вполголоса, покосившись на камеру в углу"),
-    failed: E("kevin", "So Vance is testing every lead. I just failed.", "Теперь Вэнс проверяет каждого ведущего. Я только что провалился.", "«I just failed» — с нервным смешком"),
+    failed: E("kevin", "Vance is testing every lead. My pulse jumped — he pulled my Core access.", "Вэнс проверяет каждого ведущего. У меня прыгнул пульс — он снял с меня допуск к Ядру.", "вполголоса, с горьким смешком на второй фразе"),
     notMe: E("kevin", "Me? I can't even fix the coffee machine.", "Я? Я даже кофемашину починить не могу.", "искренне обижен, комично"),
-    stapler: E("kevin", "My pulse hit one-thirty. Over one red stapler.", "Пульс подскочил до ста тридцати. Из-за одного красного степлера.", "с комическим отчаянием; пауза перед «Over one red stapler»"),
+    howFail: E("kevin", "He asked about small stuff, then went quiet. My pulse hit one-thirty.", "Спрашивал про мелочи, потом просто замолчал. Пульс подскочил до ста тридцати.", "тише, вспоминая; пауза перед «then went quiet»"),
     chort: E("kevin", "Chort? What's \"chort\"?", "«Чорт»? Что такое «чорт»?", "растерянно, повторяя незнакомое слово с американским акцентом"),
     shortOk: E("kevin", "Short circuit. Great. We're going to die in here.", "Короткое замыкание. Отлично. Мы тут умрём.", "паника нарастает с каждой фразой, комично"),
     russian: E("kevin", "Russian? Today? Don't say that word near Vance.", "Русский? Сегодня? Не говори это слово при Вэнсе.", "шёпотом, оглядываясь на камеру"),
     nothing: E("kevin", "That was not nothing, boss.", "Это было не «ничего», босс.", "медленно, настороженно"),
-    revoked: E("kevin", "Revoked? He said \"we'll talk later\"!", "Отозван? Он же сказал «поговорим позже»!", "читает экран и не верит; голос срывается"),
-    late: E("kevin", "Twenty minutes! Your polygraph is at nine.", "Двадцать минут! У тебя полиграф в девять.", "быстро, в панике за тебя"),
-    ran: E("kevin", "If you're late, Vance will think you ran.", "Опоздаешь — Вэнс решит, что ты сбежал.", "тише и серьёзно: это главная ставка сцены"),
-    escort: E("kevin", "Wait. Escort override. You're Level 4! Vouch for me!", "Стоп. Обход под сопровождение. У тебя Level 4! Поручись за меня!", "осенило; тычет пальцем в экран"),
-    please: E("kevin", "Please, boss. If Security pulls me out of here, I'm done.", "Пожалуйста, босс. Если охрана вытащит меня отсюда — мне конец.", "тихо, без шуток: первый раз просит всерьёз"),
+    floor7Check: E("kevin", "My floor. Elevator won't go to eight without a Level 4 check.", "Мой этаж. На восьмой лифт не поедет без проверки Level 4.", "двери открылись на седьмом; кивает на экран панели, придерживая дверь"),
     override: E("kevin", "You used an override today? In the clinic?", "Ты сегодня уже пользовался обходом? В клинике?", "читает с экрана через твоё плечо; брови вверх"),
     classic: E("kevin", "With a Level 4 override. Classic you.", "Обходом четвёртого уровня. Узнаю тебя.", "качает головой, с усмешкой"),
     notHere: E("kevin", "Right. Right. Not here.", "Точно. Точно. Не здесь.", "косится на красный огонёк камеры, шёпотом"),
     recording: E("kevin", "Boss! That camera is recording!", "Босс! Камера же пишет!", "шипит сквозь зубы, в ужасе"),
-    pin: E("kevin", "Relax. Your PIN is your birthday. Everybody on seven knows.", "Расслабься. Твой ПИН — твой день рождения. На седьмом это знают все.", "шёпотом, с ухмылкой"),
+    dobHint: E("kevin", "Just your birthday, boss. Four digits — standard security check.", "Просто твой день рождения, босс. Четыре цифры — обычная проверка личности.", "спокойно, подбадривая кивком на клавиатуру"),
     bday: E("kevin", "April seventh! I gave you that Columbus mug. Hometown boy.", "Седьмое апреля! Я подарил тебе кружку с Колумбусом. Родной город.", "гордо, как отличник"),
     bdaySus: E("kevin", "You're asking me? April seventh. How hard did you hit your head?", "Ты меня спрашиваешь? Седьмое апреля. Как сильно ты ударился головой?", "после паузы; смотрит внимательно"),
-    noType: E("kevin", "Me? My access is dead. I'm not touching that.", "Я? Мой доступ мёртв. Я к этому не притронусь.", "отдёргивает руки, как от горячего"),
+    noType: E("kevin", "It's your clearance check, boss. I'm not touching it.", "Это проверка твоего допуска, босс. Я к ней не притронусь.", "отдёргивает руки с нервной усмешкой"),
     july: E("kevin", "Zero-seven-zero-four? That's July fourth. Month first, boss.", "Ноль-семь-ноль-четыре? Это четвёртое июля. Сначала месяц, босс.", "со смешком; «Month first» — раздельно"),
     monthFirst: E("kevin", "April. Seventh. Month first. Zero-four, zero-seven.", "Апрель. Седьмое. Сначала месяц. Ноль-четыре, ноль-семь.", "медленно, по слову, как ребёнку"),
-    pinOk: E("kevin", "Still the worst PIN in the building.", "Всё ещё худший ПИН в здании.", "выдыхает с облегчением, шутит"),
-    whoa: E("kevin", "Whoa. One-twenty-eight. On your own name?", "Ого. Сто двадцать восемь. На собственном имени?", "смех пропал; смотрит то на экран, то на тебя"),
-    breathe: E("kevin", "Breathe out. Slow. Then say it.", "Выдохни. Медленно. Потом говори.", "шёпотом, сам показывает выдох"),
-    again: E("kevin", "Still red. Breathe first, boss.", "Опять красный. Сначала выдох, босс.", "терпеливо, но уже тревожно"),
-    passed: E("kevin", "One-oh-eight. Two more and we'd live here.", "Сто восемь. Ещё два — и мы бы тут поселились.", "выдыхает; нервный смешок"),
-    vouched: E("kevin", "You vouched for me. On the record. I owe you.", "Ты за меня поручился. Под запись. Я твой должник.", "тихо и серьёзно; последняя фраза — глядя в глаза"),
-    floor7: E("kevin", "My floor. Payback time. One rule for Vance.", "Мой этаж. Отдаю долг. Одно правило для Вэнса.", "двери открылись; придерживает их рукой"),
+    dobOk: E("kevin", "Cleared. Glad one of us still has Level 4.", "Пустило. Рад, что хотя бы у одного из нас остался Level 4.", "выдыхает с облегчением и тёплой усмешкой"),
+    warn: E("kevin", "One warning before you go up.", "Одно предупреждение, пока ты не поехал выше.", "вполголоса, уже стоя в дверях седьмого этажа; серьёзно"),
     never: E("kevin", "Never tell Vance \"I don't remember.\" He hears \"I'm hiding it.\"", "Никогда не говори Вэнсу «я не помню». Он слышит «я это скрываю».", "медленно, глядя в глаза; фразы в кавычках выделяет голосом"),
-    lunch: E("kevin", "Try it. What did you have for lunch yesterday?", "Попробуй. Что ты вчера ел на обед?", "снова тренер; вопрос — быстро, как Вэнс"),
-    bzzt: E("kevin", "Bzzt! Badge gone. Try again.", "Бззз! Пропуска нет. Ещё раз.", "изображает зуммер, весело"),
-    pineapple: E("kevin", "You hate pineapple. He checks details. Don't invent them.", "Ты ненавидишь ананасы. Он проверяет детали. Не выдумывай их.", "морщится; потом серьёзно"),
-    usual: E("kevin", "Perfect. Short, boring, and true for everybody.", "Идеально. Коротко, скучно — и подходит кому угодно.", "довольно, щёлкнув пальцами"),
-    bye: E("kevin", "Go. Breathe out first. And boss — be boring.", "Иди. Сначала выдох. И, босс, — будь скучным.", "уже из коридора, вполоборота; тепло")
+    breatheTip: E("kevin", "And before you answer, breathe out slow. Keeps your pulse flat. Good luck, boss.", "И перед ответом медленно выдохни. Пульс останется ровным. Удачи, босс.", "вполголоса, уже из коридора; на «Good luck, boss» — тепло")
   };
 
   const ME = {
@@ -104,12 +93,7 @@
     deleted: P("I deleted a file.", "Я удалил один файл."),
     quiz: P("Okay, quiz. When's my birthday?", "Так, проверка. Когда у меня день рождения?"),
     straight: P("When is my birthday, Kevin?", "Кевин, когда у меня день рождения?"),
-    youType: P("You type it.", "Набери сам."),
-    name: P("I am Alex Frost.", "Я — Алекс Фрост."),
-    vouch: P("I vouch for Kevin Brooks.", "Я ручаюсь за Кевина Брукса."),
-    forgot: P("I don't remember.", "Я не помню."),
-    theUsual: P("The usual.", "Как обычно."),
-    pizza: P("Pizza. With pineapple.", "Пиццу. С ананасами.")
+    youType: P("You type it.", "Набери сам.")
   };
 
   const TH = {
@@ -120,16 +104,13 @@
     intro: M("Рыжий парень с кофе машет мне, как старому другу. Я вижу его первый раз в жизни.", "настороженно, про себя; вторая фраза суше"),
     slip: M("Чёрт!", "ВСЛУХ, резко, на выдохе: вырвалось само, когда кабину дёрнуло"),
     slipAfter: M("Это вырвалось вслух. По-русски.", "холодея, одними губами"),
-    pin: M("ПИН. Четыре цифры, которые знает Алекс Фрост. А я — нет.", "сухо, с досадой"),
+    dob: M("Дата рождения. Четыре цифры, которые знает Алекс Фрост. А я — нет.", "сухо, с досадой"),
     date: M("Седьмое апреля. Набирай.", "коротко, сам себе"),
     dateOk: M("Месяц — первым. Здесь пишут так. Рука чуть не набрала наоборот.", "тихо, с удивлением на второй фразе"),
     dateBad: M("День — первым. Так пишут не здесь. Чья это привычка?", "медленно; последний вопрос почти шёпотом"),
-    name: M("Я сказал правду. А сердце решило, что я соврал.", "тихо, холодея; вторая фраза медленнее"),
-    vouch: M("За чужого человека поручился — линия ровная. Назвал своё имя — машина не верит.", "медленно, складывая два факта"),
-    out: M("Пропуск у меня есть. День рождения мне подсказали. А на собственном имени машина сказала: врёшь. Через пять минут это спросит Вэнс.", "ровно, по одному факту; последняя фраза тише")
+    out: M("Пропуск у меня есть. Кофе и день рождения мне подсказал коллега, которого я вижу впервые. Через пару минут это проверит Вэнс.", "ровно, по одному факту; последняя фраза тише")
   };
 
-  const LIMIT = 110;
   const FRAMES = {
     alexCalm: "art/rubicon/lift-alex-calm.jpg?v=2",
     alexTense: "art/rubicon/lift-alex-tense.jpg?v=2",
@@ -143,7 +124,7 @@
     ["3", "CAFETERIA"], ["2", "CONFERENCE"], ["1", "LOBBY"], ["B1", "SERVICE"]
   ];
   const DIR_RU = { 8: "служба безопасности", 7: "безопасность ИИ", 6: "дата-центр", 5: "лаборатории", 4: "юристы и кадры", 3: "столовая", 2: "переговорные", 1: "холл", B1: "служебный" };
-  const STEPS = [["BADGE", "что у тебя есть"], ["PIN", "что ты знаешь"], ["PULSE + VOICE", "кто ты есть"]];
+  const STEPS = [["BADGE", "пропуск Level 4"], ["BIRTHDATE", "дата из анкеты"]];
 
   if (typeof SCENES !== "undefined" && SCENES["r1-lift"]) {
     SCENES["r1-lift"].goal = "Доехать до Вэнса к девяти. Кевин уверен, что ты всё помнишь";
@@ -153,22 +134,19 @@
   RubiconPlay.lift = function (sc, tok) {
     return new Promise((resolve) => {
       const host = $("#scene");
-      const SLOW = level().sus < 1 ? 1.3 : 1;
-      const C = 2 * Math.PI * 34;
       const st = {
         phase: "lobby", floor: 1, moving: false, hold: false, rec: false,
         kMood: "calm", aMood: "calm", kHere: false, kSpeaking: false,
         kLines: [], lastK: "", trK: false,
-        mode: "idle", // idle | action | choose | cups | bio
+        kNext: null, kReady: false, kNextLbl: "",
+        mode: "idle", // idle | action | choose | cups
         plate: "", goal: "", thought: "", aLine: "", aLoud: "", know: [],
         opts: null, optTr: false, pick: null,
-        action: null, actionRes: null, cupRes: null, bioRes: null, bioLine: "",
+        action: null, actionRes: null, cupRes: null,
         // панель
-        pMode: "floors", pLines: [], pStep: -1, pDone: [false, false, false], pin: "", pinMsg: "", pinRes: null, floorRes: null, pTr: false,
-        sensor: false, bpm: 84, target: 84, settle: 84, relaxAt: 0,
-        holding: false, holdT0: 0, fill: 0
+        pMode: "floors", pLines: [], pStep: -1, pDone: [false, false], pin: "", pinMsg: "", pinRes: null, floorRes: null, pTr: false
       };
-      let finished = false, trace = null, iv = 0, vp = null, lastTick = performance.now();
+      let finished = false, vp = null;
       Object.values(FRAMES).forEach((src) => { const im = new Image(); im.src = src; });
 
       host.innerHTML = `
@@ -193,10 +171,6 @@
             <div class="lx-top"><span class="lx-brand">RUBICON · CAR 2</span><span class="lx-rec"><i></i>REC</span></div>
             <div class="lx-led"><em class="lx-arr">▲</em><b class="lx-num">1</b><span class="lx-lbl">LOBBY</span></div>
             <div class="lx-lcd"></div>
-            <div class="lx-pulse" hidden>
-              <div class="lx-pulse-row"><b class="lx-bpm">84</b><small>BPM</small><span>LIMIT <u>${LIMIT}</u></span></div>
-              <canvas class="lx-trace"></canvas>
-            </div>
             <div class="lx-ctl"></div>
           </div>
           <div class="rbp-alex-pane"></div>
@@ -208,15 +182,9 @@
       const ru = (t) => K.ruLine(t) || "";
 
       const cleanup = () => {
-        clearInterval(iv);
-        if (trace) trace.stop();
         if (vp) vp.stop();
+        if (st.kNext) { const fn = st.kNext; st.kNext = null; fn(); }
         window.removeEventListener("keydown", onKey);
-        window.removeEventListener("keyup", onKeyUp);
-        window.removeEventListener("pointerup", onPointerUp);
-        window.removeEventListener("pointercancel", onPointerUp);
-        host.removeEventListener("pointerdown", onBreathDown);
-        host.removeEventListener("contextmenu", onBreathMenu);
         host.onclick = null;
       };
       Game.onLeave(() => { cleanup(); Voice.stop(); });
@@ -227,19 +195,18 @@
         if (!lcd || !ctl) return;
         const pan = el(".lx-panel");
         pan.dataset.mode = st.pMode;
-        el(".lx-pulse").hidden = !st.sensor;
         if (st.pMode === "floors") {
-          lcd.innerHTML = `<p class="lx-h">DIRECTORY</p><ul class="lx-dir">${DIR.map(([n, t]) => `<li><b>${n}</b><span class="english">${esc(t)}</span>${st.pTr ? `<small>${DIR_RU[n]}</small>` : ""}</li>`).join("")}</ul>`;
+          lcd.innerHTML = `<p class="lx-h english">${enHTML("DIRECTORY")}</p><ul class="lx-dir">${DIR.map(([n, t]) => `<li><b>${n}</b><span class="english">${enHTML(t)}</span>${st.pTr ? `<small>${DIR_RU[n]}</small>` : ""}</li>`).join("")}</ul>`;
           ctl.innerHTML = `<div class="lx-keys lx-floors">${DIR.map(([n]) => `<button type="button" class="lx-key ${st.floorSel === n ? "is-on" : ""}" data-floor="${n}" ${st.floorRes ? "" : "disabled"}>${n}</button>`).join("")}</div>
             <button type="button" class="lx-mini ${st.pTr ? "on" : ""}" data-act="pTr">RU ${st.pTr ? "скрыть" : "перевод"}</button>`;
           return;
         }
-        const steps = st.pStep >= 0 ? `<ol class="lx-steps">${STEPS.map(([t, r], i) => `<li class="${st.pDone[i] ? "is-done" : i === st.pStep ? "is-cur" : ""}"><i>${st.pDone[i] ? "✓" : i + 1}</i><b>${t}</b><small>${r}</small></li>`).join("")}</ol>` : "";
-        lcd.innerHTML = `<p class="lx-h ${st.pMode === "ok" ? "is-ok" : "is-bad"}">${st.pMode === "ok" ? "HOLD LIFTED" : "SECURITY HOLD"}</p>
-          ${st.pLines.map((l) => `<p class="lx-line ${l[2] || ""}"><span class="english">${esc(l[0])}</span>${st.pTr && l[1] ? `<small>${esc(l[1])}</small>` : ""}</p>`).join("")}${steps}`;
+        const steps = st.pStep >= 0 ? `<ol class="lx-steps">${STEPS.map(([t, r], i) => `<li class="${st.pDone[i] ? "is-done" : i === st.pStep ? "is-cur" : ""}"><i>${st.pDone[i] ? "✓" : i + 1}</i><b class="english">${enHTML(t)}</b><small>${r}</small></li>`).join("")}</ol>` : "";
+        lcd.innerHTML = `<p class="lx-h ${st.pMode === "ok" ? "is-ok" : "is-warn"} english">${enHTML(st.pMode === "ok" ? "ACCESS GRANTED" : "FLOOR 8 · RESTRICTED")}</p>
+          ${st.pLines.map((l) => `<p class="lx-line ${l[2] || ""}"><span class="english">${enHTML(l[0])}</span>${st.pTr && l[1] ? `<small>${esc(l[1])}</small>` : ""}</p>`).join("")}${steps}`;
         if (st.pMode === "pin") {
           const dots = [0, 1, 2, 3].map((i) => `<i class="${st.pin[i] ? "is-on" : ""}">${st.pin[i] || ""}</i>`).join("");
-          ctl.innerHTML = `<div class="lx-pin ${st.pinMsg ? "is-bad" : ""}"><span>PIN</span>${dots}</div>${st.pinMsg ? `<p class="lx-pinmsg">${esc(st.pinMsg)}</p>` : ""}
+          ctl.innerHTML = `<div class="lx-pin ${st.pinMsg ? "is-bad" : ""}"><span>MM/DD</span>${dots}</div>${st.pinMsg ? `<p class="lx-pinmsg">${esc(st.pinMsg)}</p>` : ""}
             <div class="lx-keys lx-num">${["1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "OK"].map((k) => `<button type="button" class="lx-key" data-key="${k}">${k}</button>`).join("")}</div>`;
         } else {
           ctl.innerHTML = `<button type="button" class="lx-mini ${st.pTr ? "on" : ""}" data-act="pTr">RU ${st.pTr ? "скрыть" : "перевод"}</button>`;
@@ -262,12 +229,20 @@
           return;
         }
         const L = st.kLines;
-        const body = L.length ? `<p class="rbp-kevin-en english">${enHTML(L[0].text)}</p>${st.trK ? `<p class="rbp-lift-ru">${esc(ru(L[0].text))}</p>` : ""}` : `<p class="rbp-kevin-note">На пропуске: KEVIN BROOKS · AI SECURITY · FL 7. Он меня знает. Я его — нет.</p>`;
+        const body = L.length
+          ? `<p class="rbp-kevin-en english">${enHTML(L[0].text)}</p>${st.trK ? `<p class="rbp-lift-ru">${esc(ru(L[0].text))}</p>` : ""}`
+          : st.lastK ? "" : `<p class="rbp-kevin-note">На пропуске: KEVIN BROOKS · AI SECURITY · FL 7. Он меня знает. Я его — нет.</p>`;
+        const foot = st.kNext
+          ? `<div class="lx-kfoot">
+              <span class="lx-khint">Нажми на слово — перевод</span>
+              <button type="button" class="lx-next ${st.kReady ? "is-ready" : ""}" data-act="next">${esc(st.kNextLbl || "Дальше →")}</button>
+            </div>`
+          : "";
         p.innerHTML = `<div class="rbp-k-plate">
             <span class="rbp-kevin-spk ${st.kSpeaking ? "is-speaking" : ""}"><span class="rb-eq" aria-hidden="true"><i></i><i></i><i></i></span><b>KEVIN</b></span>
             <span class="rbp-k-line"></span>
             ${L.length ? `<button type="button" class="rbp-ghost-ctl ${st.trK ? "on" : ""}" data-act="trK">RU ${st.trK ? "скрыть" : "перевод"}</button>` : ""}
-          </div>${body}`;
+          </div>${body}${foot}`;
       };
 
       const plateHTML = (name, ok) => `<div class="rbp-a-plate ${ok ? "is-ok" : ""}"><span class="rbp-a-name">${esc(name)}</span><span class="rbp-a-line"></span></div>`;
@@ -429,27 +404,6 @@
             <div class="lx-cups">
               ${st.cups.map((c, idx) => `<button type="button" class="lx-cup" data-cup="${c.id}" aria-label="${esc(c.l1 + " " + c.l2)}">${cupSVG(c, idx)}</button>`).join("")}
             </div>`;
-        } else if (st.mode === "bio") {
-          const now = Math.round(Math.min(st.bpm, st.target));
-          const peak = now + st.bioAdd;
-          const okk = peak <= LIMIT;
-          p.innerHTML = `${plateHTML("ALEX · ГОЛОС И ПУЛЬС")}
-            <div class="rc-breath rl-breath">
-              <button type="button" class="rc-lung" data-breath aria-label="Удерживай, чтобы вдохнуть">
-                <svg viewBox="0 0 80 80" aria-hidden="true">
-                  <circle class="rc-ring-bg" cx="40" cy="40" r="34"></circle>
-                  <circle class="rc-ring-zone" cx="40" cy="40" r="34"></circle>
-                  <circle class="rc-ring-fill" cx="40" cy="40" r="34"></circle>
-                </svg>
-                <b class="rc-lung-bpm">${Math.round(st.bpm)}</b>
-                <span class="rc-lung-txt">Дыши</span>
-              </button>
-              <div class="rc-breath-txt"><b>${st.bioHint ? "Удерживай — вдох" : "Скажи фразу с экрана"}</b><span>${st.bioHint ? `Отпусти, когда кольцо дойдёт до светлой метки, — выдох. Пульс упадёт.${matchMedia("(pointer: fine)").matches ? " Клавиша B работает так же." : ""}` : "Палец на датчике. Машина смотрит на пульс, пока ты говоришь."}</span></div>
-            </div>
-            <div class="rbp-a-foot lx-bio-foot">
-              <button type="button" class="btn primary rbp-split-cta" data-act="bio"><span class="english">Сказать: «${esc(st.bioLine)}»</span></button>
-              ${st.bioHint ? `<span class="lx-forecast ${okk ? "is-ok" : "is-bad"}">после фразы ≈ <b>${peak}</b> ${okk ? "· под чертой ✓" : `· выше ${LIMIT} ✗ засветка ↑`}</span>` : ""}
-            </div>`;
         } else {
           const loud = st.aLoud ? `<p class="lx-loud"><i>вслух</i>${esc(st.aLoud)}</p>` : "";
           const said = st.aLine ? `<p class="rbp-alex-spoken english">${enHTML(st.aLine)}</p>` : "";
@@ -470,9 +424,9 @@
         host.querySelectorAll(".rbp-split-img[data-side='left']").forEach((im) => im.classList.toggle("is-on", im.dataset.frame === aKey));
         host.querySelectorAll(".rbp-split-img[data-side='right']").forEach((im) => im.classList.toggle("is-on", im.dataset.frame === kKey));
         const num = el(".lx-num");
-        if (num) num.textContent = st.hold ? "3–4" : String(st.floor);
+        if (num) num.textContent = String(st.floor);
         const lbl = el(".lx-lbl");
-        if (lbl) lbl.textContent = st.hold ? "HOLD" : (DIR.find((d) => d[0] === String(st.floor)) || ["", ""])[1];
+        if (lbl) lbl.textContent = st.hold ? "LEVEL 4" : (DIR.find((d) => d[0] === String(st.floor)) || ["", ""])[1];
       };
       const flash = (kind) => {
         const f = el(".rl-flash");
@@ -487,146 +441,6 @@
         s.classList.remove("is-jolt");
         void s.offsetWidth;
         s.classList.add("is-jolt");
-      };
-
-      // ── датчик пульса на панели ──
-      const sensorOn = (bpm) => {
-        st.sensor = true;
-        st.bpm = bpm; st.target = bpm; st.settle = bpm; st.relaxAt = 0;
-        renderP();
-        cue("lift.sensor", { on: true });
-        if (!trace) {
-          trace = pulseTrace(el(".lx-trace"), () => st.bpm, {
-            limit: LIMIT,
-            onBeat: (b) => cue("pulse.beat", { bpm: Math.round(b), scene: "lift" })
-          });
-        }
-      };
-      const sensorOff = () => {
-        st.sensor = false;
-        if (trace) { trace.stop(); trace = null; }
-        renderP();
-        cue("lift.sensor", { on: false });
-      };
-      const spike = (n, why) => {
-        const from = Math.min(st.bpm, st.target);
-        st.target = clamp(from + n, 60, 150);
-        st.bpm = Math.max(st.bpm, from + n * 0.45);
-        st.settle = clamp(from + 4, 70, 100);
-        st.relaxAt = performance.now() + 3200;
-        const over = st.target > LIMIT;
-        cue("lift.pulse.spike", { peak: Math.round(st.target), over, why: why || "" });
-        flash(over ? "bad" : "ok");
-        Sound.sfx(over ? "pop" : "ok");
-        return over;
-      };
-
-      const tick = () => {
-        if (dead()) return;
-        const now = performance.now();
-        const dt = Math.min(250, now - lastTick);
-        lastTick = now;
-        if (Game.paused) return;
-        if (st.sensor) {
-          if (st.relaxAt && now > st.relaxAt && !st.holding) st.target += (st.settle - st.target) * Math.min(1, dt * 0.0014);
-          st.bpm += (st.target - st.bpm) * Math.min(1, dt * 0.0036);
-          const b = Math.round(st.bpm);
-          const be = el(".lx-bpm");
-          if (be && be.textContent !== String(b)) be.textContent = String(b);
-          const pu = el(".lx-pulse");
-          if (pu) { pu.classList.toggle("is-hot", b > LIMIT); pu.classList.toggle("is-warm", b > LIMIT - 10 && b <= LIMIT); }
-          const lb = el(".rc-lung-bpm");
-          if (lb) {
-            lb.textContent = String(b);
-            lb.classList.toggle("is-amber", b > LIMIT - 10 && b <= LIMIT);
-            lb.classList.toggle("is-red", b > LIMIT);
-          }
-          if (st.mode === "bio" && st.bioHint) {
-            const fc = el(".lx-forecast");
-            const peak = Math.round(Math.min(st.bpm, st.target)) + st.bioAdd;
-            if (fc) {
-              const okk = peak <= LIMIT;
-              fc.className = "lx-forecast " + (okk ? "is-ok" : "is-bad");
-              fc.innerHTML = `после фразы ≈ <b>${peak}</b> ${okk ? "· под чертой ✓" : `· выше ${LIMIT} ✗ засветка ↑`}`;
-            }
-          }
-        }
-        if (st.holding) {
-          st.fill = (now - st.holdT0) / (2300 * SLOW);
-          if (st.fill >= 1.32) releaseBreath();
-        }
-        const rf = el(".rc-ring-fill");
-        if (rf) rf.style.strokeDashoffset = String(C * (1 - clamp(st.fill, 0, 1)));
-        const lung = el(".rc-lung");
-        if (lung) {
-          lung.classList.toggle("is-hold", st.holding);
-          lung.classList.toggle("is-ripe", st.holding && st.fill >= 0.8 && st.fill <= 1.12);
-          lung.classList.toggle("is-late", st.holding && st.fill > 1.12);
-        }
-      };
-
-      // ── дыхание: то же управление, что потом на полиграфе ──
-      const startBreath = () => {
-        if (st.holding || st.mode !== "bio" || !st.bioHint || dead()) return;
-        st.holding = true;
-        st.holdT0 = performance.now();
-        st.fill = 0;
-        cue("breath.in");
-      };
-      const breathMsg = (t, cls) => {
-        const b = el(".rc-breath-txt > b");
-        if (b) { b.textContent = t; b.className = cls || ""; }
-      };
-      function releaseBreath() {
-        if (!st.holding) return;
-        st.holding = false;
-        const fill = st.fill;
-        st.fill = 0;
-        if (fill >= 0.8 && fill <= 1.12) {
-          const from = Math.min(st.target, st.bpm);
-          st.target = Math.max(66, from - 10);
-          st.settle = st.target;
-          st.relaxAt = 0;
-          cue("breath.out", { good: true });
-          breathMsg("Ровный выдох. Пульс падает", "is-ok");
-        } else if (fill < 0.8) {
-          cue("breath.out", { good: false, why: "early" });
-          breathMsg("Рано. Дотяни до метки", "is-bad");
-        } else {
-          cue("breath.out", { good: false, why: "late" });
-          breathMsg("Передержал. Отпускай на метке", "is-bad");
-        }
-      }
-      const onPointerUp = () => releaseBreath();
-      function onBreathDown(e) { if (e.target.closest("[data-breath]")) { e.preventDefault(); startBreath(); } }
-      function onBreathMenu(e) { if (e.target.closest("[data-breath]")) e.preventDefault(); }
-      window.addEventListener("pointerup", onPointerUp);
-      window.addEventListener("pointercancel", onPointerUp);
-      host.addEventListener("pointerdown", onBreathDown);
-      host.addEventListener("contextmenu", onBreathMenu);
-
-      // Фраза под датчиком: add — на сколько она поднимет пульс; hint — показывать ли дыхание и прогноз.
-      const bio = (line, add, hint) => new Promise((res) => {
-        st.mode = "bio";
-        st.bioLine = line;
-        st.bioAdd = add;
-        st.bioHint = !!hint;
-        st.bioRes = res;
-        st.aLine = "";
-        st.aLoud = "";
-        st.thought = "";
-        if (hint) { st.target = Math.min(st.target, st.settle); st.relaxAt = 0; }
-        renderA();
-      });
-      const sayBio = () => {
-        if (st.mode !== "bio" || !st.bioRes || st.holding) return;
-        const r = st.bioRes;
-        st.bioRes = null;
-        st.mode = "idle";
-        st.aLine = st.bioLine;
-        Sound.sfx("click");
-        renderA();
-        r();
       };
 
       // ── лифт едет ──
@@ -654,20 +468,67 @@
       };
 
       // ── реплики ──
+      const nextKev = () => {
+        if (!st.kNext) return;
+        const fn = st.kNext;
+        st.kNext = null;
+        st.kReady = false;
+        st.kNextLbl = "";
+        st.kLines = [];
+        UI.hideGloss();
+        Sound.sfx("click");
+        renderK();
+        fn();
+      };
       const kev = async (text, o = {}) => {
         if (o.mood) st.kMood = o.mood;
         if (o.alex) st.aMood = o.alex;
         st.kLines = [{ text }];
         st.lastK = text;
         st.kSpeaking = true;
+        st.kReady = false;
+        st.kNextLbl = o.pause ? (o.nextLabel || "Дальше →") : "";
+
+        let skipped = false;
+        let nextPromise = null;
+        if (o.pause) {
+          nextPromise = new Promise((res) => {
+            st.kNext = () => {
+              skipped = true;
+              Voice.stop();
+              res();
+            };
+          });
+        }
+
         renderK();
         sync();
-        const ok = await speak(tok, "kevin", text, o);
+
+        const sp = speak(tok, "kevin", text, o);
+        const ok = o.pause ? await Promise.race([sp, nextPromise.then(() => !dead())]) : await sp;
         st.kSpeaking = false;
-        if (!ok || finished) return false;
+        if (!ok || dead()) { st.kNext = null; return false; }
+
         const s = el(".rbp-kevin-spk");
         if (s) s.classList.remove("is-speaking");
-        return true;
+
+        if (o.pause) {
+          if (o.afterThought) {
+            st.thought = o.afterThought;
+            renderA();
+            if (!skipped) thinkAloud(o.afterThought);
+          }
+          if (!skipped) {
+            st.kReady = true;
+            const nb = el("[data-act='next']");
+            if (nb) nb.classList.add("is-ready");
+            await nextPromise;
+            if (dead()) return false;
+          }
+          const kf = el(".lx-kfoot");
+          if (kf) kf.remove();
+        }
+        return !dead();
       };
       const think = (text) => { st.thought = text; renderA(); return thinkAloud(text); };
       const know = (en, r) => { st.know.push([en, r]); renderA(); };
@@ -738,7 +599,7 @@
         resolve({ fail: "Засветка 100. Кевин понял, что ты не помнишь даже самого себя, и позвонил в службу безопасности." });
       };
 
-      // ── этаж, стаканы, ПИН ──
+      // ── этаж, стаканы, дата рождения ──
       const pickFloor = () => new Promise((res) => { st.floorRes = res; renderP(); });
       const onFloor = (n) => {
         if (!st.floorRes) return;
@@ -770,7 +631,12 @@
         renderA();
         r(id);
       };
-      const enterPin = (msg) => new Promise((res) => { st.pin = ""; st.pinMsg = msg || ""; st.pinRes = res; screen("pin", [["LEVEL 4 PIN", "ПИН-код четвёртого уровня"]], 1); });
+      const enterDob = (msg) => new Promise((res) => {
+        st.pin = "";
+        st.pinMsg = msg || "";
+        st.pinRes = res;
+        screen("pin", [["VERIFY IDENTITY · BIRTHDATE", "Подтвердите личность · дата рождения"]], 1);
+      });
       const onKeypad = (k) => {
         if (st.pMode !== "pin" || !st.pinRes) return;
         cue("lift.key", { key: k });
@@ -789,7 +655,7 @@
 
       // ── сценарий ──
       const main = async () => {
-        // 0. Холл: найти этаж Вэнса в списке.
+        // 0. Холл: найти этаж Вэнса в списке и вызвать лифт на 8-й.
         renderP();
         thinkAloud(TH.lobby);
         st.thought = TH.lobby;
@@ -802,44 +668,42 @@
         st.phase = "ride";
         cue("lift.start");
 
-        // 1. Кевин влетает в закрывающиеся двери.
+        // 1. Кевин влетает в закрывающиеся двери с двумя стаканами кофе.
         st.kHere = true;
         st.kMood = "happy";
         renderK();
         sync();
         Sound.sfx("ding");
-        if (!(await kev(KV.door, { mood: "happy" }))) return;
-        think(TH.intro);
-        if (!(await kev(KV.hi, { mood: "happy" }))) return;
+        if (!(await kev(KV.door, { mood: "happy", pause: true }))) return;
+        if (!(await kev(KV.hi, { mood: "happy", pause: true, afterThought: TH.intro }))) return;
         glide(2);
-        if (!(await kev(KV.coffee))) return;
+        if (!(await kev(KV.coffee, { pause: true }))) return;
         if (!(await kev(KV.which))) return;
         st.thought = "";
         const cup = await pickCup();
         if (dead()) return;
         if (cup === "black") {
           score(true);
-          if (!(await kev(KV.cupOk, { mood: "happy" }))) return;
+          if (!(await kev(KV.cupOk, { mood: "happy", pause: true }))) return;
         } else {
           score(false);
           if (heat(5, "взял чужой кофе: не знаешь, что пьёшь сам")) return failOut();
-          if (!(await kev(KV.cupNo, { mood: "sus" }))) return;
+          if (!(await kev(KV.cupNo, { mood: "sus", pause: true }))) return;
         }
         st.aMood = "calm";
         know("black coffee, no sugar", "чёрный кофе без сахара");
 
-        // 2. Новости: взлом изнутри, Кевин провалил полиграф.
-        glide(3);
-        if (!(await kev(KV.hack, { mood: "calm" }))) return;
+        // 2. Новости: взлом изнутри, Вэнс снял с Кевина допуск к Ядру.
+        glide(4);
+        if (!(await kev(KV.hack, { mood: "calm", pause: true }))) return;
         if (!(await kev(KV.failed))) return;
         let r = await choose({ opts: [{ id: "how", en: ME.how }, { id: "you", en: ME.didYou }] });
         if (dead()) return;
-        if (r.o.id === "you" && !(await kev(KV.notMe, { mood: "happy" }))) return;
-        if (!(await kev(KV.stapler, { mood: "calm" }))) return;
+        if (r.o.id === "you" && !(await kev(KV.notMe, { mood: "happy", pause: true }))) return;
+        if (!(await kev(KV.howFail, { mood: "calm", pause: true }))) return;
 
-        // 3. Стоп. Кабину дёргает — и вслух вырывается русское слово.
-        st.hold = true;
-        st.moving = false;
+        // 3. Лёгкий толчок и мигание света в ливень (лифт едет дальше!) — и вслух вырывается русское «Чёрт!».
+        glide(6);
         st.aMood = "tense";
         st.kMood = "sus";
         st.aLine = "";
@@ -850,7 +714,6 @@
         cue("lift.jolt");
         cue("lift.slip");
         thinkAloud(TH.slip);
-        screen("hold", [["CAR STOPPED", "кабина остановлена"]], -1);
         renderA();
         renderK();
         sync();
@@ -868,49 +731,43 @@
         state.flags.rbLiftSlip = r.o.id;
         if (r.o.id === "short") {
           score(true, r.viaVoice);
-          if (!(await kev(KV.shortOk, { mood: "sus" }))) return;
+          if (!(await kev(KV.shortOk, { mood: "sus", pause: true }))) return;
         } else {
           score(false);
           if (heat(r.o.id === "movies" ? 3 : 6, "русское слово вслух при Кевине")) return failOut();
-          if (!(await kev(r.o.id === "movies" ? KV.russian : KV.nothing, { mood: "sus" }))) return;
+          if (!(await kev(r.o.id === "movies" ? KV.russian : KV.nothing, { mood: "sus", pause: true }))) return;
         }
 
-        // 4. Экран: пропуск Кевина отозван. Ждать 20 минут нельзя.
-        st.rec = true;
+        // 4. Штатная остановка на 7-м этаже (конец общей зоны): выше, на закрытый 8-й, нужен допуск Level 4.
         st.aMood = "calm";
         st.aLine = "";
-        Sound.sfx("msgpush");
-        cue("lift.hold");
-        screen("hold", [
-          ["Revoked badge on board: BROOKS, K.", "В кабине отозванный пропуск: Брукс К.", "is-bad"],
-          ["Security notified · ETA 20 MIN", "Охрана уведомлена · будет через 20 минут"]
-        ], -1);
         renderA();
-        sync();
-        if (!(await kev(KV.revoked, { mood: "sus" }))) return;
-        if (!(await kev(KV.late))) return;
-        if (!(await kev(KV.ran, { hold: 1.15 }))) return;
-        Sound.sfx("pop");
+        if (!(await glide(7))) return;
+        cue("lift.doors", { open: true, floor: 7 });
+        Sound.sfx("ding");
+        st.hold = true;
+        st.rec = true;
+        Sound.sfx("msgpush");
         screen("hold", [
-          ["Revoked badge on board: BROOKS, K.", "В кабине отозванный пропуск: Брукс К.", "is-bad"],
-          ["LEVEL 4 ESCORT OVERRIDE available", "Доступен обход: сотрудник Level 4 ручается за пассажира", "is-ok"]
+          ["General access ends on floor 7", "Общий доступ заканчивается на 7-м этаже"],
+          ["Level 4 check required for floor 8", "Для подъёма на 8-й нужна проверка Level 4", "is-warn"]
         ], 0);
-        if (!(await kev(KV.escort, { mood: "happy" }))) return;
-        if (!(await kev(KV.please, { mood: "calm", hold: 1.1 }))) return;
-        UI.goal("Лифт стоит из-за пропуска Кевина. Сними блокировку своим допуском Level 4");
+        sync();
+        if (!(await kev(KV.floor7Check, { mood: "calm" }))) return;
+        UI.goal("Подтверди допуск Level 4 на панели, чтобы подняться на 8-й этаж");
 
-        // 5. Проверка первая: что у тебя есть.
-        await action("Приложить пропуск к считывателю", { plate: "ALEX · ПРОВЕРКА 1 ИЗ 3", goal: "Три проверки: <b>пропуск</b>, ПИН, пульс и голос. Пропуск висит у тебя на куртке." });
+        // 5. Проверка 1 из 2: приложить пропуск — всплывает утренний обход в клинике под камерой REC.
+        await action("Приложить пропуск к считывателю", { plate: "ALEX · ПРОВЕРКА 1 ИЗ 2", goal: "На 7-м этаже кончается общая зона. Для подъёма на 8-й нужны <b>пропуск Level 4</b> и дата рождения из анкеты." });
         if (dead()) return;
         cue("lift.badge");
         st.pDone[0] = true;
         screen("hold", [
           ["FROST, ALEX · LEVEL 4", "Фрост, Алекс · уровень 4", "is-ok"],
-          ["Override today: CLINIC 204 · 08:19", "Обход сегодня: клиника, палата 204 · 08:19", "is-warn"]
+          ["Last override: CLINIC 204 · 08:19", "Последний обход: клиника, палата 204 · 08:19", "is-warn"]
         ], 1);
         if (!(await kev(KV.override, { mood: "sus" }))) return;
         r = await choose({
-          goal: "Красный огонёк <b>REC</b>: в кабине идёт запись.",
+          goal: "Красный огонёк <b>REC</b>: при проверке допуска в кабине идёт запись.",
           opts: [
             { id: "signed", en: ME.signed, note: "бытовая причина · звучит как ты" },
             { id: "later", en: ME.later, note: "напомнить про запись · Кевин замолчит" },
@@ -922,22 +779,26 @@
         if (r.o.id === "deleted") {
           score(false);
           if (heat(12, "признался под запись, что удалил файл")) return failOut();
-          if (!(await kev(KV.recording, { mood: "sus" }))) return;
+          if (!(await kev(KV.recording, { mood: "sus", pause: true }))) return;
         } else {
           score(true, r.viaVoice);
-          if (!(await kev(r.o.id === "signed" ? KV.classic : KV.notHere, { mood: r.o.id === "signed" ? "happy" : "calm" }))) return;
+          if (!(await kev(r.o.id === "signed" ? KV.classic : KV.notHere, { mood: r.o.id === "signed" ? "happy" : "calm", pause: true }))) return;
         }
         st.aMood = "calm";
 
-        // 6. Проверка вторая: что ты знаешь. ПИН — день рождения, которого ты не помнишь.
+        // 6. Проверка 2 из 2: дата рождения из анкеты (MM/DD) — приходится выудить у Кевина.
         st.aLine = "";
-        screen("hold", [["Enter LEVEL 4 PIN", "Введите ПИН четвёртого уровня"]], 1);
-        think(TH.pin);
-        if (!(await kev(KV.pin, { mood: "happy" }))) return;
+        screen("hold", [
+          ["VERIFY IDENTITY · BIRTHDATE", "Подтвердите личность · дата рождения"],
+          ["Enter 4 digits (MM / DD)", "Введите 4 цифры"]
+        ], 1);
+        if (!(await kev(KV.dobHint, { mood: "calm" }))) return;
+        thinkAloud(TH.dob);
         let asked = false, triedType = false;
         while (!asked) {
           r = await choose({
-            plate: "ALEX · ПРОВЕРКА 2 ИЗ 3",
+            plate: "ALEX · ПРОВЕРКА 2 ИЗ 2",
+            thought: triedType ? "" : TH.dob,
             goal: "Свой день рождения ты не помнишь. Кевин — помнит.",
             opts: [
               { id: "quiz", en: ME.quiz, note: "будто проверяешь его · чисто" },
@@ -961,12 +822,11 @@
           }
         }
         st.aMood = "calm";
-        know("from Columbus, Ohio", "родом из Колумбуса, штат Огайо");
         st.aLine = "";
         st.goal = "";
         think(TH.date);
         let pinTries = 0, wrongOrder = false;
-        let pinWait = enterPin();
+        let pinWait = enterDob();
         for (;;) {
           const v = await pinWait;
           if (dead()) return;
@@ -974,15 +834,14 @@
           pinTries += 1;
           flash("bad");
           Sound.sfx("wrong");
-          // Клавиатура снова ждёт ввод сразу: реплику Кевина можно не дослушивать.
-          pinWait = enterPin("WRONG PIN");
+          pinWait = enterDob("INVALID DATE");
           if (v === "0704") {
             wrongOrder = true;
             if (heat(4, "набрал дату по-европейски: день первым")) return failOut();
-            think(TH.dateBad);
             if (!(await kev(KV.july, { mood: "sus" }))) return;
+            think(TH.dateBad);
           } else {
-            if (heat(2, "неверный ПИН")) return failOut();
+            if (heat(2, "неверная дата рождения")) return failOut();
             if (!(await kev(KV.monthFirst, { mood: "calm" }))) return;
           }
         }
@@ -991,97 +850,27 @@
         st.pDone[1] = true;
         st.aMood = "calm";
         Sound.sfx("ok");
-        screen("hold", [["PIN accepted", "ПИН принят", "is-ok"]], 2);
+        screen("ok", [
+          ["LEVEL 4 VERIFIED", "Допуск Level 4 подтверждён", "is-ok"],
+          ["Floor 8 cleared", "Подъём на 8-й этаж разрешён"]
+        ], 1);
         know("birthday: April 7 → 04/07", "день рождения: 7 апреля, по-американски 04/07");
-        if (!wrongOrder) think(TH.dateOk);
-        if (!(await kev(KV.pinOk, { mood: "happy" }))) return;
+        if (!(await kev(KV.dobOk, { mood: "happy", pause: true, afterThought: wrongOrder ? "" : TH.dateOk }))) return;
 
-        // 7. Проверка третья: кто ты есть. На собственном имени пульс уходит за черту.
-        st.thought = "";
-        await action("Положить палец на датчик", { plate: "ALEX · ПРОВЕРКА 3 ИЗ 3", goal: "Последняя: машина слушает голос и смотрит на <b>пульс</b>. Черта — ${LIMIT}.".replace("${LIMIT}", LIMIT) });
-        if (dead()) return;
-        sensorOn(84);
-        screen("hold", [["Thumb on sensor. Read aloud:", "Палец на датчике. Прочтите вслух:"], ["1 · \"I am Alex Frost.\"", "«Я — Алекс Фрост.»", "is-say"], ["2 · \"I vouch for Kevin Brooks.\"", "«Я ручаюсь за Кевина Брукса.»", "is-say"]], 2);
-        await bio(ME.name, 44, false);
-        if (dead()) return;
-        st.aMood = "tense";
-        spike(44, "name");
-        cue("lift.name");
-        screen("hold", [["PULSE 128 · STATEMENT REJECTED", "Пульс 128 · фраза отклонена", "is-bad"], ["1 · \"I am Alex Frost.\"", "«Я — Алекс Фрост.»", "is-say"]], 2);
-        sync();
-        if (!(await wait(tok, 900))) return;
-        if (!(await kev(KV.whoa, { mood: "sus", hold: 1.15 }))) return;
-        await Promise.all([think(TH.name), wait(tok, 2400)]);
-        if (dead()) return;
-        if (!(await kev(KV.breathe, { mood: "calm" }))) return;
-        state.flags.rbNameJump = true;
-        let nameFails = 0;
-        for (;;) {
-          await bio(ME.name, 30, true);
-          if (dead()) return;
-          const from0 = Math.min(st.bpm, st.target);
-          const over = from0 + 30 > LIMIT;
-          spike(over ? 30 : 108 - from0, "name");
-          if (!over) break;
-          nameFails += 1;
-          screen("hold", [["PULSE " + Math.round(st.target) + " · STATEMENT REJECTED", "Пульс выше черты · фраза отклонена", "is-bad"], ["1 · \"I am Alex Frost.\"", "«Я — Алекс Фрост.»", "is-say"]], 2);
-          if (heat(4, "машина не верит твоему имени")) return failOut();
-          if (!(await kev(KV.again, { mood: "sus" }))) return;
-        }
-        state.flags.rbLiftNameFails = nameFails;
-        score(nameFails === 0);
-        st.aMood = "calm";
-        screen("hold", [["PULSE " + Math.round(st.target) + " · ACCEPTED", "Пульс под чертой · принято", "is-ok"], ["2 · \"I vouch for Kevin Brooks.\"", "«Я ручаюсь за Кевина Брукса.»", "is-say"]], 2);
-        sync();
-        if (!(await kev(KV.passed, { mood: "happy" }))) return;
-        await bio(ME.vouch, 3, false);
-        if (dead()) return;
-        spike(3, "vouch");
-        st.pDone[2] = true;
-        Sound.sfx("ok");
-        screen("ok", [["ESCORT OVERRIDE ACCEPTED", "Обход принят", "is-ok"], ["Logged: A. FROST vouches for K. BROOKS · 08:56", "В журнале: А. Фрост ручается за К. Брукса · 08:56"]], 2);
-        await Promise.all([think(TH.vouch), wait(tok, 2600)]);
-        if (dead()) return;
-        state.flags.rbKevinOwes = true;
-
-        // 8. Блокировка снята. Седьмой этаж: Кевин отдаёт долг одним правилом.
+        // 7. Доступ открыт. Кевин выходит на 7-м и оставляет короткий совет перед Вэнсом.
         st.hold = false;
         st.rec = false;
-        sensorOff();
         st.thought = "";
         st.aLine = "";
         cue("lift.release");
         renderA();
         sync();
         UI.goal("Доехать до Вэнса к девяти");
-        glide(6);
-        if (!(await kev(KV.vouched, { mood: "calm", hold: 1.15 }))) return;
-        if (!(await glide(7))) return;
-        cue("lift.doors", { open: true, floor: 7 });
-        Sound.sfx("ding");
-        if (!(await kev(KV.floor7, { mood: "calm" }))) return;
-        if (!(await kev(KV.never, { hold: 1.2 }))) return;
-        const tried = new Set();
-        for (;;) {
-          if (!(await kev(KV.lunch, { mood: "happy" }))) return;
-          r = await choose({
-            goal: tried.size ? "" : "Что ты ел вчера, ты не знаешь. Кевин — знает.",
-            opts: [
-              { id: "forgot", en: ME.forgot },
-              { id: "usual", en: ME.theUsual },
-              { id: "pizza", en: ME.pizza }
-            ].filter((o) => !tried.has(o.id))
-          });
-          if (dead()) return;
-          if (r.o.id === "usual") break;
-          tried.add(r.o.id);
-          if (!(await kev(r.o.id === "forgot" ? KV.bzzt : KV.pineapple, { mood: r.o.id === "forgot" ? "happy" : "sus" }))) return;
-        }
-        score(tried.size === 0, r.viaVoice);
-        if (!(await kev(KV.usual, { mood: "happy" }))) return;
-        if (!(await kev(KV.bye, { mood: "happy" }))) return;
+        if (!(await kev(KV.warn, { mood: "calm", pause: true }))) return;
+        if (!(await kev(KV.never, { hold: 1.2, pause: true }))) return;
+        if (!(await kev(KV.breatheTip, { mood: "happy", pause: true }))) return;
 
-        // Кевин выходит. Последний пролёт — один.
+        // Кевин выходит. Последний пролёт 7 → 8 — один.
         cue("lift.doors", { open: false, floor: 7 });
         Sound.sfx("ding");
         st.kHere = false;
@@ -1098,11 +887,10 @@
         f.rbKevinWarned = true;
         f.rbPulseSchool = true;
         Dossier.set("kevin", "role", "Ведущий инженер моего отдела (AI Security, 7 этаж)");
-        Dossier.set("kevin", "note", "Провалил полиграф из-за красного степлера, пропуск отозван. Я поручился за него под запись — он мой должник");
+        Dossier.set("kevin", "note", "После полиграфа у него сняли допуск к Ядру. Предупредил про Вэнса: не говорить «я не помню» и медленно выдыхать перед ответом");
         Clues.add("kevinSchool");
-        Notes.add({ kind: "heard", src: "talk", time: "08:53", text: "Кевин о тебе: чёрный кофе без сахара, родом из Колумбуса (Огайо), день рождения 7 апреля — по-американски 04/07, месяц первым." });
-        Notes.add({ kind: "heard", src: "talk", time: "08:56", text: "Лифт встал: у Кевина отозвали пропуск. Я снял блокировку допуском Level 4 — в журнале теперь второй обход за утро и запись «А. Фрост ручается за К. Брукса». На фразе «I am Alex Frost» пульс ушёл за черту 110; сбил выдохом. Правило Кевина: никогда не говорить Вэнсу «I don't remember», лучше «The usual». Деталей не выдумывать." });
-        Phrases.unlock("usual");
+        Notes.add({ kind: "heard", src: "talk", time: "08:53", text: "Кевин о тебе: чёрный кофе без сахара, день рождения 7 апреля (по-американски 04/07, месяц первым). Ночью изнутри взломали тестовый сервер; после полиграфа у Кевина сняли допуск к Ядру." });
+        Notes.add({ kind: "heard", src: "talk", time: "08:56", text: "На 7-м этаже кончается общая зона: для подъёма на 8-й подтвердил допуск Level 4 — пропуск (на экране мелькнул утренний обход в клинике под камерой REC) и дата рождения. Совет Кевина перед Вэнсом: никогда не говорить «I don't remember» и медленно выдыхать перед ответом." });
         Phrases.unlock("black");
         Store.save();
 
@@ -1117,17 +905,14 @@
       };
 
       // ── ввод ──
-      const curTexts = () => (st.mode === "choose" && st.opts ? st.opts.map((o) => o.en) : st.mode === "bio" && !st.holding ? [st.bioLine] : []);
-      vp = voicePick(tok, host, curTexts, (i, v) => {
-        if (st.mode === "bio") sayBio();
-        else pickOpt(i, v);
-      });
+      const curTexts = () => (st.mode === "choose" && st.opts ? st.opts.map((o) => o.en) : []);
+      vp = voicePick(tok, host, curTexts, (i, v) => pickOpt(i, v));
 
       function onKey(e) {
         if (dead() || Game.paused || !$("#modal").hidden) return;
         const a = document.activeElement;
         if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA")) return;
-        if (e.code === "KeyB") { if (!e.repeat) startBreath(); return; }
+        if (st.kNext && e.key === "Enter" && !e.repeat) { e.preventDefault(); nextKev(); return; }
         if (st.pMode === "pin" && st.pinRes) {
           if (/^[0-9]$/.test(e.key)) { e.preventDefault(); onKeypad(e.key); return; }
           if (e.key === "Backspace") { e.preventDefault(); onKeypad("⌫"); return; }
@@ -1138,16 +923,12 @@
           return;
         }
         if (st.mode === "action" && e.key === "Enter") { e.preventDefault(); doAction(); }
-        if (st.mode === "bio" && e.key === "Enter") { e.preventDefault(); sayBio(); }
       }
-      function onKeyUp(e) { if (e.code === "KeyB") releaseBreath(); }
       window.addEventListener("keydown", onKey);
-      window.addEventListener("keyup", onKeyUp);
 
       host.onclick = (e) => {
         if (dead()) return;
         if (e.target.closest(".w")) return;
-        if (e.target.closest("[data-breath]")) return;
         const fl = e.target.closest("[data-floor]");
         if (fl) { onFloor(fl.dataset.floor); return; }
         const key = e.target.closest("[data-key]");
@@ -1158,7 +939,7 @@
         if (act) {
           const a = act.dataset.act;
           if (a === "action") doAction();
-          else if (a === "bio") sayBio();
+          else if (a === "next") nextKev();
           else if (a === "pTr") { st.pTr = !st.pTr; Sound.sfx("click"); renderP(); }
           else if (a === "trK") { st.trK = !st.trK; Sound.sfx("click"); renderK(); }
           else if (a === "optTr") { st.optTr = !st.optTr; Sound.sfx("click"); renderA(); }
@@ -1173,7 +954,6 @@
       renderA();
       renderP();
       sync();
-      iv = setInterval(tick, 80);
       main();
     });
   };

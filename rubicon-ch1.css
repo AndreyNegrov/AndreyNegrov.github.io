@@ -212,6 +212,49 @@
   color: rgba(220, 228, 238, 0.88);
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.96);
 }
+.rc-nfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+.rc-nhint {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(214, 228, 245, 0.62);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
+}
+.rc-next {
+  margin-left: auto;
+  padding: 6px 15px;
+  border-radius: 7px;
+  border: 1px solid rgba(248, 206, 124, 0.5);
+  background: rgba(248, 206, 124, 0.12);
+  color: var(--rc-amber);
+  font: 700 13px "Exo 2", "Manrope", system-ui, sans-serif;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: transform 0.12s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.rc-next:hover {
+  border-color: var(--rc-amber);
+  background: rgba(248, 206, 124, 0.24);
+  color: #fff6df;
+}
+.rc-next.is-ready {
+  border-color: #ffe0a1;
+  background: linear-gradient(135deg, #f8ce7c 0%, #e5a84b 100%);
+  color: #191105;
+  box-shadow: 0 4px 16px rgba(248, 206, 124, 0.36);
+}
+.rc-next.is-ready:hover {
+  transform: translateY(-1px);
+  color: #120c03;
+  box-shadow: 0 6px 20px rgba(248, 206, 124, 0.5);
+}
+.rc-next:active { transform: translateY(1px); }
 .rc-nudge {
   padding-left: 10px;
   border-left: 2px solid var(--rc-amber);
@@ -1437,6 +1480,8 @@ body.s3[data-pack="rubicon"] .o-sova.o-thought-box p {
     height: 40vh;
   }
   .rc-gate .rc-shot { object-position: 66% 14%; }
+  .rc-gate .rc-shot[data-shot="gate-cole-monitor"] { object-position: 34% 18%; }
+  .rc-gate .rc-shot[data-shot="gate-cole-cooler"] { object-position: 74% 18%; }
   .rc-poly .rc-shot { object-position: 63% 12%; }
   .rc-poly .rc-shot[data-shot="poly-vance-eyes"] { object-position: 50% 20%; }
   .rc-poly .rc-shot[data-shot="poly-hand"] { object-position: 70% 60%; }
@@ -1469,6 +1514,9 @@ body.s3[data-pack="rubicon"] .o-sova.o-thought-box p {
   .rc-plate em { display: none; }
   .rc-plate-me em { display: inline; }
   .rc-en { font-size: 16px; line-height: 1.44; }
+  .rc-nfoot { margin-top: 4px; }
+  .rc-nhint { font-size: 11px; }
+  .rc-next { min-height: 40px; padding: 7px 16px; font-size: 13px; border-radius: 9px; }
   .rc-opt { padding: 8px 8px 8px 10px; gap: 9px; }
   .rc-opt-go { width: 38px; height: 38px; }
   .rc-tip { display: none; }

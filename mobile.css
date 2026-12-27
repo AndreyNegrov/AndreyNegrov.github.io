@@ -440,9 +440,9 @@
   .rbp-tablet-stage .rbp-os-btn { min-height: 44px; border-radius: 12px; }
 
   /* ───── Лифт и Полиграф: защита от нижней полоски Android ───── */
-  .rl-scene .rbp-alex-pane { bottom: calc(12px + var(--safe-bottom)); }
+  .rl-scene:not(.lx-scene) .rbp-alex-pane { bottom: calc(12px + var(--safe-bottom)); }
   .lx-scene {
-    padding-top: calc(96px + var(--safe-top));
+    padding-top: calc(106px + var(--safe-top));
     padding-bottom: calc(16px + var(--safe-bottom));
   }
   .rc-pg .rc-lower {

@@ -1754,7 +1754,7 @@ const RUBICON = (() => {
       npc: "guard",
       time: "08:57",
       place: "Пост охраны · 8 этаж",
-      bg: "art/rubicon/gate-cole-watch.jpg?v=2",
+      bg: "art/rubicon/gate-cole-watch.jpg?v=3",
       look: "day",
       ambience: "room",
       goal: "Пройти досмотр у офицера Коула",

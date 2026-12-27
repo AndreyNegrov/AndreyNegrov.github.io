@@ -7,7 +7,7 @@
 const RubStage = (() => {
   const K = window.RubKit;
   const ART = "art/rubicon/";
-  const V = "?v=2";
+  const V = "?v=3";
 
   const cue = (name, data = {}) => {
     try { window.dispatchEvent(new CustomEvent("rub:cue", { detail: { name, ...data } })); } catch { /* старый браузер */ }
@@ -256,8 +256,14 @@ const RubStage = (() => {
     if (lo && lo.scrollTop > 4) lo.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function npcHTML({ name, tag, text, speaking, tr, tools = true }) {
+  function npcHTML({ name, tag, text, speaking, tr, tools = true, next = false, ready = false, nextLabel = "Дальше →" }) {
     const ru = tr && text ? K.ruLine(text) : "";
+    const foot = next
+      ? `<div class="rc-nfoot">
+          <span class="rc-nhint">Нажми на слово — перевод</span>
+          <button type="button" class="rc-next ${ready ? "is-ready" : ""}" data-act="next">${esc(nextLabel)}</button>
+        </div>`
+      : "";
     return `<div class="rc-plate rc-plate-npc">
         <span class="rc-eq ${speaking ? "on" : ""}" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <b>${esc(name)}</b><em>${esc(tag || "")}</em><i class="rc-line"></i>
@@ -266,7 +272,8 @@ const RubStage = (() => {
         </span>` : ""}
       </div>
       <p class="rc-en english">${text ? enHTML(text) : ""}</p>
-      ${ru ? `<p class="rc-ru">${esc(ru)}</p>` : ""}`;
+      ${ru ? `<p class="rc-ru">${esc(ru)}</p>` : ""}
+      ${foot}`;
   }
 
   // Строка варианта ответа: слова кликаются для перевода, выбор — по номеру, стрелке или полю строки.

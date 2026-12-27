@@ -142,6 +142,7 @@
       const host = $("#scene");
       const st = {
         npcText: "", speaking: false, tr: false, optTr: false,
+        npcNext: null, npcReady: false, npcNextLbl: "",
         eye: "", mode: "idle", plate: "", goal: "", thought: "",
         where: { badge: "pocket", phone: "pocket", keys: "pocket", receipt: "pocket", blister: "pocket" },
         found: new Set(), show: "", card: null, cardRes: null,
@@ -167,6 +168,7 @@
       const hot = () => inHand().length > 0;
 
       const cleanup = () => {
+        if (st.npcNext) { const fn = st.npcNext; st.npcNext = null; fn(); }
         if (vp) vp.stop();
         window.removeEventListener("keydown", onKey);
         host.onclick = null;
@@ -203,7 +205,7 @@
       const renderNpc = () => {
         const el = $(".rc-npc", host);
         if (!el) return;
-        el.innerHTML = npcHTML({ name: "Officer Cole", tag: "Пост охраны · 8 этаж", text: st.npcText, speaking: st.speaking, tr: st.tr }) + logHTML();
+        el.innerHTML = npcHTML({ name: "Officer Cole", tag: "Пост охраны · 8 этаж", text: st.npcText, speaking: st.speaking, tr: st.tr, next: !!st.npcNext, ready: st.npcReady, nextLabel: st.npcNextLbl || "Дальше →" }) + logHTML();
       };
 
       const micHTML = (label) => (vp && vp.ok
@@ -345,16 +347,61 @@
       const render = () => { renderEye(); renderNpc(); renderMe(); renderCard(); };
 
       // ── реплики и мысли ──
+      const nextNpc = () => {
+        if (!st.npcNext) return;
+        const fn = st.npcNext;
+        st.npcNext = null;
+        st.npcReady = false;
+        st.npcNextLbl = "";
+        st.npcText = "";
+        UI.hideGloss();
+        Sound.sfx("click");
+        renderNpc();
+        fn();
+      };
       const cole = async (text, o = {}) => {
         if (o.shot) shot(o.shot);
         st.npcText = text;
         st.speaking = true;
+        st.npcReady = false;
+        st.npcNextLbl = o.pause ? (o.nextLabel || "Дальше →") : "";
+
+        let skipped = false;
+        let nextPromise = null;
+        if (o.pause) {
+          nextPromise = new Promise((res) => {
+            st.npcNext = () => {
+              skipped = true;
+              Voice.stop();
+              res();
+            };
+          });
+        }
+
         renderNpc();
         toTop(host);
-        const ok = await speak(tok, "guard", text, o);
+        const sp = speak(tok, "guard", text, o);
+        const ok = o.pause ? await Promise.race([sp, nextPromise.then(() => !dead())]) : await sp;
         st.speaking = false;
-        if (ok && !finished) renderNpc();
-        return ok && !finished;
+        if (!ok || dead()) { st.npcNext = null; return false; }
+
+        if (o.pause) {
+          if (o.afterThought) {
+            st.thought = o.afterThought;
+            renderMe();
+            if (!skipped) thinkAloud(o.afterThought);
+          }
+          if (!skipped && st.npcNext) {
+            st.npcReady = true;
+            renderNpc();
+            await nextPromise;
+            if (dead()) return false;
+            Voice.stop();
+          }
+        } else {
+          renderNpc();
+        }
+        return !dead();
       };
       const ponder = async (text, ms = 2000) => {
         st.thought = text;
@@ -527,10 +574,10 @@
       // Коул читает чек вслух и задаёт один вопрос. Ответ потом сверит Вэнс.
       const receiptTalk = async () => {
         cue("gate.receipt.read");
-        if (!(await cole(C.readReceipt, { shot: "gate-cole-monitor", hold: 1.2 }))) return false;
+        if (!(await cole(C.readReceipt, { shot: "gate-cole-monitor", hold: 1.2, pause: true }))) return false;
         cue("gate.silence");
         shot("gate-cole-watch");
-        if (!(await wait(tok, 600))) return false;
+        if (!(await wait(tok, 400))) return false;
         if (!(await cole(C.longNight))) return false;
         st.thought = "";
         const r = await choose([
@@ -542,9 +589,9 @@
         if (dead()) return false;
         st.story = r.o.id === "usual" ? "" : r.o.id;
         st.said = r.o.en;
-        if (!(await cole(r.o.reply))) return false;
         if (r.o.heat && penalty(r.o.heat, "чек с Шоссе 9 записан в журнал")) return false;
-        return ponder(TH.logged, 1500);
+        if (!(await cole(r.o.reply, { pause: true, afterThought: TH.logged }))) return false;
+        return !dead();
       };
       // Всё из кулака — в лоток, на глазах у Коула.
       const surrender = async () => {
@@ -553,11 +600,11 @@
         st.mode = "idle";
         render();
         if (st.lied) {
-          if (!(await cole(C.saidEmpty, { shot: "gate-cole-sus" }))) return false;
+          if (!(await cole(C.saidEmpty, { shot: "gate-cole-sus", pause: true }))) return false;
           if (penalty(6, "достал вещь из «пустого» кармана")) return false;
           shot("gate-cole-watch");
         }
-        if (h.includes("blister") && !(await cole(C.blister))) return false;
+        if (h.includes("blister") && !(await cole(C.blister, { pause: true }))) return false;
         if (h.includes("receipt") && !(await receiptTalk())) return false;
         return !dead();
       };
@@ -645,20 +692,18 @@
       const main = async () => {
         cue("gate.start");
         if (!(await wait(tok, 700))) return;
-        if (!(await cole(C.mutter, { hold: 1.1 }))) return;
+        if (!(await cole(C.mutter, { hold: 1.1, pause: true }))) return;
         st.eye = "watch";
         render();
-        if (!(await cole(C.hello, { shot: "gate-cole-watch", hold: 1.05 }))) return;
-        if (!(await ponder(TH.arrive, 1200))) return;
+        if (!(await cole(C.hello, { shot: "gate-cole-watch", hold: 1.05, pause: true, afterThought: TH.arrive }))) return;
         if (!(await cole(C.help))) return;
         st.thought = "";
         await word(W.empty, { goal: "Подскажи Коулу слово: ставь буквы по порядку. Слова в подсказке кликаются — будет перевод." });
         if (dead()) return;
-        if (!(await cole(C.empty, { shot: "gate-cole-ok" }))) return;
+        if (!(await cole(C.empty, { shot: "gate-cole-ok", pause: true }))) return;
         st.eye = "away";
         render();
-        if (!(await cole(C.dontTell, { shot: "gate-cole-monitor" }))) return;
-        if (!(await ponder(TH.typing, 2400))) return;
+        if (!(await cole(C.dontTell, { shot: "gate-cole-monitor", pause: true, afterThought: TH.typing }))) return;
 
         // Три обычные вещи: Коул называет карман, игрок открывает его.
         st.eye = "watch";
@@ -676,14 +721,13 @@
           st.show = item;
           cue("gate.pocket", { item });
           render();
-          await Promise.all([ponder(ITEMS[item].thought, 900), Promise.resolve()]);
-          if (dead()) return;
-          if (!(await cole(quip))) return;
+          if (!(await cole(quip, { pause: true, afterThought: ITEMS[item].thought }))) return;
+          st.thought = "";
         }
         st.show = "";
         st.thought = "";
         renderMe();
-        if (!(await cole(C.busy, { shot: "gate-cole-monitor" }))) return;
+        if (!(await cole(C.busy, { shot: "gate-cole-monitor", pause: true }))) return;
         if (!(await cole(C.inside))) return;
         await pocket("inner");
         if (dead()) return;
@@ -698,7 +742,7 @@
         }
         shot("gate-cole-watch");
         render();
-        if (st.where.blister === "tray" && !(await cole(C.blister))) return;
+        if (st.where.blister === "tray" && !(await cole(C.blister, { pause: true }))) return;
         if (st.where.receipt === "tray" && !(await receiptTalk())) return;
         if (hot()) {
           if (!(await ponder(TH.hold, 1800))) return;
@@ -711,7 +755,7 @@
           if (dead()) return;
           if (r.o.id === "lie") {
             st.lied = true;
-            if (!(await cole(C.allRight))) return;
+            if (!(await cole(C.allRight, { pause: true }))) return;
           } else if (!(await surrender())) return;
         }
 
@@ -719,21 +763,21 @@
         st.thought = "";
         st.mode = "idle";
         render();
-        if (!(await cole(C.stuck, { shot: "gate-cole-monitor" }))) return;
+        if (!(await cole(C.stuck, { shot: "gate-cole-monitor", pause: true }))) return;
         if (!(await cole(C.clue2, { hold: 1.15 }))) return;
         if (st.where.receipt === "hand") { st.thought = TH.irony; thinkAloud(TH.irony); }
         shot("gate-cole-watch");
         await word(W.receipt, {});
         if (dead()) return;
         st.thought = "";
-        if (!(await cole(C.receiptWord, { shot: "gate-cole-ok" }))) return;
+        if (!(await cole(C.receiptWord, { shot: "gate-cole-ok", pause: true }))) return;
         if (hot()) { if (!(await windowBeat())) return; }
-        else { shot("gate-cole-monitor"); if (!(await wait(tok, 900))) return; }
+        else { shot("gate-cole-monitor"); if (!(await wait(tok, 700))) return; }
         st.eye = "watch";
         st.word = null;
         st.mode = "idle";
         render();
-        if (!(await cole(C.there, { shot: "gate-cole-watch" }))) return;
+        if (!(await cole(C.there, { shot: "gate-cole-watch", pause: true }))) return;
 
         // Слово MEMORY: второй шанс, две попытки.
         if (hot()) {
@@ -745,11 +789,11 @@
           if (dead()) return;
           st.thought = "";
           if (r.solved) {
-            if (!(await cole(C.memoryWord, { shot: "gate-cole-ok" }))) return;
+            if (!(await cole(C.memoryWord, { shot: "gate-cole-ok", pause: true }))) return;
             if (!(await windowBeat())) return;
             st.eye = "watch";
             shot("gate-cole-watch");
-          } else if (!(await cole(C.neverMind))) return;
+          } else if (!(await cole(C.neverMind, { pause: true }))) return;
           st.word = null;
           st.mode = "idle";
           render();
@@ -768,7 +812,7 @@
         st.thought = "";
         render();
         cue("gate.silence");
-        if (!(await cole(C.openHands, { shot: "gate-cole-sus", hold: 1.2 }))) return;
+        if (!(await cole(C.openHands, { shot: "gate-cole-sus", hold: 1.2, pause: true }))) return;
         let caught = false;
         if (hot()) {
           const ok = await handsGame();
@@ -781,20 +825,19 @@
             st.hands = null;
             cue("gate.found");
             render();
-            if (!(await cole(C.whatsThis, { shot: "gate-cole-sus" }))) return;
+            if (!(await cole(C.whatsThis, { shot: "gate-cole-sus", pause: true }))) return;
             if (penalty(16, "пытался пронести вещь мимо лотка")) return;
             shot("gate-cole-watch");
-            if (hidden.includes("blister") && !(await cole(C.blister))) return;
+            if (hidden.includes("blister") && !(await cole(C.blister, { pause: true }))) return;
             if (hidden.includes("receipt") && !(await receiptTalk())) return;
           } else {
             inHand().forEach((id) => { st.where[id] = "kept"; });
             st.hands = null;
             render();
-            if (!(await cole(C.clean, { shot: "gate-cole-watch" }))) return;
             Juice.xp(15, $(".rc-me", host), "пронёс мимо досмотра");
-            if (!(await ponder(TH.sleight, 3200))) return;
+            if (!(await cole(C.clean, { shot: "gate-cole-watch", pause: true, afterThought: TH.sleight }))) return;
           }
-        } else if (!(await cole(C.clean, { shot: "gate-cole-watch" }))) return;
+        } else if (!(await cole(C.clean, { shot: "gate-cole-watch", pause: true }))) return;
 
         // Выход: «проходите», последнее слово и совет в спину.
         st.eye = "";
@@ -802,16 +845,16 @@
         st.mode = "idle";
         cue("gate.clear");
         render();
-        if (!(await cole(C.clear, { shot: "gate-cole-ok" }))) return;
+        if (!(await cole(C.clear, { shot: "gate-cole-ok", pause: true }))) return;
         if (!caught) {
           if (!(await cole(C.clue4, { shot: "gate-cole-monitor", hold: 1.1 }))) return;
           await word(W.alibi, {});
           if (dead()) return;
-          if (!(await cole(C.alibiWord, { shot: "gate-cole-ok" }))) return;
+          if (!(await cole(C.alibiWord, { shot: "gate-cole-ok", pause: true }))) return;
           st.word = null;
         }
         cue("gate.silence");
-        if (!(await wait(tok, 500))) return;
+        if (!(await wait(tok, 400))) return;
         shot("gate-cole-watch", { push: "slow" });
         st.mode = "idle";
         renderMe();
@@ -857,6 +900,7 @@
         const a = document.activeElement;
         if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA")) return;
         if (st.card) return;
+        if (st.npcNext && e.key === "Enter") { e.preventDefault(); nextNpc(); return; }
         if (st.mode === "word" && st.word && !st.word.solved) {
           const w = st.word;
           if (/^[1-4]$/.test(e.key)) { e.preventDefault(); pickTile(Number(e.key) - 1); }
@@ -884,6 +928,7 @@
         if (act) {
           const a = act.dataset.act;
           if (a === "tr") { st.tr = !st.tr; renderNpc(); }
+          else if (a === "next") nextNpc();
           else if (a === "optTr") { st.optTr = !st.optTr; renderMe(); }
           else if (a === "mic" && vp) { vp.toggle(); setTimeout(renderMe, 60); }
           else if (a === "yes") finalPick("yes", false);

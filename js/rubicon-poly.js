@@ -195,6 +195,7 @@
       const f = state.flags;
       const st = {
         npcText: "", seq: 0, speaking: false, tr: false, optTr: false, npcTools: true,
+        npcNext: null, npcReady: false, npcNextLbl: "",
         mode: "idle", // idle | action | cards | list | choose
         thought: "", goal: "", note: "",
         bpm: 84, target: 84, on: false,
@@ -230,6 +231,7 @@
       const H = (bpm) => clamp((bpm - 60) / 80, 0.03, 1);
 
       const cleanup = () => {
+        if (st.npcNext) { const fn = st.npcNext; st.npcNext = null; fn(); }
         clearInterval(iv);
         if (trace) trace.stop();
         if (vp) vp.stop();
@@ -290,7 +292,7 @@
       // ── отрисовка ──
       const renderNpc = () => {
         const n = el(".rc-npc");
-        if (n) n.innerHTML = npcHTML({ name: "Arthur Vance", tag: "Директор безопасности", text: st.npcText, speaking: st.speaking, tr: st.tr, tools: st.npcTools });
+        if (n) n.innerHTML = npcHTML({ name: "Arthur Vance", tag: "Директор безопасности", text: st.npcText, speaking: st.speaking, tr: st.tr, tools: st.npcTools, next: !!st.npcNext, ready: st.npcReady, nextLabel: st.npcNextLbl || "Дальше →" });
       };
       const micHTML = () => (vp && vp.ok
         ? `<button type="button" class="rc-ghost ${vp.live ? "is-live" : ""}" data-act="mic">${vp.live ? "Слушаю… нажми ещё раз" : "Сказать вслух"}</button>` : "<span></span>");
@@ -353,23 +355,69 @@
       };
 
       // ── речь и мысли ──
+      const nextNpc = () => {
+        if (!st.npcNext) return;
+        const fn = st.npcNext;
+        st.npcNext = null;
+        st.npcReady = false;
+        st.npcNextLbl = "";
+        st.npcText = "";
+        UI.hideGloss();
+        Sound.sfx("click");
+        renderNpc();
+        fn();
+      };
       const vance = async (text, o = {}) => {
         if (o.shot) shot(o.shot, { push: o.push });
         const id = (st.seq += 1);
         st.npcText = text;
         st.npcTools = !o.ru;
         st.speaking = true;
+        st.npcReady = false;
+        st.npcNextLbl = o.pause ? (o.nextLabel || "Дальше →") : "";
+
+        let skipped = false;
+        let nextPromise = null;
+        if (o.pause) {
+          nextPromise = new Promise((res) => {
+            st.npcNext = () => {
+              skipped = true;
+              Voice.stop();
+              res();
+            };
+          });
+        }
+
         renderNpc();
         toTop(host);
-        let ok;
+        let sp;
         if (o.ru) {
           // Реплика по-русски: без кнопок перевода и без браузерного голоса — он прочёл бы её по-английски.
           cue("poly.russian", { text });
-          ok = Voice.hasLocal && Voice.hasLocal("vance", text) ? await speak(tok, "vance", text, o) : await wait(tok, 2600);
-        } else ok = await speak(tok, "vance", text, o);
+          sp = Voice.hasLocal && Voice.hasLocal("vance", text) ? speak(tok, "vance", text, o) : wait(tok, 2600);
+        } else sp = speak(tok, "vance", text, o);
+        const ok = o.pause ? await Promise.race([sp, nextPromise.then(() => !dead())]) : await sp;
         if (st.seq === id) st.speaking = false;
-        if (ok && !finished) renderNpc();
-        return ok && !finished;
+        if (!ok || dead()) { st.npcNext = null; return false; }
+
+        if (o.onDone) o.onDone(skipped);
+        if (o.pause) {
+          if (o.afterThought) {
+            st.thought = o.afterThought;
+            renderMe();
+            if (!skipped) thinkAloud(o.afterThought);
+          }
+          if (!skipped && st.npcNext) {
+            st.npcReady = true;
+            renderNpc();
+            await nextPromise;
+            if (dead()) return false;
+            Voice.stop();
+          }
+        } else {
+          renderNpc();
+        }
+        return !dead();
       };
       const think = (text) => { st.thought = text; renderMe(); return thinkAloud(text); };
       const pen = (n, why) => { Heat.add(n, why); return Heat.over(); };
@@ -387,6 +435,8 @@
       const failOut = async () => {
         if (finished) return;
         finished = true;
+        st.npcNext = null;
+        st.npcReady = false;
         st.mode = "idle";
         if (vp) vp.stop();
         shot("poly-vance-cold");
@@ -608,34 +658,31 @@
         if (dead()) return;
         setSlot(0, { cur: false, ghost: 0, peak: 131, mark: true });
         setRead(`На ленте: <b class="is-over">«MY NAME» — 131</b>`);
-        if (!(await vance(VN.n131, { shot: "poly-vance-eyes", push: "slow", hold: 1.25 }))) return;
+        if (!(await vance(VN.n131, { shot: "poly-vance-eyes", push: "slow", hold: 1.25, pause: true }))) return;
         st.target = 92;
-        if (!(await vance(VN.first, { shot: "poly-vance-smile" }))) return;
-        await Promise.all([think(TH.first), wait(tok, 1800)]);
-        if (dead()) return;
+        if (!(await vance(VN.first, { shot: "poly-vance-smile", pause: true, afterThought: TH.first }))) return;
         st.thought = "";
         renderMe();
 
         // 2. Другой тест.
         if (f.rbPulseSchool || f.rbKevinWarned) {
-          if (!(await vance(VN.ears, { shot: "poly-vance-calm", hold: 1.1 }))) return;
-          await Promise.all([think(TH.ears), wait(tok, 1500)]);
-          if (dead()) return;
+          if (!(await vance(VN.ears, { shot: "poly-vance-calm", hold: 1.1, pause: true, afterThought: TH.ears }))) return;
+          st.thought = "";
+          renderMe();
         }
-        if (!(await vance(VN.diff, { shot: "poly-vance-read" }))) return;
-        if (!(await vance(VN.memory, { shot: "poly-vance-calm", push: "slow", hold: 1.25 }))) return;
-        await Promise.all([think(TH.memory), wait(tok, 1700)]);
-        if (dead()) return;
+        if (!(await vance(VN.diff, { shot: "poly-vance-read", pause: true }))) return;
+        if (!(await vance(VN.memory, { shot: "poly-vance-calm", push: "slow", hold: 1.25, pause: true, afterThought: TH.memory }))) return;
         st.thought = "";
         st.target = 86;
+        renderMe();
 
         // 3. Фокус с картой: машина находит карту сама.
         cue("poly.cards");
-        if (!(await vance(VN.trick, { shot: "poly-vance-smile" }))) return;
+        if (!(await vance(VN.trick, { shot: "poly-vance-smile", pause: true }))) return;
         if (!(await vance(VN.pick))) return;
         const card1 = await pickCard("");
         if (dead()) return;
-        if (!(await vance(VN.sayNo, { shot: "poly-vance-read" }))) return;
+        if (!(await vance(VN.sayNo, { shot: "poly-vance-read", pause: true }))) return;
         const mkCards = (mine) => shuffle(CARDS).map((c) => ({ id: c.id, label: c.ru, glyph: c.r + c.s, red: c.red, line: c.line, react: c.id === mine.id ? 124 : 0, thought: "" }));
         let res = await runList({
           id: "cards1", title: "Rubicon · Card test", allow: false, items: mkCards(card1),
@@ -643,10 +690,10 @@
         });
         if (!res) return;
         score(true, false);
-        if (!(await vance(VN.found, { shot: "poly-vance-smile", hold: 1.1 }))) return;
-        await Promise.all([think(TH.card), wait(tok, 1700)]);
-        if (dead()) return;
-        if (!(await vance(VN.whole, { shot: "poly-vance-calm", hold: 1.1 }))) return;
+        if (!(await vance(VN.found, { shot: "poly-vance-smile", hold: 1.1, pause: true, afterThought: TH.card }))) return;
+        st.thought = "";
+        renderMe();
+        if (!(await vance(VN.whole, { shot: "poly-vance-calm", hold: 1.1, pause: true }))) return;
 
         // 4. Второй круг: спрячь карту. Здесь появляются выдох и укус.
         st.myCard = null;
@@ -668,6 +715,7 @@
         st.showedFake = faked;
         st.showedCalm = !mineShown;
         f.rbShowedFake = faked;
+        const askWhoTaught = !faked && !mineShown && (f.rbPulseSchool || f.rbKevinWarned);
         if (faked && !mineShown) {
           if (!(await vance(VN.found, { shot: "poly-vance-smile" }))) return;
           await action("Показать свою карту", { goal: `Он показывает на карту «<b>${esc(res.fake.label)}</b>». Твоя — <b>${esc(card2.ru)}</b>.`, thought: "" });
@@ -675,47 +723,46 @@
           cue("poly.cards.reveal");
           await wait(tok, 900);
           if (dead()) return;
-          if (!(await vance(VN.youFirst, { shot: "poly-vance-eyes", push: "slow", hold: 1.3 }))) return;
+          if (!(await vance(VN.youFirst, { shot: "poly-vance-eyes", push: "slow", hold: 1.3, pause: true }))) return;
         } else if (faked) {
-          if (!(await vance(VN.twoCard, { shot: "poly-vance-lean", hold: 1.2 }))) return;
+          if (!(await vance(VN.twoCard, { shot: "poly-vance-lean", hold: 1.2, pause: true }))) return;
         } else if (!mineShown) {
-          if (!(await vance(VN.flatCard, { shot: "poly-vance-calm", hold: 1.1 }))) return;
-        } else if (!(await vance(VN.cardAgain, { shot: "poly-vance-smile" }))) return;
+          if (!(await vance(VN.flatCard, { shot: "poly-vance-calm", hold: 1.1, pause: !askWhoTaught }))) return;
+        } else if (!(await vance(VN.cardAgain, { shot: "poly-vance-smile", pause: true }))) return;
         if (faked) {
-          if (!(await vance(VN.notThat, { shot: "poly-vance-cold", hold: 1.2 }))) return;
-          await Promise.all([think(TH.showoff), wait(tok, 1500)]);
-          if (dead()) return;
+          if (!(await vance(VN.notThat, { shot: "poly-vance-cold", hold: 1.2, pause: true, afterThought: TH.showoff }))) return;
           if (pen(8, "показал Вэнсу приём, которому инженеров не учат")) return failOut();
           score(false, false);
-        } else if (!mineShown && (f.rbPulseSchool || f.rbKevinWarned)) {
+        } else if (askWhoTaught) {
           // Кто научил дышать: мелочь, которую Вэнс уже знает.
           r = await choose([opt("kevin", ME.kevin), opt("luck", ME.luck)], { goal: "Он ждёт: кто научил тебя так дышать?" });
           if (dead()) return;
           if (r.o.id === "kevin") {
-            if (!(await vance(kevinTrue, { shot: "poly-vance-smile" }))) return;
+            if (!(await vance(kevinTrue, { shot: "poly-vance-smile", pause: true }))) return;
             score(true, r.viaVoice);
           } else {
-            if (!(await vance(luckTwice, { shot: "poly-vance-cold" }))) return;
+            if (!(await vance(luckTwice, { shot: "poly-vance-cold", pause: true }))) return;
             if (pen(8, "соврал в мелочи, которую Вэнс слышал сам")) return failOut();
             score(false, r.viaVoice);
           }
         } else score(!mineShown, false);
         st.thought = "";
-        if (!(await vance(VN.enough, { shot: "poly-vance-read" }))) return;
+        renderMe();
+        if (!(await vance(VN.enough, { shot: "poly-vance-read", pause: true }))) return;
 
         // 5. Второй кофе. Тело знает то, чего не знает голова.
         const rc = f.rbReceipt || "";
         if (rc === "found") {
-          if (!(await vance(VN.rcFound, { shot: "poly-vance-cold" }))) return;
+          if (!(await vance(VN.rcFound, { shot: "poly-vance-cold", pause: true }))) return;
           if (pen(6, "вещь, которую ты прятал от охраны")) return failOut();
         }
         if (rc === "logged" || rc === "found") {
-          if (!(await vance(VN.rcAsk, { shot: "poly-vance-read", hold: 1.1 }))) return;
+          if (!(await vance(VN.rcAsk, { shot: "poly-vance-read", hold: 1.1, pause: true }))) return;
         } else {
-          if (!(await vance(VN.cups, { shot: "poly-vance-read", hold: 1.1 }))) return;
-          if (!(await vance(VN.whoFor))) return;
+          if (!(await vance(VN.cups, { shot: "poly-vance-read", hold: 1.1, pause: true }))) return;
+          if (!(await vance(VN.whoFor, { pause: true }))) return;
         }
-        if (!(await vance(VN.guess, { shot: "poly-vance-calm" }))) return;
+        if (!(await vance(VN.guess, { shot: "poly-vance-calm", pause: true }))) return;
         res = await runList({
           id: "cup", title: "List 1 · The second coffee", allow: true,
           goal: "Что Вэнс прочтёт на ленте — решаешь ты. Пик не всегда надо прятать: подумай, что он <b>значит для него</b>.",
@@ -731,16 +778,14 @@
         const cupFake = res.fake ? res.fake.id : "";
         f.rbCup = womanShown ? (cupFake ? "womanPlus" : "woman") : (cupFake || "flat");
         if (womanShown && !cupFake) {
-          if (!(await vance(VN.cupWoman, { shot: "poly-vance-smile", hold: 1.15 }))) return;
-          await Promise.all([think(TH.womanAfter), wait(tok, 1700)]);
-          if (dead()) return;
+          if (!(await vance(VN.cupWoman, { shot: "poly-vance-smile", hold: 1.15, pause: true, afterThought: TH.womanAfter }))) return;
           score(true, false);
         } else if (womanShown) {
-          if (!(await vance(VN.cupWomanPlus, { shot: "poly-vance-calm" }))) return;
+          if (!(await vance(VN.cupWomanPlus, { shot: "poly-vance-calm", pause: true }))) return;
           score(true, false);
         } else {
           const line = cupFake === "colleague" ? VN.cupColleague : cupFake === "stranger" ? VN.cupStranger : cupFake === "family" ? VN.cupFamily : VN.cupFlat;
-          if (!(await vance(line, { shot: "poly-vance-lean", hold: 1.15 }))) return;
+          if (!(await vance(line, { shot: "poly-vance-lean", hold: 1.15, pause: true }))) return;
           const cost = cupFake === "stranger" ? 14 : cupFake === "family" ? 12 : cupFake === "colleague" ? 10 : 8;
           const why = cupFake === "stranger" ? "лента показала ночную встречу с незнакомцем" : cupFake === "family" ? "лента показала семью, которой нет в деле" : cupFake === "colleague" ? "лента показала коллегу: Вэнс опросит отдел" : "ровная лента там, где кто-то точно был";
           if (pen(cost, why)) return failOut();
@@ -750,17 +795,17 @@
         renderMe();
         const bl = f.rbBlister || "";
         if (bl === "logged" || bl === "found") {
-          if (!(await vance(VN.medBlister, { shot: "poly-vance-read", hold: 1.1 }))) return;
-          if (!(await vance(VN.medLater, { shot: "poly-vance-calm" }))) return;
+          if (!(await vance(VN.medBlister, { shot: "poly-vance-read", hold: 1.1, pause: true }))) return;
+          if (!(await vance(VN.medLater, { shot: "poly-vance-calm", pause: true }))) return;
           if (pen(6, "пустой блистер без надписи — в журнале у Вэнса")) return failOut();
         }
 
         // 6. Где устройство. Тело знает подвал.
         cue("poly.places");
-        if (!(await vance(VN.care, { shot: "poly-vance-cold", push: "slow" }))) return;
-        if (!(await vance(VN.device, { hold: 1.15 }))) return;
-        if (!(await vance(VN.knows, { shot: "poly-vance-eyes", push: "slow", hold: 1.2 }))) return;
-        if (!(await vance(VN.five, { shot: "poly-vance-read" }))) return;
+        if (!(await vance(VN.care, { shot: "poly-vance-cold", push: "slow", pause: true }))) return;
+        if (!(await vance(VN.device, { hold: 1.15, pause: true }))) return;
+        if (!(await vance(VN.knows, { shot: "poly-vance-eyes", push: "slow", hold: 1.2, pause: true }))) return;
+        if (!(await vance(VN.five, { shot: "poly-vance-read", pause: true }))) return;
         const tail = shuffle([
           { id: "seven", label: "FLOOR 7", line: VN.plSeven, react: 100, thought: TH.seven },
           { id: "roof", label: "ROOF", line: VN.plRoof },
@@ -781,36 +826,32 @@
         const decoy = res.fake ? res.fake.id : "";
         f.rbPlace = baseShown ? (decoy ? "both" : "basement") : (decoy || "flat");
         if (baseShown && !decoy) {
-          if (!(await vance(VN.resBasement, { shot: "poly-vance-eyes", push: "slow", hold: 1.3 }))) return;
-          if (!(await vance(VN.resBasement2, { shot: "poly-vance-cold", hold: 1.1 }))) return;
+          if (!(await vance(VN.resBasement, { shot: "poly-vance-eyes", push: "slow", hold: 1.3, pause: true }))) return;
+          if (!(await vance(VN.resBasement2, { shot: "poly-vance-cold", hold: 1.1, pause: true, afterThought: TH.afterShown }))) return;
           if (pen(28, "лента показала, что ты узнал подвал")) return failOut();
           score(false, false);
         } else if (baseShown) {
-          if (!(await vance(VN.resBoth, { shot: "poly-vance-lean", hold: 1.2 }))) return;
+          if (!(await vance(VN.resBoth, { shot: "poly-vance-lean", hold: 1.2, pause: true, afterThought: TH.afterShown }))) return;
           if (pen(14, "один из двух пиков — подвал")) return failOut();
           score(false, false);
         } else if (decoy) {
           if (decoy === "roof") {
-            if (!(await vance(VN.resRoof, { shot: "poly-vance-read", hold: 1.15 }))) return;
-            if (!(await vance(VN.resRoof2, { shot: "poly-vance-calm" }))) return;
+            if (!(await vance(VN.resRoof, { shot: "poly-vance-read", hold: 1.15, pause: true }))) return;
+            if (!(await vance(VN.resRoof2, { shot: "poly-vance-calm", pause: true, afterThought: st.showedFake ? "" : TH.afterHidden }))) return;
           } else if (decoy === "seven") {
-            if (!(await vance(VN.resSeven, { shot: "poly-vance-lean", hold: 1.15 }))) return;
-            if (!(await vance(VN.resSeven2, { shot: "poly-vance-cold" }))) return;
-            await Promise.all([think(TH.sevenGuilt), wait(tok, 1600)]);
-            if (dead()) return;
-          } else if (!(await vance(decoy === "garage" ? VN.resGarage : VN.resLobby, { shot: "poly-vance-read", hold: 1.1 }))) return;
+            if (!(await vance(VN.resSeven, { shot: "poly-vance-lean", hold: 1.15, pause: true }))) return;
+            if (!(await vance(VN.resSeven2, { shot: "poly-vance-cold", pause: true, afterThought: TH.sevenGuilt }))) return;
+          } else if (!(await vance(decoy === "garage" ? VN.resGarage : VN.resLobby, { shot: "poly-vance-read", hold: 1.1, pause: true, afterThought: st.showedFake ? "" : TH.afterHidden }))) return;
           if (st.showedFake) {
-            if (!(await vance(VN.putThere, { shot: "poly-vance-eyes", push: "slow", hold: 1.25 }))) return;
+            if (!(await vance(VN.putThere, { shot: "poly-vance-eyes", push: "slow", hold: 1.25, pause: true, afterThought: TH.afterHidden }))) return;
             if (pen(8, "приём с ложным пиком Вэнс уже видел на карте")) return failOut();
           }
           score(!st.showedFake, false);
         } else {
-          if (!(await vance(VN.resFlat, { shot: "poly-vance-lean", hold: 1.2 }))) return;
+          if (!(await vance(VN.resFlat, { shot: "poly-vance-lean", hold: 1.2, pause: true, afterThought: TH.afterHidden }))) return;
           if (pen(st.showedCalm || st.showedFake ? 12 : 6, "ровная лента на всех пяти местах")) return failOut();
           score(false, false);
         }
-        await Promise.all([think(baseShown ? TH.afterShown : TH.afterHidden), wait(tok, 1900)]);
-        if (dead()) return;
         st.thought = "";
         renderMe();
 
@@ -819,7 +860,7 @@
         st.npcText = "";
         renderNpc();
         setRead("Вэнс пишет в планшет. Лента идёт.");
-        if (!(await wait(tok, 1600))) return;
+        if (!(await wait(tok, 1200))) return;
         if (!(await vance(VN.shoelace, { ru: true }))) return;
         st.target = 116;
         st.bpm += (116 - st.bpm) * 0.5;
@@ -849,22 +890,22 @@
           await wait(tok, 1400);
           cue("poly.silence.end");
           if (dead()) return;
-          if (!(await vance(VN.reflexCaught, { shot: "poly-vance-eyes", push: "slow", hold: 1.3 }))) return;
+          if (!(await vance(VN.reflexCaught, { shot: "poly-vance-eyes", push: "slow", hold: 1.3, pause: true }))) return;
           if (pen(22, "понял русскую фразу и показал это")) return failOut();
           score(false, r.viaVoice);
         } else if (r.o.id === "catch") {
           if (!calmed) {
             f.rbReflex = "spike";
-            if (!(await vance(VN.reflexSpike, { shot: "poly-vance-eyes", push: "slow", hold: 1.25 }))) return;
+            if (!(await vance(VN.reflexSpike, { shot: "poly-vance-eyes", push: "slow", hold: 1.25, pause: true }))) return;
             if (pen(12, "пульс выдал, что ты понял русскую фразу")) return failOut();
           } else {
             f.rbReflex = "clean";
-            if (!(await vance(VN.reflexClean, { shot: "poly-vance-read" }))) return;
+            if (!(await vance(VN.reflexClean, { shot: "poly-vance-read", pause: true }))) return;
           }
           score(calmed, r.viaVoice);
         } else {
           f.rbReflex = "heard";
-          if (!(await vance(VN.reflexHeard, { shot: "poly-vance-lean", hold: 1.15 }))) return;
+          if (!(await vance(VN.reflexHeard, { shot: "poly-vance-lean", hold: 1.15, pause: true }))) return;
           if (pen(calmed ? 6 : 12, "узнал русский язык на слух")) return failOut();
           score(false, r.viaVoice);
         }
@@ -884,9 +925,9 @@
         el(".pg-slot[data-slot='1']").classList.add("is-felt");
         setSlot(2, { cur: true });
         setRead("Что почувствовал ты сам: <b class=\"is-over\">имя — 131</b>, <b class=\"is-over\">подвал — 127</b>. Остался один вопрос.");
-        if (!(await vance(VN.mainPre, { shot: "poly-vance-cold", push: "slow", hold: 1.3 }))) return;
-        if (!(await vance(VN.noTricks, { shot: "poly-vance-eyes", push: "slow", hold: 1.15 }))) return;
-        await wait(tok, 900);
+        if (!(await vance(VN.mainPre, { shot: "poly-vance-cold", push: "slow", hold: 1.3, pause: true }))) return;
+        if (!(await vance(VN.noTricks, { shot: "poly-vance-eyes", push: "slow", hold: 1.15, pause: true }))) return;
+        await wait(tok, 500);
         if (dead()) return;
         if (!(await vance(VN.mainAsk, { hold: 1.25 }))) return;
         let clean = true;
@@ -913,10 +954,8 @@
         st.bpm = 72;
         setSlot(2, { cur: false, peak: 72 });
         setRead("Имя — <b class=\"is-over\">131</b>. Подвал — <b class=\"is-over\">127</b>. Взлом — <b>72</b>.");
-        if (!(await vance(VN.flat, { hold: 1.4 }))) return;
         score(clean, r.viaVoice);
-        await Promise.all([think(TH.tape), wait(tok, 3200)]);
-        if (dead()) return;
+        if (!(await vance(VN.flat, { hold: 1.4, pause: true, afterThought: TH.tape }))) return;
         cue("poly.vacuum.end");
 
         // 9. Вердикт и задание.
@@ -924,32 +963,34 @@
         f.rbPolyFlagged = flagged;
         st.thought = "";
         renderMe();
-        if (!(await vance(flagged ? VN.flagged : VN.clean, { shot: flagged ? "poly-vance-cold" : "poly-vance-smile", hold: 1.15 }))) return;
-        if (!(await vance(VN.task1, { shot: "poly-vance-calm" }))) return;
-        if (!(await vance(VN.task2, { shot: "poly-vance-eyes", push: "slow", hold: 1.15 }))) return;
+        if (!(await vance(flagged ? VN.flagged : VN.clean, { shot: flagged ? "poly-vance-cold" : "poly-vance-smile", hold: 1.15, pause: true }))) return;
+        if (!(await vance(VN.task1, { shot: "poly-vance-calm", pause: true }))) return;
+        if (!(await vance(VN.task2, { shot: "poly-vance-eyes", push: "slow", hold: 1.15, pause: true }))) return;
         if (!(await vance(VN.task3, { shot: "poly-vance-calm" }))) return;
 
         // 10. Укол на выходе. Игрок сам тянется снять датчик — и Вэнс его останавливает.
-        st.npcText = "";
-        renderNpc();
         await action("Снять датчик");
         if (dead()) return;
-        if (!(await vance(VN.done, { shot: "poly-vance-read" }))) return;
+        if (!(await vance(VN.done, { shot: "poly-vance-read", pause: true }))) return;
         cue("poly.sting");
-        await wait(tok, 520);
+        await wait(tok, 450);
         if (dead()) return;
         const docNote = (state.flags && state.flags.rbNote) || {};
         const stingLine = docNote.fluent && docNote.someone ? VN.stingBoth : docNote.fluent ? VN.stingFluent : docNote.someone ? VN.stingSomeone : VN.sting;
-        if (!(await vance(stingLine, { shot: "poly-vance-calm", push: "slow", hold: 1.3 }))) return;
-        st.target = 126;
-        st.bpm += 22;
-        flash("bad");
-        Clues.add("millerWitness", true);
-        cue("poly.spike", { peak: 126 });
-        shot("poly-vance-read");
-        await Promise.all([think(TH.sting), wait(tok, 2200)]);
-        if (dead()) return;
-        if (!(await vance(VN.relax, { shot: "poly-vance-smile", hold: 1.2 }))) return;
+        if (!(await vance(stingLine, {
+          shot: "poly-vance-calm", push: "slow", hold: 1.3, pause: true, afterThought: TH.sting,
+          onDone: () => {
+            st.target = 126;
+            st.bpm += 22;
+            flash("bad");
+            Clues.add("millerWitness", true);
+            cue("poly.spike", { peak: 126 });
+            shot("poly-vance-read");
+          }
+        }))) return;
+        st.thought = "";
+        renderMe();
+        if (!(await vance(VN.relax, { shot: "poly-vance-smile", hold: 1.2, pause: true }))) return;
         if (!(await vance(VN.rest, { shot: "poly-vance-calm", push: "slow", hold: 1.3 }))) return;
 
         // След сцены: что увидел Вэнс и что почувствовал ты.
@@ -997,6 +1038,7 @@
         if (dead() || Game.paused || !$("#modal").hidden) return;
         const a = document.activeElement;
         if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA")) return;
+        if (st.npcNext && e.key === "Enter") { e.preventDefault(); nextNpc(); return; }
         if (st.mode === "list" && /^[1-3]$/.test(e.key)) { e.preventDefault(); answer(Number(e.key) - 1); return; }
         if (st.mode === "list" && e.key === "Enter") { e.preventDefault(); answer(0); return; }
         if (st.mode === "cards" && /^[1-4]$/.test(e.key)) { e.preventDefault(); tapCard(Number(e.key) - 1); return; }
@@ -1019,6 +1061,7 @@
         if (act) {
           const a = act.dataset.act;
           if (a === "tr") { st.tr = !st.tr; renderNpc(); }
+          else if (a === "next") nextNpc();
           else if (a === "optTr") { st.optTr = !st.optTr; renderMe(); }
           else if (a === "mic" && vp) { vp.toggle(); setTimeout(renderMe, 60); }
           else if (a === "action") doAction();

@@ -1,6 +1,6 @@
 {
   "about": "Единый авто-реестр всех реплик сезона «Рубикон» (все главы). Обновляется командой: node tools/voice/sync_voice_queue.mjs. Режиссёрские пометки (note) и spoken-переопределения сохраняются между синхронизациями.",
-  "updatedAt": "2026-12-27T19:45:49.712Z",
+  "updatedAt": "2026-12-27T21:22:49.223Z",
   "scannedFiles": [
     "js/rubicon.js",
     "js/rubicon-ch1.js",
@@ -14,20 +14,20 @@
     "vance": "Sadaltager",
     "kevin": "Puck",
     "mind": "Algenib",
-    "guard": "Charon",
+    "guard": "Umbriel",
     "alex_ru": "Algenib",
     "guest": "Enceladus"
   },
   "stats": {
-    "mainTotal": 289,
-    "mainReady": 289,
+    "mainTotal": 274,
+    "mainReady": 274,
     "mainPending": 0,
     "mainPendingByWho": {},
     "freshTotal": 111,
     "freshReady": 11,
     "freshPending": 100,
-    "manifestEntries": 572,
-    "orphansInManifest": 216
+    "manifestEntries": 585,
+    "orphansInManifest": 244
   },
   "lines": [
     {
@@ -1247,6 +1247,25 @@
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
+      "key": "kevin|and before you answer, breathe out slow. keeps your pulse flat. good luck, boss.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "And before you answer, breathe out slow. Keeps your pulse flat. Good luck, boss.",
+      "ru": "И перед ответом медленно выдохни. Пульс останется ровным. Удачи, босс.",
+      "note": "вполголоса, уже из коридора; на «Good luck, boss» — тепло",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_46dc1eef331c.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-27T20:25:23.007Z"
+    },
+    {
       "key": "kevin|april seventh! i gave you that columbus mug. hometown boy.",
       "chapter": "ch1",
       "scene": "r1-lift",
@@ -1323,44 +1342,6 @@
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|breathe out. slow. then say it.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Breathe out. Slow. Then say it.",
-      "ru": "Выдохни. Медленно. Потом говори.",
-      "note": "шёпотом, сам показывает выдох",
-      "status": "ready",
-      "clip": "audio/rubicon/kevin_e7bb3a5c17be.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
-    },
-    {
-      "key": "kevin|bzzt! badge gone. try again.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Bzzt! Badge gone. Try again.",
-      "ru": "Бззз! Пропуска нет. Ещё раз.",
-      "note": "изображает зуммер, весело",
-      "status": "ready",
-      "clip": "audio/rubicon/kevin_1bda76cf5b1c.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
       "key": "kevin|chort? what's \"chort\"?",
       "chapter": "ch1",
       "scene": "r1-lift",
@@ -1380,7 +1361,7 @@
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|go. breathe out first. and boss — be boring.",
+      "key": "kevin|cleared. glad one of us still has level 4.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1390,13 +1371,32 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "Go. Breathe out first. And boss — be boring.",
-      "ru": "Иди. Сначала выдох. И, босс, — будь скучным.",
-      "note": "уже из коридора, вполоборота; тепло",
+      "text": "Cleared. Glad one of us still has Level 4.",
+      "ru": "Пустило. Рад, что хотя бы у одного из нас остался Level 4.",
+      "note": "выдыхает с облегчением и тёплой усмешкой",
       "status": "ready",
-      "clip": "audio/rubicon/kevin_b569518cf7d9.ogg",
+      "clip": "audio/rubicon/kevin_bf28a00713bd.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
+      "addedAt": "2026-12-27T20:25:23.007Z"
+    },
+    {
+      "key": "kevin|he asked about small stuff, then went quiet. my pulse hit one-thirty.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "He asked about small stuff, then went quiet. My pulse hit one-thirty.",
+      "ru": "Спрашивал про мелочи, потом просто замолчал. Пульс подскочил до ста тридцати.",
+      "note": "тише, вспоминая; пауза перед «then went quiet»",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_7c1be4c45579.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-27T20:25:23.007Z"
     },
     {
       "key": "kevin|hold the door!",
@@ -1418,7 +1418,7 @@
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|i got coffee. one of these is yours.",
+      "key": "kevin|it's your clearance check, boss. i'm not touching it.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1428,16 +1428,16 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "I got coffee. One of these is yours.",
-      "ru": "Я взял кофе. Один из них твой.",
-      "note": "быстро, протягивая два стакана",
+      "text": "It's your clearance check, boss. I'm not touching it.",
+      "ru": "Это проверка твоего допуска, босс. Я к ней не притронусь.",
+      "note": "отдёргивает руки с нервной усмешкой",
       "status": "ready",
-      "clip": "audio/rubicon/kevin_1b5203ee1eff.ogg",
+      "clip": "audio/rubicon/kevin_760c61bdcce8.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
+      "addedAt": "2026-12-27T20:25:23.007Z"
     },
     {
-      "key": "kevin|if you're late, vance will think you ran.",
+      "key": "kevin|just your birthday, boss. four digits — standard security check.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1447,13 +1447,13 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "If you're late, Vance will think you ran.",
-      "ru": "Опоздаешь — Вэнс решит, что ты сбежал.",
-      "note": "тише и серьёзно: это главная ставка сцены",
+      "text": "Just your birthday, boss. Four digits — standard security check.",
+      "ru": "Просто твой день рождения, босс. Четыре цифры — обычная проверка личности.",
+      "note": "спокойно, подбадривая кивком на клавиатуру",
       "status": "ready",
-      "clip": "audio/rubicon/kevin_4b0e3e041f1b.ogg",
+      "clip": "audio/rubicon/kevin_276360f315c1.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
+      "addedAt": "2026-12-27T20:25:23.007Z"
     },
     {
       "key": "kevin|me? i can't even fix the coffee machine.",
@@ -1475,7 +1475,7 @@
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
-      "key": "kevin|me? my access is dead. i'm not touching that.",
+      "key": "kevin|my floor. elevator won't go to eight without a level 4 check.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1485,51 +1485,13 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "Me? My access is dead. I'm not touching that.",
-      "ru": "Я? Мой доступ мёртв. Я к этому не притронусь.",
-      "note": "отдёргивает руки, как от горячего",
+      "text": "My floor. Elevator won't go to eight without a Level 4 check.",
+      "ru": "Мой этаж. На восьмой лифт не поедет без проверки Level 4.",
+      "note": "двери открылись на седьмом; кивает на экран панели, придерживая дверь",
       "status": "ready",
-      "clip": "audio/rubicon/kevin_d24b5e2bde07.ogg",
+      "clip": "audio/rubicon/kevin_8e3768170119.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
-    },
-    {
-      "key": "kevin|my floor. payback time. one rule for vance.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "My floor. Payback time. One rule for Vance.",
-      "ru": "Мой этаж. Отдаю долг. Одно правило для Вэнса.",
-      "note": "двери открылись; придерживает их рукой",
-      "status": "ready",
-      "clip": "audio/rubicon/kevin_4f6d107c8bd9.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
-    },
-    {
-      "key": "kevin|my pulse hit one-thirty. over one red stapler.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "My pulse hit one-thirty. Over one red stapler.",
-      "ru": "Пульс подскочил до ста тридцати. Из-за одного красного степлера.",
-      "note": "с комическим отчаянием; пауза перед «Over one red stapler»",
-      "status": "ready",
-      "clip": "audio/rubicon/kevin_f07fe9a733da.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T22:22:02.258Z"
+      "addedAt": "2026-12-27T20:41:33.240Z"
     },
     {
       "key": "kevin|never tell vance \"i don't remember.\" he hears \"i'm hiding it.\"",
@@ -1570,7 +1532,7 @@
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|one-oh-eight. two more and we'd live here.",
+      "key": "kevin|one warning before you go up.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1580,89 +1542,13 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "One-oh-eight. Two more and we'd live here.",
-      "ru": "Сто восемь. Ещё два — и мы бы тут поселились.",
-      "note": "выдыхает; нервный смешок",
+      "text": "One warning before you go up.",
+      "ru": "Одно предупреждение, пока ты не поехал выше.",
+      "note": "вполголоса, уже стоя в дверях седьмого этажа; серьёзно",
       "status": "ready",
-      "clip": "audio/rubicon/kevin_653658d09e65.ogg",
+      "clip": "audio/rubicon/kevin_b4a29bce8798.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
-    },
-    {
-      "key": "kevin|perfect. short, boring, and true for everybody.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Perfect. Short, boring, and true for everybody.",
-      "ru": "Идеально. Коротко, скучно — и подходит кому угодно.",
-      "note": "довольно, щёлкнув пальцами",
-      "status": "ready",
-      "clip": "audio/rubicon/kevin_6ed6cceab0c3.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "kevin|please, boss. if security pulls me out of here, i'm done.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Please, boss. If Security pulls me out of here, I'm done.",
-      "ru": "Пожалуйста, босс. Если охрана вытащит меня отсюда — мне конец.",
-      "note": "тихо, без шуток: первый раз просит всерьёз",
-      "status": "ready",
-      "clip": "audio/rubicon/kevin_f139ede6ab83.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
-    },
-    {
-      "key": "kevin|relax. your pin is your birthday. everybody on seven knows.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Relax. Your PIN is your birthday. Everybody on seven knows.",
-      "ru": "Расслабься. Твой ПИН — твой день рождения. На седьмом это знают все.",
-      "note": "шёпотом, с ухмылкой",
-      "status": "ready",
-      "clip": "audio/rubicon/kevin_8f352940286e.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
-    },
-    {
-      "key": "kevin|revoked? he said \"we'll talk later\"!",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Revoked? He said \"we'll talk later\"!",
-      "ru": "Отозван? Он же сказал «поговорим позже»!",
-      "note": "читает экран и не верит; голос срывается",
-      "status": "ready",
-      "clip": "audio/rubicon/kevin_babf90bf7239.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
+      "addedAt": "2026-12-27T20:41:33.240Z"
     },
     {
       "key": "kevin|right. right. not here.",
@@ -1703,6 +1589,25 @@
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
+      "key": "kevin|saw vance's car pull up. grabbed you a coffee.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Saw Vance's car pull up. Grabbed you a coffee.",
+      "ru": "Увидел, как подъехала машина Вэнса. Захватил тебе кофе.",
+      "note": "быстро, с улыбкой, протягивая два стакана",
+      "status": "ready",
+      "clip": "audio/rubicon/kevin_6303807018e5.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-27T20:25:23.007Z"
+    },
+    {
       "key": "kevin|short circuit. great. we're going to die in here.",
       "chapter": "ch1",
       "scene": "r1-lift",
@@ -1720,25 +1625,6 @@
       "clip": "audio/rubicon/kevin_06862fc0960b.ogg",
       "v2_cached": true,
       "addedAt": "2026-12-26T17:35:49.879Z"
-    },
-    {
-      "key": "kevin|so vance is testing every lead. i just failed.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "So Vance is testing every lead. I just failed.",
-      "ru": "Теперь Вэнс проверяет каждого ведущего. Я только что провалился.",
-      "note": "«I just failed» — с нервным смешком",
-      "status": "ready",
-      "clip": "audio/rubicon/kevin_5e1873472488.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
       "key": "kevin|somebody hacked our test server last night. from inside.",
@@ -1760,44 +1646,6 @@
       "addedAt": "2026-12-25T22:22:02.258Z"
     },
     {
-      "key": "kevin|still red. breathe first, boss.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Still red. Breathe first, boss.",
-      "ru": "Опять красный. Сначала выдох, босс.",
-      "note": "терпеливо, но уже тревожно",
-      "status": "ready",
-      "clip": "audio/rubicon/kevin_4a233a399e2f.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
-    },
-    {
-      "key": "kevin|still the worst pin in the building.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Still the worst PIN in the building.",
-      "ru": "Всё ещё худший ПИН в здании.",
-      "note": "выдыхает с облегчением, шутит",
-      "status": "ready",
-      "clip": "audio/rubicon/kevin_1b0fafd2cf4f.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
-    },
-    {
       "key": "kevin|that was not nothing, boss.",
       "chapter": "ch1",
       "scene": "r1-lift",
@@ -1817,7 +1665,7 @@
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|try it. what did you have for lunch yesterday?",
+      "key": "kevin|vance is testing every lead. my pulse jumped — he pulled my core access.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -1827,51 +1675,13 @@
       "who": "kevin",
       "voice": "Puck",
       "lang": "en",
-      "text": "Try it. What did you have for lunch yesterday?",
-      "ru": "Попробуй. Что ты вчера ел на обед?",
-      "note": "снова тренер; вопрос — быстро, как Вэнс",
+      "text": "Vance is testing every lead. My pulse jumped — he pulled my Core access.",
+      "ru": "Вэнс проверяет каждого ведущего. У меня прыгнул пульс — он снял с меня допуск к Ядру.",
+      "note": "вполголоса, с горьким смешком на второй фразе",
       "status": "ready",
-      "clip": "audio/rubicon/kevin_df16efb5f6e2.ogg",
+      "clip": "audio/rubicon/kevin_67dd969a1ee8.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
-      "key": "kevin|twenty minutes! your polygraph is at nine.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Twenty minutes! Your polygraph is at nine.",
-      "ru": "Двадцать минут! У тебя полиграф в девять.",
-      "note": "быстро, в панике за тебя",
-      "status": "ready",
-      "clip": "audio/rubicon/kevin_7844a759bd82.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
-    },
-    {
-      "key": "kevin|wait. escort override. you're level 4! vouch for me!",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Wait. Escort override. You're Level 4! Vouch for me!",
-      "ru": "Стоп. Обход под сопровождение. У тебя Level 4! Поручись за меня!",
-      "note": "осенило; тычет пальцем в экран",
-      "status": "ready",
-      "clip": "audio/rubicon/kevin_5a93b91969e0.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
+      "addedAt": "2026-12-27T20:25:23.007Z"
     },
     {
       "key": "kevin|whoa, that's mine! since when do you take sugar?",
@@ -1889,25 +1699,6 @@
       "note": "со смехом, но удивлён всерьёз",
       "status": "ready",
       "clip": "audio/rubicon/kevin_5dc74c935f49.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
-    },
-    {
-      "key": "kevin|whoa. one-twenty-eight. on your own name?",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "Whoa. One-twenty-eight. On your own name?",
-      "ru": "Ого. Сто двадцать восемь. На собственном имени?",
-      "note": "смех пропал; смотрит то на экран, то на тебя",
-      "status": "ready",
-      "clip": "audio/rubicon/kevin_643bab1bb4cf.ogg",
       "v2_cached": true,
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
@@ -1931,25 +1722,6 @@
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "kevin|you hate pineapple. he checks details. don't invent them.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "You hate pineapple. He checks details. Don't invent them.",
-      "ru": "Ты ненавидишь ананасы. Он проверяет детали. Не выдумывай их.",
-      "note": "морщится; потом серьёзно, загибая пальцы",
-      "status": "ready",
-      "clip": "audio/rubicon/kevin_f10770777a8e.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
       "key": "kevin|you used an override today? in the clinic?",
       "chapter": "ch1",
       "scene": "r1-lift",
@@ -1965,25 +1737,6 @@
       "note": "читает с экрана через твоё плечо; брови вверх",
       "status": "ready",
       "clip": "audio/rubicon/kevin_e332c2742846.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
-    },
-    {
-      "key": "kevin|you vouched for me. on the record. i owe you.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "kevin",
-      "voice": "Puck",
-      "lang": "en",
-      "text": "You vouched for me. On the record. I owe you.",
-      "ru": "Ты за меня поручился. Под запись. Я твой должник.",
-      "note": "тихо и серьёзно; последняя фраза — глядя в глаза",
-      "status": "ready",
-      "clip": "audio/rubicon/kevin_52ac72519cc3.ogg",
       "v2_cached": true,
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
@@ -2045,6 +1798,25 @@
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
+      "key": "mind|дата рождения. четыре цифры, которые знает алекс фрост. а я — нет.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "mode": "main",
+      "sources": [
+        "js/rubicon-lift.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Дата рождения. Четыре цифры, которые знает Алекс Фрост. А я — нет.",
+      "ru": "",
+      "note": "сухо, с досадой",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_a502d2e9fe3d.ogg",
+      "v2_cached": true,
+      "addedAt": "2026-12-27T20:25:23.007Z"
+    },
+    {
       "key": "mind|день — первым. так пишут не здесь. чья это привычка?",
       "chapter": "ch1",
       "scene": "r1-lift",
@@ -2060,25 +1832,6 @@
       "note": "медленно; последний вопрос почти шёпотом",
       "status": "ready",
       "clip": "audio/rubicon/mind_a663712780e4.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
-    },
-    {
-      "key": "mind|за чужого человека поручился — линия ровная. назвал своё имя — машина не верит.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "mind",
-      "voice": "Algenib",
-      "lang": "ru",
-      "text": "За чужого человека поручился — линия ровная. Назвал своё имя — машина не верит.",
-      "ru": "",
-      "note": "медленно, складывая два факта",
-      "status": "ready",
-      "clip": "audio/rubicon/mind_0350bf4afd20.ogg",
       "v2_cached": true,
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
@@ -2121,7 +1874,7 @@
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "mind|пин. четыре цифры, которые знает алекс фрост. а я — нет.",
+      "key": "mind|пропуск у меня есть. кофе и день рождения мне подсказал коллега, которого я вижу впервые. через пару минут это проверит вэнс.",
       "chapter": "ch1",
       "scene": "r1-lift",
       "mode": "main",
@@ -2131,32 +1884,13 @@
       "who": "mind",
       "voice": "Algenib",
       "lang": "ru",
-      "text": "ПИН. Четыре цифры, которые знает Алекс Фрост. А я — нет.",
-      "ru": "",
-      "note": "сухо, с досадой",
-      "status": "ready",
-      "clip": "audio/rubicon/mind_ece4dd7eb482.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
-    },
-    {
-      "key": "mind|пропуск у меня есть. день рождения мне подсказали. а на собственном имени машина сказала: врёшь. через пять минут это спросит вэнс.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "mind",
-      "voice": "Algenib",
-      "lang": "ru",
-      "text": "Пропуск у меня есть. День рождения мне подсказали. А на собственном имени машина сказала: врёшь. Через пять минут это спросит Вэнс.",
+      "text": "Пропуск у меня есть. Кофе и день рождения мне подсказал коллега, которого я вижу впервые. Через пару минут это проверит Вэнс.",
       "ru": "",
       "note": "ровно, по одному факту; последняя фраза тише",
       "status": "ready",
-      "clip": "audio/rubicon/mind_251364abc1bf.ogg",
+      "clip": "audio/rubicon/mind_80c6721f794a.ogg",
       "v2_cached": true,
-      "addedAt": "2026-12-26T17:35:49.879Z"
+      "addedAt": "2026-12-27T20:25:23.007Z"
     },
     {
       "key": "mind|рыжий парень с кофе машет мне, как старому другу. я вижу его первый раз в жизни.",
@@ -2273,25 +2007,6 @@
       "addedAt": "2026-12-26T17:35:49.879Z"
     },
     {
-      "key": "mind|я сказал правду. а сердце решило, что я соврал.",
-      "chapter": "ch1",
-      "scene": "r1-lift",
-      "mode": "main",
-      "sources": [
-        "js/rubicon-lift.js"
-      ],
-      "who": "mind",
-      "voice": "Algenib",
-      "lang": "ru",
-      "text": "Я сказал правду. А сердце решило, что я соврал.",
-      "ru": "",
-      "note": "тихо, холодея; вторая фраза медленнее",
-      "status": "ready",
-      "clip": "audio/rubicon/mind_29ba29d75334.ogg",
-      "v2_cached": true,
-      "addedAt": "2026-12-25T22:22:02.258Z"
-    },
-    {
       "key": "mind|под этими стеклянными этажами есть место, которого нет ни на одной записи. и, кажется, я там уже был.",
       "chapter": "ch1",
       "scene": "r1-next",
@@ -2319,7 +2034,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "\"A paper that shows what you paid.\"",
       "ru": "«Бумажка, где написано, сколько ты заплатил».",
@@ -2338,7 +2053,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "\"The usual.\" Short answer. I'll write that down.",
       "ru": "«Как обычно». Короткий ответ. Так и запишу.",
@@ -2357,7 +2072,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Alibi. Hope you don't need one in there.",
       "ru": "«Алиби». Надеюсь, там оно вам не понадобится.",
@@ -2376,7 +2091,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "All right.",
       "ru": "Хорошо.",
@@ -2395,7 +2110,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "And the inside pocket.",
       "ru": "И внутренний карман.",
@@ -2414,7 +2129,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "And what's this?",
       "ru": "А это что?",
@@ -2433,7 +2148,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Anything in there, Mr. Frost?",
       "ru": "Там что-нибудь есть, мистер Фрост?",
@@ -2452,7 +2167,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Back pocket.",
       "ru": "Задний карман.",
@@ -2471,7 +2186,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Badge. Nice photo. You look alive in it.",
       "ru": "Пропуск. Хорошее фото. На нём вы живой.",
@@ -2490,7 +2205,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Both hands. Palms up.",
       "ru": "Обе руки. Ладонями вверх.",
@@ -2509,7 +2224,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "But first — help me. Five letters. \"With nothing inside.\"",
       "ru": "Но сначала — помогите. Пять букв. «Внутри ничего нет».",
@@ -2528,7 +2243,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Car keys. I heard about the crash. Sorry.",
       "ru": "Ключи от машины. Слышал про аварию. Сочувствую.",
@@ -2547,7 +2262,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Clean. Sorry, Mr. Frost. Rules are rules.",
       "ru": "Чисто. Извините, мистер Фрост. Правила есть правила.",
@@ -2566,7 +2281,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Don't tell Mr. Vance I play at work.",
       "ru": "Не говорите мистеру Вэнсу, что я играю на работе.",
@@ -2585,7 +2300,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Empty! Like my head this morning.",
       "ru": "«Пусто»! Как у меня в голове с утра.",
@@ -2604,7 +2319,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Even your phone doesn't know you today.",
       "ru": "Даже телефон вас сегодня не узнаёт.",
@@ -2623,7 +2338,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Five letters. \"With nothing inside.\"",
       "ru": "Пять букв. «Внутри ничего нет».",
@@ -2642,7 +2357,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Hang on. One more word. Seven letters.",
       "ru": "Секунду. Ещё одно слово. Семь букв.",
@@ -2661,7 +2376,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Is that everything, Mr. Frost?",
       "ru": "Это всё, мистер Фрост?",
@@ -2680,7 +2395,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Last one. Six letters. \"You lose it when you forget things.\"",
       "ru": "Последнее. Шесть букв. «Её теряешь, когда всё забываешь».",
@@ -2699,7 +2414,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Left hand.",
       "ru": "Левая рука.",
@@ -2718,7 +2433,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Long night, Mr. Frost?",
       "ru": "Долгая ночь, мистер Фрост?",
@@ -2737,7 +2452,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Memory! I always forget that one.",
       "ru": "«Память»! Вечно я её забываю.",
@@ -2756,7 +2471,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Morning, Mr. Frost. Pockets out — everything in the tray. I log it, Mr. Vance reads it.",
       "ru": "Доброе утро, мистер Фрост. Всё из карманов — в лоток. Я записываю, мистер Вэнс читает.",
@@ -2775,7 +2490,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "No label on this one. I'll note it.",
       "ru": "На этом ни одной надписи. Я отмечу.",
@@ -2794,7 +2509,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "No? Never mind. I'll get it tomorrow.",
       "ru": "Нет? Ладно. Добью завтра.",
@@ -2813,7 +2528,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Not that one, sir.",
       "ru": "Не этот, сэр.",
@@ -2832,7 +2547,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Now the right one.",
       "ru": "Теперь правый.",
@@ -2851,7 +2566,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Now your sleeves. Shake them out.",
       "ru": "Теперь рукава. Встряхните.",
@@ -2870,7 +2585,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Okay. Left pocket first.",
       "ru": "Ладно. Сначала левый карман.",
@@ -2889,7 +2604,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "One at a time. Right hand first.",
       "ru": "По одной. Сначала правая.",
@@ -2908,7 +2623,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "One piece of advice. Don't lie to him about the small things. He already knows the small things.",
       "ru": "Один совет. Не врите ему в мелочах. Мелочи он уже знает.",
@@ -2927,7 +2642,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Open your hands for me, sir.",
       "ru": "Разожмите руки, сэр.",
@@ -2946,7 +2661,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Receipt! Who puts a P in that?",
       "ru": "«Чек»! Кто вообще ставит туда букву P?",
@@ -2965,7 +2680,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Sure it was. I just write down what I see, sir.",
       "ru": "Ну конечно. Я просто записываю, что вижу, сэр.",
@@ -2984,7 +2699,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Then don't tell Mr. Vance you don't remember. He hates that one.",
       "ru": "Тогда не говорите мистеру Вэнсу, что не помните. Этот ответ он терпеть не может.",
@@ -3003,7 +2718,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "There. Now, where were we?",
       "ru": "Готово. Так, на чём мы остановились?",
@@ -3022,7 +2737,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Three engineers before you. None of them walked out happy.",
       "ru": "До вас трое инженеров. Довольным не вышел никто.",
@@ -3041,7 +2756,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Two coffees for one driver. Thirsty man.",
       "ru": "Два кофе на одного водителя. Сильная жажда.",
@@ -3060,7 +2775,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Volt and Brew. Highway 9. One-fifteen in the morning. Two coffees.",
       "ru": "«Вольт энд Брю». Шоссе 9. Час пятнадцать ночи. Два кофе.",
@@ -3079,7 +2794,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Wait. Last word. Five letters. \"Proof you were somewhere else.\"",
       "ru": "Стойте. Последнее слово. Пять букв. «Доказательство, что ты был в другом месте».",
@@ -3098,7 +2813,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "You said it was empty, sir.",
       "ru": "Вы сказали, что там пусто, сэр.",
@@ -3117,7 +2832,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "You're clear, Mr. Frost. Go on in.",
       "ru": "Всё чисто, мистер Фрост. Проходите.",
@@ -3136,7 +2851,7 @@
         "js/rubicon-gate.js"
       ],
       "who": "guard",
-      "voice": "Charon",
+      "voice": "Umbriel",
       "lang": "en",
       "text": "Your other left, sir.",
       "ru": "Другой левый, сэр.",
@@ -8495,6 +8210,118 @@
     {
       "key": "guard|hold it. what did you just drop, sir? hand it over.",
       "clip": "audio/rubicon/guard_aabe508b2129.ogg"
+    },
+    {
+      "key": "mind|пин. четыре цифры, которые знает алекс фрост. а я — нет.",
+      "clip": "audio/rubicon/mind_ece4dd7eb482.ogg"
+    },
+    {
+      "key": "mind|пропуск у меня есть. день рождения мне подсказали. а на собственном имени машина сказала: врёшь. через пять минут это спросит вэнс.",
+      "clip": "audio/rubicon/mind_251364abc1bf.ogg"
+    },
+    {
+      "key": "kevin|breathe out. slow. then say it.",
+      "clip": "audio/rubicon/kevin_e7bb3a5c17be.ogg"
+    },
+    {
+      "key": "kevin|bzzt! badge gone. try again.",
+      "clip": "audio/rubicon/kevin_1bda76cf5b1c.ogg"
+    },
+    {
+      "key": "kevin|go. breathe out first. and boss — be boring.",
+      "clip": "audio/rubicon/kevin_b569518cf7d9.ogg"
+    },
+    {
+      "key": "kevin|i got coffee. one of these is yours.",
+      "clip": "audio/rubicon/kevin_1b5203ee1eff.ogg"
+    },
+    {
+      "key": "kevin|if you're late, vance will think you ran.",
+      "clip": "audio/rubicon/kevin_4b0e3e041f1b.ogg"
+    },
+    {
+      "key": "kevin|me? my access is dead. i'm not touching that.",
+      "clip": "audio/rubicon/kevin_d24b5e2bde07.ogg"
+    },
+    {
+      "key": "kevin|my floor. payback time. one rule for vance.",
+      "clip": "audio/rubicon/kevin_4f6d107c8bd9.ogg"
+    },
+    {
+      "key": "kevin|my pulse hit one-thirty. over one red stapler.",
+      "clip": "audio/rubicon/kevin_f07fe9a733da.ogg"
+    },
+    {
+      "key": "kevin|one-oh-eight. two more and we'd live here.",
+      "clip": "audio/rubicon/kevin_653658d09e65.ogg"
+    },
+    {
+      "key": "kevin|perfect. short, boring, and true for everybody.",
+      "clip": "audio/rubicon/kevin_6ed6cceab0c3.ogg"
+    },
+    {
+      "key": "kevin|please, boss. if security pulls me out of here, i'm done.",
+      "clip": "audio/rubicon/kevin_f139ede6ab83.ogg"
+    },
+    {
+      "key": "kevin|relax. your pin is your birthday. everybody on seven knows.",
+      "clip": "audio/rubicon/kevin_8f352940286e.ogg"
+    },
+    {
+      "key": "kevin|revoked? he said \"we'll talk later\"!",
+      "clip": "audio/rubicon/kevin_babf90bf7239.ogg"
+    },
+    {
+      "key": "kevin|so vance is testing every lead. i just failed.",
+      "clip": "audio/rubicon/kevin_5e1873472488.ogg"
+    },
+    {
+      "key": "kevin|still red. breathe first, boss.",
+      "clip": "audio/rubicon/kevin_4a233a399e2f.ogg"
+    },
+    {
+      "key": "kevin|still the worst pin in the building.",
+      "clip": "audio/rubicon/kevin_1b0fafd2cf4f.ogg"
+    },
+    {
+      "key": "kevin|try it. what did you have for lunch yesterday?",
+      "clip": "audio/rubicon/kevin_df16efb5f6e2.ogg"
+    },
+    {
+      "key": "kevin|twenty minutes! your polygraph is at nine.",
+      "clip": "audio/rubicon/kevin_7844a759bd82.ogg"
+    },
+    {
+      "key": "kevin|wait. escort override. you're level 4! vouch for me!",
+      "clip": "audio/rubicon/kevin_5a93b91969e0.ogg"
+    },
+    {
+      "key": "kevin|whoa. one-twenty-eight. on your own name?",
+      "clip": "audio/rubicon/kevin_643bab1bb4cf.ogg"
+    },
+    {
+      "key": "kevin|you hate pineapple. he checks details. don't invent them.",
+      "clip": "audio/rubicon/kevin_f10770777a8e.ogg"
+    },
+    {
+      "key": "kevin|you vouched for me. on the record. i owe you.",
+      "clip": "audio/rubicon/kevin_52ac72519cc3.ogg"
+    },
+    {
+      "key": "mind|за чужого человека поручился — линия ровная. назвал своё имя — машина не верит.",
+      "clip": "audio/rubicon/mind_0350bf4afd20.ogg"
+    },
+    {
+      "key": "mind|я сказал правду. а сердце решило, что я соврал.",
+      "clip": "audio/rubicon/mind_29ba29d75334.ogg"
+    },
+    {
+      "key": "kevin|floor eight is locked down after last night. level 4 check — that's all you, boss.",
+      "clip": "audio/rubicon/kevin_ef0623320030.ogg"
+    },
+    {
+      "key": "kevin|my floor. one warning before you go up.",
+      "clip": "audio/rubicon/kevin_59064a92dada.ogg"
     }
   ]
 }

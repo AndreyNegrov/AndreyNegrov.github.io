@@ -38,11 +38,11 @@ MANIFEST_PATH = OUT_DIR / "manifest.json"
 CACHE_PATH = OUT_DIR / ".v2_tts_cache.json"
 
 MODELS = [
-    "gemini-3.8-flash-lite-tts",
-    "gemini-3.1-flash-tts-preview",
-    "gemini-2.5-flash-preview-tts",
-    "gemini-2.5-pro-preview-tts",
     "gemini-3.8-flash-tts",
+    "gemini-3.1-flash-tts-preview",
+    "gemini-2.5-pro-preview-tts",
+    "gemini-2.5-flash-preview-tts",
+    "gemini-3.8-flash-lite-tts",
 ]
 
 VOICES = {
@@ -50,7 +50,7 @@ VOICES = {
     "vance": "Sadaltager",
     "kevin": "Puck",
     "mind": "Algenib",
-    "guard": "Charon",
+    "guard": "Umbriel",
 }
 
 DIRECTOR_HEADERS_25 = {
@@ -64,9 +64,11 @@ DIRECTOR_HEADERS_25 = {
     ),
     "guard": (
         "# AUDIO PROFILE\n"
-        "Officer Cole — 42-year-old American corporate security officer at the front desk. Low, flat, earthy, quiet matter-of-fact voice.\n"
+        "Officer Cole — 40-year-old Black American corporate security officer at an 8th-floor lobby desk. "
+        "Warm, grounded, relaxed American baritone — a calm, solid everyday professional working his morning shift, easygoing during small talk and calmly firm on security rules.\n"
         "### DIRECTOR'S NOTES\n"
-        "Speak natural conversational American English at a normal brisk everyday pace with crisp endings, neither angry nor friendly — routine precision, never dragging words and never shouting. "
+        "Speak natural, relaxed conversational American English at a normal everyday pace with clear articulation and natural warmth. "
+        "Sound like a real person talking across a desk — never theatrical, never breathy or creepy-whispery, never robotic or monotone, never dragging words and never shouting. "
         "Strictly insert a long silent pause at every <long pause> marker and never speak any markup.\n"
         "#### TRANSCRIPT\n"
     ),
@@ -184,21 +186,21 @@ KEY_SPOKEN_OVERRIDES = {
 
     # ── Officer Cole (guard) key lines ──
     "guard|volt and brew. highway 9. one-fifteen in the morning. two coffees.":
-        "[flat, matter-of-fact security guard reading off paper, natural pace] Volt and Brew. Highway 9. One-fifteen in the morning. Two coffees.",
+        "[calm, steady warm baritone reading from a receipt, natural pace] Volt and Brew. Highway 9. One-fifteen in the morning. Two coffees.",
     "guard|long night, mr. frost?":
-        "[quiet, casual, looking up] Long night, Mr. Frost?",
+        "[calm, conversational, looking up] Long night, Mr. Frost?",
     "guard|open your hands for me, sir.":
-        "[calm, quiet, firm low voice, natural pace] Open your hands for me, sir.",
+        "[calm, steady, firm baritone, clear natural pace] Open your hands for me, sir.",
     "guard|and what's this?":
-        "[quiet, low, flat] And what's this?",
+        "[calm, quiet, serious baritone] And what's this?",
     "guard|then don't tell mr. vance you don't remember. he hates that one.":
-        "[quieter, low, human warning] Then don't tell Mr. Vance you don't remember. He hates that one.",
+        "[warm, quiet, genuine low-key advice] Then don't tell Mr. Vance you don't remember. He hates that one.",
     "guard|one piece of advice. don't lie to him about the small things. he already knows the small things.":
-        "[hushed, low voice, natural pace] One piece of advice. Don't lie to him about the small things. He already knows the small things.",
+        "[calm, lowered conversational voice, natural pace] One piece of advice. Don't lie to him about the small things. He already knows the small things.",
     "guard|hold it. what did you just drop, sir? hand it over.":
-        "[brisk, firm, low, never shouting] Hold it. What did you just drop, sir? Hand it over.",
+        "[firm, steady, controlled baritone, never shouting] Hold it. What did you just drop, sir? Hand it over.",
     "guard|no label on this one. i'll note it.":
-        "[flat, low, matter-of-fact] No label on this one. I'll note it.",
+        "[calm, observant, natural pace] No label on this one. I'll note it.",
 
     # ── Kevin key lines ──
     "kevin|my floor. one thing, boss. last night you said you were going straight home. but your car crashed on highway 9 at one-forty in the morning. vance asked me about it. i told him i didn't know.":
@@ -207,6 +209,8 @@ KEY_SPOKEN_OVERRIDES = {
         "[urgent hushed whisper, brisk] Do NOT say that upstairs. \"I don't remember\" is the one answer Vance never believes. Cole's at the door — pockets out, everything in the tray.",
 
     # ── Mind key lines ──
+    "mind|чёрт!":
+        "[sharp startled Russian man, spoken aloud abruptly] Чёрт!",
     "mind|простой вопрос. почему же так страшно ответить «да»?":
         "[quiet, close intimate Russian] Простой вопрос. Почему же так страшно ответить «да»?",
     "mind|час пятнадцать ночи, шоссе 9. за двадцать пять минут до аварии. два кофе. наличными.":
@@ -267,15 +271,17 @@ def build_style_tag(who: str, note: str, text: str) -> str:
         elif "ирони" in n:
             tags.append("dry irony")
     elif who == "guard":
-        tags.append("flat, low, matter-of-fact American security guard, natural brisk pace")
-        if "шёпот" in n or "вполголоса" in n or "тише" in n:
-            tags.append("hushed, quiet")
-        elif "медленн" in n:
-            tags.append("calm, steady")
+        tags.append("warm grounded relaxed American baritone, natural everyday conversational pace")
+        if "радостн" in n or "смеётся" in n or "обрадованно" in n or "довольный" in n:
+            tags.append("warm, amused, casual")
+        elif "шёпот" in n or "вполголоса" in n or "тише" in n:
+            tags.append("lowered, friendly, natural")
+        elif "медленн" in n or "спокойно" in n:
+            tags.append("calm, steady, firm")
         elif "резко" in n:
-            tags.append("brisk, firm, never shouting")
-        elif "ирони" in n:
-            tags.append("dry, deadpan")
+            tags.append("firm, controlled, never shouting")
+        elif "ирони" in n or "усмешк" in n:
+            tags.append("warm dry humor")
     elif who == "miller":
         tags.append("warm grounded American doctor, natural conversational pace, clear endings")
         if "насторож" in n or "ниже" in n or "медленно" in n or "твёрдо" in n:
@@ -509,8 +515,9 @@ def split_batch_audio(arr: np.ndarray, sr: int, raw_texts: list[str]) -> list[np
         dur = len(seg) / sr
         pk = float(np.max(np.abs(seg))) if seg.size else 0.0
         min_dur = max(0.32, len(txt) * 0.025)
-        if pk < 0.015 or dur < min_dur:
-            raise RuntimeError(f"Sanity fail on seg {idx} ({dur:.2f}s < {min_dur:.2f}s, pk={pk:.3f}) for '{txt[:35]}'")
+        max_dur = max(12.0, len(txt) * 0.28)
+        if pk < 0.015 or dur < min_dur or dur > max_dur:
+            raise RuntimeError(f"Sanity fail on seg {idx} ({dur:.2f}s not in [{min_dur:.2f}..{max_dur:.2f}]s, pk={pk:.3f}) for '{txt[:35]}'")
     return segs
 
 
@@ -685,6 +692,7 @@ def bump_audio_manifest_version() -> None:
     cur_v = int(m.group(1))
     nxt_v = cur_v + 1
     updated = src[:m.start(1)] + str(nxt_v) + src[m.end(1):]
+    updated = re.sub(r'(\?\s*v=)(\d+)(" : u\))', rf'\g<1>{nxt_v}\g<3>', updated)
     AUDIO_JS_PATH.write_text(updated, encoding="utf-8")
     print(f"Обновлена версия манифеста в js/audio.js: ?v={cur_v} -> ?v={nxt_v}", flush=True)
 

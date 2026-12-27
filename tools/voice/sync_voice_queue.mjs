@@ -35,7 +35,7 @@ const DEFAULT_VOICES = {
   vance: "Sadaltager",
   kevin: "Puck",
   mind: "Algenib",
-  guard: "Charon",
+  guard: "Umbriel",
   alex_ru: "Algenib",
   guest: "Enceladus",
 };
@@ -580,7 +580,7 @@ function main() {
   // Keep legacy rubicon_ch1_v2_lines.json has_clip flags synchronized
   if (legacyV2 && Array.isArray(legacyV2.lines)) {
     legacyV2.voices = legacyV2.voices || {};
-    legacyV2.voices.guard = "Charon (офицер Коул, пост охраны)";
+    legacyV2.voices.guard = "Umbriel (офицер Коул, пост охраны)";
     for (const entry of legacyV2.lines) {
       const mkey = `${entry.who}|${normKey(entry.text)}`;
       const rec = byKey.get(mkey);
