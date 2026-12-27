@@ -13,16 +13,16 @@ const RUBICON = (() => {
     },
     miller: {
       name: "Dr. David Miller", role: "дежурный врач · клиника Rubicon", gender: "m",
-      img: "art/rubicon/p-miller-calm.jpg?v=20",
+      img: "art/rubicon/p-miller-calm.jpg?v=21",
       faces: {
-        calm: "art/rubicon/p-miller-calm.jpg?v=20",
-        happy: "art/rubicon/p-miller-happy.jpg?v=20",
-        wow: "art/rubicon/p-miller-happy.jpg?v=20",
-        sus: "art/rubicon/p-miller-sus.jpg?v=20",
-        hm: "art/rubicon/p-miller-sus.jpg?v=20",
-        angry: "art/rubicon/p-miller-worried.jpg?v=20",
-        sad: "art/rubicon/p-miller-worried.jpg?v=20",
-        worried: "art/rubicon/p-miller-worried.jpg?v=20"
+        calm: "art/rubicon/p-miller-calm.jpg?v=21",
+        happy: "art/rubicon/p-miller-happy.jpg?v=21",
+        wow: "art/rubicon/p-miller-happy.jpg?v=21",
+        sus: "art/rubicon/p-miller-sus.jpg?v=21",
+        hm: "art/rubicon/p-miller-sus.jpg?v=21",
+        angry: "art/rubicon/p-miller-worried.jpg?v=21",
+        sad: "art/rubicon/p-miller-worried.jpg?v=21",
+        worried: "art/rubicon/p-miller-worried.jpg?v=21"
       },
       face: { bg: "#1c3c47" },
       voice: {
@@ -34,12 +34,12 @@ const RUBICON = (() => {
     },
     vance: {
       name: "Arthur Vance", role: "директор безопасности · Rubicon", gender: "m",
-      img: "art/rubicon/p-vance-calm.jpg?v=20",
+      img: "art/rubicon/p-vance-calm.jpg?v=21",
       faces: {
-        calm: "art/rubicon/p-vance-calm.jpg?v=20",
-        sus: "art/rubicon/p-vance-sus.jpg?v=20",
-        hm: "art/rubicon/p-vance-sus.jpg?v=20",
-        angry: "art/rubicon/p-vance-sus.jpg?v=20"
+        calm: "art/rubicon/p-vance-calm.jpg?v=21",
+        sus: "art/rubicon/p-vance-sus.jpg?v=21",
+        hm: "art/rubicon/p-vance-sus.jpg?v=21",
+        angry: "art/rubicon/p-vance-sus.jpg?v=21"
       },
       face: { bg: "#141d38" },
       voice: {
@@ -51,12 +51,12 @@ const RUBICON = (() => {
     },
     kevin: {
       name: "Kevin Brooks", role: "ведущий инженер · отдел AI Security", gender: "m",
-      img: "art/rubicon/p-kevin-calm.jpg?v=20",
+      img: "art/rubicon/p-kevin-calm.jpg?v=21",
       faces: {
-        calm: "art/rubicon/p-kevin-calm.jpg?v=20",
-        happy: "art/rubicon/p-kevin-happy.jpg?v=20",
-        hm: "art/rubicon/p-kevin-hm.jpg?v=20",
-        sus: "art/rubicon/p-kevin-hm.jpg?v=20"
+        calm: "art/rubicon/p-kevin-calm.jpg?v=21",
+        happy: "art/rubicon/p-kevin-happy.jpg?v=21",
+        hm: "art/rubicon/p-kevin-hm.jpg?v=21",
+        sus: "art/rubicon/p-kevin-hm.jpg?v=21"
       },
       face: { bg: "#1d2c48" },
       voice: {
@@ -68,12 +68,12 @@ const RUBICON = (() => {
     },
     guard: {
       name: "Officer Cole", role: "пост досмотра · Rubicon Security", gender: "m",
-      img: "art/rubicon/p-cole-calm.jpg?v=20",
+      img: "art/rubicon/p-cole-calm.jpg?v=21",
       faces: {
-        calm: "art/rubicon/p-cole-calm.jpg?v=20",
-        sus: "art/rubicon/p-cole-sus.jpg?v=20",
-        hm: "art/rubicon/p-cole-sus.jpg?v=20",
-        angry: "art/rubicon/p-cole-sus.jpg?v=20"
+        calm: "art/rubicon/p-cole-calm.jpg?v=21",
+        sus: "art/rubicon/p-cole-sus.jpg?v=21",
+        hm: "art/rubicon/p-cole-sus.jpg?v=21",
+        angry: "art/rubicon/p-cole-sus.jpg?v=21"
       },
       face: { bg: "#16213a" },
       voice: {
@@ -85,7 +85,7 @@ const RUBICON = (() => {
     },
     you: {
       name: "Вы", role: "Alex Frost · Lead Security", face: "self",
-      img: "art/rubicon/p-alex-clinic.jpg?v=20",
+      img: "art/rubicon/p-alex-clinic.jpg?v=21",
       voice: { g: "m" }
     },
     alex_ru: {
@@ -1297,7 +1297,7 @@ const RUBICON = (() => {
       <div class="rb-chart-paper">
         <div class="rb-paper-head">
           <div class="rb-patient-photo">
-            <img src="art/rubicon/p-alex-clinic.jpg?v=20" alt="Alex Frost">
+            <img src="art/rubicon/p-alex-clinic.jpg?v=21" alt="Alex Frost">
           </div>
           <div class="rb-patient-meta">
             <div class="rb-meta-top">
@@ -1478,7 +1478,7 @@ const RUBICON = (() => {
       chapter: { n: 1, title: "Чужой голос", sub: "Вторник, 08:12 · Клиника кампуса Rubicon, Огайо" },
       time: "08:12",
       place: "Палата 204",
-      bg: "art/rubicon/bg-clinic.jpg",
+      bg: "art/rubicon/bg-clinic.jpg?v=2",
       look: "day",
       ambience: "rain",
       goal: "Ответить на входящий видеовызов врача",
@@ -1500,7 +1500,7 @@ const RUBICON = (() => {
       meter: "Осмотр перед выпиской",
       time: "08:14",
       place: "Клиника Rubicon",
-      bg: "art/rubicon/bg-clinic.jpg",
+      bg: "art/rubicon/bg-clinic.jpg?v=2",
       look: "day",
       ambience: "none",
       goal: "Пройти осмотр врача и не выдать себя",
@@ -1727,7 +1727,7 @@ const RUBICON = (() => {
       mission: 1,
       time: "08:18",
       place: "Планшет палаты 204",
-      bg: "art/rubicon/bg-clinic.jpg",
+      bg: "art/rubicon/bg-clinic.jpg?v=2",
       look: "day",
       ambience: "none",
       goal: "Стереть запись сна до возвращения врача"
@@ -1739,7 +1739,7 @@ const RUBICON = (() => {
       npc: "kevin",
       time: "08:52",
       place: "Лифт корпуса Rubicon",
-      bg: "art/rubicon/bg-elevator.jpg",
+      bg: "art/rubicon/bg-elevator.jpg?v=2",
       look: "day",
       ambience: "rain-soft",
       goal: "Собрать картину вчерашнего вечера из слов Кевина и не выдать потерю памяти",
@@ -1754,7 +1754,7 @@ const RUBICON = (() => {
       npc: "guard",
       time: "08:57",
       place: "Пост охраны · 8 этаж",
-      bg: "art/rubicon/gate-cole-watch.jpg?v=1",
+      bg: "art/rubicon/gate-cole-watch.jpg?v=2",
       look: "day",
       ambience: "room",
       goal: "Пройти досмотр у офицера Коула",
@@ -1770,7 +1770,7 @@ const RUBICON = (() => {
       npc: "vance",
       time: "09:00",
       place: "Кабинет Вэнса · Полиграф",
-      bg: "art/rubicon/poly-vance-calm.jpg?v=1",
+      bg: "art/rubicon/poly-vance-calm.jpg?v=2",
       look: "day",
       ambience: "room",
       goal: "Пройти полиграф Артура Вэнса",
@@ -1790,7 +1790,7 @@ const RUBICON = (() => {
       mission: 1,
       time: "09:21",
       place: "Коридор · 8 этаж",
-      bg: "art/rubicon/exit-corridor.jpg?v=1",
+      bg: "art/rubicon/exit-corridor.jpg?v=2",
       look: "day",
       ambience: "rain-soft",
       goal: ""
@@ -1801,7 +1801,7 @@ const RUBICON = (() => {
       mission: 1,
       time: "09:24",
       place: "Коридор службы безопасности",
-      bg: "art/rubicon/exit-corridor.jpg?v=1",
+      bg: "art/rubicon/exit-corridor.jpg?v=2",
       look: "day",
       title: "Глава 1 · Чужой голос",
       thought: (st) => (st.flags.rbPolyFlagged
@@ -1918,7 +1918,7 @@ const RUBICON = (() => {
                 <div class="rb-inc-ava rbp-ws-ava">
                   <i class="rb-ring-wave w1"></i>
                   <i class="rb-ring-wave w2"></i>
-                  <img src="art/rubicon/p-miller-calm.jpg?v=20" alt="Dr. David Miller">
+                  <img src="art/rubicon/p-miller-calm.jpg?v=21" alt="Dr. David Miller">
                   <span class="rb-ring-dot"></span>
                 </div>
                 <div class="rb-inc-kicker rbp-ws-kicker">
@@ -2745,7 +2745,7 @@ const RUBICON = (() => {
           if (tok.dead) return;
           if (phase === "vance") {
             const vanceRu = ruLine(VANCE_LINE);
-            const vanceImg = vanceMood === "sus" ? "art/rubicon/p-vance-sus.jpg?v=20" : "art/rubicon/p-vance-calm.jpg?v=20";
+            const vanceImg = vanceMood === "sus" ? "art/rubicon/p-vance-sus.jpg?v=21" : "art/rubicon/p-vance-calm.jpg?v=21";
             const vmBars = [26, 46, 72, 54, 88, 94, 60, 38, 76, 90, 62, 42, 82, 68, 48, 32, 58, 86, 68, 44, 64, 76, 48, 32];
             const showRu = showVanceTr || showVanceOptsTr;
             const phoneState = vanceConfirmed ? "is-cleared" : vanceMood === "sus" ? "is-alert" : "is-pending";
@@ -2957,7 +2957,7 @@ const RUBICON = (() => {
                   <div class="rbp-os-workspace">
                     <aside class="rbp-os-sidebar">
                       <div class="rbp-os-patient">
-                        <img src="art/rubicon/p-alex-clinic.jpg?v=20" alt="Alex Frost">
+                        <img src="art/rubicon/p-alex-clinic.jpg?v=21" alt="Alex Frost">
                         <div>
                           <b>${enHTML("Alex Frost")}</b>
                           <span>${enHTML("Lead AI Security · Level 4")}</span>
@@ -3040,7 +3040,7 @@ const RUBICON = (() => {
                         </div>
                         ${millerReturned ? `
                           <div class="rbp-os-miller" role="status">
-                            <img src="art/rubicon/p-miller-happy.jpg?v=20" alt="Dr. David Miller">
+                            <img src="art/rubicon/p-miller-happy.jpg?v=21" alt="Dr. David Miller">
                             <div class="rbp-osm-speech">
                               <small>${enHTML("Dr. David Miller")} вернулся с печатью</small>
                               <b class="english">“${enHTML("All signed, Alex! Good luck today!")}”</b>
@@ -3238,11 +3238,11 @@ const RUBICON = (() => {
         const studioRate = (mult = 1) => (mult / Math.max(0.7, (typeof level === "function" ? level().rate : 1) || 1));
 
         const FRAMES = {
-          alexCalm: "art/rubicon/lift-alex-calm.jpg?v=1",
-          alexTense: "art/rubicon/lift-alex-tense.jpg?v=1",
-          kevinCalm: "art/rubicon/lift-kevin-calm.jpg?v=1",
-          kevinHappy: "art/rubicon/lift-kevin-happy.jpg?v=1",
-          kevinSus: "art/rubicon/lift-kevin-sus.jpg?v=1",
+          alexCalm: "art/rubicon/lift-alex-calm.jpg?v=2",
+          alexTense: "art/rubicon/lift-alex-tense.jpg?v=2",
+          kevinCalm: "art/rubicon/lift-kevin-calm.jpg?v=2",
+          kevinHappy: "art/rubicon/lift-kevin-happy.jpg?v=2",
+          kevinSus: "art/rubicon/lift-kevin-sus.jpg?v=2",
           rightEmpty: "art/rubicon/lift-right-empty.jpg?v=1"
         };
         Object.values(FRAMES).forEach((src) => { const im = new Image(); im.src = src; });

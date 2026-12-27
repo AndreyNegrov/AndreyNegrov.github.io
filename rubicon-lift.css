@@ -136,6 +136,8 @@
   width: 100%;
   height: auto;
   overflow: visible;
+  stroke: none;
+  stroke-width: 0;
 }
 .lx-cup-steam .s1 { animation: lx-steam 2.8s ease-in-out infinite; }
 .lx-cup-steam .s2 { animation: lx-steam 2.8s ease-in-out 0.95s infinite; }

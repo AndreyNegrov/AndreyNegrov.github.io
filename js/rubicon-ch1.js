@@ -7,7 +7,7 @@
 const RubStage = (() => {
   const K = window.RubKit;
   const ART = "art/rubicon/";
-  const V = "?v=1";
+  const V = "?v=2";
 
   const cue = (name, data = {}) => {
     try { window.dispatchEvent(new CustomEvent("rub:cue", { detail: { name, ...data } })); } catch { /* старый браузер */ }

@@ -1,6 +1,6 @@
 {
   "about": "Очередь неозвученных реплик основного режима (mode=main). Автоматически формируется из tools/voice/sync_voice_queue.mjs и читается генератором tools/voice/gen_rubicon_ch1_v2_voices.py.",
-  "updatedAt": "2026-12-27T18:21:22.632Z",
+  "updatedAt": "2026-12-27T19:45:49.712Z",
   "count": 0,
   "byWho": {},
   "missingNotesCount": 0,
