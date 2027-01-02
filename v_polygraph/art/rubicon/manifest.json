@@ -1,0 +1,66 @@
+[
+  {
+    "file": "art/rubicon/bg-title.jpg",
+    "size": "1280x720",
+    "seed": 804,
+    "style": "tools/art/style-office-anim.txt",
+    "prompt": "tools/art/prompts/rubicon-bg-title.txt",
+    "scene": "Титульный экран сезона «Слепая зона» — кампус Rubicon после дождя"
+  },
+  {
+    "file": "art/rubicon/bg-clinic.jpg",
+    "size": "1280x720",
+    "seed": 812,
+    "style": "tools/art/style-office-anim.txt",
+    "prompt": "tools/art/prompts/rubicon-bg-clinic.txt",
+    "scene": "Сцена 1.1 — палата клиники кампуса Rubicon"
+  },
+  {
+    "file": "art/rubicon/p-miller-calm.jpg",
+    "size": "1024x1024",
+    "seed": 523,
+    "style": "tools/art/style-office-anim.txt",
+    "prompt": "tools/art/prompts/rubicon-p-miller-calm.txt",
+    "scene": "Доктор Клэр Миллер — спокойное выражение"
+  },
+  {
+    "file": "art/rubicon/p-miller-happy.jpg",
+    "size": "1024x1024",
+    "seed": 523,
+    "style": "tools/art/style-office-anim.txt",
+    "prompt": "tools/art/prompts/rubicon-p-miller-happy.txt",
+    "scene": "Доктор Клэр Миллер — улыбка («говорили по-русски во сне»)"
+  },
+  {
+    "file": "art/rubicon/p-miller-sus.jpg",
+    "size": "1024x1024",
+    "seed": 523,
+    "style": "tools/art/style-office-anim.txt",
+    "prompt": "tools/art/prompts/rubicon-p-miller-sus.txt",
+    "scene": "Доктор Клэр Миллер — подозрительный прищур"
+  },
+  {
+    "file": "art/rubicon/p-miller-worried.jpg",
+    "size": "1024x1024",
+    "seed": 523,
+    "style": "tools/art/style-office-anim.txt",
+    "prompt": "tools/art/prompts/rubicon-p-miller-worried.txt",
+    "scene": "Доктор Клэр Миллер — обеспокоенное выражение"
+  },
+  {
+    "file": "art/rubicon/p-alex-clinic.jpg",
+    "size": "1024x1024",
+    "seed": 619,
+    "style": "tools/art/style-office-anim.txt",
+    "prompt": "tools/art/prompts/rubicon-p-alex-clinic.txt",
+    "scene": "Алекс Фрост («Иней») в клинике с пластырем на виске"
+  },
+  {
+    "file": "art/rubicon/p-vance-calm.jpg",
+    "size": "1024x1024",
+    "seed": 907,
+    "style": "tools/art/style-office-anim.txt",
+    "prompt": "tools/art/prompts/rubicon-p-vance-calm.txt",
+    "scene": "Артур Вэнс — директор службы безопасности Rubicon"
+  }
+]

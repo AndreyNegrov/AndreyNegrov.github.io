@@ -1,0 +1,30 @@
+[package]
+name = "callsign-iney"
+version = "0.1.0"
+description = "Позывной: Иней — шпионский английский"
+authors = ["Iney"]
+edition = "2021"
+
+[lib]
+name = "callsign_iney_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri-plugin-iney-mobile = { path = "plugins/tauri-plugin-iney-mobile" }
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = "thin"
+opt-level = "s"
+strip = true
+

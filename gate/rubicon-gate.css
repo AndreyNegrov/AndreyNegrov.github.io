@@ -1,0 +1,252 @@
+/* Пост охраны «кроссворд Коула». Дополняет rubicon-ch1.css, классы только с префиксом rg-. */
+
+/* ── журнал досмотра под репликой Коула ── */
+.rg-log {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--rc-edge, rgba(120, 170, 210, 0.3));
+  border-left: 3px solid var(--rc-amber, #ffb648);
+  background: rgba(6, 14, 24, 0.82);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+.rg-log-h {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(214, 226, 240, 0.72);
+}
+.rg-log-h em { font-style: normal; color: var(--rc-amber, #ffb648); }
+.rg-log p {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 3px 0;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: #dbe7f3;
+}
+.rg-log p i {
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(214, 226, 240, 0.5);
+  transform: translateY(-2px);
+}
+.rg-log p.is-hot { color: #ffd9a0; }
+.rg-log p.is-hot i { background: var(--rc-amber, #ffb648); }
+.rg-log p.is-none { color: rgba(214, 226, 240, 0.55); }
+.rg-log p u {
+  margin-left: auto;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffb1ba;
+}
+.rg-log.is-sent { border-left-color: var(--rc-red, #ff5d6c); }
+.rg-log.is-sent .rg-log-h em { color: #ffb1ba; }
+
+/* ── кроссворд ── */
+.rg-mini {
+  margin: 10px 0;
+  padding: 12px 14px 14px;
+  border: 1px solid rgba(120, 190, 230, 0.4);
+  background: linear-gradient(180deg, rgba(14, 30, 46, 0.96), rgba(8, 18, 30, 0.96));
+}
+.rg-mini-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.rg-mini-h b {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rc-cyan, #6fd6ff);
+}
+.rg-mini-h span { font-size: 12px; color: rgba(214, 226, 240, 0.66); }
+.rg-clue {
+  margin: 0 0 4px;
+  font-size: 19px;
+  line-height: 1.35;
+  color: #f2f7fc;
+}
+.rg-clue-ru { margin: 0 0 6px; font-size: 14px; color: rgba(214, 226, 240, 0.78); }
+.rg-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+.rg-cell {
+  width: 46px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(160, 200, 230, 0.45);
+  background: rgba(240, 246, 252, 0.94);
+  color: #0d1a26;
+  font: 700 26px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  text-transform: uppercase;
+  padding: 0;
+}
+.rg-cell.is-blank {
+  background: rgba(8, 20, 32, 0.9);
+  color: var(--rc-cyan, #6fd6ff);
+  border-style: dashed;
+  border-color: var(--rc-cyan, #6fd6ff);
+  cursor: pointer;
+}
+.rg-cell.is-blank:disabled { cursor: default; }
+.rg-cell.is-blank.is-full { border-style: solid; background: rgba(20, 52, 76, 0.96); color: #eaf7ff; }
+.rg-cell.is-blank.is-lock { border-color: var(--rc-green, #54e0a4); color: #b4f2d6; }
+.rg-mini.is-bad .rg-cell.is-full { border-color: var(--rc-red, #ff5d6c); color: #ffb1ba; }
+.rg-mini.is-bad .rg-cells { animation: rg-shake 0.36s linear; }
+.rg-mini.is-solved { border-color: var(--rc-green, #54e0a4); }
+.rg-mini.is-solved .rg-cell { background: rgba(26, 74, 56, 0.96); border: 2px solid var(--rc-green, #54e0a4); color: #dcfff0; }
+@keyframes rg-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+.rg-tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.rg-tile {
+  min-width: 58px;
+  height: 56px;
+  padding: 0 10px;
+  border: 1px solid rgba(160, 200, 230, 0.55);
+  border-bottom-width: 4px;
+  background: rgba(24, 48, 70, 0.98);
+  color: #f2f7fc;
+  font: 700 26px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  cursor: pointer;
+  transition: transform 0.08s, background 0.12s;
+}
+.rg-tile:hover { background: rgba(34, 70, 100, 0.98); transform: translateY(-2px); }
+.rg-tile:disabled { opacity: 0.22; cursor: default; transform: none; }
+.rg-solved { margin: 0; font-size: 16px; color: #b4f2d6; }
+.rg-solved b { font-size: 19px; color: #dcfff0; }
+.rg-note { margin: 10px 0 0; font-size: 14px; color: #ffd9a0; }
+
+/* ── вещь, которая только что легла в лоток ── */
+.rg-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--rc-edge, rgba(120, 170, 210, 0.3));
+  background: rgba(8, 18, 30, 0.88);
+}
+.rg-item img { width: 64px; height: 64px; object-fit: cover; display: block; }
+.rg-item b { display: block; font-size: 16px; color: #f2f7fc; }
+.rg-item span { display: block; font-size: 13.5px; color: rgba(214, 226, 240, 0.8); }
+.rg-item em {
+  font-style: normal;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rc-amber, #ffb648);
+}
+
+/* карман-подсказка и карман-ошибка */
+.rc-pocket.is-hint { border-color: var(--rc-green, #54e0a4); box-shadow: 0 0 0 2px rgba(84, 224, 164, 0.35); }
+.rc-pocket.is-bad { border-color: var(--rc-red, #ff5d6c); animation: rg-shake 0.36s linear; }
+.rg-gate .rc-pocket span { font-size: 15.5px; }
+
+/* ── проверка рук ── */
+.rg-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 10px 0 8px;
+}
+.rg-slot {
+  position: relative;
+  min-height: 132px;
+  padding: 10px 8px;
+  border: 2px solid rgba(160, 200, 230, 0.45);
+  background: rgba(10, 24, 38, 0.94);
+  color: #f2f7fc;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: border-color 0.12s, background 0.12s;
+}
+.rg-slot:hover { border-color: var(--rc-cyan, #6fd6ff); background: rgba(18, 42, 62, 0.96); }
+.rg-slot b { font-size: 14px; letter-spacing: 0.1em; }
+.rg-slot small { font-size: 12.5px; color: rgba(214, 226, 240, 0.72); }
+.rg-slot-in { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 60px; }
+.rg-slot-in img { width: 54px; height: 54px; object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.4); }
+.rg-slot.is-at { border-color: var(--rc-amber, #ffb648); }
+.rg-slot em {
+  font-style: normal;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.rg-slot.is-clear { border-color: var(--rc-green, #54e0a4); }
+.rg-slot.is-clear em { color: #b4f2d6; }
+.rg-slot.is-hit { border-color: var(--rc-red, #ff5d6c); background: rgba(70, 16, 24, 0.94); }
+.rg-slot.is-hit em { color: #ffb1ba; }
+.rg-slots.is-locked .rg-slot { pointer-events: none; opacity: 0.6; }
+
+.rg-held { margin-top: 10px; }
+
+/* ── кнопка быстрого входа (?go=gate) ── */
+.rg-jump {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 9, 16, 0.9);
+}
+.rg-jump-in {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(420px, 88vw);
+  padding: 22px;
+  border: 1px solid rgba(120, 190, 230, 0.5);
+  background: #0b1826;
+}
+.rg-jump-in small {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6fd6ff;
+}
+.rg-jump-in button {
+  padding: 16px 14px;
+  border: 0;
+  background: #6fd6ff;
+  color: #06121c;
+  font: 700 18px/1.2 inherit;
+  cursor: pointer;
+}
+.rg-jump-in button.is-alt { background: transparent; border: 1px solid rgba(214, 226, 240, 0.4); color: #dbe7f3; font-weight: 500; font-size: 15px; }
+
+@media (max-width: 860px) {
+  .rg-cell { width: 38px; height: 44px; font-size: 21px; }
+  .rg-tile { min-width: 60px; height: 54px; font-size: 24px; flex: 1; }
+  .rg-clue { font-size: 17px; }
+  .rg-slot { min-height: 112px; padding: 8px 4px; }
+  .rg-slot b { font-size: 12px; letter-spacing: 0.04em; }
+  .rg-slot-in img { width: 44px; height: 44px; }
+  .rg-log p { font-size: 12.5px; }
+  .rg-item { grid-template-columns: 48px 1fr auto; }
+  .rg-item img { width: 48px; height: 48px; }
+}

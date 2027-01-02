@@ -1,0 +1,17 @@
+[default]
+description = "Default permissions for the Iney mobile native plugin"
+permissions = [
+  "allow-check-speech-available",
+  "allow-check-mic-permission",
+  "allow-request-mic-permission",
+  "allow-start-listening",
+  "allow-stop-listening",
+  "allow-abort-listening",
+  "allow-start-audio-record",
+  "allow-stop-audio-record",
+  "allow-cancel-audio-record",
+  "allow-haptic",
+  "allow-set-keep-screen-on",
+  "allow-get-insets",
+  "allow-exit-app",
+]

@@ -369,6 +369,11 @@ function harvestFromVm(files) {
           for (const st of sampleStates) add(bWho, evalVal(fb.reply, st));
         }
       }
+      for (const bn of b.bonus || []) {
+        if (bn.reply) {
+          for (const st of sampleStates) add(bWho, evalVal(bn.reply, st));
+        }
+      }
     }
   }
 

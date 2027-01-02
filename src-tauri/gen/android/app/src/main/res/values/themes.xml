@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Тёмная шпионская тема без белой вспышки при старте -->
+    <style name="Theme.callsign_iney" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/iney_bg</item>
+        <item name="android:colorBackground">@color/iney_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <color name="iney_bg">#080d14</color>
+</resources>

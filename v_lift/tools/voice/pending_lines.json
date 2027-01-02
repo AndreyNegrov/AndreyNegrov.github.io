@@ -1,0 +1,1961 @@
+{
+  "about": "Очередь неозвученных реплик основного режима (mode=main). Автоматически формируется из tools/voice/sync_voice_queue.mjs и читается генератором tools/voice/gen_rubicon_ch1_v2_voices.py.",
+  "updatedAt": "2026-12-26T11:47:19.602Z",
+  "count": 139,
+  "byWho": {
+    "mind": 48,
+    "miller": 17,
+    "kevin": 42,
+    "guard": 6,
+    "vance": 26
+  },
+  "missingNotesCount": 0,
+  "lines": [
+    {
+      "key": "mind|простой вопрос. почему же так страшно ответить «да»?",
+      "chapter": "ch1",
+      "scene": "r1-cold",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Простой вопрос. Почему же так страшно ответить «да»?",
+      "ru": "",
+      "note": "почти шёпотом, на фоне собственного сердца",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "mind|допуск мне оставили, но вэнс смотрел так, будто уже что-то решил. три дня до пятницы. и доктор миллер, который помнит, на каком языке я говорил во сне.",
+      "chapter": "ch1",
+      "scene": "r1-debrief",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Допуск мне оставили, но Вэнс смотрел так, будто уже что-то решил. Три дня до пятницы. И доктор Миллер, который помнит, на каком языке я говорил во сне.",
+      "ru": "",
+      "note": "итоговая мысль (вариант «полиграф заметил скачки»): устало, тихо, без точки в конце",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "mind|пустая голова обманула полиграф. три дня до пятницы, единственный допуск к главному ядру — и доктор миллер, который помнит, на каком языке я говорил во сне.",
+      "chapter": "ch1",
+      "scene": "r1-debrief",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Пустая голова обманула полиграф. Три дня до пятницы, единственный допуск к Главному ядру — и доктор Миллер, который помнит, на каком языке я говорил во сне.",
+      "ru": "",
+      "note": "итоговая мысль (чистый проход): короткая усмешка на первой фразе, дальше трезво",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "miller|a friend? at three in the morning, in russian? interesting. i'll note that.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "A friend? At three in the morning, in Russian? Interesting. I'll note that.",
+      "ru": "",
+      "note": "три вопроса по нарастающей; «Interesting» сухо, «I'll note that» буднично",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "miller|alex, i have five minutes of it on tape. don't tell me you don't speak it.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "Alex, I have five minutes of it on tape. Don't tell me you don't speak it.",
+      "ru": "",
+      "note": "спокойно и твёрдо; не обвинение, а факт",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "miller|alone, then. i'll put mr. vance's office as your contact.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "Alone, then. I'll put Mr. Vance's office as your contact.",
+      "ru": "",
+      "note": "сочувственно и буднично, не замечая, как зловеще это звучит",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "miller|at the clinic? no, alex — you're the patient here. check the employer line on your chart.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "At the clinic? No, Alex — you're the patient here. Check the Employer line on your chart.",
+      "ru": "",
+      "note": "добродушная поправка, лёгкий смешок на «No, Alex»",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "miller|but it didn't sound like a movie, alex. you were talking to someone. do you remember the dream?",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "But it didn't sound like a movie, Alex. You were talking to someone. Do you remember the dream?",
+      "ru": "",
+      "note": "тише и ближе к микрофону; настоящий интерес, не допрос",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "miller|fair enough. give me a minute — i need my stamp. then your file goes to arthur vance. with the night recording.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "Fair enough. Give me a minute — I need my stamp. Then your file goes to Arthur Vance. With the night recording.",
+      "ru": "",
+      "note": "отпускает тему, уже встаёт; имя Вэнса — мимоходом, как рутину; «With the night recording» — отдельно, после короткой паузы (для игрока это удар)",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "miller|huh. that would explain a word or two.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "Huh. That would explain a word or two.",
+      "ru": "",
+      "note": "полуверит; короткое «хм», сомнение остаётся в голосе",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "miller|is there anyone i should call, alex? family? your office?",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "Is there anyone I should call, Alex? Family? Your office?",
+      "ru": "",
+      "note": "мягко подталкивает, без нажима",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "miller|really? your file says no family. i'll note that for mr. vance.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "Really? Your file says no family. I'll note that for Mr. Vance.",
+      "ru": "",
+      "note": "удивление, затем деловитость; последнюю фразу — вполголоса, уже печатая",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "miller|so what was it, alex? a dream? do you remember any of it?",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "So what was it, Alex? A dream? Do you remember any of it?",
+      "ru": "",
+      "note": "терпеливо повторяет вопрос",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "miller|still groggy, huh? never mind. give me a minute — i need my stamp. then your file goes to arthur vance. with the night recording.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "Still groggy, huh? Never mind. Give me a minute — I need my stamp. Then your file goes to Arthur Vance. With the night recording.",
+      "ru": "",
+      "note": "устало и добродушно; конец так же мимоходом, «With the night recording» — отдельно",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "miller|still groggy, huh? probably old movies.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "Still groggy, huh? Probably old movies.",
+      "ru": "",
+      "note": "отмахивается по-доброму",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "miller|the recording? it's already in your file for security. why — is something on it?",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "The recording? It's already in your file for Security. Why — is something on it?",
+      "ru": "",
+      "note": "буднично, затем «Why —» с живым любопытством",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "miller|you don't know if you have a family? that's not a concussion answer, alex.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "You don't know if you have a family? That's not a concussion answer, Alex.",
+      "ru": "",
+      "note": "медленно; врач впервые насторожился",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "miller|you don't remember? then i can't let you go, alex. and i have to call security. look at your chart.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "You don't remember? Then I can't let you go, Alex. And I have to call Security. Look at your chart.",
+      "ru": "",
+      "note": "тёплая тревога переходит в протокол; «call Security» — без угрозы, как формальность, от этого страшнее",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "miller|you think in russian? that's not in your file. mr. vance will want to hear this.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "You think in Russian? That's not in your file. Mr. Vance will want to hear this.",
+      "ru": "",
+      "note": "пауза после вопроса, голос ниже: врач понял, что услышал лишнее",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "miller|your emergency contact is empty. no family, alex? who do i call?",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "Your emergency contact is empty. No family, Alex? Who do I call?",
+      "ru": "",
+      "note": "первую фразу читает с экрана; на «No family, Alex?» поднимает глаза — искреннее участие",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "mind|имя… пусто. стоп — слева на экране моя медкарта. там должно быть всё.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Имя… пусто. Стоп — слева на экране моя медкарта. Там должно быть всё.",
+      "ru": "",
+      "note": "паника на «пусто», затем быстрый выдох находки; шёпотом, близко к микрофону",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "mind|он не отстаёт. ещё шаг — и это попадёт в отчёт для службы безопасности.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Он не отстаёт. Ещё шаг — и это попадёт в отчёт для службы безопасности.",
+      "ru": "",
+      "note": "сжато, сквозь зубы",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "mind|сработало. но дальше в карте прочерк: ни семьи, ни одного близкого. кто я вообще такой?",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Сработало. Но дальше в карте прочерк: ни семьи, ни одного близкого. Кто я вообще такой?",
+      "ru": "",
+      "note": "выдох облегчения на «Сработало», потом холодок; последняя фраза почти без голоса",
+      "sources": [
+        "js/rubicon.js"
+      ]
+    },
+    {
+      "key": "mind|вэнс поручил мне найти призрака в его здании. кажется, я знаю, где этот призрак проснулся сегодня утром.",
+      "chapter": "ch1",
+      "scene": "r1-exit",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Вэнс поручил мне найти призрака в его здании. Кажется, я знаю, где этот призрак проснулся сегодня утром.",
+      "ru": "",
+      "note": "ровно, почти без выражения; последняя фраза главы",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "mind|камеры ничего не видели. значит, тот, кто вошёл, знал, куда они не смотрят.",
+      "chapter": "ch1",
+      "scene": "r1-exit",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Камеры ничего не видели. Значит, тот, кто вошёл, знал, куда они не смотрят.",
+      "ru": "",
+      "note": "медленно, складывая в голове",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "mind|место, куда не смотрит камера. слепая зона.",
+      "chapter": "ch1",
+      "scene": "r1-exit",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Место, куда не смотрит камера. Слепая зона.",
+      "ru": "",
+      "note": "тихо; на слове «слепая зона» — остановка",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "mind|мой собственный голос на ночной записи: «ищи слепую зону». я говорил это себе.",
+      "chapter": "ch1",
+      "scene": "r1-exit",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Мой собственный голос на ночной записи: «ищи слепую зону». Я говорил это себе.",
+      "ru": "",
+      "note": "холодеет с каждым словом",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "mind|семьдесят два удара. машина мне поверила.",
+      "chapter": "ch1",
+      "scene": "r1-exit",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Семьдесят два удара. Машина мне поверила.",
+      "ru": "",
+      "note": "выдох после кабинета, ещё не веря",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "kevin|alex! you're alive!",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Alex! You're alive!",
+      "ru": "Алекс! Живой!",
+      "note": "радостно, на выдохе: он правда волновался",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|april seventh! i gave you that columbus mug. hometown boy.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "April seventh! I gave you that Columbus mug. Hometown boy.",
+      "ru": "Седьмое апреля! Я подарил тебе кружку с Колумбусом. Родной город.",
+      "note": "гордо, как отличник",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|april. seventh. month first. zero-four, zero-seven.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "April. Seventh. Month first. Zero-four, zero-seven.",
+      "ru": "Апрель. Седьмое. Сначала месяц. Ноль-четыре, ноль-семь.",
+      "note": "медленно, по слову, как ребёнку",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|black. no sugar. no fun. that's my boss.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Black. No sugar. No fun. That's my boss.",
+      "ru": "Чёрный. Без сахара. Без радости. Узнаю босса.",
+      "note": "три коротких удара, с улыбкой",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|boss! that camera is recording!",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Boss! That camera is recording!",
+      "ru": "Босс! Камера же пишет!",
+      "note": "шипит сквозь зубы, в ужасе",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|breathe out. slow. then say it.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Breathe out. Slow. Then say it.",
+      "ru": "Выдохни. Медленно. Потом говори.",
+      "note": "шёпотом, сам показывает выдох",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|bzzt! badge gone. try again.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Bzzt! Badge gone. Try again.",
+      "ru": "Бззз! Пропуска нет. Ещё раз.",
+      "note": "изображает зуммер, весело",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|chort? what's \"chort\"?",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Chort? What's \"chort\"?",
+      "ru": "«Чорт»? Что такое «чорт»?",
+      "note": "растерянно, повторяя незнакомое слово с американским акцентом",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|go. breathe out first. and boss — be boring.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Go. Breathe out first. And boss — be boring.",
+      "ru": "Иди. Сначала выдох. И, босс, — будь скучным.",
+      "note": "уже из коридора, вполоборота; тепло",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|hold the door!",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Hold the door!",
+      "ru": "Придержи дверь!",
+      "note": "издалека, на бегу, запыхавшись",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|i got coffee. one of these is yours.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "I got coffee. One of these is yours.",
+      "ru": "Я взял кофе. Один из них твой.",
+      "note": "быстро, протягивая два стакана",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|if you're late, vance will think you ran.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "If you're late, Vance will think you ran.",
+      "ru": "Опоздаешь — Вэнс решит, что ты сбежал.",
+      "note": "тише и серьёзно: это главная ставка сцены",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|me? i can't even fix the coffee machine.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Me? I can't even fix the coffee machine.",
+      "ru": "Я? Я даже кофемашину починить не могу.",
+      "note": "искренне обижен, комично",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|me? my access is dead. i'm not touching that.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Me? My access is dead. I'm not touching that.",
+      "ru": "Я? Мой доступ мёртв. Я к этому не притронусь.",
+      "note": "отдёргивает руки, как от горячего",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|my floor. payback time. one rule for vance.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "My floor. Payback time. One rule for Vance.",
+      "ru": "Мой этаж. Отдаю долг. Одно правило для Вэнса.",
+      "note": "двери открылись; придерживает их рукой",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|my pulse hit one-thirty. over one red stapler.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "My pulse hit one-thirty. Over one red stapler.",
+      "ru": "Пульс подскочил до ста тридцати. Из-за одного красного степлера.",
+      "note": "с комическим отчаянием; пауза перед «Over one red stapler»",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|never tell vance \"i don't remember.\" he hears \"i'm hiding it.\"",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Never tell Vance \"I don't remember.\" He hears \"I'm hiding it.\"",
+      "ru": "Никогда не говори Вэнсу «я не помню». Он слышит «я это скрываю».",
+      "note": "медленно, глядя в глаза; фразы в кавычках выделяет голосом",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|oat latte, three sugars — that's me. black, no sugar — that's you.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Oat latte, three sugars — that's me. Black, no sugar — that's you.",
+      "ru": "Овсяный латте, три сахара — это я. Чёрный, без сахара — это ты.",
+      "note": "чётко, по одному стакану на каждую половину фразы",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|one-oh-eight. two more and we'd live here.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "One-oh-eight. Two more and we'd live here.",
+      "ru": "Сто восемь. Ещё два — и мы бы тут поселились.",
+      "note": "выдыхает; нервный смешок",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|perfect. short, boring, and true for everybody.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Perfect. Short, boring, and true for everybody.",
+      "ru": "Идеально. Коротко, скучно — и подходит кому угодно.",
+      "note": "довольно, щёлкнув пальцами",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|please, boss. if security pulls me out of here, i'm done.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Please, boss. If Security pulls me out of here, I'm done.",
+      "ru": "Пожалуйста, босс. Если охрана вытащит меня отсюда — мне конец.",
+      "note": "тихо, без шуток: первый раз просит всерьёз",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|relax. your pin is your birthday. everybody on seven knows.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Relax. Your PIN is your birthday. Everybody on seven knows.",
+      "ru": "Расслабься. Твой ПИН — твой день рождения. На седьмом это знают все.",
+      "note": "шёпотом, с ухмылкой",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|revoked? he said \"we'll talk later\"!",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Revoked? He said \"we'll talk later\"!",
+      "ru": "Отозван? Он же сказал «поговорим позже»!",
+      "note": "читает экран и не верит; голос срывается",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|right. right. not here.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Right. Right. Not here.",
+      "ru": "Точно. Точно. Не здесь.",
+      "note": "косится на красный огонёк камеры, шёпотом",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|russian? today? don't say that word near vance.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Russian? Today? Don't say that word near Vance.",
+      "ru": "Русский? Сегодня? Не говори это слово при Вэнсе.",
+      "note": "шёпотом, оглядываясь на камеру",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|short circuit. great. we're going to die in here.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Short circuit. Great. We're going to die in here.",
+      "ru": "Короткое замыкание. Отлично. Мы тут умрём.",
+      "note": "паника нарастает с каждой фразой, комично",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|so vance is testing every lead. i just failed.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "So Vance is testing every lead. I just failed.",
+      "ru": "Теперь Вэнс проверяет каждого ведущего. Я только что провалился.",
+      "note": "«I just failed» — с нервным смешком",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|somebody hacked our test server last night. from inside.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Somebody hacked our test server last night. From inside.",
+      "ru": "Ночью кто-то взломал наш тестовый сервер. Изнутри.",
+      "note": "улыбка гаснет; вполголоса, покосившись на камеру в углу лифта",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|still red. breathe first, boss.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Still red. Breathe first, boss.",
+      "ru": "Опять красный. Сначала выдох, босс.",
+      "note": "терпеливо, но уже тревожно",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|still the worst pin in the building.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Still the worst PIN in the building.",
+      "ru": "Всё ещё худший ПИН в здании.",
+      "note": "выдыхает с облегчением, шутит",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|that was not nothing, boss.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "That was not nothing, boss.",
+      "ru": "Это было не «ничего», босс.",
+      "note": "медленно, настороженно",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|try it. what did you have for lunch yesterday?",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Try it. What did you have for lunch yesterday?",
+      "ru": "Попробуй. Что ты вчера ел на обед?",
+      "note": "снова тренер; вопрос — быстро, как Вэнс",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|twenty minutes! your polygraph is at nine.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Twenty minutes! Your polygraph is at nine.",
+      "ru": "Двадцать минут! У тебя полиграф в девять.",
+      "note": "быстро, в панике за тебя",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|wait. escort override. you're level 4! vouch for me!",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Wait. Escort override. You're Level 4! Vouch for me!",
+      "ru": "Стоп. Обход под сопровождение. У тебя Level 4! Поручись за меня!",
+      "note": "осенило; тычет пальцем в экран",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|whoa, that's mine! since when do you take sugar?",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Whoa, that's mine! Since when do you take sugar?",
+      "ru": "Эй, это мой! С каких пор ты пьёшь с сахаром?",
+      "note": "со смехом, но удивлён всерьёз",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|whoa. one-twenty-eight. on your own name?",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Whoa. One-twenty-eight. On your own name?",
+      "ru": "Ого. Сто двадцать восемь. На собственном имени?",
+      "note": "смех пропал; смотрит то на экран, то на тебя",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|with a level 4 override. classic you.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "With a Level 4 override. Classic you.",
+      "ru": "Обходом четвёртого уровня. Узнаю тебя.",
+      "note": "качает головой, с усмешкой",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|you hate pineapple. he checks details. don't invent them.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "You hate pineapple. He checks details. Don't invent them.",
+      "ru": "Ты ненавидишь ананасы. Он проверяет детали. Не выдумывай их.",
+      "note": "морщится; потом серьёзно, загибая пальцы",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|you used an override today? in the clinic?",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "You used an override today? In the clinic?",
+      "ru": "Ты сегодня уже пользовался обходом? В клинике?",
+      "note": "читает с экрана через твоё плечо; брови вверх",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|you vouched for me. on the record. i owe you.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "You vouched for me. On the record. I owe you.",
+      "ru": "Ты за меня поручился. Под запись. Я твой должник.",
+      "note": "тихо и серьёзно; последняя фраза — глядя в глаза",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|you're asking me? april seventh. how hard did you hit your head?",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "You're asking me? April seventh. How hard did you hit your head?",
+      "ru": "Ты меня спрашиваешь? Седьмое апреля. Как сильно ты ударился головой?",
+      "note": "после паузы; смотрит внимательно",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "kevin|zero-seven-zero-four? that's july fourth. month first, boss.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "kevin",
+      "voice": "Puck",
+      "lang": "en",
+      "text": "Zero-seven-zero-four? That's July fourth. Month first, boss.",
+      "ru": "Ноль-семь-ноль-четыре? Это четвёртое июля. Сначала месяц, босс.",
+      "note": "со смешком; «Month first» — раздельно",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "mind|вэнс ждёт к девяти. знать бы ещё, на каком он этаже.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Вэнс ждёт к девяти. Знать бы ещё, на каком он этаже.",
+      "ru": "",
+      "note": "сухо, про себя, глядя на панель",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "mind|день — первым. так пишут не здесь. чья это привычка?",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "День — первым. Так пишут не здесь. Чья это привычка?",
+      "ru": "",
+      "note": "медленно; последний вопрос почти шёпотом",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "mind|за чужого человека поручился — линия ровная. назвал своё имя — машина не верит.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "За чужого человека поручился — линия ровная. Назвал своё имя — машина не верит.",
+      "ru": "",
+      "note": "медленно, складывая два факта",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "mind|месяц — первым. здесь пишут так. рука чуть не набрала наоборот.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Месяц — первым. Здесь пишут так. Рука чуть не набрала наоборот.",
+      "ru": "",
+      "note": "тихо, с удивлением на второй фразе",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "mind|не туда. мне нужна служба безопасности.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Не туда. Мне нужна служба безопасности.",
+      "ru": "",
+      "note": "бегло",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "mind|пин. четыре цифры, которые знает алекс фрост. а я — нет.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "ПИН. Четыре цифры, которые знает Алекс Фрост. А я — нет.",
+      "ru": "",
+      "note": "сухо, с досадой",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "mind|пропуск у меня есть. день рождения мне подсказали. а на собственном имени машина сказала: врёшь. через пять минут это спросит вэнс.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Пропуск у меня есть. День рождения мне подсказали. А на собственном имени машина сказала: врёшь. Через пять минут это спросит Вэнс.",
+      "ru": "",
+      "note": "ровно, по одному факту; последняя фраза тише",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "mind|рыжий парень с кофе машет мне, как старому другу. я вижу его первый раз в жизни.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Рыжий парень с кофе машет мне, как старому другу. Я вижу его первый раз в жизни.",
+      "ru": "",
+      "note": "настороженно, про себя; вторая фраза суше",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "mind|седьмое апреля. набирай.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Седьмое апреля. Набирай.",
+      "ru": "",
+      "note": "коротко, сам себе",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "mind|седьмой — ai security. судя по карте, мой отдел. но полиграф — у службы безопасности.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Седьмой — AI Security. Судя по карте, мой отдел. Но полиграф — у службы безопасности.",
+      "ru": "",
+      "note": "ровно, рассуждает",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "mind|служебный этаж. мне там делать нечего.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Служебный этаж. Мне там делать нечего.",
+      "ru": "",
+      "note": "бегло, отмахиваясь",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "mind|чёрт!",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Чёрт!",
+      "ru": "",
+      "note": "ВСЛУХ, резко, на выдохе: вырвалось само, когда кабину дёрнуло",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "mind|это вырвалось вслух. по-русски.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Это вырвалось вслух. По-русски.",
+      "ru": "",
+      "note": "холодея, одними губами",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "mind|я сказал правду. а сердце решило, что я соврал.",
+      "chapter": "ch1",
+      "scene": "r1-lift",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Я сказал правду. А сердце решило, что я соврал.",
+      "ru": "",
+      "note": "тихо, холодея; вторая фраза медленнее",
+      "sources": [
+        "js/rubicon-lift.js"
+      ]
+    },
+    {
+      "key": "mind|под этими стеклянными этажами есть место, которого нет ни на одной записи. и, кажется, я там уже был.",
+      "chapter": "ch1",
+      "scene": "r1-next",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Под этими стеклянными этажами есть место, которого нет ни на одной записи. И, кажется, я там уже был.",
+      "ru": "",
+      "note": "тизер следующей главы: спокойно, с обещанием",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "guard|and what's this?",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "And what's this?",
+      "ru": "А это что?",
+      "note": "почти шёпотом",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "guard|badge, phone and keys in the tray, sir. all three.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Badge, phone and keys in the tray, sir. All three.",
+      "ru": "Пропуск, телефон и ключи — в лоток, сэр. Все три.",
+      "note": "терпеливо, как ребёнку",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "guard|is that everything, mr. frost?",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Is that everything, Mr. Frost?",
+      "ru": "Это всё, мистер Фрост?",
+      "note": "контрольный вопрос, смотрит на руки",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "guard|one piece of advice. don't lie to him about the small things. he already knows the small things.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "One piece of advice. Don't lie to him about the small things. He already knows the small things.",
+      "ru": "Один совет. Не врите ему в мелочах. Мелочи он уже знает.",
+      "note": "вполголоса, в спину; пауза перед второй фразой",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "guard|open your hands for me, sir.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "Open your hands for me, sir.",
+      "ru": "Разожмите руки, сэр.",
+      "note": "очень спокойно и очень медленно; самая страшная его реплика",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "guard|you're clear, mr. frost. go on in.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "who": "guard",
+      "voice": "Charon",
+      "lang": "en",
+      "text": "You're clear, Mr. Frost. Go on in.",
+      "ru": "Всё чисто, мистер Фрост. Проходите.",
+      "note": "нейтрально, жест на дверь",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "mind|всё, что ляжет в лоток, прочитает вэнс. а я даже не знаю, что у меня в карманах.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Всё, что ляжет в лоток, прочитает Вэнс. А я даже не знаю, что у меня в карманах.",
+      "ru": "",
+      "note": "сухо, быстро, про себя",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "mind|зажал в кулаке. урна — у кулера, два шага. надо, чтобы он отвернулся.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Зажал в кулаке. Урна — у кулера, два шага. Надо, чтобы он отвернулся.",
+      "ru": "",
+      "note": "шёпотом, сквозь зубы",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "mind|записано. теперь это прочитает вэнс.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Записано. Теперь это прочитает Вэнс.",
+      "ru": "",
+      "note": "глухо",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "mind|ключи от машины, которая сейчас всмятку на шоссе 9.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Ключи от машины, которая сейчас всмятку на Шоссе 9.",
+      "ru": "",
+      "note": "ровно",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "mind|он смотрит мне прямо на руки. сначала — отвлечь.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Он смотрит мне прямо на руки. Сначала — отвлечь.",
+      "ru": "",
+      "note": "одёргивает себя, одними губами",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "mind|пропуск. лицо на фото — моё. привыкай.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Пропуск. Лицо на фото — моё. Привыкай.",
+      "ru": "",
+      "note": "с горькой усмешкой",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "mind|пустой блистер на одну капсулу. ни названия, ни аптеки. что я выпил этой ночью?",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Пустой блистер на одну капсулу. Ни названия, ни аптеки. Что я выпил этой ночью?",
+      "ru": "",
+      "note": "тихо, с холодком",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "mind|телефон меня не узнаёт. а пароль я не помню. собственный телефон — и тот чужой.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Телефон меня не узнаёт. А пароль я не помню. Собственный телефон — и тот чужой.",
+      "ru": "",
+      "note": "устало",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "mind|ушло. он ничего не видел.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Ушло. Он ничего не видел.",
+      "ru": "",
+      "note": "выдох облегчения",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "mind|час пятнадцать ночи, шоссе 9. за двадцать пять минут до аварии. два кофе. наличными.",
+      "chapter": "ch1",
+      "scene": "r1-pocket",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Час пятнадцать ночи, Шоссе 9. За двадцать пять минут до аварии. Два кофе. Наличными.",
+      "ru": "",
+      "note": "медленно, по одному факту, как будто читает приговор",
+      "sources": [
+        "js/rubicon-ch1.js"
+      ]
+    },
+    {
+      "key": "mind|вот он. главный вопрос.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Вот он. Главный вопрос.",
+      "ru": "",
+      "note": "одно дыхание",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "mind|кевин предупреждал: «не помню» вэнс не прощает.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Кевин предупреждал: «не помню» Вэнс не прощает.",
+      "ru": "",
+      "note": "быстро, про себя",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "mind|миллер. файл я стёр. а врача — нет.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Миллер. Файл я стёр. А врача — нет.",
+      "ru": "",
+      "note": "резко, как удар; сразу после — тишина",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "mind|он видит каждый удар моего сердца.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Он видит каждый удар моего сердца.",
+      "ru": "",
+      "note": "тихо, сквозь собственный пульс",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "mind|он читает и молчит. а пульс ползёт сам.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Он читает и молчит. А пульс ползёт сам.",
+      "ru": "",
+      "note": "шёпотом, не шевелясь",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "mind|ровная линия. я не вру — я просто не помню. а если бы помнил?",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Ровная линия. Я не вру — я просто не помню. А если бы помнил?",
+      "ru": "",
+      "note": "медленно; на последней фразе голос садится",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "mind|стоп. «yes» здесь значит «да, семья есть». отвечать надо на факт, а не на его «do you».",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Стоп. «Yes» здесь значит «да, семья есть». Отвечать надо на факт, а не на его «do you».",
+      "ru": "",
+      "note": "быстро, с досадой на себя",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "mind|четыре строки. он ждёт, подпишу ли я не глядя.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Четыре строки. Он ждёт, подпишу ли я не глядя.",
+      "ru": "",
+      "note": "быстро, про себя",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "mind|это было по-русски. и я понял каждое слово.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Это было по-русски. И я понял каждое слово.",
+      "ru": "",
+      "note": "холодея; вторая фраза медленнее",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "mind|это не вежливость. он проверяет, знаю ли я себя.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Это не вежливость. Он проверяет, знаю ли я себя.",
+      "ru": "",
+      "note": "быстро, настороженно",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "mind|я даже не заметил, что он сменил язык.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Я даже не заметил, что он сменил язык.",
+      "ru": "",
+      "note": "почти без голоса, с ужасом",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "mind|языки. он смотрит не на меня. он смотрит на датчик.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Языки. Он смотрит не на меня. Он смотрит на датчик.",
+      "ru": "",
+      "note": "холодея",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|у тебя шнурок развязался.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "ru",
+      "text": "У тебя шнурок развязался.",
+      "ru": "У тебя шнурок развязался.",
+      "note": "ПО-РУССКИ, с лёгким американским акцентом; тихо и буднично, не поднимая глаз от планшета — как будто вырвалось случайно",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|before we start. coffee? cream and sugar, as always?",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Before we start. Coffee? Cream and sugar, as always?",
+      "ru": "Прежде чем начнём. Кофе? Со сливками и сахаром, как всегда?",
+      "note": "гостеприимно, почти по-домашнему; «as always» — мимоходом, в этом и крючок",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|black. of course. my mistake.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Black. Of course. My mistake.",
+      "ru": "Чёрный. Конечно. Моя ошибка.",
+      "note": "ровно; «My mistake» — без тени сожаления: он не ошибается",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|columbus. good. you read before you sign.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Columbus. Good. You read before you sign.",
+      "ru": "Колумбус. Хорошо. Ты читаешь, прежде чем подписать.",
+      "note": "удовлетворённо; ловушка не сработала",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|good ear. the movies again?",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Good ear. The movies again?",
+      "ru": "Хороший слух. Опять кино?",
+      "note": "с сухой усмешкой",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|good. an honest answer.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Good. An honest answer.",
+      "ru": "Хорошо. Честный ответ.",
+      "note": "коротко, одобрительно",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|i said that in russian, alex.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "I said that in Russian, Alex.",
+      "ru": "Я сказал это по-русски, Алекс.",
+      "note": "очень тихо, после долгой паузы; без торжества",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|it jumped. then you brought it down. somebody taught you to breathe.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "It jumped. Then you brought it down. Somebody taught you to breathe.",
+      "ru": "Он подскочил. А потом ты его сбил. Кто-то научил тебя дышать.",
+      "note": "медленно, глядя на экран; последняя фраза — почти с уважением, и от этого не легче",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|last night, before the crash — did you meet anyone?",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Last night, before the crash — did you meet anyone?",
+      "ru": "Прошлой ночью, до аварии — ты с кем-нибудь встречался?",
+      "note": "как будто между делом",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|no coffee? that's a first.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "No coffee? That's a first.",
+      "ru": "Без кофе? Такое впервые.",
+      "note": "слегка удивлён, делает пометку",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|no? your pulse says you are.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "No? Your pulse says you are.",
+      "ru": "Нет? А пульс говорит, что да.",
+      "note": "не поднимая глаз от экрана",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|nothing. thinking out loud.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Nothing. Thinking out loud.",
+      "ru": "Ничего. Мысли вслух.",
+      "note": "легко, уже снова в планшет",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|officer cole logged your receipt. two coffees, last night. who was the second one for?",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Officer Cole logged your receipt. Two coffees, last night. Who was the second one for?",
+      "ru": "Офицер Коул записал твой чек. Два кофе, прошлой ночью. Для кого был второй?",
+      "note": "факты — буднично, последний вопрос — медленно",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|only english. but you know russian when you hear it.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Only English. But you know Russian when you hear it.",
+      "ru": "Только английский. Но русский на слух ты узнаёшь.",
+      "note": "ровно, делая пометку",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|so. any pills last night that a doctor didn't give you?",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "So. Any pills last night that a doctor didn't give you?",
+      "ru": "Итак. Были прошлой ночью таблетки, которые тебе дал не врач?",
+      "note": "«So» — отдельно, с паузой; вопрос ровный, конец — отчётливо",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|that line is correct. look again.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "That line is correct. Look again.",
+      "ru": "Эта строка верная. Посмотри ещё раз.",
+      "note": "терпеливо, как учитель",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|the cameras saw nothing last night. so i have a ghost in my building.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "The cameras saw nothing last night. So I have a ghost in my building.",
+      "ru": "Камеры прошлой ночью ничего не видели. Значит, у меня в здании призрак.",
+      "note": "«The cameras saw nothing» — отдельно; на «a ghost» смотрит прямо на героя",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|two coffees for one man. you must have been wide awake.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Two coffees for one man. You must have been wide awake.",
+      "ru": "Два кофе на одного. Ты, должно быть, совсем не хотел спать.",
+      "note": "сухая ирония",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|two years, alex. you have never taken sugar.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Two years, Alex. You have never taken sugar.",
+      "ru": "Два года, Алекс. Ты ни разу не брал сахар.",
+      "note": "после паузы, тихо; не упрёк — наблюдение",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|washington is here on friday. find out how they got in.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Washington is here on Friday. Find out how they got in.",
+      "ru": "Вашингтон будет здесь в пятницу. Выясни, как они вошли.",
+      "note": "коротко; вторая фраза — приказ",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|you didn't catch a word. your pulse caught every one.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "You didn't catch a word. Your pulse caught every one.",
+      "ru": "Ты не расслышал ни слова. А твой пульс расслышал каждое.",
+      "note": "медленно, глядя на экран",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|you just signed \"cleveland\". you're from columbus, alex.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "You just signed \"Cleveland\". You're from Columbus, Alex.",
+      "ru": "Ты только что подписал «Кливленд». Ты из Колумбуса, Алекс.",
+      "note": "забирает планшет; тихо, с настоящим интересом",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|you keep your core access. the only one left.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "You keep your Core access. The only one left.",
+      "ru": "Допуск к Ядру остаётся у тебя. Единственный.",
+      "note": "деловой темп, как приказ",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|you're not nervous, are you?",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "You're not nervous, are you?",
+      "ru": "Ты ведь не нервничаешь?",
+      "note": "тот же метроном, но с тенью улыбки: ответ он видит на экране",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|your file. read it. if it's right, sign it.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Your file. Read it. If it's right, sign it.",
+      "ru": "Твоя анкета. Прочти. Если всё верно — подпиши.",
+      "note": "буднично, разворачивая планшет к герою",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    },
+    {
+      "key": "vance|your own name is wrong? look again.",
+      "chapter": "ch1",
+      "scene": "r1-polygraph",
+      "who": "vance",
+      "voice": "Sadaltager",
+      "lang": "en",
+      "text": "Your own name is wrong? Look again.",
+      "ru": "Твоё собственное имя неверно? Посмотри ещё раз.",
+      "note": "поднимает бровь; очень спокойно",
+      "sources": [
+        "js/rubicon-poly.js"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-check-mic-permission"
+description = "Enables the check_mic_permission command without any pre-configured scope."
+commands.allow = ["check_mic_permission"]
+
+[[permission]]
+identifier = "deny-check-mic-permission"
+description = "Denies the check_mic_permission command without any pre-configured scope."
+commands.deny = ["check_mic_permission"]

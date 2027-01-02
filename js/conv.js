@@ -557,7 +557,20 @@ const ConvUI = {
       onStart: () => { const t = $('.o-tile.self', root); if (t) t.classList.add("speaking"); },
       onEnd: () => { const t = $('.o-tile.self', root); if (t) t.classList.remove("speaking"); }
     });
-    const scroll = () => { log.scrollTop = log.scrollHeight; };
+    // Телефонная вёрстка: кнопка карточек живёт в нижней панели рядом с микрофоном.
+    const phone = () => matchMedia("(max-width: 760px)").matches;
+    const TB_LABEL = { off: "🧩 Собрать ответ из карточек", on: "🧩 Скрыть карточки", offDock: "🧩 Карточки", onDock: "✕ Скрыть" };
+    const tbLabel = (btn, on) => { btn.textContent = TB_LABEL[(on ? "on" : "off") + (btn.classList.contains("in-dock") ? "Dock" : "")]; };
+    // Длинная реплика не помещается в окно чата целиком — показываем её начало, а не хвост.
+    const scroll = () => {
+      const last = log.lastElementChild;
+      if (last && last.classList.contains("npc") && last.offsetHeight > log.clientHeight - 6) {
+        log.scrollTop += last.getBoundingClientRect().top - log.getBoundingClientRect().top - 4;
+      } else log.scrollTop = log.scrollHeight;
+    };
+    // Окно чата меняет высоту (появилась подсказка, открылись карточки) — последняя реплика остаётся на виду.
+    const logRO = typeof ResizeObserver !== "undefined" ? new ResizeObserver(scroll) : null;
+    if (logRO) logRO.observe(log);
     root.addEventListener("click", (e) => {
       const trBtn = e.target.closest("[data-tr-toggle]");
       if (trBtn) {
@@ -582,13 +595,13 @@ const ConvUI = {
       }
       const tbOpen = e.target.closest("[data-tb-open]");
       if (tbOpen) {
-        const wrap = tbOpen.closest(".o-tb-wrap");
-        const mountEl = wrap && $(".rb-tb-mount", wrap);
+        const mountEl = $(".o-tb-wrap .rb-tb-mount", root);
         if (mountEl) {
           const willShow = mountEl.hidden;
           mountEl.hidden = !willShow;
           tbOpen.classList.toggle("on", willShow);
-          tbOpen.textContent = willShow ? "🧩 Скрыть карточки" : "🧩 Собрать ответ из карточек";
+          root.classList.toggle("tb-open", willShow);
+          tbLabel(tbOpen, willShow);
           if (willShow && !mountEl.dataset.mounted && api._curTiles && typeof window.TileBuilder !== "undefined") {
             mountEl.dataset.mounted = "1";
             window.TileBuilder.mount(mountEl, {
@@ -619,7 +632,7 @@ const ConvUI = {
     const restMood = () => ((state.heat || 0) >= 60 ? "warn" : "");
     const api = {
       root, reply, onGadget: null,
-      destroy() { if (destroyed) return; destroyed = true; clearInterval(timer); Object.values(moodT).forEach(clearTimeout); reply.destroy(); },
+      destroy() { if (destroyed) return; destroyed = true; clearInterval(timer); Object.values(moodT).forEach(clearTimeout); if (logRO) logRO.disconnect(); reply.destroy(); },
       gadgets(ids) {
         if (ids) gadgetIds = ids;
         $(".o-gadgets", root).innerHTML = Gadgets.html(gadgetIds);
@@ -740,10 +753,11 @@ const ConvUI = {
       },
       thinking(on) { $(".o-think", root).hidden = !on; if (on) scroll(); },
       closeTiles() {
+        root.classList.remove("tb-open");
         const wrap = $(".o-tb-wrap", root);
         if (!wrap) return;
         const mountEl = $(".rb-tb-mount", wrap);
-        const tbOpen = $("[data-tb-open]", wrap);
+        const tbOpen = $("[data-tb-open]", root);
         if (mountEl) {
           mountEl.hidden = true;
           mountEl.innerHTML = "";
@@ -752,11 +766,12 @@ const ConvUI = {
         }
         if (tbOpen) {
           tbOpen.classList.remove("on");
-          tbOpen.textContent = "🧩 Собрать ответ из карточек";
+          tbLabel(tbOpen, false);
         }
       },
       hint(text, o = {}) {
         api.closeTiles();
+        $$(".o-reply [data-tb-open]", root).forEach((b) => b.remove());
         const h = $(".o-hint", root);
         const parts = [];
         api._curTiles = o.tiles && o.tiles.length ? o.tiles : null;
@@ -778,6 +793,13 @@ const ConvUI = {
         if (lv.subs !== "live" && text) parts.push(`<small class="muted">Не расслышали? Скажите: «Sorry, could you repeat that?»</small>`);
         h.innerHTML = parts.join("");
         h.hidden = !parts.length;
+        // На телефоне кнопка карточек переезжает вниз, в один ряд с микрофоном: все способы ответить — под большим пальцем.
+        const tb = $("[data-tb-open]", h), dock = $(".o-reply .reply", root), mic = dock && $(".mic-btn", dock);
+        if (tb && mic && phone()) {
+          tb.classList.add("in-dock");
+          tbLabel(tb, false);
+          mic.after(tb);
+        }
       },
       notify(text) {
         const n = $(".o-notify", root);

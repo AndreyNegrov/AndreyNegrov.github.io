@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-check-speech-available"
+description = "Enables the check_speech_available command without any pre-configured scope."
+commands.allow = ["check_speech_available"]
+
+[[permission]]
+identifier = "deny-check-speech-available"
+description = "Denies the check_speech_available command without any pre-configured scope."
+commands.deny = ["check_speech_available"]

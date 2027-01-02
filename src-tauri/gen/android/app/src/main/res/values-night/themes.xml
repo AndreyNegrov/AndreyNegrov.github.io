@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Тёмная шпионская тема для ночного режима Android -->
+    <style name="Theme.callsign_iney" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/iney_bg</item>
+        <item name="android:colorBackground">@color/iney_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

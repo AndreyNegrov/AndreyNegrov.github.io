@@ -1,0 +1,144 @@
+/* Больница (v6): звонок врача, телефон-переводчик, отчёт для Вэнса, планшет палаты. Фон — прежняя палата. */
+.rw-stage { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(280px, 340px) minmax(320px, 1fr) minmax(320px, 400px); gap: 18px;
+  align-items: start; width: min(1340px, 100%); margin: 0 auto; padding: 78px 20px 24px; min-height: 100%; box-sizing: border-box;
+  font-family: "Manrope", "Segoe UI", system-ui, sans-serif; color: #eef3f8; }
+.rw-left, .rw-call, .rw-side { background: rgba(9, 16, 26, 0.9); border: 1px solid rgba(150, 190, 225, 0.2); border-radius: 22px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); }
+.rw-left { padding: 12px; display: grid; gap: 12px; }
+.rw-side { padding: 16px; display: grid; gap: 12px; align-content: start; min-height: 420px; }
+
+/* звонок */
+.rw-call { padding: 12px; }
+.rw-call-top { display: flex; align-items: center; gap: 9px; padding: 4px 6px 12px; font-size: 14px; }
+.rw-call-top b { font-weight: 700; }
+.rw-clock { margin-left: auto; font-family: "JetBrains Mono", Consolas, monospace; font-size: 12px; color: #9fb4c9; }
+.rw-rec { width: 9px; height: 9px; border-radius: 50%; background: #ff5d6c; animation: rw-blink 1.6s infinite; }
+@keyframes rw-blink { 50% { opacity: 0.25; } }
+.rw-tile { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; background: #0b1420; border: 2px solid transparent; transition: border-color 0.25s; }
+.rw-stage.is-speaking .rw-tile { border-color: #3fcf97; }
+.rw-doc { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter 0.4s; }
+.rw-stage.is-away .rw-doc { filter: brightness(0.25) saturate(0.4); }
+.rw-tag { position: absolute; left: 10px; bottom: 10px; padding: 5px 11px; border-radius: 9px; background: rgba(255, 255, 255, 0.94); color: #0d1826; font-size: 12.5px; font-weight: 700; }
+.rw-self { position: absolute; right: 10px; bottom: 10px; width: 24%; aspect-ratio: 1; border-radius: 12px; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.85); }
+.rw-self img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rw-self span { position: absolute; left: 4px; right: 4px; bottom: 4px; padding: 2px 4px; border-radius: 6px; background: rgba(255, 255, 255, 0.92); color: #0d1826; font-size: 10.5px; font-weight: 700; text-align: center; }
+.rw-away { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: min(86%, 380px); padding: 14px 16px; border-radius: 14px; text-align: center;
+  background: rgba(8, 14, 22, 0.9); border: 1px solid rgba(248, 206, 124, 0.5); }
+.rw-away[hidden] { display: none; }
+.rw-away b { display: block; font-size: 15px; color: #f8ce7c; margin-bottom: 6px; }
+.rw-away span { font-size: 12.5px; color: #c4d2e0; line-height: 1.45; }
+.rw-away span b { display: inline; font-size: inherit; color: #fff; margin: 0; }
+.rw-away u { display: inline-flex; gap: 5px; margin-left: 6px; text-decoration: none; vertical-align: middle; }
+.rw-away u i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid #f8ce7c; }
+.rw-away u i.on { background: #ff5d6c; border-color: #ff5d6c; }
+.rw-tape { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; align-items: center; gap: 4px; padding: 9px 12px; border-radius: 12px; background: rgba(8, 14, 22, 0.9); border: 1px solid rgba(255, 93, 108, 0.55); }
+.rw-tape[hidden] { display: none; }
+.rw-tape i { width: 4px; height: 16px; border-radius: 2px; background: #ff7a86; animation: rw-wave 0.9s ease-in-out infinite; }
+.rw-tape i:nth-child(2n) { animation-delay: 0.15s; } .rw-tape i:nth-child(3n) { animation-delay: 0.32s; } .rw-tape i:nth-child(5n) { animation-delay: 0.5s; }
+@keyframes rw-wave { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1.25); } }
+.rw-tape b { margin-left: 10px; font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; letter-spacing: 0.08em; color: #ffc9ce; }
+
+/* карта пациента */
+.rw-card, .rw-phone, .rw-out { background: #f5f8fb; color: #0f1b2a; border-radius: 14px; padding: 12px; }
+.rw-out + .rw-card, .rw-phone + .rw-card { margin-top: 10px; }
+.rw-card-h { display: flex; gap: 10px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid #dfe6ee; }
+.rw-card-h img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; }
+.rw-card-h b { display: block; font-size: 17px; }
+.rw-card-h span { font-size: 11.5px; color: #5b6c80; }
+.rw-row { padding: 8px 6px; border-bottom: 1px solid #e6ecf2; border-radius: 8px; transition: background 0.3s; }
+.rw-row:last-child { border-bottom: 0; }
+.rw-row > span { display: block; font-family: "JetBrains Mono", Consolas, monospace; font-size: 9.5px; letter-spacing: 0.12em; color: #7a8a9c; }
+.rw-row b { font-size: 14px; }
+.rw-row.is-hot { background: #ffe9b8; box-shadow: inset 3px 0 0 #f0a83c; }
+
+/* телефон врача и очередь отправки */
+.rw-ph-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid #dfe6ee; }
+.rw-ph-top b { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; letter-spacing: 0.12em; }
+.rw-ph-top span { font-size: 10.5px; color: #6b7c90; text-align: right; }
+.rw-fr { padding: 7px 8px; border-radius: 9px; border-left: 3px solid transparent; opacity: 0.55; transition: all 0.25s; }
+.rw-fr em { display: block; font-style: normal; font-size: 12px; color: #5b6c80; }
+.rw-fr > span { font-size: 13.5px; font-weight: 600; }
+.rw-fr.is-cur { opacity: 1; background: #e3f0ff; border-left-color: #2f7fe0; }
+.rw-fr.is-ok { opacity: 1; border-left-color: #2fb37f; } .rw-fr.is-odd { opacity: 1; border-left-color: #e0a12f; } .rw-fr.is-bad { opacity: 1; border-left-color: #e0485a; }
+.rw-file { display: flex; align-items: center; gap: 9px; padding: 8px; border-radius: 10px; border: 1px solid #e1e8ef; margin-top: 7px; }
+.rw-file > i { font-style: normal; font-family: "JetBrains Mono", Consolas, monospace; font-size: 10px; padding: 7px 5px; border-radius: 7px; background: #e6eef7; color: #2f5f96; }
+.rw-file div { flex: 1; min-width: 0; } .rw-file b { display: block; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rw-file span { font-size: 11px; color: #62748a; }
+.rw-file em { font-style: normal; font-family: "JetBrains Mono", Consolas, monospace; font-size: 9.5px; padding: 3px 7px; border-radius: 99px; }
+.rw-file em.ok { background: #dff5ea; color: #1c7a55; } .rw-file em.bad { background: #e0485a; color: #fff; }
+.rw-file.is-danger { border-color: #f1a7b0; background: #fff3f4; } .rw-file.is-gone b { text-decoration: line-through; color: #8a98a8; }
+.rw-audit { margin: 9px 0 0; padding: 7px 9px; border-radius: 8px; background: #fff4d9; border: 1px dashed #d9a441; font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; color: #6b4c0c; }
+
+/* отчёт для Вэнса */
+.rw-rep { padding: 4px 6px 6px; }
+.rw-rep-h { display: flex; justify-content: space-between; font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; letter-spacing: 0.12em; color: #f2a93b; padding-bottom: 6px; }
+.rw-rep-h em { font-style: normal; color: #8fa3b8; }
+.rw-rep p { display: flex; gap: 8px; align-items: baseline; margin: 5px 0; font-size: 12.5px; line-height: 1.35; color: #dbe5ee; animation: rw-in 0.35s ease; }
+.rw-rep p i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #3fcf97; transform: translateY(-1px); }
+.rw-rep p.is-odd i { background: #f8ce7c; } .rw-rep p.is-bad i { background: #ff5d6c; } .rw-rep p.is-bad { color: #ffc2c8; }
+.rw-rep .rw-rep-empty { color: #8fa3b8; font-size: 12px; display: block; }
+@keyframes rw-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* правая панель */
+.rw-npc-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: "Oswald", sans-serif; letter-spacing: 0.12em; font-size: 13px; color: #f2c26b; }
+.rw-sysname { color: #7ad4ff; }
+.rw-tools { margin-left: auto; display: flex; gap: 5px; }
+.rw-tools button, .rw-ghost { font: 600 11.5px "Manrope", sans-serif; letter-spacing: 0; color: #cfdbe7; background: transparent; border: 1px solid rgba(160, 190, 220, 0.35); border-radius: 8px; padding: 5px 9px; cursor: pointer; }
+.rw-tools button.on, .rw-ghost.on, .rw-tools button:hover, .rw-ghost:hover { border-color: #62c6f2; color: #fff; }
+.rw-eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; }
+.rw-eq i { width: 3px; height: 4px; background: #f2c26b; border-radius: 1px; }
+.rw-eq.on i { animation: rw-wave 0.7s ease-in-out infinite; height: 11px; } .rw-eq.on i:nth-child(2) { animation-delay: 0.15s; } .rw-eq.on i:nth-child(3) { animation-delay: 0.3s; }
+.rw-en { margin: 8px 0 0; font-size: 19px; line-height: 1.4; font-weight: 600; }
+.rw-ru { margin: 6px 0 0; font-size: 13.5px; color: #a9bccd; line-height: 1.4; }
+.rw-sys { font-family: "JetBrains Mono", Consolas, monospace; font-size: 14px; padding: 10px 12px; border-radius: 10px; background: rgba(98, 198, 242, 0.1); border: 1px solid rgba(98, 198, 242, 0.4); }
+.rw-sys.is-bad { background: rgba(255, 93, 108, 0.12); border-color: rgba(255, 93, 108, 0.6); } .rw-sys.is-ok { background: rgba(63, 207, 151, 0.12); border-color: rgba(63, 207, 151, 0.6); }
+.rw-mind:empty, .rw-npc:empty, .rw-act:empty { display: none; }
+.rw-mind { padding: 10px 12px; border-left: 3px solid #62c6f2; border-radius: 0 10px 10px 0; background: rgba(98, 198, 242, 0.08); }
+.rw-mind > span { font-family: "JetBrains Mono", Consolas, monospace; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #7ad4ff; }
+.rw-mind p { margin: 4px 0 0; font-size: 14.5px; font-style: italic; line-height: 1.45; color: #e3edf6; }
+.rw-plate { font-family: "Oswald", sans-serif; letter-spacing: 0.14em; font-size: 12px; color: #7ad4ff; padding-bottom: 6px; border-bottom: 1px solid rgba(122, 212, 255, 0.25); margin-bottom: 8px; }
+.rw-goal { margin: 0 0 10px; font-size: 13px; line-height: 1.45; color: #c4d2e0; } .rw-goal b { color: #f8ce7c; }
+.rw-opt { display: flex; align-items: center; gap: 10px; padding: 11px 12px; margin-bottom: 7px; border-radius: 12px; cursor: pointer; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(160, 190, 220, 0.22); transition: all 0.15s; }
+.rw-opt:hover, .rw-opt:focus-visible { background: rgba(98, 198, 242, 0.14); border-color: #62c6f2; outline: none; }
+.rw-opt > i { font-style: normal; font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; color: #62c6f2; }
+.rw-opt > span { flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+.rw-opt small { display: block; font-size: 12.5px; font-weight: 500; color: #a9bccd; margin-top: 2px; }
+.rw-opt > em { font-style: normal; color: #62c6f2; font-size: 12px; }
+.rw-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.rw-cta { font: 700 14px "Manrope", sans-serif; color: #06121d; background: linear-gradient(180deg, #7fd3ff, #46a9ea); border: 0; border-radius: 12px; padding: 12px 18px; cursor: pointer; margin-left: auto; }
+.rw-cta:disabled { opacity: 0.4; cursor: default; }
+.rw-said { margin: 0; font-size: 16px; font-weight: 600; color: #bfe6ff; }
+.rw-dial { margin: 4px 0 4px; font-size: 21px; font-weight: 700; }
+.rw-dial b { padding: 2px 10px; border-radius: 9px; background: #f2a93b; color: #1a1204; }
+.rw-dial-ru { margin: 0 0 10px; font-size: 13.5px; color: #dbe5ee; min-height: 38px; }
+.rw-words, .rw-pool { display: flex; flex-wrap: wrap; gap: 7px; }
+.rw-words button { font: 700 15px "Manrope", sans-serif; color: #e9f1f8; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(160, 190, 220, 0.3); border-radius: 10px; padding: 9px 14px; cursor: pointer; }
+.rw-words button.on { background: #f2a93b; color: #1a1204; border-color: #f2a93b; }
+.rw-slot { min-height: 46px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px; margin-bottom: 9px; border-radius: 12px; border: 1px dashed rgba(122, 212, 255, 0.5); background: rgba(98, 198, 242, 0.06); }
+.rw-slot span { font-size: 12.5px; color: #8fa3b8; }
+.rw-slot button { font: 700 14px "Manrope", sans-serif; color: #06121d; background: #9fdcff; border: 0; border-radius: 9px; padding: 7px 10px; cursor: pointer; }
+.rw-slot button i { font-style: normal; opacity: 0.6; }
+.rw-pool button { text-align: left; font-family: "Manrope", sans-serif; color: #e9f1f8; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(160, 190, 220, 0.3); border-radius: 10px; padding: 8px 11px; cursor: pointer; }
+.rw-pool button b { display: block; font-size: 14.5px; } .rw-pool button small { font-size: 11.5px; color: #a9bccd; }
+.rw-pool button:disabled { opacity: 0.25; cursor: default; }
+.rw-pool button:hover:not(:disabled) { border-color: #62c6f2; }
+
+@media (max-width: 980px) {
+  .rw-stage { grid-template-columns: 1fr; gap: 12px; padding: 70px 10px 90px; }
+  .rw-call { order: 1; } .rw-side { order: 2; min-height: 0; } .rw-left { order: 3; }
+  .rw-tile { aspect-ratio: 16 / 9; } .rw-doc { object-position: 50% 22%; }
+  .rw-self { width: 18%; } .rw-en { font-size: 17px; }
+}
+
+/* Сцена выше экрана (телефон, низкое окно): прокручивается сама, шапка игры остаётся на месте. */
+.rw-stage { max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+@media (max-width: 980px) {
+  .rw-stage { height: 100dvh; align-content: start; }
+  .rw-tile { aspect-ratio: 16 / 8; }
+  .rw-side { padding: 12px; }
+  .rw-opt { padding: 9px 10px; } .rw-opt > span { font-size: 14.5px; }
+}
+@media (max-width: 980px) {
+  .rw-stage { display: flex; flex-direction: column; }
+  .rw-stage > * { flex: none; }
+  .rw-side { min-height: auto; }
+}

@@ -864,6 +864,7 @@ const RUBICON = (() => {
 
   // Фразы-инструменты разговорника (открыты со старта для помощи игроку)
   const PHRASES = [
+    { id: "hear", en: "Yes, I can hear you.", ru: "Да, я вас слышу.", use: "Подтвердить связь на звонке.", any: ["i can hear", "hear you", "loud and clear"] },
     { id: "iam", en: "My name is Alex Frost.", ru: "Меня зовут Алекс Фрост.", use: "Назвать имя по легенде.", any: ["my name is alex", "im alex frost", "i am alex frost", "alex frost"] },
     { id: "workat", en: "I work at Rubicon.", ru: "Я работаю в Rubicon.", use: "Подтвердить место работы.", any: ["work at rubicon", "work for rubicon", "security at rubicon"] },
     { id: "movies", en: "I learned a little from movies in college.", ru: "Немного выучил по фильмам в колледже.", use: "Бытовая отмазка, откуда знаешь чужое слово.", any: ["from movies", "in college", "at college", "at school", "watched movies", "old movies"] },
@@ -1329,6 +1330,14 @@ const RUBICON = (() => {
     </aside>`;
   }
 
+  // На телефоне подпись с мыслью под медкартой не помещается и скрыта — показываем мысль всплывающей плашкой.
+  function chartThoughtPop(chartMode, text) {
+    if (chartMode !== "stage") return;
+    const th = document.querySelector(".rb-chart.in-stage .rb-chart-thought");
+    if (th && th.getClientRects().length) return;
+    UI.toast(esc(String(text || "").replace(/^💭\s*/, "")), "info", 5600);
+  }
+
   // Единый обработчик кликов по больничной карте (работает и при пробуждении, и во время видеозвонка)
   document.addEventListener("click", (e) => {
     if (e.target.closest(".w")) return;
@@ -1426,6 +1435,7 @@ const RUBICON = (() => {
       Sound.sfx("pop");
       chart.outerHTML = chartHTML(ChartState.alertOn, ChartState.focus, { mode: chart.dataset.mode, noAnim: true });
       sayMind(CHART_NOTES[nk] || CHART_NOTES.default, { force: chart.dataset.mode === "wake" });
+      chartThoughtPop(chart.dataset.mode, CHART_NOTES[nk] || CHART_NOTES.default);
       if (typeof ChartState.onUpdate === "function") ChartState.onUpdate(CHART_NOTES[nk] || CHART_NOTES.default);
       return;
     }
@@ -1459,6 +1469,7 @@ const RUBICON = (() => {
       Sound.sfx("pop");
       chart.outerHTML = chartHTML(ChartState.alertOn, ChartState.focus, { mode: chart.dataset.mode, noAnim: true });
       sayMind(CHART_NOTES[ChartState.note], { force: chart.dataset.mode === "wake" });
+      chartThoughtPop(chart.dataset.mode, CHART_NOTES[ChartState.note]);
       if (typeof ChartState.onUpdate === "function") ChartState.onUpdate(CHART_NOTES[ChartState.note]);
     }
   });
@@ -1486,7 +1497,7 @@ const RUBICON = (() => {
         s.fv = 2;
         resetChartState();
         s.legend = { city: "ohio", job: "sec", hobby: "movies" };
-        ["iam", "workat", "alone", "movies", "delete", "repeat"].forEach((id) => Phrases.unlock(id));
+        ["hear", "iam", "workat", "alone", "movies", "delete", "repeat"].forEach((id) => Phrases.unlock(id));
       }
     },
 
@@ -1510,13 +1521,53 @@ const RUBICON = (() => {
       failText: "Засветка 100. Врач вызвал службу безопасности Rubicon прямо в палату — легенда рухнула.",
       beats: [
         {
+          lines: [
+            { who: "mind", text: "Камера включилась. Не показывай, что в голове пусто — просто отвечай спокойно по-английски." }
+          ],
+          say: "Good morning, Alex! Can you hear me okay?",
+          hint: "Подтверди по-английски, что слышишь врача (например: Yes, I can hear you).",
+          model: "Yes, I can hear you.",
+          tiles: [
+            { en: "Yes,", ru: "да," },
+            { en: "I can", ru: "я могу" },
+            { en: "hear you.", ru: "вас слышать" },
+            { en: "No, goodbye.", ru: "нет, пока", trap: true }
+          ],
+          facts: [
+            {
+              id: "hearOk", label: "подтвердить, что слышишь врача",
+              ai: "confirms they can hear the doctor or says good morning / yes / okay",
+              any: ["yes", "yeah", "yep", "hear", "okay", "ok", "fine", "good morning", "morning", "loud", "clear", "sure"]
+            }
+          ],
+          forbid: [
+            {
+              id: "hangup", label: "попытка оборвать осмотр врача",
+              ai: "refuses to talk or says goodbye to hang up on the doctor",
+              any: ["goodbye", "bye", "hang up"],
+              sus: 14
+            }
+          ],
+          bonus: [
+            {
+              id: "askWhat", label: "спросил, что случилось",
+              ai: "asks what happened or where they are",
+              any: ["what happened", "where am i", "how did i get here"],
+              reply: "Don't worry — you're safe in the Rubicon clinic."
+            }
+          ],
+          ok: "Great, your voice sounds clear.",
+          ask: { hearOk: "Alex? Can you hear me? Just say yes if the sound works." }
+        },
+
+        {
           stageExtra: () => chartHTML(false, "id"),
           effect: () => Sound.sfx("pop"),
           lines: [
             { who: "mind", text: "Имя… пусто. Стоп — слева на экране моя медкарта. Там должно быть всё." }
           ],
           say: "Your car hit a road barrier in the rain last night. Mild concussion, nothing broken. Let's check your memory — what is your full name, and where do you work?",
-          hint: "Ответ есть в медкарте слева: имя пациента и место работы.",
+          hint: "Ответ есть в медкарте: имя пациента и место работы.",
           model: "My name is Alex Frost. I work in security at Rubicon.",
           tiles: [
             { en: "My name is Alex Frost.", ru: "меня зовут Алекс Фрост" },
@@ -1856,7 +1907,7 @@ const RUBICON = (() => {
         let answering = false;
         let callReady = false;
 
-        if (Voice.preload) Voice.preload("miller", "Your car hit a road barrier in the rain last night. Mild concussion, nothing broken. Let's check your memory — what is your full name, and where do you work?");
+        if (Voice.preload) Voice.preload("miller", "Good morning, Alex! Can you hear me okay?");
 
         const cleanup = () => {
           ChartState.onUpdate = null;

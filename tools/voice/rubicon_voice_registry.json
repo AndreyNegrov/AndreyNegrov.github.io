@@ -1,6 +1,6 @@
 {
   "about": "Единый авто-реестр всех реплик сезона «Рубикон» (все главы). Обновляется командой: node tools/voice/sync_voice_queue.mjs. Режиссёрские пометки (note) и spoken-переопределения сохраняются между синхронизациями.",
-  "updatedAt": "2026-12-27T21:22:49.223Z",
+  "updatedAt": "2027-01-02T11:56:02.224Z",
   "scannedFiles": [
     "js/rubicon.js",
     "js/rubicon-ch1.js",
@@ -19,15 +19,15 @@
     "guest": "Enceladus"
   },
   "stats": {
-    "mainTotal": 274,
-    "mainReady": 274,
+    "mainTotal": 279,
+    "mainReady": 279,
     "mainPending": 0,
     "mainPendingByWho": {},
     "freshTotal": 111,
     "freshReady": 11,
     "freshPending": 100,
     "manifestEntries": 585,
-    "orphansInManifest": 244
+    "orphansInManifest": 239
   },
   "lines": [
     {
@@ -183,6 +183,25 @@
       "addedAt": "2026-12-25T18:35:13.249Z"
     },
     {
+      "key": "miller|alex? can you hear me? just say yes if the sound works.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "mode": "main",
+      "sources": [
+        "js/rubicon.js"
+      ],
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "Alex? Can you hear me? Just say yes if the sound works.",
+      "ru": "",
+      "note": "",
+      "status": "ready",
+      "clip": "audio/rubicon/miller_ab606cb2fae9.ogg",
+      "v2_cached": false,
+      "addedAt": "2026-12-28T12:16:30.701Z"
+    },
+    {
       "key": "miller|alone, then. i'll put mr. vance's office as your contact.",
       "chapter": "ch1",
       "scene": "r1-doctor",
@@ -297,6 +316,25 @@
       "addedAt": "2026-12-25T18:35:13.249Z"
     },
     {
+      "key": "miller|don't worry — you're safe in the rubicon clinic.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "mode": "main",
+      "sources": [
+        "js/rubicon.js"
+      ],
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "Don't worry — you're safe in the Rubicon clinic.",
+      "ru": "",
+      "note": "",
+      "status": "ready",
+      "clip": "audio/rubicon/miller_603655d88656.ogg",
+      "v2_cached": false,
+      "addedAt": "2026-12-28T12:16:30.701Z"
+    },
+    {
       "key": "miller|fair enough. give me a minute — i need my stamp. then your file goes to arthur vance. with the night recording.",
       "chapter": "ch1",
       "scene": "r1-doctor",
@@ -333,6 +371,44 @@
       "clip": "audio/rubicon/miller_a2a9b78d70f1.ogg",
       "v2_cached": false,
       "addedAt": "2026-12-25T18:34:22.853Z"
+    },
+    {
+      "key": "miller|good morning, alex! can you hear me okay?",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "mode": "main",
+      "sources": [
+        "js/rubicon.js"
+      ],
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "Good morning, Alex! Can you hear me okay?",
+      "ru": "",
+      "note": "",
+      "status": "ready",
+      "clip": "audio/rubicon/miller_6908d06727e8.ogg",
+      "v2_cached": false,
+      "addedAt": "2026-12-28T12:16:30.701Z"
+    },
+    {
+      "key": "miller|great, your voice sounds clear.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "mode": "main",
+      "sources": [
+        "js/rubicon.js"
+      ],
+      "who": "miller",
+      "voice": "Achird",
+      "lang": "en",
+      "text": "Great, your voice sounds clear.",
+      "ru": "",
+      "note": "",
+      "status": "ready",
+      "clip": "audio/rubicon/miller_93c9eee031f9.ogg",
+      "v2_cached": false,
+      "addedAt": "2026-12-28T12:16:30.701Z"
     },
     {
       "key": "miller|hold on, alex. something is really off here — i'm calling arthur vance's team to your room right now.",
@@ -751,6 +827,25 @@
       "clip": "audio/rubicon/mind_247d3835a687.ogg",
       "v2_cached": true,
       "addedAt": "2026-12-25T18:34:22.853Z"
+    },
+    {
+      "key": "mind|камера включилась. не показывай, что в голове пусто — просто отвечай спокойно по-английски.",
+      "chapter": "ch1",
+      "scene": "r1-doctor",
+      "mode": "main",
+      "sources": [
+        "js/rubicon.js"
+      ],
+      "who": "mind",
+      "voice": "Algenib",
+      "lang": "ru",
+      "text": "Камера включилась. Не показывай, что в голове пусто — просто отвечай спокойно по-английски.",
+      "ru": "",
+      "note": "",
+      "status": "ready",
+      "clip": "audio/rubicon/mind_785b9cbc2444.ogg",
+      "v2_cached": false,
+      "addedAt": "2026-12-28T12:16:30.701Z"
     },
     {
       "key": "mind|колумбус, штат огайо? если я коренной американец, почему каждая мысль в моей голове звучит на чистом русском?",
@@ -7348,22 +7443,6 @@
   ],
   "orphans": [
     {
-      "key": "miller|good morning, alex! can you hear me okay?",
-      "clip": "audio/rubicon/miller_6908d06727e8.ogg"
-    },
-    {
-      "key": "miller|don't worry — you're safe in the rubicon clinic.",
-      "clip": "audio/rubicon/miller_603655d88656.ogg"
-    },
-    {
-      "key": "miller|great, your voice sounds clear.",
-      "clip": "audio/rubicon/miller_93c9eee031f9.ogg"
-    },
-    {
-      "key": "miller|alex? can you hear me? just say yes if the sound works.",
-      "clip": "audio/rubicon/miller_ab606cb2fae9.ogg"
-    },
-    {
       "key": "miller|and one last check on your file: you were born here in ohio, right?",
       "clip": "audio/rubicon/miller_456c08ecca8d.ogg"
     },
@@ -7682,10 +7761,6 @@
     {
       "key": "mind|прокатило — врач даже не моргнул. но по карте я родился в огайо, а в графе близких пусто… кто я вообще такой?",
       "clip": "audio/rubicon/mind_3a8f7bf68694.ogg"
-    },
-    {
-      "key": "mind|камера включилась. не показывай, что в голове пусто — просто отвечай спокойно по-английски.",
-      "clip": "audio/rubicon/mind_785b9cbc2444.ogg"
     },
     {
       "key": "mind|вот она, медкарта — если спросит имя или работу, подсматриваем слева.",
